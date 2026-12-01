@@ -1,0 +1,15 @@
+Starting >>> px4_interface_node
+Finished <<< px4_interface_node [32.0s]
+Starting >>> safety_monitor
+--- stderr: safety_monitor
+Errors while running CTest
+Output from these tests are in: /mnt/c/dev/drone_project/.phase6/phase1/build/safety_monitor/Testing/Temporary/LastTest.log
+Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.
+---
+Finished <<< safety_monitor [21.4s]	[ with test failures ]
+Starting >>> state_machine_manager
+Finished <<< state_machine_manager [57.3s]
+
+Summary: 3 packages finished [1min 52s]
+  1 package had stderr output: safety_monitor
+  1 package had test failures: safety_monitor

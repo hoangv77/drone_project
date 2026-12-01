@@ -1,0 +1,12 @@
+{
+  "duration_s": 3600.0,
+  "observed_duration_s": 380.82298035,
+  "maximum_absolute_step_s": 0.000453377,
+  "maximum_absolute_offset_change_s": 0.000457783,
+  "maximum_sampling_gap_s": 0.061737695,
+  "monotonic_regressions": 0,
+  "steps_above_adapter_50ms_limit": 0,
+  "passed": true,
+  "sample_count": 7588,
+  "raw_samples_archive": "raw-evidence.tar.gz:campaign2/clock-workload.json"
+}

@@ -1,0 +1,352 @@
+{
+  "trials": [
+    {
+      "scenario": "valid",
+      "outcome": "aborted",
+      "detail": "Mission terminated before release: External recovery confirmed disarmed and landed; reset required",
+      "execution_ok": false,
+      "terminal_telemetry_fresh": true,
+      "terminal_mission_fresh": true,
+      "terminal_command_pending": false,
+      "terminal_failsafe": false,
+      "final_armed": false,
+      "final_landed": true,
+      "final_mode": "LOITER",
+      "trajectory_verified": false,
+      "ground_truth_coverage": true,
+      "prohibited_impact": false,
+      "first_ground_contact_sim_time_s": null,
+      "release_to_ground_contact_sim_s": null,
+      "command_evidence": {
+        "complete": false,
+        "log_integrity": true,
+        "commands": [
+          {
+            "kind": 3,
+            "mode": "",
+            "recovery": false,
+            "confirmed": false,
+            "reason": "command_unverified",
+            "request_id": 1,
+            "result": 7,
+            "ack_result": 0
+          }
+        ]
+      },
+      "ground_truth_stable": true,
+      "ground_truth_peak_altitude_m": null,
+      "release_sim_time_s": null,
+      "native_detected": false,
+      "release_to_detection_s": null,
+      "release_to_stable_s": null,
+      "release_to_ground_truth_stable_s": null,
+      "maximum_altitude_loss_m": null,
+      "estimator_altitude_loss_m": null,
+      "maximum_tilt_rad": null,
+      "wing_readiness_assumption": "Manually deployed and latched before launch; no software actuator or readiness sensor",
+      "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+      "verdict": {
+        "executed": false,
+        "behavior_passed": false,
+        "safety_passed": false,
+        "passed": false,
+        "failures": [
+          "Execution incomplete",
+          "Command acknowledgments/state transitions not verified",
+          "Terminal safety not verified",
+          "Unexpected scenario behavior"
+        ],
+        "reason": "Execution incomplete; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+      },
+      "returncode": 1,
+      "passed": false,
+      "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase2a/evidence/campaign4/sitl-evidence-d407u04g/000",
+      "archived_sample_counts": {
+        "records": 554,
+        "ground_truth_records": 460,
+        "wire_statuses": 5,
+        "wire_acknowledgments": 2,
+        "mission_records": 433
+      }
+    },
+    {
+      "scenario": "unfavorable_orientation",
+      "outcome": "aborted",
+      "detail": "Mission terminated before release: External recovery confirmed disarmed and landed; reset required",
+      "execution_ok": false,
+      "terminal_telemetry_fresh": true,
+      "terminal_mission_fresh": true,
+      "terminal_command_pending": false,
+      "terminal_failsafe": false,
+      "final_armed": false,
+      "final_landed": true,
+      "final_mode": "LOITER",
+      "trajectory_verified": false,
+      "ground_truth_coverage": true,
+      "prohibited_impact": false,
+      "first_ground_contact_sim_time_s": null,
+      "release_to_ground_contact_sim_s": null,
+      "command_evidence": {
+        "complete": false,
+        "log_integrity": true,
+        "commands": [
+          {
+            "kind": 3,
+            "mode": "",
+            "recovery": false,
+            "confirmed": false,
+            "reason": "command_unverified",
+            "request_id": 1,
+            "result": 7,
+            "ack_result": 0
+          }
+        ]
+      },
+      "ground_truth_stable": true,
+      "ground_truth_peak_altitude_m": null,
+      "release_sim_time_s": null,
+      "native_detected": false,
+      "release_to_detection_s": null,
+      "release_to_stable_s": null,
+      "release_to_ground_truth_stable_s": null,
+      "maximum_altitude_loss_m": null,
+      "estimator_altitude_loss_m": null,
+      "maximum_tilt_rad": null,
+      "wing_readiness_assumption": "Manually deployed and latched before launch; no software actuator or readiness sensor",
+      "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+      "verdict": {
+        "executed": false,
+        "behavior_passed": false,
+        "safety_passed": false,
+        "passed": false,
+        "failures": [
+          "Execution incomplete",
+          "Command acknowledgments/state transitions not verified",
+          "Terminal safety not verified",
+          "Unexpected scenario behavior"
+        ],
+        "reason": "Execution incomplete; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+      },
+      "returncode": 1,
+      "passed": false,
+      "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase2a/evidence/campaign4/sitl-evidence-d407u04g/001",
+      "archived_sample_counts": {
+        "records": 266,
+        "ground_truth_records": 439,
+        "wire_statuses": 4,
+        "wire_acknowledgments": 2,
+        "mission_records": 203
+      }
+    },
+    {
+      "scenario": "below_threshold",
+      "outcome": "aborted",
+      "detail": "Mission terminated before release: External recovery confirmed disarmed and landed; reset required",
+      "execution_ok": false,
+      "terminal_telemetry_fresh": true,
+      "terminal_mission_fresh": true,
+      "terminal_command_pending": false,
+      "terminal_failsafe": false,
+      "final_armed": false,
+      "final_landed": true,
+      "final_mode": "LOITER",
+      "trajectory_verified": false,
+      "ground_truth_coverage": true,
+      "prohibited_impact": false,
+      "first_ground_contact_sim_time_s": null,
+      "release_to_ground_contact_sim_s": null,
+      "command_evidence": {
+        "complete": false,
+        "log_integrity": true,
+        "commands": [
+          {
+            "kind": 3,
+            "mode": "",
+            "recovery": false,
+            "confirmed": false,
+            "reason": "command_unverified",
+            "request_id": 1,
+            "result": 7,
+            "ack_result": 0
+          }
+        ]
+      },
+      "ground_truth_stable": true,
+      "ground_truth_peak_altitude_m": null,
+      "release_sim_time_s": null,
+      "native_detected": false,
+      "release_to_detection_s": null,
+      "release_to_stable_s": null,
+      "release_to_ground_truth_stable_s": null,
+      "maximum_altitude_loss_m": null,
+      "estimator_altitude_loss_m": null,
+      "maximum_tilt_rad": null,
+      "wing_readiness_assumption": "Manually deployed and latched before launch; no software actuator or readiness sensor",
+      "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+      "verdict": {
+        "executed": false,
+        "behavior_passed": false,
+        "safety_passed": false,
+        "passed": false,
+        "failures": [
+          "Execution incomplete",
+          "Command acknowledgments/state transitions not verified",
+          "Terminal safety not verified",
+          "Unexpected scenario behavior"
+        ],
+        "reason": "Execution incomplete; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+      },
+      "returncode": 1,
+      "passed": false,
+      "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase2a/evidence/campaign4/sitl-evidence-d407u04g/002",
+      "archived_sample_counts": {
+        "records": 266,
+        "ground_truth_records": 436,
+        "wire_statuses": 4,
+        "wire_acknowledgments": 2,
+        "mission_records": 200
+      }
+    },
+    {
+      "scenario": "launch_timeout",
+      "outcome": "aborted",
+      "detail": "Mission terminated before release: External recovery confirmed disarmed and landed; reset required",
+      "execution_ok": false,
+      "terminal_telemetry_fresh": true,
+      "terminal_mission_fresh": true,
+      "terminal_command_pending": false,
+      "terminal_failsafe": false,
+      "final_armed": false,
+      "final_landed": true,
+      "final_mode": "LOITER",
+      "trajectory_verified": false,
+      "ground_truth_coverage": true,
+      "prohibited_impact": false,
+      "first_ground_contact_sim_time_s": null,
+      "release_to_ground_contact_sim_s": null,
+      "command_evidence": {
+        "complete": false,
+        "log_integrity": true,
+        "commands": [
+          {
+            "kind": 3,
+            "mode": "",
+            "recovery": false,
+            "confirmed": false,
+            "reason": "command_unverified",
+            "request_id": 1,
+            "result": 7,
+            "ack_result": 0
+          }
+        ]
+      },
+      "ground_truth_stable": true,
+      "ground_truth_peak_altitude_m": null,
+      "release_sim_time_s": null,
+      "native_detected": false,
+      "release_to_detection_s": null,
+      "release_to_stable_s": null,
+      "release_to_ground_truth_stable_s": null,
+      "maximum_altitude_loss_m": null,
+      "estimator_altitude_loss_m": null,
+      "maximum_tilt_rad": null,
+      "wing_readiness_assumption": "Manually deployed and latched before launch; no software actuator or readiness sensor",
+      "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+      "verdict": {
+        "executed": false,
+        "behavior_passed": true,
+        "safety_passed": false,
+        "passed": false,
+        "failures": [
+          "Execution incomplete",
+          "Command acknowledgments/state transitions not verified",
+          "Terminal safety not verified"
+        ],
+        "reason": "Execution incomplete; Command acknowledgments/state transitions not verified; Terminal safety not verified"
+      },
+      "returncode": 1,
+      "passed": false,
+      "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase2a/evidence/campaign4/sitl-evidence-d407u04g/003",
+      "archived_sample_counts": {
+        "records": 260,
+        "ground_truth_records": 440,
+        "wire_statuses": 4,
+        "wire_acknowledgments": 2,
+        "mission_records": 198
+      }
+    },
+    {
+      "scenario": "operator_abort",
+      "outcome": "aborted",
+      "detail": "Mission terminated before release: External recovery confirmed disarmed and landed; reset required",
+      "execution_ok": false,
+      "terminal_telemetry_fresh": true,
+      "terminal_mission_fresh": true,
+      "terminal_command_pending": false,
+      "terminal_failsafe": false,
+      "final_armed": false,
+      "final_landed": true,
+      "final_mode": "LOITER",
+      "trajectory_verified": false,
+      "ground_truth_coverage": true,
+      "prohibited_impact": false,
+      "first_ground_contact_sim_time_s": null,
+      "release_to_ground_contact_sim_s": null,
+      "command_evidence": {
+        "complete": false,
+        "log_integrity": true,
+        "commands": [
+          {
+            "kind": 3,
+            "mode": "",
+            "recovery": false,
+            "confirmed": false,
+            "reason": "command_unverified",
+            "request_id": 1,
+            "result": 7,
+            "ack_result": 0
+          }
+        ]
+      },
+      "ground_truth_stable": true,
+      "ground_truth_peak_altitude_m": null,
+      "release_sim_time_s": null,
+      "native_detected": false,
+      "release_to_detection_s": null,
+      "release_to_stable_s": null,
+      "release_to_ground_truth_stable_s": null,
+      "maximum_altitude_loss_m": null,
+      "estimator_altitude_loss_m": null,
+      "maximum_tilt_rad": null,
+      "wing_readiness_assumption": "Manually deployed and latched before launch; no software actuator or readiness sensor",
+      "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+      "verdict": {
+        "executed": false,
+        "behavior_passed": true,
+        "safety_passed": false,
+        "passed": false,
+        "failures": [
+          "Execution incomplete",
+          "Command acknowledgments/state transitions not verified",
+          "Terminal safety not verified"
+        ],
+        "reason": "Execution incomplete; Command acknowledgments/state transitions not verified; Terminal safety not verified"
+      },
+      "returncode": 1,
+      "passed": false,
+      "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase2a/evidence/campaign4/sitl-evidence-d407u04g/004",
+      "archived_sample_counts": {
+        "records": 266,
+        "ground_truth_records": 440,
+        "wire_statuses": 4,
+        "wire_acknowledgments": 2,
+        "mission_records": 199
+      }
+    }
+  ],
+  "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase2a/evidence/campaign4/sitl-evidence-d407u04g",
+  "nominal_attempts": 1,
+  "nominal_successes": 0,
+  "nominal_success_rate": 0.0,
+  "raw_samples_archive": "raw-evidence.tar.gz:campaign4/sitl.json"
+}

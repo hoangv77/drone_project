@@ -1,0 +1,15 @@
+Starting >>> px4_interface_node
+Finished <<< px4_interface_node [31.8s]
+Starting >>> safety_monitor
+Finished <<< safety_monitor [12.4s]
+Starting >>> state_machine_manager
+--- stderr: state_machine_manager
+Errors while running CTest
+Output from these tests are in: /mnt/c/dev/drone_project/.phase6/phase1/build/state_machine_manager/Testing/Temporary/LastTest.log
+Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.
+---
+Finished <<< state_machine_manager [24.5s]	[ with test failures ]
+
+Summary: 3 packages finished [1min 10s]
+  1 package had stderr output: state_machine_manager
+  1 package had test failures: state_machine_manager

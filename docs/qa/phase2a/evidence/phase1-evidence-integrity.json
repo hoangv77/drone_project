@@ -1,0 +1,436 @@
+{
+  "checked_files": 86,
+  "all_matched": true,
+  "checks": [
+    {
+      "file": "sitl-evidence-674fgsqo/000/metrics.json",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/000/runtime-valid-20261130-214009/model_report.json",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/000/runtime-valid-20261130-214009/model_report.stdout.json",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/000/runtime-valid-20261130-214009/px4.env",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/000/runtime-valid-20261130-214009/runtime/fs/log/2026-12-01/03_40_55.ulg",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/000/stack.stderr.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/000/stack.stdout.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/000/valid-20261130-214009-agent.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/000/valid-20261130-214009-operator.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/000/valid-20261130-214009-ros.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/000/valid-20261130-214009-sitl.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/001/metrics.json",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/001/runtime-unfavorable_orientation-20261130-214202/model_report.json",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/001/runtime-unfavorable_orientation-20261130-214202/model_report.stdout.json",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/001/runtime-unfavorable_orientation-20261130-214202/px4.env",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/001/runtime-unfavorable_orientation-20261130-214202/runtime/fs/log/2026-12-01/03_42_21.ulg",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/001/stack.stderr.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/001/stack.stdout.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/001/unfavorable_orientation-20261130-214202-agent.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/001/unfavorable_orientation-20261130-214202-operator.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/001/unfavorable_orientation-20261130-214202-ros.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/001/unfavorable_orientation-20261130-214202-sitl.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/002/below_threshold-20261130-214305-agent.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/002/below_threshold-20261130-214305-operator.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/002/below_threshold-20261130-214305-ros.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/002/below_threshold-20261130-214305-sitl.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/002/metrics.json",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/002/runtime-below_threshold-20261130-214305/model_report.json",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/002/runtime-below_threshold-20261130-214305/model_report.stdout.json",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/002/runtime-below_threshold-20261130-214305/px4.env",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/002/runtime-below_threshold-20261130-214305/runtime/fs/log/2026-12-01/03_43_23.ulg",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/002/stack.stderr.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/002/stack.stdout.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/003/launch_timeout-20261130-214349-agent.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/003/launch_timeout-20261130-214349-operator.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/003/launch_timeout-20261130-214349-ros.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/003/launch_timeout-20261130-214349-sitl.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/003/metrics.json",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/003/runtime-launch_timeout-20261130-214349/model_report.json",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/003/runtime-launch_timeout-20261130-214349/model_report.stdout.json",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/003/runtime-launch_timeout-20261130-214349/px4.env",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/003/runtime-launch_timeout-20261130-214349/runtime/fs/log/2026-12-01/03_44_00.ulg",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/003/stack.stderr.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/003/stack.stdout.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/004/metrics.json",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/004/operator_abort-20261130-214417-agent.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/004/operator_abort-20261130-214417-operator.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/004/operator_abort-20261130-214417-ros.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/004/operator_abort-20261130-214417-sitl.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/004/runtime-operator_abort-20261130-214417/model_report.json",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/004/runtime-operator_abort-20261130-214417/model_report.stdout.json",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/004/runtime-operator_abort-20261130-214417/px4.env",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/004/runtime-operator_abort-20261130-214417/runtime/fs/log/2026-12-01/03_44_35.ulg",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/004/stack.stderr.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-674fgsqo/004/stack.stdout.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/000/stack.stderr.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/000/stack.stdout.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/000/valid-20261130-213929-agent.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/000/valid-20261130-213929-operator.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/000/valid-20261130-213929-ros.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/000/valid-20261130-213929-sitl.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/001/stack.stderr.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/001/stack.stdout.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/001/unfavorable_orientation-20261130-213930-agent.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/001/unfavorable_orientation-20261130-213930-operator.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/001/unfavorable_orientation-20261130-213930-ros.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/001/unfavorable_orientation-20261130-213930-sitl.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/002/below_threshold-20261130-213931-agent.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/002/below_threshold-20261130-213931-operator.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/002/below_threshold-20261130-213931-ros.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/002/below_threshold-20261130-213931-sitl.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/002/stack.stderr.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/002/stack.stdout.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/003/launch_timeout-20261130-213932-agent.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/003/launch_timeout-20261130-213932-operator.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/003/launch_timeout-20261130-213932-ros.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/003/launch_timeout-20261130-213932-sitl.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/003/stack.stderr.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/003/stack.stdout.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/004/operator_abort-20261130-213932-agent.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/004/operator_abort-20261130-213932-operator.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/004/operator_abort-20261130-213932-ros.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/004/operator_abort-20261130-213932-sitl.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/004/stack.stderr.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-evidence-fsafc8n0/004/stack.stdout.log",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "file": "sitl-suite-original.json",
+      "sha256_matches": true,
+      "bytes_match": true
+    }
+  ]
+}

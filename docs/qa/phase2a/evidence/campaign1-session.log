@@ -1,0 +1,52 @@
+clock_session: timesync_implicit=Y -> Y; stopped guest NTP for this lab session
+clock_session: clocksource=tsc
+clock_session: running tests as hoang; suspend/resume is outside this session's validation
+PHASE clock-preflight
+Traceback (most recent call last):
+  File "/mnt/c/dev/drone_project/drone_project/simulation/tools/run_lab_validation.py", line 143, in <module>
+    report['environment_validated'] = (report['ros_environment_validated']
+  File "/mnt/c/dev/drone_project/drone_project/simulation/tools/run_lab_validation.py", line 72, in main
+    # Fresh Linux filesystem timestamps avoid host/DrvFS mtime skew.
+  File "/usr/lib/python3.10/shutil.py", line 559, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+  File "/usr/lib/python3.10/shutil.py", line 495, in _copytree
+    copytree(srcobj, dstname, symlinks, ignore, copy_function,
+  File "/usr/lib/python3.10/shutil.py", line 559, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+  File "/usr/lib/python3.10/shutil.py", line 495, in _copytree
+    copytree(srcobj, dstname, symlinks, ignore, copy_function,
+  File "/usr/lib/python3.10/shutil.py", line 559, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+  File "/usr/lib/python3.10/shutil.py", line 495, in _copytree
+    copytree(srcobj, dstname, symlinks, ignore, copy_function,
+  File "/usr/lib/python3.10/shutil.py", line 559, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+  File "/usr/lib/python3.10/shutil.py", line 495, in _copytree
+    copytree(srcobj, dstname, symlinks, ignore, copy_function,
+  File "/usr/lib/python3.10/shutil.py", line 559, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+  File "/usr/lib/python3.10/shutil.py", line 495, in _copytree
+    copytree(srcobj, dstname, symlinks, ignore, copy_function,
+  File "/usr/lib/python3.10/shutil.py", line 559, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+  File "/usr/lib/python3.10/shutil.py", line 495, in _copytree
+    copytree(srcobj, dstname, symlinks, ignore, copy_function,
+  File "/usr/lib/python3.10/shutil.py", line 559, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+  File "/usr/lib/python3.10/shutil.py", line 495, in _copytree
+    copytree(srcobj, dstname, symlinks, ignore, copy_function,
+  File "/usr/lib/python3.10/shutil.py", line 559, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+  File "/usr/lib/python3.10/shutil.py", line 495, in _copytree
+    copytree(srcobj, dstname, symlinks, ignore, copy_function,
+  File "/usr/lib/python3.10/shutil.py", line 559, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+  File "/usr/lib/python3.10/shutil.py", line 499, in _copytree
+    copy_function(srcobj, dstname)
+  File "/usr/lib/python3.10/shutil.py", line 417, in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "/usr/lib/python3.10/shutil.py", line 258, in copyfile
+    if _HAS_FCOPYFILE:
+KeyboardInterrupt
+Interrupt
+clock_session: restored timesync_implicit=Y

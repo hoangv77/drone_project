@@ -1,0 +1,29 @@
+clock_session: timesync_implicit=Y -> Y; stopped guest NTP for this lab session
+clock_session: clocksource=tsc
+clock_session: running tests as hoang; suspend/resume is outside this session's validation
+PHASE clock-preflight
+PHASE python-venv
+PHASE python-dependencies
+PHASE python-runtime
+{
+  "workspace": "/var/tmp/drone-phase2a-w1w4qy6u",
+  "source": "/mnt/c/dev/drone_project",
+  "px4_commit": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+  "phases": {
+    "clock-preflight": 0,
+    "python-venv": 0,
+    "python-dependencies": 0,
+    "python-runtime": 1
+  },
+  "environment_validated": false,
+  "flight_safety_passed": false,
+  "agent_binary": "/var/tmp/drone-phase7-agent-final/build/MicroXRCEAgent",
+  "agent_sha256": "40168f047e431242c316f9f85a2beef82faef97afaa990c63ccc355fe10e0e46",
+  "verified_build_reused_from": "/mnt/c/dev/drone_project/docs/qa/phase2a/evidence/campaign2",
+  "runtime_requirements_sha256": "4d96355bfae1f949655ac5442675f3ee7075065dd9990d450f3368ecd124e271",
+  "orchestrator_sha256": "7529d73ed61d23eb4e5adf0ca6242972c040be9f45f10e6b518133777ea1f348",
+  "error": "SITL runtime import preflight failed",
+  "workload_clock_passed": false,
+  "ros_environment_validated": false
+}
+clock_session: restored timesync_implicit=Y

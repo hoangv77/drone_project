@@ -1,0 +1,12 @@
+{
+  "duration_s": 60.0,
+  "observed_duration_s": 60.015478223,
+  "maximum_absolute_step_s": 5.5094e-05,
+  "maximum_absolute_offset_change_s": 5.8856e-05,
+  "maximum_sampling_gap_s": 0.050401519,
+  "monotonic_regressions": 0,
+  "steps_above_adapter_50ms_limit": 0,
+  "passed": true,
+  "sample_count": 1197,
+  "raw_samples_archive": "raw-evidence.tar.gz:campaign3/clock-preflight.json"
+}

@@ -1,0 +1,21 @@
+{
+  "baseline": "65fe14dcc1f8b346fff364e12b36a168b3e1edc3",
+  "branch": "codex/phase2a-stable-sitl",
+  "final_campaign": "campaign5",
+  "qualified_scope": "recorded clock window, ROS integration targets, and fresh PX4 terminal sources; no airborne or physical flight validation",
+  "ros_reported_checks": 138,
+  "ros_child_checks": 131,
+  "ros_wrapper_checks": 7,
+  "ros_failures": 0,
+  "simulation_unit_checks": 26,
+  "simulation_unit_failures": 0,
+  "required_target_markers": 4,
+  "environment_validated": true,
+  "flight_safety_passed": false,
+  "sitl_trials": 5,
+  "sitl_passes": 0,
+  "sitl_releases": 0,
+  "preflight_failure_classification": "PX4 accepted RUN_PREARM_CHECKS; later fresh source status reports failed checks",
+  "time_settings_restored": true,
+  "clock_monitor_covered_workload": true
+}

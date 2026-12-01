@@ -1,0 +1,3 @@
+# Original logs, metrics and ULogs are retained in raw-evidence.tar.gz.
+# Avoid checking generated mesh/runtime duplicates into source control.
+**/sitl-evidence-*/

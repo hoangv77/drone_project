@@ -1,0 +1,109 @@
+build/safety_monitor/Testing/20261201-0403/Test.xml: 2 tests, 0 errors, 1 failure, 0 skipped
+- test_test_safety_pipeline.py
+  <<< failure message
+    -- run_test.py: invoking following command in '/mnt/c/dev/drone_project/.phase6/phase1/build/safety_monitor':
+     - /usr/bin/python3 -m launch_testing.launch_test /mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py --junit-xml=/mnt/c/dev/drone_project/.phase6/phase1/build/safety_monitor/test_results/safety_monitor/test_test_safety_pipeline.py.xunit.xml --package-name=safety_monitor
+    [INFO] [launch]: All log files can be found below /home/hoang/.ros/log/2026-11-30-22-03-35-832151-DESKTOP-S8FK48P-517
+    [INFO] [launch]: Default logging verbosity is set to INFO
+    [INFO] [px4_interface_node-1]: process started with pid [536]
+    [INFO] [safety_monitor-2]: process started with pid [538]
+    [INFO] [safety_monitor-3]: process started with pid [540]
+    [safety_monitor-2] [INFO] [1796097816.033599184] [safety_under_test]: Safety permissions publishing at 10 Hz; RC=yes GCS=yes GNSS=yes required
+    [safety_monitor-3] [INFO] [1796097816.034034773] [direct_safety_under_test]: Safety permissions publishing at 10 Hz; RC=yes GCS=yes GNSS=yes required
+    [px4_interface_node-1] [INFO] [1796097816.035122925] [safety_interface_under_test]: PX4 interface profile=modern_px4; publishing /drone/state at 10 Hz; command services disabled (read-only).
+    [safety_monitor-2] [INFO] [1796097816.133736264] [safety_under_test]: Safety level 0: Waiting for /drone/state
+    [safety_monitor-3] [INFO] [1796097816.134149374] [direct_safety_under_test]: Safety level 0: Waiting for /drone/state
+    test_00_startup_unknown (safety_monitor.TestSafetyPipeline) ... [safety_monitor-2] [INFO] [1796097816.233755238] [safety_under_test]: Safety level 3: PX4 vehicle status missing/stale; PX4 local position missing/stale; PX4 battery telemetry missing/stale; PX4 land detection missing/stale; PX4 failsafe flags missing/stale; Local position or velocity estimate unavailable/invalid; Required operator link lost or unavailable; Required GNSS unavailable/invalid; Battery measurement unavailable/invalid; PX4 preflight checks have not passed; Safety enabled or calibration active; Launch requires disarmed, confirmed landed state; Current mode does not permit launch; Battery does not meet launch reserve requirements
+    ok
+    test_01_healthy_pipeline_and_preflight (safety_monitor.TestSafetyPipeline) ... [safety_monitor-2] [INFO] [1796097816.433738030] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796097816.633745064] [safety_under_test]: Safety level 3: PX4 preflight checks have not passed
+    ok
+    test_02_rc_and_gcs_loss_from_px4 (safety_monitor.TestSafetyPipeline) ... [safety_monitor-2] [INFO] [1796097816.833776840] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796097817.033719026] [safety_under_test]: Safety level 3: Required operator link lost or unavailable
+    [safety_monitor-2] [INFO] [1796097817.233736779] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796097817.433777599] [safety_under_test]: Safety level 3: Required operator link lost or unavailable
+    [safety_monitor-2] [INFO] [1796097817.633768503] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796097817.833807992] [safety_under_test]: Safety level 3: Required operator link lost or unavailable
+    ok
+    test_03_failsafe_and_diagnostic_failure (safety_monitor.TestSafetyPipeline) ... [safety_monitor-2] [INFO] [1796097818.033739451] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796097818.433795828] [safety_under_test]: Safety level 4: PX4 failsafe active; defer to PX4 recovery
+    [safety_monitor-2] [INFO] [1796097818.633886169] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796097819.033754000] [safety_under_test]: Safety level 4: PX4 critical flight-control failure
+    [safety_monitor-2] [INFO] [1796097819.233785441] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796097819.633774744] [safety_under_test]: Safety level 4: PX4 geofence breached
+    ok
+    test_04_battery_and_invalid_position (safety_monitor.TestSafetyPipeline) ... [safety_monitor-2] [INFO] [1796097819.833748194] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796097820.233779547] [safety_under_test]: Safety level 2: Low battery reserve; launch blocked
+    [safety_monitor-2] [INFO] [1796097820.433781384] [safety_under_test]: Safety level 4: Critical battery condition; defer to PX4 recovery
+    [safety_monitor-2] [INFO] [1796097820.633767093] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796097821.033787262] [safety_under_test]: Safety level 4: Critical battery condition; defer to PX4 recovery
+    [safety_monitor-2] [INFO] [1796097821.233801985] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796097821.633785729] [safety_under_test]: Safety level 4: Critical battery condition; defer to PX4 recovery
+    [safety_monitor-2] [INFO] [1796097821.833783744] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796097822.233775988] [safety_under_test]: Safety level 4: Local position or velocity estimate unavailable/invalid
+    ok
+    test_05_source_loss_while_interface_keeps_publishing (safety_monitor.TestSafetyPipeline) ... [safety_monitor-2] [INFO] [1796097822.433773567] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796097824.733808331] [safety_under_test]: Safety level 4: PX4 failsafe flags missing/stale; Local position or velocity estimate unavailable/invalid; Required operator link lost or unavailable; Required GNSS unavailable/invalid; Battery below flight minimum, charging, or warning state unknown
+    [safety_monitor-2] [INFO] [1796097824.933803153] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796097826.635682703] [safety_under_test]: Safety level 3: PX4 local position missing/stale; Local position or velocity estimate unavailable/invalid
+    [safety_monitor-2] [INFO] [1796097827.035678964] [safety_under_test]: Safety level 3: PX4 local position missing/stale; PX4 land detection missing/stale; Local position or velocity estimate unavailable/invalid; Launch requires disarmed, confirmed landed state
+    ok
+    test_06_manual_takeover_and_visual_mode (safety_monitor.TestSafetyPipeline) ... [safety_monitor-2] [INFO] [1796097827.235682942] [safety_under_test]: Safety level 3: PX4 local position missing/stale; Local position or velocity estimate unavailable/invalid
+    [safety_monitor-2] [INFO] [1796097828.135675759] [safety_under_test]: Safety level 3: PX4 vehicle status missing/stale; PX4 local position missing/stale; PX4 battery telemetry missing/stale; PX4 failsafe flags missing/stale; Local position or velocity estimate unavailable/invalid; Required operator link lost or unavailable; Required GNSS unavailable/invalid; Battery measurement unavailable/invalid; PX4 preflight checks have not passed; Launch requires disarmed, confirmed landed state; Battery does not meet launch reserve requirements
+    FAIL
+    test_07_adapter_loss_and_flight_latch_with_paused_ros_clock (safety_monitor.TestSafetyPipeline) ... [safety_monitor-2] [INFO] [1796097832.735688766] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-3] [INFO] [1796097833.036433808] [direct_safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-3] [INFO] [1796097833.536093657] [direct_safety_under_test]: Safety level 4: Drone state stream missing/stale; Local position or velocity estimate unavailable/invalid; Required operator link lost or unavailable; Required GNSS unavailable/invalid; Battery measurement unavailable/invalid
+    [safety_monitor-3] [INFO] [1796097833.636088472] [direct_safety_under_test]: Safety level 4: PX4 vehicle status missing/stale; Required operator link lost or unavailable
+    [safety_monitor-3] [INFO] [1796097833.736080383] [direct_safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-3] [INFO] [1796097834.336093607] [direct_safety_under_test]: Safety level 3: Drone state stream missing/stale; Local position or velocity estimate unavailable/invalid; Required operator link lost or unavailable; Required GNSS unavailable/invalid; Battery measurement unavailable/invalid; PX4 preflight checks have not passed; Launch requires disarmed, confirmed landed state; Battery does not meet launch reserve requirements
+    ok
+    
+    ======================================================================
+    FAIL: test_06_manual_takeover_and_visual_mode (safety_monitor.TestSafetyPipeline)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py", line 232, in test_06_manual_takeover_and_visual_mode
+        self.prepare()
+      File "/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py", line 142, in prepare
+        self.until(lambda: len(cls.statuses) > count and cls.statuses[-1].launch_permitted)
+      File "/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py", line 113, in until
+        self.assertLess(time.monotonic(), deadline, 'Condition timed out')
+    AssertionError: 149.590023704 not less than 149.589140956 : Condition timed out
+    
+    ----------------------------------------------------------------------
+    Ran 8 tests in 18.413s
+    
+    FAILED (failures=1)
+    [INFO] [safety_monitor-3]: sending signal 'SIGINT' to process[safety_monitor-3]
+    [INFO] [safety_monitor-2]: sending signal 'SIGINT' to process[safety_monitor-2]
+    [INFO] [px4_interface_node-1]: sending signal 'SIGINT' to process[px4_interface_node-1]
+    [safety_monitor-3] [INFO] [1796097834.345358268] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+    [safety_monitor-2] [INFO] [1796097834.345707295] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+    [px4_interface_node-1] [INFO] [1796097834.346083145] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+    [INFO] [safety_monitor-2]: process has finished cleanly [pid 538]
+    [INFO] [px4_interface_node-1]: process has finished cleanly [pid 536]
+    [INFO] [safety_monitor-3]: process has finished cleanly [pid 540]
+    test_clean_exit (safety_monitor.TestShutdown) ... ok
+    
+    ----------------------------------------------------------------------
+    Ran 1 test in 0.000s
+    
+    OK
+    -- run_test.py: return code 1
+    -- run_test.py: verify result file '/mnt/c/dev/drone_project/.phase6/phase1/build/safety_monitor/test_results/safety_monitor/test_test_safety_pipeline.py.xunit.xml'
+  >>>
+build/safety_monitor/test_results/safety_monitor/test_test_safety_pipeline.py.xunit.xml: 9 tests, 0 errors, 1 failure, 0 skipped
+- safety_monitor.TestSafetyPipeline test_06_manual_takeover_and_visual_mode
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py", line 232, in test_06_manual_takeover_and_visual_mode
+        self.prepare()
+      File "/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py", line 142, in prepare
+        self.until(lambda: len(cls.statuses) > count and cls.statuses[-1].launch_permitted)
+      File "/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py", line 113, in until
+        self.assertLess(time.monotonic(), deadline, 'Condition timed out')
+    AssertionError: 149.590023704 not less than 149.589140956 : Condition timed out
+  >>>
+
+Summary: 136 tests, 0 errors, 2 failures, 0 skipped

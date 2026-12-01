@@ -1,0 +1,28 @@
+test_pulse_and_accumulated_drift_fail (test_clock.ClockTests) ... ok
+test_sampling_gap_cannot_validate_clock (test_clock.ClockTests) ... ok
+test_steady_and_empty (test_clock.ClockTests) ... ok
+test_arm_disarm_and_preflight_status (test_evidence.EvidenceTests) ... ok
+test_contact_free_requires_complete_advancing_truth (test_evidence.EvidenceTests) ... ok
+test_impact_is_latched_after_pose_loss (test_evidence.EvidenceTests) ... ok
+test_land_ack_and_later_land_status_required (test_evidence.EvidenceTests) ... ok
+test_latched_stabilization_cannot_hide_later_failure (test_evidence.EvidenceTests) ... ok
+test_progress_and_retry_do_not_reuse_evidence (test_evidence.EvidenceTests) ... ok
+test_stamp_progress_and_source_age (test_evidence.EvidenceTests) ... ok
+test_generated_motor_allocation_matches_flu_to_frd (test_model.ModelTest) ... ok
+test_mass_and_parallel_axis_inertia (test_model.ModelTest) ... ok
+test_native_parser_rejects_partial_and_accepts_boolean (test_model.ModelTest) ... ok
+test_scenarios_preserve_threshold_and_no_release_failures (test_model.ModelTest) ... ok
+test_exit_zero_armed_fault_preserves_evidence_and_fails (test_suite.SuiteTests) ... ok
+test_hung_scenario_deadline_terminates_owned_groups_before_waiting (test_suite.SuiteTests) ... ok
+test_missing_metrics_and_dependency_failure_preserve_evidence (test_suite.SuiteTests) ... ok
+test_wrong_scenario_metrics_cannot_pass (test_suite.SuiteTests) ... ok
+test_malformed_and_audited_outcomes_fail (test_verdict.VerdictTests) ... ok
+test_nominal (test_verdict.VerdictTests) ... ok
+test_nominal_missing_evidence_and_suite_identity (test_verdict.VerdictTests) ... ok
+test_recovery_and_rejection (test_verdict.VerdictTests) ... ok
+test_unsafe_reasons_survive_execution_failure (test_verdict.VerdictTests) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.066s
+
+OK

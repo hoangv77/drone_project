@@ -1,0 +1,2252 @@
+{
+  "metadata_sha256": "9a28a9f0f5286c0945f31daa6b9e333ccf8d4bba7ecc84fea2983ce37dbf2fa8",
+  "firmware_commit": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+  "trials": [
+    {
+      "campaign": "campaign4",
+      "ulog": "docs/qa/phase2a/evidence/campaign4/sitl-evidence-d407u04g/000/runtime-valid-20261130-223225/runtime/fs/log/2026-12-01/04_33_07.ulg",
+      "sha256": "9a8258a2bd8913dba31536984e33419769316578e92f43f53cc7fdcae90c5e3c",
+      "vehicle_status": [
+        {
+          "timestamp": 5416000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 5920000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6028000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6532000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 7036000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 7540000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 7972000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 8476000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 8980000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 9484000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 9988000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10492000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10564000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11068000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11284000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11752000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 12256000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        }
+      ],
+      "acks": [
+        {
+          "timestamp": 5000000,
+          "command": 211,
+          "result": 5
+        },
+        {
+          "timestamp": 6000000,
+          "command": 211,
+          "result": 0
+        },
+        {
+          "timestamp": 11284000,
+          "command": 401,
+          "result": 0
+        }
+      ],
+      "events": [
+        {
+          "timestamp_us": 4316000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 5704000,
+          "id": 17980399,
+          "group": "default",
+          "message": "logging: opening log file 2026-12-1/4_33_7.ulg"
+        },
+        {
+          "timestamp_us": 6352000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 6352000,
+          "id": 30203637,
+          "group": "arming_check",
+          "message": "No heading reference"
+        },
+        {
+          "timestamp_us": 6352000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 6352000,
+          "id": 30612409,
+          "group": "arming_check",
+          "message": "Navigation error: No valid position estimate"
+        },
+        {
+          "timestamp_us": 6352000,
+          "id": 26788467,
+          "group": "arming_check",
+          "message": "Navigation error: No valid global position estimate"
+        },
+        {
+          "timestamp_us": 6352000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 6352000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 8404000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 8404000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 8404000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 8404000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 11284000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 11284000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 11284000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 11284000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        }
+      ]
+    },
+    {
+      "campaign": "campaign4",
+      "ulog": "docs/qa/phase2a/evidence/campaign4/sitl-evidence-d407u04g/001/runtime-unfavorable_orientation-20261130-223314/runtime/fs/log/2026-12-01/04_33_31.ulg",
+      "sha256": "1ac032f9599f6fada7d6db9d52f34fe916e1f824657d641f65384f25e85ad960",
+      "vehicle_status": [
+        {
+          "timestamp": 5776000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6280000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6400000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6904000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 7408000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 7912000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 8236000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 8740000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 9244000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 9748000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10252000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10756000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10852000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11356000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11584000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 12040000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        }
+      ],
+      "acks": [
+        {
+          "timestamp": 5364000,
+          "command": 211,
+          "result": 5
+        },
+        {
+          "timestamp": 6364000,
+          "command": 211,
+          "result": 0
+        },
+        {
+          "timestamp": 11584000,
+          "command": 401,
+          "result": 0
+        }
+      ],
+      "events": [
+        {
+          "timestamp_us": 4576000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 5960000,
+          "id": 17980399,
+          "group": "default",
+          "message": "logging: opening log file 2026-12-1/4_33_31.ulg"
+        },
+        {
+          "timestamp_us": 6616000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 6616000,
+          "id": 30203637,
+          "group": "arming_check",
+          "message": "No heading reference"
+        },
+        {
+          "timestamp_us": 6616000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 6616000,
+          "id": 30612409,
+          "group": "arming_check",
+          "message": "Navigation error: No valid position estimate"
+        },
+        {
+          "timestamp_us": 6616000,
+          "id": 26788467,
+          "group": "arming_check",
+          "message": "Navigation error: No valid global position estimate"
+        },
+        {
+          "timestamp_us": 6616000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 6616000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 8668000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 8668000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 8668000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 8668000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 11584000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 11584000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 11584000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 11584000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        }
+      ]
+    },
+    {
+      "campaign": "campaign4",
+      "ulog": "docs/qa/phase2a/evidence/campaign4/sitl-evidence-d407u04g/002/runtime-below_threshold-20261130-223337/runtime/fs/log/2026-12-01/04_33_54.ulg",
+      "sha256": "b74ffacf95ff2f360ed2ffe469e24929cb4427ad5168357ef31064cea8a25c82",
+      "vehicle_status": [
+        {
+          "timestamp": 5668000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6172000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6292000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6796000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 7300000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 7804000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 8128000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 8632000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 9136000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 9640000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10144000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10648000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10768000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11272000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11512000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11956000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        }
+      ],
+      "acks": [
+        {
+          "timestamp": 5256000,
+          "command": 211,
+          "result": 5
+        },
+        {
+          "timestamp": 6256000,
+          "command": 211,
+          "result": 0
+        },
+        {
+          "timestamp": 11512000,
+          "command": 401,
+          "result": 0
+        }
+      ],
+      "events": [
+        {
+          "timestamp_us": 4504000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 5912000,
+          "id": 17980399,
+          "group": "default",
+          "message": "logging: opening log file 2026-12-1/4_33_54.ulg"
+        },
+        {
+          "timestamp_us": 6508000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 6508000,
+          "id": 30203637,
+          "group": "arming_check",
+          "message": "No heading reference"
+        },
+        {
+          "timestamp_us": 6508000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 6508000,
+          "id": 30612409,
+          "group": "arming_check",
+          "message": "Navigation error: No valid position estimate"
+        },
+        {
+          "timestamp_us": 6508000,
+          "id": 26788467,
+          "group": "arming_check",
+          "message": "Navigation error: No valid global position estimate"
+        },
+        {
+          "timestamp_us": 6508000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 6508000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 8560000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 8560000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 8560000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 8560000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 11512000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 11512000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 11512000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 11512000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        }
+      ]
+    },
+    {
+      "campaign": "campaign4",
+      "ulog": "docs/qa/phase2a/evidence/campaign4/sitl-evidence-d407u04g/003/runtime-launch_timeout-20261130-223400/runtime/fs/log/2026-12-01/04_34_17.ulg",
+      "sha256": "57d182fd6bd23fc8141066e78cca9a8201c7acf1de9eebd9f34596bd148209df",
+      "vehicle_status": [
+        {
+          "timestamp": 5772000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6276000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6408000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6912000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 7416000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 7920000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 8244000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 8748000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 9252000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 9756000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10260000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10764000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10848000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11352000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11664000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 12036000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        }
+      ],
+      "acks": [
+        {
+          "timestamp": 5364000,
+          "command": 211,
+          "result": 5
+        },
+        {
+          "timestamp": 6424000,
+          "command": 211,
+          "result": 0
+        },
+        {
+          "timestamp": 11664000,
+          "command": 401,
+          "result": 0
+        }
+      ],
+      "events": [
+        {
+          "timestamp_us": 4560000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 5988000,
+          "id": 17980399,
+          "group": "default",
+          "message": "logging: opening log file 2026-12-1/4_34_17.ulg"
+        },
+        {
+          "timestamp_us": 6624000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 6624000,
+          "id": 30203637,
+          "group": "arming_check",
+          "message": "No heading reference"
+        },
+        {
+          "timestamp_us": 6624000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 6624000,
+          "id": 30612409,
+          "group": "arming_check",
+          "message": "Navigation error: No valid position estimate"
+        },
+        {
+          "timestamp_us": 6624000,
+          "id": 26788467,
+          "group": "arming_check",
+          "message": "Navigation error: No valid global position estimate"
+        },
+        {
+          "timestamp_us": 6624000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 6624000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 8676000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 8676000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 8676000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 8676000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 11664000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 11664000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 11664000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 11664000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        }
+      ]
+    },
+    {
+      "campaign": "campaign4",
+      "ulog": "docs/qa/phase2a/evidence/campaign4/sitl-evidence-d407u04g/004/runtime-operator_abort-20261130-223423/runtime/fs/log/2026-12-01/04_34_39.ulg",
+      "sha256": "317bfd7d84f3db03e9ff5ef0d71c977b693884017d84cfbaa96d95d90ff019e4",
+      "vehicle_status": [
+        {
+          "timestamp": 5716000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6220000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6340000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6844000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 7348000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 7852000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 8284000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 8788000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 9292000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 9796000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10300000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10804000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11308000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11608000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11992000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        }
+      ],
+      "acks": [
+        {
+          "timestamp": 5308000,
+          "command": 211,
+          "result": 5
+        },
+        {
+          "timestamp": 6308000,
+          "command": 211,
+          "result": 0
+        },
+        {
+          "timestamp": 11608000,
+          "command": 401,
+          "result": 0
+        }
+      ],
+      "events": [
+        {
+          "timestamp_us": 4536000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 5960000,
+          "id": 17980399,
+          "group": "default",
+          "message": "logging: opening log file 2026-12-1/4_34_39.ulg"
+        },
+        {
+          "timestamp_us": 6556000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 6556000,
+          "id": 30203637,
+          "group": "arming_check",
+          "message": "No heading reference"
+        },
+        {
+          "timestamp_us": 6556000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 6556000,
+          "id": 30612409,
+          "group": "arming_check",
+          "message": "Navigation error: No valid position estimate"
+        },
+        {
+          "timestamp_us": 6556000,
+          "id": 26788467,
+          "group": "arming_check",
+          "message": "Navigation error: No valid global position estimate"
+        },
+        {
+          "timestamp_us": 6556000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 6556000,
+          "id": 17231145,
+          "group": "arming_check",
+          "message": "No manual control input"
+        },
+        {
+          "timestamp_us": 6556000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 8608000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 8608000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 8608000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 8608000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 11608000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 11608000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 11608000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 11608000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        }
+      ]
+    },
+    {
+      "campaign": "campaign5",
+      "ulog": "docs/qa/phase2a/evidence/campaign5/sitl-evidence-0xcc__nw/000/runtime-valid-20261130-225141/runtime/fs/log/2026-12-01/04_51_57.ulg",
+      "sha256": "2e51c726000c05e2ad10a33421b49b7cb982025bca6672865f89e49031e62d6b",
+      "vehicle_status": [
+        {
+          "timestamp": 5400000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 5904000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6084000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6588000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 7092000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 7596000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 7920000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 8424000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 8928000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 9432000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 9936000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10440000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10548000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11052000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11268000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11736000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        }
+      ],
+      "acks": [
+        {
+          "timestamp": 5284000,
+          "command": 211,
+          "result": 5
+        },
+        {
+          "timestamp": 6284000,
+          "command": 211,
+          "result": 0
+        },
+        {
+          "timestamp": 11268000,
+          "command": 401,
+          "result": 0
+        }
+      ],
+      "events": [
+        {
+          "timestamp_us": 4316000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 5728000,
+          "id": 17980399,
+          "group": "default",
+          "message": "logging: opening log file 2026-12-1/4_51_57.ulg"
+        },
+        {
+          "timestamp_us": 6408000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 6408000,
+          "id": 30203637,
+          "group": "arming_check",
+          "message": "No heading reference"
+        },
+        {
+          "timestamp_us": 6408000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 6408000,
+          "id": 30612409,
+          "group": "arming_check",
+          "message": "Navigation error: No valid position estimate"
+        },
+        {
+          "timestamp_us": 6408000,
+          "id": 26788467,
+          "group": "arming_check",
+          "message": "Navigation error: No valid global position estimate"
+        },
+        {
+          "timestamp_us": 6408000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 6408000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 8460000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 8460000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 8460000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 8460000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 11268000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 11268000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 11268000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 11268000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        }
+      ]
+    },
+    {
+      "campaign": "campaign5",
+      "ulog": "docs/qa/phase2a/evidence/campaign5/sitl-evidence-0xcc__nw/001/runtime-unfavorable_orientation-20261130-225203/runtime/fs/log/2026-12-01/04_52_19.ulg",
+      "sha256": "d7236871f22f9e90a1cd17dd2a06a3f609da44432142556276a8cb6965011e1e",
+      "vehicle_status": [
+        {
+          "timestamp": 5556000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6060000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6168000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6672000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 7176000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 7680000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 8004000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 8508000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 9012000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 9516000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10020000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10524000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10644000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11148000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11412000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11832000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        }
+      ],
+      "acks": [
+        {
+          "timestamp": 5440000,
+          "command": 211,
+          "result": 5
+        },
+        {
+          "timestamp": 6440000,
+          "command": 211,
+          "result": 0
+        },
+        {
+          "timestamp": 11412000,
+          "command": 401,
+          "result": 0
+        }
+      ],
+      "events": [
+        {
+          "timestamp_us": 4484000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 5764000,
+          "id": 17980399,
+          "group": "default",
+          "message": "logging: opening log file 2026-12-1/4_52_19.ulg"
+        },
+        {
+          "timestamp_us": 6492000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 6492000,
+          "id": 30203637,
+          "group": "arming_check",
+          "message": "No heading reference"
+        },
+        {
+          "timestamp_us": 6492000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 6492000,
+          "id": 30612409,
+          "group": "arming_check",
+          "message": "Navigation error: No valid position estimate"
+        },
+        {
+          "timestamp_us": 6492000,
+          "id": 26788467,
+          "group": "arming_check",
+          "message": "Navigation error: No valid global position estimate"
+        },
+        {
+          "timestamp_us": 6492000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 6492000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 8544000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 8544000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 8544000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 8544000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 11412000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 11412000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 11412000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 11412000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        }
+      ]
+    },
+    {
+      "campaign": "campaign5",
+      "ulog": "docs/qa/phase2a/evidence/campaign5/sitl-evidence-0xcc__nw/002/runtime-below_threshold-20261130-225226/runtime/fs/log/2026-12-01/04_52_42.ulg",
+      "sha256": "c2a2ac10cb6e3b48f7f401d9ba9aa6fa915f65dcf0dee0c96bc93d7468cd742a",
+      "vehicle_status": [
+        {
+          "timestamp": 5564000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6068000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6188000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6692000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 7196000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 7700000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 8024000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 8528000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 9032000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 9536000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10040000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10544000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10652000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11156000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11348000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11840000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        }
+      ],
+      "acks": [
+        {
+          "timestamp": 5256000,
+          "command": 211,
+          "result": 5
+        },
+        {
+          "timestamp": 6256000,
+          "command": 211,
+          "result": 0
+        },
+        {
+          "timestamp": 11348000,
+          "command": 401,
+          "result": 0
+        }
+      ],
+      "events": [
+        {
+          "timestamp_us": 4472000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 5776000,
+          "id": 17980399,
+          "group": "default",
+          "message": "logging: opening log file 2026-12-1/4_52_42.ulg"
+        },
+        {
+          "timestamp_us": 6512000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 6512000,
+          "id": 30203637,
+          "group": "arming_check",
+          "message": "No heading reference"
+        },
+        {
+          "timestamp_us": 6512000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 6512000,
+          "id": 30612409,
+          "group": "arming_check",
+          "message": "Navigation error: No valid position estimate"
+        },
+        {
+          "timestamp_us": 6512000,
+          "id": 26788467,
+          "group": "arming_check",
+          "message": "Navigation error: No valid global position estimate"
+        },
+        {
+          "timestamp_us": 6512000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 6512000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 8564000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 8564000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 8564000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 8564000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 11348000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 11348000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 11348000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 11348000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        }
+      ]
+    },
+    {
+      "campaign": "campaign5",
+      "ulog": "docs/qa/phase2a/evidence/campaign5/sitl-evidence-0xcc__nw/003/runtime-launch_timeout-20261130-225249/runtime/fs/log/2026-12-01/04_53_05.ulg",
+      "sha256": "8e2f6c25d936f8dec6d2b4f1bda91e295c25f8126db6d1d42c04d948f8901626",
+      "vehicle_status": [
+        {
+          "timestamp": 5584000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6088000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6208000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6712000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 7216000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 7720000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 8044000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 8548000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 9052000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 9556000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10060000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10564000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10684000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11188000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11368000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11872000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        }
+      ],
+      "acks": [
+        {
+          "timestamp": 5172000,
+          "command": 211,
+          "result": 5
+        },
+        {
+          "timestamp": 6172000,
+          "command": 211,
+          "result": 0
+        },
+        {
+          "timestamp": 11368000,
+          "command": 401,
+          "result": 0
+        }
+      ],
+      "events": [
+        {
+          "timestamp_us": 4488000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 5788000,
+          "id": 17980399,
+          "group": "default",
+          "message": "logging: opening log file 2026-12-1/4_53_5.ulg"
+        },
+        {
+          "timestamp_us": 6532000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 6532000,
+          "id": 30203637,
+          "group": "arming_check",
+          "message": "No heading reference"
+        },
+        {
+          "timestamp_us": 6532000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 6532000,
+          "id": 30612409,
+          "group": "arming_check",
+          "message": "Navigation error: No valid position estimate"
+        },
+        {
+          "timestamp_us": 6532000,
+          "id": 26788467,
+          "group": "arming_check",
+          "message": "Navigation error: No valid global position estimate"
+        },
+        {
+          "timestamp_us": 6532000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 6532000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 8584000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 8584000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 8584000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 8584000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 11368000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 11368000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 11368000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 11368000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        }
+      ]
+    },
+    {
+      "campaign": "campaign5",
+      "ulog": "docs/qa/phase2a/evidence/campaign5/sitl-evidence-0xcc__nw/004/runtime-operator_abort-20261130-225311/runtime/fs/log/2026-12-01/04_53_27.ulg",
+      "sha256": "423a651d5dfdee156bd71aebcb2a4d05b8dba200b813005b6cf45789794dc681",
+      "vehicle_status": [
+        {
+          "timestamp": 5572000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6076000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6184000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 6688000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 7192000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 7696000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        },
+        {
+          "timestamp": 8020000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 8524000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 9028000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 9532000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10036000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10540000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 10648000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11152000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11392000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 1
+        },
+        {
+          "timestamp": 11836000,
+          "arming_state": 1,
+          "nav_state": 4,
+          "pre_flight_checks_pass": 0
+        }
+      ],
+      "acks": [
+        {
+          "timestamp": 5156000,
+          "command": 211,
+          "result": 5
+        },
+        {
+          "timestamp": 6156000,
+          "command": 211,
+          "result": 0
+        },
+        {
+          "timestamp": 11392000,
+          "command": 401,
+          "result": 0
+        }
+      ],
+      "events": [
+        {
+          "timestamp_us": 4480000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 5784000,
+          "id": 17980399,
+          "group": "default",
+          "message": "logging: opening log file 2026-12-1/4_53_27.ulg"
+        },
+        {
+          "timestamp_us": 6508000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 6508000,
+          "id": 30203637,
+          "group": "arming_check",
+          "message": "No heading reference"
+        },
+        {
+          "timestamp_us": 6508000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 6508000,
+          "id": 30612409,
+          "group": "arming_check",
+          "message": "Navigation error: No valid position estimate"
+        },
+        {
+          "timestamp_us": 6508000,
+          "id": 26788467,
+          "group": "arming_check",
+          "message": "Navigation error: No valid global position estimate"
+        },
+        {
+          "timestamp_us": 6508000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 6508000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 8560000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 8560000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 8560000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 8560000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        },
+        {
+          "timestamp_us": 11392000,
+          "id": 27825120,
+          "group": "arming_check",
+          "message": "Arming check summary event"
+        },
+        {
+          "timestamp_us": 11392000,
+          "id": 28241790,
+          "group": "arming_check",
+          "message": "No offboard signal"
+        },
+        {
+          "timestamp_us": 11392000,
+          "id": 17154777,
+          "group": "arming_check",
+          "message": "No valid mission available"
+        },
+        {
+          "timestamp_us": 11392000,
+          "id": 18691879,
+          "group": "health",
+          "message": "Health report summary event"
+        }
+      ]
+    }
+  ]
+}

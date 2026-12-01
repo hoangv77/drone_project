@@ -1,0 +1,365 @@
+{
+  "original_colcon_failures": 38,
+  "child_reported_failures": 34,
+  "serialized_failure_elements": 30,
+  "unique_failing_test_methods": 26,
+  "xunit_counter_overcounts": 4,
+  "wrapper_duplicates": 4,
+  "note": "Uses retained Phase 1 XML and unchanged binaries/tests under host authority. Safety xUnit reports 8 failures but serializes 4; four mission methods each serialize body and teardown failures. Residual Throw control failures are fixture handoff contamination, distinct from source freshness symptoms.",
+  "failures": [
+    {
+      "kind": "child_failure_element",
+      "source": "state_machine_manager/test_results/state_machine_manager/test_test_mission_node.py.xunit.xml",
+      "test": "test_04_default_feedback_cannot_enter_flight_states",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py\", line 226, in test_04_default_feedback_cannot_enter_flight_states\n    self.assertTrue(self.call('reset').success)\nAssertionError: False is not true\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 1
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "state_machine_manager/test_results/state_machine_manager/test_test_mission_node.py.xunit.xml",
+      "test": "test_04_default_feedback_cannot_enter_flight_states",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py\", line 138, in tearDown\n    self.assertTrue(self.call('reset', name).success)\nAssertionError: False is not true\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 2
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "state_machine_manager/test_results/state_machine_manager/test_test_mission_node.py.xunit.xml",
+      "test": "test_05_future_observation_path_and_tag_loss",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py\", line 230, in test_05_future_observation_path_and_tag_loss\n    self.arm('future')\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py\", line 143, in arm\n    self.assertTrue(self.call('start', name).success)\nAssertionError: False is not true\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 3
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "state_machine_manager/test_results/state_machine_manager/test_test_mission_node.py.xunit.xml",
+      "test": "test_05_future_observation_path_and_tag_loss",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py\", line 138, in tearDown\n    self.assertTrue(self.call('reset', name).success)\nAssertionError: False is not true\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 4
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "state_machine_manager/test_results/state_machine_manager/test_test_mission_node.py.xunit.xml",
+      "test": "test_06_timeout_runs_with_paused_ros_clock",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py\", line 248, in test_06_timeout_runs_with_paused_ros_clock\n    self.assertTrue(self.call('start').success)\nAssertionError: False is not true\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 5
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "state_machine_manager/test_results/state_machine_manager/test_test_mission_node.py.xunit.xml",
+      "test": "test_06_timeout_runs_with_paused_ros_clock",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py\", line 138, in tearDown\n    self.assertTrue(self.call('reset', name).success)\nAssertionError: False is not true\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 6
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "state_machine_manager/test_results/state_machine_manager/test_test_mission_node.py.xunit.xml",
+      "test": "test_07_replayed_snapshots_cannot_extend_mission_leases",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py\", line 256, in test_07_replayed_snapshots_cannot_extend_mission_leases\n    self.assertTrue(self.call('start').success)\nAssertionError: False is not true\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 7
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "state_machine_manager/test_results/state_machine_manager/test_test_mission_node.py.xunit.xml",
+      "test": "test_07_replayed_snapshots_cannot_extend_mission_leases",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py\", line 138, in tearDown\n    self.assertTrue(self.call('reset', name).success)\nAssertionError: False is not true\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 8
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "state_machine_manager/test_results/state_machine_manager/test_test_throw_node.py.xunit.xml",
+      "test": "test_03_command_rejection",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py\", line 126, in test_03_command_rejection\n    type(self).reject = True; self.assertTrue(self.call('start').success)\nAssertionError: False is not true\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 9
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "state_machine_manager/test_results/state_machine_manager/test_test_throw_node.py.xunit.xml",
+      "test": "test_04_abort_before_release",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py\", line 131, in test_04_abort_before_release\n    self.arm(); self.assertTrue(self.call('abort').success)\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py\", line 115, in arm\n    self.assertTrue(response.success, response.message)\nAssertionError: False is not true : Missing/stale drone telemetry or status/land source\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 10
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "state_machine_manager/test_results/state_machine_manager/test_test_throw_node.py.xunit.xml",
+      "test": "test_05_airborne_alone_does_not_prove_native_detection",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py\", line 136, in test_05_airborne_alone_does_not_prove_native_detection\n    self.arm(); type(self).drone.landed = False; self.spin(0.3)\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py\", line 115, in arm\n    self.assertTrue(response.success, response.message)\nAssertionError: False is not true : Missing/stale drone telemetry or status/land source\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 11
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "state_machine_manager/test_results/state_machine_manager/test_test_throw_node.py.xunit.xml",
+      "test": "test_06_native_observer_loss",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py\", line 140, in test_06_native_observer_loss\n    self.arm(); type(self).native_enabled = False\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py\", line 115, in arm\n    self.assertTrue(response.success, response.message)\nAssertionError: False is not true : Missing/stale drone telemetry or status/land source\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 12
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "state_machine_manager/test_results/state_machine_manager/test_test_throw_node.py.xunit.xml",
+      "test": "test_07_telemetry_loss",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py\", line 145, in test_07_telemetry_loss\n    self.arm(); type(self).telemetry = False\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py\", line 115, in arm\n    self.assertTrue(response.success, response.message)\nAssertionError: False is not true : Missing/stale drone telemetry or status/land source\n",
+      "unchanged_host_authority_control": "failed",
+      "classification": "clock_sensitive_failure_and_later_fixture_handoff_contamination",
+      "final_fixed_fixture_result": "passed",
+      "id": 13
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "state_machine_manager/test_results/state_machine_manager/test_test_throw_node.py.xunit.xml",
+      "test": "test_08_native_detection_and_stabilization",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py\", line 149, in test_08_native_detection_and_stabilization\n    self.arm(); type(self).lockdown = False; type(self).drone.landed = False\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py\", line 116, in arm\n    self.until(lambda: self.states[-1].current_state == M.ARMED_WAITING)\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py\", line 89, in until\n    self.assertLess(time.monotonic(), deadline, 'contract condition timed out')\nAssertionError: 963.522822266 not less than 963.513214534 : contract condition timed out\n",
+      "unchanged_host_authority_control": "failed",
+      "classification": "clock_sensitive_failure_and_later_fixture_handoff_contamination",
+      "final_fixed_fixture_result": "passed",
+      "id": 14
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "state_machine_manager/test_results/state_machine_manager/test_test_throw_node.py.xunit.xml",
+      "test": "test_09_unfavorable_attitude_cannot_complete",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py\", line 158, in test_09_unfavorable_attitude_cannot_complete\n    self.arm(); type(self).lockdown = False; type(self).drone.landed = False\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py\", line 115, in arm\n    self.assertTrue(response.success, response.message)\nAssertionError: False is not true : Missing/stale drone telemetry or status/land source\n",
+      "unchanged_host_authority_control": "failed",
+      "classification": "clock_sensitive_failure_and_later_fixture_handoff_contamination",
+      "final_fixed_fixture_result": "passed",
+      "id": 15
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "state_machine_manager/test_results/state_machine_manager/test_test_throw_node.py.xunit.xml",
+      "test": "test_10_rejected_airborne_land_faults_without_forced_disarm",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py\", line 164, in test_10_rejected_airborne_land_faults_without_forced_disarm\n    self.arm(); type(self).lockdown = False; type(self).drone.landed = False\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py\", line 115, in arm\n    self.assertTrue(response.success, response.message)\nAssertionError: False is not true : Missing/stale drone telemetry or status/land source\n",
+      "unchanged_host_authority_control": "failed",
+      "classification": "clock_sensitive_failure_and_later_fixture_handoff_contamination",
+      "final_fixed_fixture_result": "passed",
+      "id": 16
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "state_machine_manager/test_results/state_machine_manager/test_test_throw_node.py.xunit.xml",
+      "test": "test_11_expired_attitude_cannot_stabilize",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py\", line 176, in test_11_expired_attitude_cannot_stabilize\n    self.arm(); type(self).attitude_enabled = False\n  File \"/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py\", line 115, in arm\n    self.assertTrue(response.success, response.message)\nAssertionError: False is not true : Missing/stale drone telemetry or status/land source\n",
+      "unchanged_host_authority_control": "failed",
+      "classification": "clock_sensitive_failure_and_later_fixture_handoff_contamination",
+      "final_fixed_fixture_result": "passed",
+      "id": 17
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "safety_monitor/test_results/safety_monitor/test_test_safety_pipeline.py.xunit.xml",
+      "test": "test_04_battery_and_invalid_position",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py\", line 199, in test_04_battery_and_invalid_position\n    self.flying()\n  File \"/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py\", line 152, in flying\n    self.until(lambda: self.statuses[-1].autonomous_flight_permitted)\n  File \"/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py\", line 113, in until\n    self.assertLess(time.monotonic(), deadline, 'Condition timed out')\nAssertionError: 926.710087609 not less than 926.694896145 : Condition timed out\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 18
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "safety_monitor/test_results/safety_monitor/test_test_safety_pipeline.py.xunit.xml",
+      "test": "test_05_source_loss_while_interface_keeps_publishing",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py\", line 217, in test_05_source_loss_while_interface_keeps_publishing\n    self.flying()\n  File \"/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py\", line 152, in flying\n    self.until(lambda: self.statuses[-1].autonomous_flight_permitted)\n  File \"/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py\", line 113, in until\n    self.assertLess(time.monotonic(), deadline, 'Condition timed out')\nAssertionError: 932.146032616 not less than 932.143804738 : Condition timed out\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 19
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "safety_monitor/test_results/safety_monitor/test_test_safety_pipeline.py.xunit.xml",
+      "test": "test_06_manual_takeover_and_visual_mode",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py\", line 233, in test_06_manual_takeover_and_visual_mode\n    self.flying()\n  File \"/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py\", line 152, in flying\n    self.until(lambda: self.statuses[-1].autonomous_flight_permitted)\n  File \"/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py\", line 113, in until\n    self.assertLess(time.monotonic(), deadline, 'Condition timed out')\nAssertionError: 937.316506295 not less than 937.308773967 : Condition timed out\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 20
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "safety_monitor/test_results/safety_monitor/test_test_safety_pipeline.py.xunit.xml",
+      "test": "test_07_adapter_loss_and_flight_latch_with_paused_ros_clock",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py\", line 244, in test_07_adapter_loss_and_flight_latch_with_paused_ros_clock\n    self.flying()\n  File \"/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py\", line 152, in flying\n    self.until(lambda: self.statuses[-1].autonomous_flight_permitted)\n  File \"/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py\", line 113, in until\n    self.assertLess(time.monotonic(), deadline, 'Condition timed out')\nAssertionError: 942.447473613 not less than 942.439201311 : Condition timed out\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 21
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "px4_interface_node/test_results/px4_interface_node/test_test_flight_mode.py.xunit.xml",
+      "test": "test_07_progress_does_not_extend_ack_deadline",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py\", line 319, in test_07_progress_does_not_extend_ack_deadline\n    self.response(future, R.ACK_TIMEOUT, ack_result=A.VEHICLE_CMD_RESULT_IN_PROGRESS)\n  File \"/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py\", line 240, in response\n    self.assertEqual(response.result, result, response.message)\nAssertionError: 3 != 5 : System clock changed during command\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "verified_clock_discontinuity",
+      "final_fixed_fixture_result": "passed",
+      "id": 22
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "px4_interface_node/test_results/px4_interface_node/test_test_flight_mode.py.xunit.xml",
+      "test": "test_08_concurrent_request_is_busy",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py\", line 324, in test_08_concurrent_request_is_busy\n    first = self.request()\n  File \"/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py\", line 215, in request\n    self.assertGreater(len(self.commands), count, future.result().message if future.done() else '')\nAssertionError: 12 not greater than 12 : SITL command authorization denied\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 23
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "px4_interface_node/test_results/px4_interface_node/test_test_flight_mode.py.xunit.xml",
+      "test": "test_11_unrelated_or_stale_acks_are_ignored",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py\", line 360, in test_11_unrelated_or_stale_acks_are_ignored\n    self.assertFalse(future.done())\nAssertionError: True is not false\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 24
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "px4_interface_node/test_results/px4_interface_node/test_test_flight_mode.py.xunit.xml",
+      "test": "test_12_cached_matching_status_cannot_confirm_entry",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py\", line 366, in test_12_cached_matching_status_cannot_confirm_entry\n    self.prepare_status(V.NAVIGATION_STATE_AUTO_LOITER)\n  File \"/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py\", line 196, in prepare_status\n    self.until(lambda: len(self.states) > count and self.states[-1].status_fresh and\n  File \"/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py\", line 188, in until\n    self.assertLess(time.monotonic(), deadline, 'Condition timed out')\nAssertionError: 865.747791958 not less than 865.743850791 : Condition timed out\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 25
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "px4_interface_node/test_results/px4_interface_node/test_test_flight_mode.py.xunit.xml",
+      "test": "test_13_already_in_mode_still_needs_ack_and_new_status",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py\", line 374, in test_13_already_in_mode_still_needs_ack_and_new_status\n    future = self.request()\n  File \"/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py\", line 215, in request\n    self.assertGreater(len(self.commands), count, future.result().message if future.done() else '')\nAssertionError: 13 not greater than 13 : SITL command authorization denied\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 26
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "px4_interface_node/test_results/px4_interface_node/test_test_flight_mode.py.xunit.xml",
+      "test": "test_14_late_ack_from_previous_request_is_ignored",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py\", line 381, in test_14_late_ack_from_previous_request_is_ignored\n    self.prepare_status()\n  File \"/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py\", line 196, in prepare_status\n    self.until(lambda: len(self.states) > count and self.states[-1].status_fresh and\n  File \"/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py\", line 188, in until\n    self.assertLess(time.monotonic(), deadline, 'Condition timed out')\nAssertionError: 871.197880914 not less than 871.192530149 : Condition timed out\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 27
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "px4_interface_node/test_results/px4_interface_node/test_test_flight_mode.py.xunit.xml",
+      "test": "test_37_repeated_and_future_samples_do_not_renew_status",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py\", line 700, in test_37_repeated_and_future_samples_do_not_renew_status\n    self.prepare_status()\n  File \"/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py\", line 196, in prepare_status\n    self.until(lambda: len(self.states) > count and self.states[-1].status_fresh and\n  File \"/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py\", line 188, in until\n    self.assertLess(time.monotonic(), deadline, 'Condition timed out')\nAssertionError: 894.738074598 not less than 894.729786154 : Condition timed out\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 28
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "px4_interface_node/test_results/px4_interface_node/test_test_flight_mode.py.xunit.xml",
+      "test": "test_38_prior_ack_and_status_above_old_watermark_cannot_confirm_retry",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py\", line 706, in test_38_prior_ack_and_status_above_old_watermark_cannot_confirm_retry\n    first = self.request()\n  File \"/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py\", line 215, in request\n    self.assertGreater(len(self.commands), count, future.result().message if future.done() else '')\nAssertionError: 30 not greater than 30 : SITL command authorization denied\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 29
+    },
+    {
+      "kind": "child_failure_element",
+      "source": "px4_interface_node/test_results/px4_interface_node/test_test_flight_mode.py.xunit.xml",
+      "test": "test_39_safety_restart_and_duplicate_writer_fail_closed",
+      "original_message": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py\", line 744, in test_39_safety_restart_and_duplicate_writer_fail_closed\n    future = self.execute(Q.ARM)\n  File \"/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py\", line 234, in execute\n    self.assertGreater(len(self.commands), count, future.result().message if future.done() else '')\nAssertionError: 30 not greater than 30 : SITL command authorization denied\n",
+      "unchanged_host_authority_control": "passed",
+      "classification": "clock_sensitive_failure_resolved_in_unchanged_host_authority_control",
+      "final_fixed_fixture_result": "passed",
+      "id": 30
+    },
+    {
+      "kind": "CTest_wrapper_duplicate",
+      "source": "state_machine_manager/test_results/state_machine_manager/test_test_mission_node.py.xunit.xml",
+      "classification": "wrapper_reports_child_failure_not_independent_defect",
+      "id": 31
+    },
+    {
+      "kind": "CTest_wrapper_duplicate",
+      "source": "state_machine_manager/test_results/state_machine_manager/test_test_throw_node.py.xunit.xml",
+      "classification": "wrapper_reports_child_failure_not_independent_defect",
+      "id": 32
+    },
+    {
+      "kind": "CTest_wrapper_duplicate",
+      "source": "safety_monitor/test_results/safety_monitor/test_test_safety_pipeline.py.xunit.xml",
+      "classification": "wrapper_reports_child_failure_not_independent_defect",
+      "id": 33
+    },
+    {
+      "kind": "xUnit_counter_overcount",
+      "source": "safety_monitor/test_results/safety_monitor/test_test_safety_pipeline.py.xunit.xml",
+      "classification": "reported_counter_exceeds_serialized_failure_elements",
+      "counter_entry": 1,
+      "id": 34
+    },
+    {
+      "kind": "xUnit_counter_overcount",
+      "source": "safety_monitor/test_results/safety_monitor/test_test_safety_pipeline.py.xunit.xml",
+      "classification": "reported_counter_exceeds_serialized_failure_elements",
+      "counter_entry": 2,
+      "id": 35
+    },
+    {
+      "kind": "xUnit_counter_overcount",
+      "source": "safety_monitor/test_results/safety_monitor/test_test_safety_pipeline.py.xunit.xml",
+      "classification": "reported_counter_exceeds_serialized_failure_elements",
+      "counter_entry": 3,
+      "id": 36
+    },
+    {
+      "kind": "xUnit_counter_overcount",
+      "source": "safety_monitor/test_results/safety_monitor/test_test_safety_pipeline.py.xunit.xml",
+      "classification": "reported_counter_exceeds_serialized_failure_elements",
+      "counter_entry": 4,
+      "id": 37
+    },
+    {
+      "kind": "CTest_wrapper_duplicate",
+      "source": "px4_interface_node/test_results/px4_interface_node/test_test_flight_mode.py.xunit.xml",
+      "classification": "wrapper_reports_child_failure_not_independent_defect",
+      "id": 38
+    }
+  ],
+  "fixed_run_evidence": "campaign2/ros-raw.tar.gz: clean build, host authority, repaired fixture; 138 checks passed",
+  "final_repeat_evidence": "campaign5/ros-raw.tar.gz: 138 checks passed; target evidence scoped to current CTest TAG"
+}

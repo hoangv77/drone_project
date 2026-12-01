@@ -1,6 +1,7 @@
 """ROS contract tests use an isolated peer, never a physical vehicle."""
 import time
 import unittest
+import json
 import launch
 import launch_ros.actions
 import launch_testing.actions
@@ -48,6 +49,8 @@ class TestThrowNode(unittest.TestCase):
     def command(cls, request, response):
         cls.commands.append(request.command)
         cls.requests.append((request.command, request.mode))
+        response.request_id = len(cls.requests); response.command = request.command
+        response.ack_result = 2 if cls.reject else 0
         response.accepted = response.success = not cls.reject
         response.status_fresh = True
         response.result = C.Response.REJECTED if cls.reject else C.Response.SUCCESS
@@ -95,6 +98,17 @@ class TestThrowNode(unittest.TestCase):
 
     def setUp(self):
         cls = type(self)
+        if cls.enabled:
+            # Preserve the old command's actual mock state until its response
+            # and the matching telemetry have completed the coordinator handoff.
+            # Replacing armed LAND with disarmed LOITER first can wedge that latch.
+            cls.telemetry = cls.native_enabled = cls.attitude_enabled = True
+            deadline = time.monotonic()+5
+            while True:
+                response = self.call('reset')
+                if response.message != 'Command/state handoff still pending': break
+                self.assertLess(time.monotonic(), deadline, response.message)
+                self.spin(.05)
         cls.reject = False; cls.telemetry = True; cls.native_enabled = True; cls.attitude_enabled = True
         cls.lockdown = True; cls.quaternion = [1.,0.,0.,0.]
         d = DroneState()
@@ -104,16 +118,28 @@ class TestThrowNode(unittest.TestCase):
         d.flight_mode = 'LOITER'; d.battery_remaining = 0.8
         cls.drone = d; cls.safety = S(); cls.safety.level = S.READY; cls.safety.telemetry_healthy = True
         cls.enabled = True; self.spin(0.4)
-        if self.states[-1].mission_active: self.call('abort'); self.spin(0.4)
+        if self.states[-1].mission_active:
+            response = self.call('abort'); self.assertTrue(response.success, response.message)
+            self.until(lambda: self.states[-1].current_state in (M.ABORTED, M.FAULT))
         if self.states[-1].current_state in [M.ABORTED,M.FAULT]:
             self.assertTrue(self.call('reset').success)
-        self.spin(0.2); cls.commands.clear(); cls.requests.clear()
-        self.assertEqual(self.states[-1].current_state, M.STANDBY)
+        self.until(lambda: self.states[-1].current_state == M.STANDBY and
+                   self.states[-1].telemetry_fresh and self.states[-1].safety_fresh)
+        cls.commands.clear(); cls.requests.clear()
+        self.state_start = len(self.states)
+
+    def target_reached(self, assertions):
+        print('QA_TARGET '+json.dumps(dict(test=self._testMethodName,
+            assertions=assertions, reached_states=sorted(set(
+                s.state_name for s in self.states[self.state_start:])), requests=self.requests)), flush=True)
 
     def arm(self):
         response = self.call('start')
         self.assertTrue(response.success, response.message)
         self.until(lambda: self.states[-1].current_state == M.ARMED_WAITING)
+        self.assertTrue(self.states[-1].telemetry_fresh and self.states[-1].safety_fresh)
+        self.assertEqual(self.requests[:3], [(C.Request.RUN_PREFLIGHT_CHECKS, ''),
+                                             (C.Request.SET_MODE, 'LOITER'), (C.Request.ARM, '')])
 
     def test_01_no_automatic_arming(self):
         self.spin(); self.assertFalse(self.drone.armed); self.assertEqual(self.commands, [])
@@ -126,6 +152,8 @@ class TestThrowNode(unittest.TestCase):
         type(self).reject = True; self.assertTrue(self.call('start').success)
         self.until(lambda: self.states[-1].current_state == M.ABORTED)
         self.assertNotIn(C.Request.ARM, self.commands)
+        self.assertIn(C.Request.RUN_PREFLIGHT_CHECKS, self.commands)
+        self.target_reached(['PREFLIGHT_command_rejected', 'ABORTED', 'no_ARM'])
 
     def test_04_abort_before_release(self):
         self.arm(); self.assertTrue(self.call('abort').success)
@@ -149,9 +177,10 @@ class TestThrowNode(unittest.TestCase):
         self.arm(); type(self).lockdown = False; type(self).drone.landed = False
         self.until(lambda: self.states[-1].current_state == M.STANDBY)
         self.assertEqual(self.states[-1].mission_result, M.RESULT_SUCCEEDED)
-        self.assertTrue(any(s.current_state == M.THROW_LAUNCH for s in self.states))
-        self.assertTrue(any(s.current_state == M.STABILIZE for s in self.states))
-        self.assertFalse(any(s.current_state == M.SEARCH_TAG for s in self.states))
+        current = self.states[self.state_start:]
+        self.assertTrue(any(s.current_state == M.THROW_LAUNCH for s in current))
+        self.assertTrue(any(s.current_state == M.STABILIZE for s in current))
+        self.assertFalse(any(s.current_state == M.SEARCH_TAG for s in current))
         self.assertFalse(self.call('start').success)
 
     def test_09_unfavorable_attitude_cannot_complete(self):
@@ -171,6 +200,8 @@ class TestThrowNode(unittest.TestCase):
         self.assertNotIn(C.Request.DISARM, self.commands)
         self.assertEqual(len([r for r in self.requests if r == (C.Request.SET_MODE, 'LAND')]), 3)
         self.assertEqual(self.states[-1].mission_result, M.RESULT_FAILED)
+        self.target_reached(['ARMED_WAITING', 'STABILIZE', 'three_LAND_rejections',
+                             'armed_FAULT_failure', 'no_forced_disarm'])
 
     def test_11_expired_attitude_cannot_stabilize(self):
         self.arm(); type(self).attitude_enabled = False
@@ -178,6 +209,7 @@ class TestThrowNode(unittest.TestCase):
         self.until(lambda: self.states[-1].current_state == M.STABILIZE)
         self.spin(1.2)
         self.assertEqual(self.states[-1].current_state, M.STABILIZE)
+        self.target_reached(['ARMED_WAITING', 'STABILIZE', 'attitude_expired', 'no_stabilization'])
 
     @classmethod
     def tearDownClass(cls):

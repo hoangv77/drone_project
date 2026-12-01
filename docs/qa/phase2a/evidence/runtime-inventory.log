@@ -1,0 +1,28 @@
+Linux DESKTOP-S8FK48P 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
+tsc
+Y
+active
+inactive
+97a3c7f01793e2b0b9e5a30425b8e88e69741f27
+v2.4.3
+c1c03b8cb0fa24ffa9456da4a16f83619a53a0b2208cc2b6c4df937dfc08e420  /home/hoang/PX4-Autopilot/build/px4_sitl_default/bin/px4
+34956959f12e64ac06be59edf0672bfc63c46377d37579983da72ae65bbf9ed0  /home/hoang/Micro-XRCE-DDS-Agent/build/MicroXRCEAgent
+gz-harmonic	1.0.0-1~jammy
+libgz-sim8:amd64	8.15.0-1~jammy
+ros-humble-launch-testing	1.0.15-1jammy.20260907.191810
+ros-humble-launch-testing-ament-cmake	1.0.15-1jammy.20260907.192422
+ros-humble-launch-testing-ros	0.19.14-1jammy.20260907.215211
+ros-humble-rclcpp	16.0.21-1jammy.20260907.213403
+ros-humble-rclpy	3.3.22-1jammy.20260907.213431

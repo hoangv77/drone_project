@@ -1,0 +1,21 @@
+{
+  "workspace": "/var/tmp/drone-phase2a-w1w4qy6u",
+  "source": "/mnt/c/dev/drone_project",
+  "px4_commit": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+  "phases": {
+    "clock-preflight": 0,
+    "schema-prepare": 0,
+    "build": 0,
+    "schema-verify": 0,
+    "ros-tests": 0,
+    "ros-results": 0,
+    "simulation-unit": 0,
+    "sitl-suite": 1
+  },
+  "environment_validated": false,
+  "flight_safety_passed": false,
+  "target_assertions_executed": true,
+  "sitl_terminal_sources_fresh": false,
+  "workload_clock_passed": true,
+  "ros_environment_validated": true
+}

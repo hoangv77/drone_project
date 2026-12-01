@@ -1,0 +1,7 @@
+{
+  "duration_s": 60.0,
+  "maximum_absolute_step_s": 6.502101453,
+  "steps_above_adapter_50ms_limit": 2,
+  "sample_count": 1197,
+  "raw_samples_archive": "raw-evidence.tar.gz:clock-single-authority-idle.json"
+}

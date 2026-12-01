@@ -1,0 +1,29 @@
+import sys
+from pathlib import Path
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from probe_clock import summarize
+
+
+class ClockTests(unittest.TestCase):
+    def samples(self, offsets):
+        previous = 0; result = []
+        for i, offset in enumerate(offsets, 1):
+            result.append(dict(monotonic_ns=i*50000000, wall_ns=1000000000+i*50000000+offset,
+                               wall_minus_steady_step_s=(offset-previous)/1e9))
+            previous = offset
+        return result
+
+    def test_steady_and_empty(self):
+        self.assertTrue(summarize(self.samples([0, 1000, -1000]), 0, 1000000000, 60)['passed'])
+        self.assertFalse(summarize([], 0, 1000000000, 60)['passed'])
+
+    def test_pulse_and_accumulated_drift_fail(self):
+        for offsets in ([0, 6400000000, 0], [0, 30000000, 60000000]):
+            self.assertFalse(summarize(self.samples(offsets), 0, 1000000000, 60)['passed'])
+
+    def test_sampling_gap_cannot_validate_clock(self):
+        samples = self.samples([0, 0]); samples[1]['monotonic_ns'] += 500000000
+        samples[1]['wall_ns'] += 500000000
+        self.assertFalse(summarize(samples, 0, 1000000000, 60)['passed'])

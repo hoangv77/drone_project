@@ -1,0 +1,25 @@
+{
+  "baseline": "65fe14dcc1f8b346fff364e12b36a168b3e1edc3",
+  "protected_paths": [
+    "deployment/cm5",
+    "drone_project/px4_interface_node",
+    "drone_project/safety_monitor",
+    "drone_project/state_machine_manager/src",
+    "drone_project/state_machine_manager/include",
+    "drone_project/simulation/config",
+    "drone_project/simulation/gz",
+    "drone_project/simulation/worlds",
+    "drone_project/simulation/models",
+    "drone_project/simulation/tools/run_scenario.py",
+    "drone_project/simulation/tools/run_stack.py",
+    "drone_project/simulation/tools/run_suite.py",
+    "drone_project/simulation/tools/operator_link.py",
+    "drone_project/simulation/tools/native_observer.py",
+    "drone_project/simulation/tools/prepare_model.py",
+    "drone_project/simulation/tools/run_sitl.sh",
+    "drone_project/simulation/tools/verdict.py",
+    "drone_project/simulation/tools/evidence.py"
+  ],
+  "changed_protected_files": [],
+  "flight_and_legacy_restrictions_unchanged": true
+}

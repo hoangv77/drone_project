@@ -1,0 +1,1 @@
+{"duration_s": 60.0, "observed_duration_s": 60.005752061, "maximum_absolute_step_s": 7.3312e-05, "maximum_absolute_offset_change_s": 7.7984e-05, "maximum_sampling_gap_s": 0.050340663, "steps_above_adapter_50ms_limit": 0, "passed": true}
