@@ -17,7 +17,7 @@ from safety_monitor.msg import SafetyStatus
 from state_machine_manager.msg import MissionState as M, NativeLaunchStatus
 from std_srvs.srv import Trigger
 from verdict import evaluate
-from evidence import SourceProgress, command_log_evidence, final_outcome, ground_evidence
+from evidence import ReadinessDwell, SourceProgress, command_log_evidence, final_outcome, ground_evidence
 
 
 def main():
@@ -35,7 +35,8 @@ def main():
     drone_sequence = 0
     native_detection = None; stabilized_at = None; release_sim_t = None; ground_stable_at = None
     truth_records = []
-    drone_progress = SourceProgress(); mission_progress = SourceProgress()
+    drone_progress = SourceProgress(); mission_progress = SourceProgress(); safety_progress = SourceProgress()
+    startup_qualified_at = None
     acknowledgments = []; statuses = []; mission_records = []
     trajectory_verified = False
     gz_node = GzNode()
@@ -68,9 +69,9 @@ def main():
         return True
     def record(key, message):
         nonlocal native_detection, stabilized_at, drone_sequence
-        if key in ('drone', 'mission'):
+        if key in ('drone', 'mission', 'safety'):
             stamp = message.last_update_time if key == 'drone' else message.timestamp
-            progress = drone_progress if key == 'drone' else mission_progress
+            progress = {'drone':drone_progress, 'mission':mission_progress, 'safety':safety_progress}[key]
             if not progress.observe(stamp.sec * 1000000000 + stamp.nanosec,
                                     time.time_ns(), time.monotonic()):
                 return
@@ -130,9 +131,23 @@ def main():
             result=call(command,request)
             if not result.success: raise RuntimeError(result.message)
         after_mode = drone_sequence
-        until(lambda: truth_records and drone_sequence >= after_mode+2 and data['drone'].ready_to_arm and
-              not data['drone'].command_pending and 'safety' in data and
-              data['safety'].launch_permitted and 'native' in data,60)
+        # First-ready can precede native GNSS/barometer calibration. Qualify
+        # continuous readiness through that transient before requesting start.
+        # The coordinator still performs its own guarded preflight transaction.
+        readiness = ReadinessDwell()
+        def startup_ready():
+            now = time.monotonic()
+            ready = (bool(truth_records) and 0 <= now-started-truth_records[-1]['t'] < 0.3
+                     and drone_sequence >= after_mode+2
+                     and drone_progress.fresh(now) and data['drone'].status_fresh
+                     and data['drone'].pre_flight_checks_pass and data['drone'].ready_to_arm
+                     and data['drone'].flight_mode == 'LOITER'
+                     and not data['drone'].command_pending and 'safety' in data and safety_progress.fresh(now)
+                     and data['safety'].telemetry_healthy and data['safety'].launch_permitted
+                     and 'native' in data)
+            return readiness.observe(ready, now)
+        until(startup_ready,90)
+        startup_qualified_at = time.monotonic()-started
         start=node.create_client(Trigger,'/drone/mission/start')
         result=call(start,Trigger.Request())
         if not result.success: raise RuntimeError(result.message)
@@ -190,6 +205,8 @@ def main():
         except OSError:
             command_log = ''
         report={'scenario':args.scenario,'outcome':outcome,'detail':detail,
+            'startup_readiness_dwell_s':10.0,
+            'startup_qualified_at_s':startup_qualified_at,
             'execution_ok':execution_ok,
             'terminal_telemetry_fresh':bool(drone_progress.fresh(time.monotonic())
                 and data['drone'].status_fresh and data['drone'].land_detected_fresh),

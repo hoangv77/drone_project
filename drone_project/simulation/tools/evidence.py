@@ -104,3 +104,21 @@ class SourceProgress:
 
     def fresh(self, now):
         return self.received is not None and 0 <= now - self.received < 0.5
+
+
+class ReadinessDwell:
+    """SITL startup qualification; never substitutes for command-time checks."""
+    def __init__(self, seconds=10.0):
+        self.seconds = seconds
+        self.since = None
+        self.last = None
+
+    def observe(self, ready, now):
+        if (self.last is not None and not 0 <= now - self.last < 0.5) or not ready:
+            self.since = None
+        self.last = now
+        if not ready:
+            return False
+        if self.since is None:
+            self.since = now
+        return now - self.since >= self.seconds

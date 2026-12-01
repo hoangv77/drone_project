@@ -3,10 +3,31 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from evidence import SourceProgress, command_log_evidence, final_outcome, ground_evidence
+from evidence import ReadinessDwell, SourceProgress, command_log_evidence, final_outcome, ground_evidence
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_native_calibration_transient_restarts_startup_dwell(self):
+        dwell = ReadinessDwell()
+        # Early readiness (8 s), calibration failure (11–16 s), convergence.
+        for tick in range(80, 260):
+            t = tick / 10
+            self.assertFalse(dwell.observe(not 11 <= t < 16, t))
+        self.assertTrue(dwell.observe(True, 26.0))
+
+    def test_missing_observation_and_false_readiness_restart_dwell(self):
+        for discontinuity in ('gap', 'failure', 'clock_regression'):
+            dwell = ReadinessDwell(1)
+            for t in (0, .2, .4, .6, .8):
+                self.assertFalse(dwell.observe(True, t))
+            if discontinuity == 'gap':
+                self.assertFalse(dwell.observe(True, 1.4))
+            elif discontinuity == 'failure':
+                self.assertFalse(dwell.observe(False, .9))
+                self.assertFalse(dwell.observe(True, 1.0))
+            else:
+                self.assertFalse(dwell.observe(True, .7))
+
     def test_latched_stabilization_cannot_hide_later_failure(self):
         self.assertEqual(final_outcome('FAULT', False, 'stabilized'), 'fault')
         self.assertEqual(final_outcome('ABORTED', False, 'stabilized'), 'aborted')
