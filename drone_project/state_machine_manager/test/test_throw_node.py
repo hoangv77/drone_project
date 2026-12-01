@@ -32,7 +32,7 @@ class TestThrowNode(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         rclpy.init(); cls.node = rclpy.create_node('throw_contract_peer')
-        cls.states = []; cls.commands = []
+        cls.states = []; cls.commands = []; cls.requests = []
         cls.sub = cls.node.create_subscription(M, P+'/drone/mission_state', cls.states.append, 10)
         cls.dp = cls.node.create_publisher(DroneState, P+'/drone/state', 1)
         cls.sp = cls.node.create_publisher(S, P+'/drone/safety_status', 1)
@@ -47,6 +47,7 @@ class TestThrowNode(unittest.TestCase):
     @classmethod
     def command(cls, request, response):
         cls.commands.append(request.command)
+        cls.requests.append((request.command, request.mode))
         response.accepted = response.success = not cls.reject
         response.status_fresh = True
         response.result = C.Response.REJECTED if cls.reject else C.Response.SUCCESS
@@ -76,7 +77,7 @@ class TestThrowNode(unittest.TestCase):
             n = N(); n.px4_timestamp = timestamp; n.armed = cls.drone.armed; n.lockdown = cls.lockdown
             cls.np.publish(n)
         a = VehicleAttitude(); a.timestamp = timestamp; a.q = cls.quaternion
-        cls.ap.publish(a)
+        if cls.attitude_enabled: cls.ap.publish(a)
 
     def spin(self, seconds=0.3):
         deadline = time.monotonic()+seconds
@@ -94,7 +95,7 @@ class TestThrowNode(unittest.TestCase):
 
     def setUp(self):
         cls = type(self)
-        cls.reject = False; cls.telemetry = True; cls.native_enabled = True
+        cls.reject = False; cls.telemetry = True; cls.native_enabled = True; cls.attitude_enabled = True
         cls.lockdown = True; cls.quaternion = [1.,0.,0.,0.]
         d = DroneState()
         for name in ['status_fresh','local_position_fresh','land_detected_fresh','failsafe_flags_fresh',
@@ -106,11 +107,12 @@ class TestThrowNode(unittest.TestCase):
         if self.states[-1].mission_active: self.call('abort'); self.spin(0.4)
         if self.states[-1].current_state in [M.ABORTED,M.FAULT]:
             self.assertTrue(self.call('reset').success)
-        self.spin(0.2); cls.commands.clear()
+        self.spin(0.2); cls.commands.clear(); cls.requests.clear()
         self.assertEqual(self.states[-1].current_state, M.STANDBY)
 
     def arm(self):
-        self.assertTrue(self.call('start').success)
+        response = self.call('start')
+        self.assertTrue(response.success, response.message)
         self.until(lambda: self.states[-1].current_state == M.ARMED_WAITING)
 
     def test_01_no_automatic_arming(self):
@@ -157,6 +159,25 @@ class TestThrowNode(unittest.TestCase):
         type(self).quaternion = [0.,1.,0.,0.]
         self.until(lambda: self.states[-1].current_state == M.STABILIZE)
         self.spin(1.2); self.assertEqual(self.states[-1].current_state, M.STABILIZE)
+
+    def test_10_rejected_airborne_land_faults_without_forced_disarm(self):
+        self.arm(); type(self).lockdown = False; type(self).drone.landed = False
+        type(self).quaternion = [0.,1.,0.,0.]
+        self.until(lambda: self.states[-1].current_state == M.STABILIZE)
+        type(self).reject = True; self.assertTrue(self.call('abort').success)
+        self.until(lambda: len([r for r in self.requests if r == (C.Request.SET_MODE, 'LAND')]) == 3, 8)
+        self.until(lambda: self.states[-1].current_state == M.FAULT, 35)
+        self.assertTrue(self.drone.armed)
+        self.assertNotIn(C.Request.DISARM, self.commands)
+        self.assertEqual(len([r for r in self.requests if r == (C.Request.SET_MODE, 'LAND')]), 3)
+        self.assertEqual(self.states[-1].mission_result, M.RESULT_FAILED)
+
+    def test_11_expired_attitude_cannot_stabilize(self):
+        self.arm(); type(self).attitude_enabled = False
+        type(self).lockdown = False; type(self).drone.landed = False
+        self.until(lambda: self.states[-1].current_state == M.STABILIZE)
+        self.spin(1.2)
+        self.assertEqual(self.states[-1].current_state, M.STABILIZE)
 
     @classmethod
     def tearDownClass(cls):

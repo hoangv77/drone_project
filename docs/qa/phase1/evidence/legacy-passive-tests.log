@@ -1,0 +1,20 @@
+[INFO] [launch]: All log files can be found below /home/hoang/.ros/log/2026-11-30-21-41-12-832318-DESKTOP-S8FK48P-2837
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [px4_interface_node-1]: process started with pid [2867]
+[px4_interface_node-1] [INFO] [1796096472.895231244] [legacy_interface_test]: PX4 interface profile=legacy_1_14_passive; publishing /drone/state at 10 Hz; command services disabled (read-only).
+test_contract (test_legacy_telemetry.TestLegacyTelemetry) ... ok
+test_runtime_profile_mismatch_exits (test_legacy_telemetry.TestLegacyTelemetry) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 4.557s
+
+OK
+[INFO] [px4_interface_node-1]: sending signal 'SIGINT' to process[px4_interface_node-1]
+[px4_interface_node-1] [INFO] [1796096477.238325617] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [px4_interface_node-1]: process has finished cleanly [pid 2867]
+test_clean_exit (test_legacy_telemetry.TestShutdown) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+OK

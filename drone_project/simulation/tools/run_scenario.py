@@ -12,17 +12,19 @@ from gz.msgs10.pose_v_pb2 import Pose_V
 from gz.msgs10.double_pb2 import Double
 from px4_interface_node.msg import DroneState
 from px4_interface_node.srv import ExecuteCommand
-from px4_msgs.msg import VehicleAttitude
+from px4_msgs.msg import VehicleAttitude, VehicleCommandAck, VehicleStatus
 from safety_monitor.msg import SafetyStatus
 from state_machine_manager.msg import MissionState as M, NativeLaunchStatus
 from std_srvs.srv import Trigger
 from verdict import evaluate
+from evidence import SourceProgress, command_log_evidence, final_outcome, ground_evidence
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--scenario', default='valid')
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--command-log', type=Path, help='Current trial coordinator log from run_stack')
     args = parser.parse_args()
     cases = json.loads((Path(__file__).resolve().parents[1]/'config/scenarios.json').read_text())
     case = cases[args.scenario]
@@ -33,7 +35,8 @@ def main():
     drone_sequence = 0
     native_detection = None; stabilized_at = None; release_sim_t = None; ground_stable_at = None
     truth_records = []
-    drone_rx = None
+    drone_progress = SourceProgress(); mission_progress = SourceProgress()
+    acknowledgments = []; statuses = []; mission_records = []
     trajectory_verified = False
     gz_node = GzNode()
     def truth(message):
@@ -59,23 +62,31 @@ def main():
         if recent[-1]['sim_t']-recent[0]['sim_t']<1.0: return False
         for before,after in zip(recent,recent[1:]):
             dt=after['sim_t']-before['sim_t']
-            if dt<=0: continue
+            if not 0 < dt <= 0.5: return False
             speed=math.sqrt(sum((after[k]-before[k])**2 for k in ['x','y','z']))/dt
             if speed>=0.7 or after['tilt_rad']>=0.17 or after['z']<=0.1: return False
         return True
     def record(key, message):
-        nonlocal native_detection, stabilized_at, drone_sequence, drone_rx
+        nonlocal native_detection, stabilized_at, drone_sequence
+        if key in ('drone', 'mission'):
+            stamp = message.last_update_time if key == 'drone' else message.timestamp
+            progress = drone_progress if key == 'drone' else mission_progress
+            if not progress.observe(stamp.sec * 1000000000 + stamp.nanosec,
+                                    time.time_ns(), time.monotonic()):
+                return
         data[key] = message
         t = time.monotonic()
         if key == 'drone':
-            drone_rx = t
             drone_sequence += 1
             records.append({'t':t-started,'z_ned':message.z if math.isfinite(message.z) else None,
                             'landed':message.landed,'armed':message.armed})
         if key == 'native' and release_at is not None and message.armed and not message.lockdown and native_detection is None:
             native_detection = t
         if key == 'mission':
-            if message.current_state == M.STANDBY and message.mission_result == M.RESULT_SUCCEEDED:
+            mission_records.append(dict(t=t-started, state=message.state_name,
+                                        sequence=message.transition_sequence, reason=message.transition_reason))
+            if (message.current_state == M.STANDBY and message.mission_result == M.RESULT_SUCCEEDED
+                    and stabilized_at is None):
                 stabilized_at = t
         if key == 'attitude':
             q = message.q; tilt = math.acos(max(-1,min(1,1-2*(q[1]**2+q[2]**2))))
@@ -86,6 +97,18 @@ def main():
                               ('attitude',VehicleAttitude,'/fmu/out/vehicle_attitude')]:
         qos = rclpy.qos.qos_profile_sensor_data if key == 'attitude' else 10
         subscriptions.append(node.create_subscription(kind, topic, lambda m,k=key: record(k,m), qos))
+    def wire_ack(m):
+        acknowledgments.append({k:getattr(m,k) for k in ('timestamp','command','target_system',
+                                                       'target_component','from_external','result')})
+    def wire_status(m):
+        statuses.append(dict(timestamp=m.timestamp, system_id=m.system_id, component_id=m.component_id,
+                             armed=m.arming_state == VehicleStatus.ARMING_STATE_ARMED,
+                             nav_state=m.nav_state, pre_flight_checks_pass=m.pre_flight_checks_pass))
+    # Do not add a subscriber to vehicle_command: the adapter requires exactly
+    # one command consumer. Read its guarded service results from the trial log.
+    for kind, topic, callback in [(VehicleCommandAck,'/fmu/out/vehicle_command_ack_v1',wire_ack),
+                                  (VehicleStatus,'/fmu/out/vehicle_status_v4',wire_status)]:
+        subscriptions.append(node.create_subscription(kind, topic, callback, rclpy.qos.qos_profile_sensor_data))
     def until(predicate, timeout):
         deadline=time.monotonic()+timeout
         while not predicate():
@@ -127,7 +150,8 @@ def main():
             until(lambda:release_at is not None,6)
         until(lambda: data['mission'].current_state in [M.ABORTED,M.FAULT] or stabilized_at is not None,70)
         state=data['mission']
-        outcome='stabilized' if stabilized_at else state.state_name.lower()
+        outcome=('stabilized' if state.current_state == M.STANDBY and
+                 state.mission_result == M.RESULT_SUCCEEDED else state.state_name.lower())
         detail=state.transition_reason
         if outcome=='stabilized':
             until(truth_stable,8)
@@ -141,31 +165,43 @@ def main():
             trajectory_verified = bool(pre and post and max(s['z'] for s in post) >= pre[-1]['z']+0.5)
         terminal_sequence = drone_sequence
         until(lambda: drone_sequence > terminal_sequence and data['drone'].status_fresh
-              and data['drone'].land_detected_fresh, 3)
+              and data['drone'].land_detected_fresh and mission_progress.fresh(time.monotonic()), 3)
+        # Recheck current mission after the observation window; a latched success cannot mask FAULT.
+        state = data['mission']
+        outcome=('stabilized' if state.current_state == M.STANDBY and
+                 state.mission_result == M.RESULT_SUCCEEDED else state.state_name.lower())
         execution_ok = True
     except Exception as error:
         detail=str(error)
     finally:
+        if 'mission' in data:
+            outcome = final_outcome(data['mission'].state_name,
+                                    data['mission'].mission_result == M.RESULT_SUCCEEDED, outcome)
         release_t=None if release_at is None else release_at-started
         heights=[-r['z_ned'] for r in records if r.get('z_ned') is not None and release_t is not None and r['t']>=release_t]
         release_samples=[-r['z_ned'] for r in records if r.get('z_ned') is not None and release_t is not None and r['t']<=release_t]
         initial=release_samples[-1] if release_samples else None
         truth_after=[s for s in list(truth_records) if release_sim_t is not None and s['sim_t']>=release_sim_t]
-        impact_samples = truth_after if release_sim_t is not None else list(truth_records)
-        impact = None
-        if impact_samples and time.monotonic() - started - impact_samples[-1]['t'] < 0.5:
-            impact = any(s['z'] < 0.05 for s in impact_samples)
+        ground = ground_evidence(list(truth_records), release_sim_t, time.monotonic()-started)
         truth_before=[s for s in list(truth_records) if release_t is not None and s['t']<=release_t]
         true_initial=None if not truth_before else truth_before[-1]['z']
+        try:
+            command_log = args.command_log.read_text(errors='replace') if args.command_log else ''
+        except OSError:
+            command_log = ''
         report={'scenario':args.scenario,'outcome':outcome,'detail':detail,
             'execution_ok':execution_ok,
-            'terminal_telemetry_fresh':bool(drone_rx is not None and time.monotonic()-drone_rx < 0.5
+            'terminal_telemetry_fresh':bool(drone_progress.fresh(time.monotonic())
                 and data['drone'].status_fresh and data['drone'].land_detected_fresh),
+            'terminal_mission_fresh':mission_progress.fresh(time.monotonic()),
+            'terminal_command_pending':None if 'drone' not in data else data['drone'].command_pending,
+            'terminal_failsafe':None if 'drone' not in data else data['drone'].failsafe or data['drone'].critical_failure,
             'final_armed':None if 'drone' not in data else data['drone'].armed,
             'final_landed':None if 'drone' not in data else data['drone'].landed,
             'final_mode':None if 'drone' not in data else data['drone'].flight_mode,
             'trajectory_verified':trajectory_verified,
-            'prohibited_impact':impact,
+            **ground,
+            'command_evidence':command_log_evidence(command_log),
             'ground_truth_stable':truth_stable(),
             'ground_truth_peak_altitude_m':max([s['z'] for s in truth_after],default=None),
             'release_sim_time_s':release_sim_t,
@@ -177,6 +213,9 @@ def main():
             'estimator_altitude_loss_m':None if not heights or initial is None else max(0,initial-min(heights)),
             'maximum_tilt_rad':max([s['tilt_rad'] for s in truth_after],default=None),
             'records':records,'ground_truth_records':list(truth_records),
+            'wire_acknowledgments':acknowledgments,
+            'wire_statuses':statuses,'mission_records':mission_records,
+            'wing_readiness_assumption':'Manually deployed and latched before launch; no software actuator or readiness sensor',
             'limitations':'Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional'}
         report['verdict'] = evaluate(report)
         args.output.parent.mkdir(parents=True,exist_ok=True)

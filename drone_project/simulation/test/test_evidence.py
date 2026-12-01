@@ -1,0 +1,85 @@
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from evidence import SourceProgress, command_log_evidence, final_outcome, ground_evidence
+
+
+class EvidenceTests(unittest.TestCase):
+    def test_latched_stabilization_cannot_hide_later_failure(self):
+        self.assertEqual(final_outcome('FAULT', False, 'stabilized'), 'fault')
+        self.assertEqual(final_outcome('ABORTED', False, 'stabilized'), 'aborted')
+        self.assertEqual(final_outcome('RECOVERY', False, 'stabilized'), 'recovery')
+        self.assertEqual(final_outcome('STANDBY', True, 'stabilized'), 'stabilized')
+        self.assertEqual(final_outcome('STANDBY', False, 'error'), 'error')
+
+    def setUp(self):
+        self.request = '[throw_launch_manager]: Command requested kind=0 mode=LAND recovery=true\n'
+        self.response = ('[throw_launch_manager]: Command result request=4 kind=0 result=0 '
+                         'success=true accepted=true ack=0 fresh=true armed=true mode=LAND\n')
+
+    def test_land_ack_and_later_land_status_required(self):
+        self.assertTrue(command_log_evidence(self.request + self.response)['complete'])
+        for old, new in [('ack=0', 'ack=255'), ('ack=0', 'ack=5'),
+                         ('accepted=true', 'accepted=false'), ('success=true', 'success=false'),
+                         ('fresh=true', 'fresh=false'), ('mode=LAND', 'mode=LOITER'),
+                         ('result=0', 'result=4'), ('result=0', 'result=5'),
+                         ('result=0', 'result=6')]:
+            with self.subTest(change=new):
+                self.assertFalse(command_log_evidence(self.request + self.response.replace(old,new))['complete'])
+        self.assertFalse(command_log_evidence('')['complete'])
+        self.assertFalse(command_log_evidence(self.request)['complete'])
+        self.assertFalse(command_log_evidence(self.response)['complete'])
+
+    def test_progress_and_retry_do_not_reuse_evidence(self):
+        result = command_log_evidence(self.request + self.response + self.request)
+        self.assertTrue(result['commands'][0]['confirmed'])
+        self.assertFalse(result['commands'][1]['confirmed'])
+        self.assertFalse(result['complete'])
+        for log in [self.request + self.response + self.request + self.response,
+                    self.request + self.request + self.response,
+                    self.request + self.response + self.response]:
+            self.assertFalse(command_log_evidence(log)['complete'])
+
+    def test_arm_disarm_and_preflight_status(self):
+        for kind, armed in [(1, True), (2, False), (3, False)]:
+            request = f'Command requested kind={kind} mode= recovery=false\n'
+            response = (f'Command result request=1 kind={kind} result=0 success=true accepted=true '
+                        f'ack=0 fresh=true armed={str(armed).lower()} mode=LOITER\n')
+            self.assertTrue(command_log_evidence(request + response)['complete'])
+            if kind != 3:
+                response = response.replace(f'armed={str(armed).lower()}', f'armed={str(not armed).lower()}')
+                self.assertFalse(command_log_evidence(request + response)['complete'])
+
+    def test_impact_is_latched_after_pose_loss(self):
+        samples = [dict(t=t, sim_t=t, z=z) for t,z in [(0.,1.), (.2,.5), (.4,.01)]]
+        result = ground_evidence(samples, .1, 10.)
+        self.assertTrue(result['prohibited_impact'])
+        self.assertFalse(result['ground_truth_coverage'])
+        self.assertAlmostEqual(result['release_to_ground_contact_sim_s'], .3)
+
+    def test_contact_free_requires_complete_advancing_truth(self):
+        samples = [dict(t=t, sim_t=t, z=1.) for t in (0., .2, .4)]
+        self.assertIs(ground_evidence(samples, .1, .5)['prohibited_impact'], False)
+        for series, release, now in [([], .1, .5), (samples, .1, 10.),
+                                     (samples[1:], .1, .5),
+                                     (samples, -.1, .5),
+                                     ([samples[0], samples[-1] | {'sim_t': 1.}], .1, .5),
+                                     ([samples[0], samples[0]], .0, .1),
+                                     (samples + [dict(t=.45, sim_t=.45, z=float('nan'))], .1, .5)]:
+            self.assertIsNone(ground_evidence(series, release, now)['prohibited_impact'])
+
+    def test_stamp_progress_and_source_age(self):
+        lease = SourceProgress()
+        self.assertFalse(lease.fresh(0))
+        self.assertTrue(lease.observe(1000000000, 1100000000, 10.))
+        self.assertTrue(lease.fresh(10.))
+        for stamp in (1000000000, 900000000, 1200000000, 0):
+            self.assertFalse(lease.observe(stamp, 1100000000, 10.3))
+        self.assertFalse(lease.fresh(10.5))
+        self.assertFalse(lease.observe(1100000000, 2000000000, 10.6))
+        self.assertFalse(lease.fresh(9.))
+
+
+if __name__ == '__main__': unittest.main()

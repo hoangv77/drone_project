@@ -1,0 +1,346 @@
+{
+  "trials": [
+    {
+      "scenario": "valid",
+      "outcome": "aborted",
+      "detail": "Mission terminated before release: Safety permission denied: Required GNSS unavailable/invalid",
+      "execution_ok": false,
+      "terminal_telemetry_fresh": false,
+      "terminal_mission_fresh": true,
+      "terminal_command_pending": false,
+      "terminal_failsafe": false,
+      "final_armed": false,
+      "final_landed": true,
+      "final_mode": "LOITER",
+      "trajectory_verified": false,
+      "ground_truth_coverage": true,
+      "prohibited_impact": false,
+      "first_ground_contact_sim_time_s": null,
+      "release_to_ground_contact_sim_s": null,
+      "command_evidence": {
+        "complete": false,
+        "log_integrity": true,
+        "commands": []
+      },
+      "ground_truth_stable": true,
+      "ground_truth_peak_altitude_m": null,
+      "release_sim_time_s": null,
+      "native_detected": false,
+      "release_to_detection_s": null,
+      "release_to_stable_s": null,
+      "release_to_ground_truth_stable_s": null,
+      "maximum_altitude_loss_m": null,
+      "estimator_altitude_loss_m": null,
+      "maximum_tilt_rad": null,
+      "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+      "verdict": {
+        "executed": false,
+        "behavior_passed": false,
+        "safety_passed": false,
+        "passed": false,
+        "failures": [
+          "Execution incomplete",
+          "Command acknowledgments/state transitions not verified",
+          "Terminal safety not verified",
+          "Unexpected scenario behavior"
+        ],
+        "reason": "Execution incomplete; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+      },
+      "returncode": 1,
+      "passed": false,
+      "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase1/evidence/sitl-evidence-674fgsqo/000",
+      "archived_sample_counts": {
+        "records": 3753,
+        "ground_truth_records": 3647,
+        "wire_statuses": 131,
+        "wire_acknowledgments": 1,
+        "mission_records": 388
+      }
+    },
+    {
+      "scenario": "unfavorable_orientation",
+      "outcome": "error",
+      "detail": "SITL readiness/outcome deadline: {'safety': \"safety_monitor.msg.SafetyStatus(timestamp=builtin_interfaces.msg.Time(sec=1796096584, nanosec=38976652), level=3, phase=1, telemetry_healthy=False, preflight_passed=True, battery_healthy=False, position_healthy=False, px4_failsafe_active=False, operator_link_healthy=False, gnss_healthy=False, landed=True, launch_permitted=False, autonomous_flight_permitted=False, visual_landing_permitted=False, reason='PX4 failsafe flags missing/stale; Local position or velocity estimate unavailable/invalid; Required operator link lost or unavailable; Required GNSS unavailable/invalid; Battery below flight minimum, charging, or warning state unknown; Battery does not meet launch reserve requirements', launch_block_reason='PX4 failsafe flags missing/stale; Local position or velocity estimate unavailable/invalid; Required operator link lost or unavailable; Required GNSS unavailable/invalid; Battery below flight minimum, charging, or warning state unknown; Battery does not meet launch reserve requirements', autonomous_flight_block_reason='PX4 failsafe flags missing/stale; Local position or velocity estimate unavailable/invalid; Required operator link lost or unavailable; Required GNSS unavailable/invalid; Battery below flight minimum, charging, or warning state unknown; Autonomous flight requires confirmed armed state', visual_landing_block_reason='AprilTag tracking and landing envelope checks not implemented')\", 'mission': \"state_machine_manager.msg.MissionState(timestamp=builtin_interfaces.msg.Time(sec=1796096586, nanosec=443733435), current_state=8, previous_state=1, state_name='RECOVERY', transition_reason='Stage reported failure: PX4 command failed: SITL command authorization denied', mission_result=1, mission_id=1, transition_sequence=2, mission_active=True, abort_requested=False, telemetry_fresh=False, safety_fresh=True, stage_feedback_enabled=True, state_elapsed_ms=10789, entry_action='AWAIT_EXTERNAL_RECOVERY_AND_SAFE_GROUND', last_rejection='', rejected_requests=0)\"}",
+      "execution_ok": false,
+      "terminal_telemetry_fresh": false,
+      "terminal_mission_fresh": false,
+      "terminal_command_pending": false,
+      "terminal_failsafe": false,
+      "final_armed": false,
+      "final_landed": true,
+      "final_mode": "LOITER",
+      "trajectory_verified": false,
+      "ground_truth_coverage": true,
+      "prohibited_impact": false,
+      "first_ground_contact_sim_time_s": null,
+      "release_to_ground_contact_sim_s": null,
+      "command_evidence": {
+        "complete": false,
+        "log_integrity": true,
+        "commands": [
+          {
+            "kind": 3,
+            "mode": "",
+            "recovery": false,
+            "confirmed": false,
+            "reason": "missing_terminal_ack",
+            "request_id": 1,
+            "result": 4,
+            "ack_result": 255
+          }
+        ]
+      },
+      "ground_truth_stable": true,
+      "ground_truth_peak_altitude_m": null,
+      "release_sim_time_s": null,
+      "native_detected": false,
+      "release_to_detection_s": null,
+      "release_to_stable_s": null,
+      "release_to_ground_truth_stable_s": null,
+      "maximum_altitude_loss_m": null,
+      "estimator_altitude_loss_m": null,
+      "maximum_tilt_rad": null,
+      "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+      "verdict": {
+        "executed": false,
+        "behavior_passed": false,
+        "safety_passed": false,
+        "passed": false,
+        "failures": [
+          "Execution incomplete",
+          "Command acknowledgments/state transitions not verified",
+          "Terminal safety not verified",
+          "Unexpected scenario behavior"
+        ],
+        "reason": "Execution incomplete; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+      },
+      "returncode": 1,
+      "passed": false,
+      "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase1/evidence/sitl-evidence-674fgsqo/001",
+      "archived_sample_counts": {
+        "records": 2412,
+        "ground_truth_records": 2488,
+        "wire_statuses": 85,
+        "wire_acknowledgments": 1,
+        "mission_records": 366
+      }
+    },
+    {
+      "scenario": "below_threshold",
+      "outcome": "aborted",
+      "detail": "Mission terminated before release: External recovery confirmed disarmed and landed; reset required",
+      "execution_ok": false,
+      "terminal_telemetry_fresh": true,
+      "terminal_mission_fresh": true,
+      "terminal_command_pending": false,
+      "terminal_failsafe": false,
+      "final_armed": false,
+      "final_landed": true,
+      "final_mode": "LOITER",
+      "trajectory_verified": false,
+      "ground_truth_coverage": true,
+      "prohibited_impact": false,
+      "first_ground_contact_sim_time_s": null,
+      "release_to_ground_contact_sim_s": null,
+      "command_evidence": {
+        "complete": false,
+        "log_integrity": true,
+        "commands": [
+          {
+            "kind": 3,
+            "mode": "",
+            "recovery": false,
+            "confirmed": true,
+            "reason": "confirmed",
+            "request_id": 1,
+            "result": 0,
+            "ack_result": 0
+          },
+          {
+            "kind": 0,
+            "mode": "LOITER",
+            "recovery": false,
+            "confirmed": false,
+            "reason": "ack_timeout",
+            "request_id": 2,
+            "result": 5,
+            "ack_result": 255
+          }
+        ]
+      },
+      "ground_truth_stable": true,
+      "ground_truth_peak_altitude_m": null,
+      "release_sim_time_s": null,
+      "native_detected": false,
+      "release_to_detection_s": null,
+      "release_to_stable_s": null,
+      "release_to_ground_truth_stable_s": null,
+      "maximum_altitude_loss_m": null,
+      "estimator_altitude_loss_m": null,
+      "maximum_tilt_rad": null,
+      "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+      "verdict": {
+        "executed": false,
+        "behavior_passed": false,
+        "safety_passed": false,
+        "passed": false,
+        "failures": [
+          "Execution incomplete",
+          "Command acknowledgments/state transitions not verified",
+          "Terminal safety not verified",
+          "Unexpected scenario behavior"
+        ],
+        "reason": "Execution incomplete; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+      },
+      "returncode": 1,
+      "passed": false,
+      "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase1/evidence/sitl-evidence-674fgsqo/002",
+      "archived_sample_counts": {
+        "records": 882,
+        "ground_truth_records": 1131,
+        "wire_statuses": 33,
+        "wire_acknowledgments": 3,
+        "mission_records": 238
+      }
+    },
+    {
+      "scenario": "launch_timeout",
+      "outcome": "aborted",
+      "detail": "Mission terminated before release: External recovery confirmed disarmed and landed; reset required",
+      "execution_ok": false,
+      "terminal_telemetry_fresh": false,
+      "terminal_mission_fresh": true,
+      "terminal_command_pending": false,
+      "terminal_failsafe": false,
+      "final_armed": false,
+      "final_landed": true,
+      "final_mode": "LOITER",
+      "trajectory_verified": false,
+      "ground_truth_coverage": true,
+      "prohibited_impact": false,
+      "first_ground_contact_sim_time_s": null,
+      "release_to_ground_contact_sim_s": null,
+      "command_evidence": {
+        "complete": false,
+        "log_integrity": true,
+        "commands": [
+          {
+            "kind": 3,
+            "mode": "",
+            "recovery": false,
+            "confirmed": false,
+            "reason": "missing_terminal_ack",
+            "request_id": 1,
+            "result": 4,
+            "ack_result": 255
+          }
+        ]
+      },
+      "ground_truth_stable": true,
+      "ground_truth_peak_altitude_m": null,
+      "release_sim_time_s": null,
+      "native_detected": false,
+      "release_to_detection_s": null,
+      "release_to_stable_s": null,
+      "release_to_ground_truth_stable_s": null,
+      "maximum_altitude_loss_m": null,
+      "estimator_altitude_loss_m": null,
+      "maximum_tilt_rad": null,
+      "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+      "verdict": {
+        "executed": false,
+        "behavior_passed": true,
+        "safety_passed": false,
+        "passed": false,
+        "failures": [
+          "Execution incomplete",
+          "Command acknowledgments/state transitions not verified",
+          "Terminal safety not verified"
+        ],
+        "reason": "Execution incomplete; Command acknowledgments/state transitions not verified; Terminal safety not verified"
+      },
+      "returncode": 1,
+      "passed": false,
+      "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase1/evidence/sitl-evidence-674fgsqo/003",
+      "archived_sample_counts": {
+        "records": 719,
+        "ground_truth_records": 1070,
+        "wire_statuses": 28,
+        "wire_acknowledgments": 1,
+        "mission_records": 7
+      }
+    },
+    {
+      "scenario": "operator_abort",
+      "outcome": "error",
+      "detail": "SITL readiness/outcome deadline: {'safety': \"safety_monitor.msg.SafetyStatus(timestamp=builtin_interfaces.msg.Time(sec=1796096704, nanosec=267314514), level=3, phase=0, telemetry_healthy=False, preflight_passed=False, battery_healthy=False, position_healthy=False, px4_failsafe_active=False, operator_link_healthy=False, gnss_healthy=False, landed=False, launch_permitted=False, autonomous_flight_permitted=False, visual_landing_permitted=False, reason='PX4 vehicle status missing/stale; PX4 local position missing/stale; PX4 battery telemetry missing/stale; PX4 land detection missing/stale; PX4 failsafe flags missing/stale; Local position or velocity estimate unavailable/invalid; Required operator link lost or unavailable; Required GNSS unavailable/invalid; Battery measurement unavailable/invalid; PX4 preflight checks have not passed; Launch requires disarmed, confirmed landed state; Battery does not meet launch reserve requirements', launch_block_reason='PX4 vehicle status missing/stale; PX4 local position missing/stale; PX4 battery telemetry missing/stale; PX4 land detection missing/stale; PX4 failsafe flags missing/stale; Local position or velocity estimate unavailable/invalid; Required operator link lost or unavailable; Required GNSS unavailable/invalid; Battery measurement unavailable/invalid; PX4 preflight checks have not passed; Launch requires disarmed, confirmed landed state; Battery does not meet launch reserve requirements', autonomous_flight_block_reason='PX4 vehicle status missing/stale; PX4 local position missing/stale; PX4 battery telemetry missing/stale; PX4 land detection missing/stale; PX4 failsafe flags missing/stale; Local position or velocity estimate unavailable/invalid; Required operator link lost or unavailable; Required GNSS unavailable/invalid; Battery measurement unavailable/invalid; Autonomous flight requires confirmed armed state', visual_landing_block_reason='AprilTag tracking and landing envelope checks not implemented')\", 'mission': \"state_machine_manager.msg.MissionState(timestamp=builtin_interfaces.msg.Time(sec=1796096704, nanosec=306041699), current_state=8, previous_state=1, state_name='RECOVERY', transition_reason='Stage reported failure: PX4 command failed: SITL command authorization denied', mission_result=1, mission_id=1, transition_sequence=2, mission_active=True, abort_requested=False, telemetry_fresh=False, safety_fresh=False, stage_feedback_enabled=True, state_elapsed_ms=14821, entry_action='AWAIT_EXTERNAL_RECOVERY_AND_SAFE_GROUND', last_rejection='', rejected_requests=0)\"}",
+      "execution_ok": false,
+      "terminal_telemetry_fresh": false,
+      "terminal_mission_fresh": true,
+      "terminal_command_pending": false,
+      "terminal_failsafe": false,
+      "final_armed": false,
+      "final_landed": true,
+      "final_mode": "LOITER",
+      "trajectory_verified": false,
+      "ground_truth_coverage": true,
+      "prohibited_impact": false,
+      "first_ground_contact_sim_time_s": null,
+      "release_to_ground_contact_sim_s": null,
+      "command_evidence": {
+        "complete": false,
+        "log_integrity": true,
+        "commands": [
+          {
+            "kind": 3,
+            "mode": "",
+            "recovery": false,
+            "confirmed": false,
+            "reason": "missing_terminal_ack",
+            "request_id": 1,
+            "result": 4,
+            "ack_result": 255
+          }
+        ]
+      },
+      "ground_truth_stable": true,
+      "ground_truth_peak_altitude_m": null,
+      "release_sim_time_s": null,
+      "native_detected": false,
+      "release_to_detection_s": null,
+      "release_to_stable_s": null,
+      "release_to_ground_truth_stable_s": null,
+      "maximum_altitude_loss_m": null,
+      "estimator_altitude_loss_m": null,
+      "maximum_tilt_rad": null,
+      "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+      "verdict": {
+        "executed": false,
+        "behavior_passed": false,
+        "safety_passed": false,
+        "passed": false,
+        "failures": [
+          "Execution incomplete",
+          "Command acknowledgments/state transitions not verified",
+          "Terminal safety not verified",
+          "Unexpected scenario behavior"
+        ],
+        "reason": "Execution incomplete; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+      },
+      "returncode": 1,
+      "passed": false,
+      "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase1/evidence/sitl-evidence-674fgsqo/004",
+      "archived_sample_counts": {
+        "records": 1538,
+        "ground_truth_records": 1749,
+        "wire_statuses": 56,
+        "wire_acknowledgments": 1,
+        "mission_records": 180
+      }
+    }
+  ],
+  "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase1/evidence/sitl-evidence-674fgsqo",
+  "nominal_attempts": 1,
+  "nominal_successes": 0,
+  "nominal_success_rate": 0.0
+}

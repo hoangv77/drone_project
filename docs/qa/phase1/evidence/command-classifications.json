@@ -1,0 +1,76 @@
+[
+  {
+    "scenario": "valid",
+    "commands": []
+  },
+  {
+    "scenario": "unfavorable_orientation",
+    "commands": [
+      {
+        "kind": 3,
+        "mode": "",
+        "recovery": false,
+        "confirmed": false,
+        "reason": "rejected_before_dispatch",
+        "request_id": 1,
+        "result": 4,
+        "ack_result": 255
+      }
+    ]
+  },
+  {
+    "scenario": "below_threshold",
+    "commands": [
+      {
+        "kind": 3,
+        "mode": "",
+        "recovery": false,
+        "confirmed": true,
+        "reason": "confirmed",
+        "request_id": 1,
+        "result": 0,
+        "ack_result": 0
+      },
+      {
+        "kind": 0,
+        "mode": "LOITER",
+        "recovery": false,
+        "confirmed": false,
+        "reason": "ack_timeout",
+        "request_id": 2,
+        "result": 5,
+        "ack_result": 255
+      }
+    ]
+  },
+  {
+    "scenario": "launch_timeout",
+    "commands": [
+      {
+        "kind": 3,
+        "mode": "",
+        "recovery": false,
+        "confirmed": false,
+        "reason": "rejected_before_dispatch",
+        "request_id": 1,
+        "result": 4,
+        "ack_result": 255
+      }
+    ]
+  },
+  {
+    "scenario": "operator_abort",
+    "commands": [
+      {
+        "kind": 3,
+        "mode": "",
+        "recovery": false,
+        "confirmed": false,
+        "reason": "rejected_before_dispatch",
+        "request_id": 1,
+        "result": 4,
+        "ack_result": 255
+      }
+    ]
+  }
+]

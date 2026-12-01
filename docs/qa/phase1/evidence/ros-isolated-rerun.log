@@ -1,0 +1,25 @@
+Starting >>> px4_interface_node
+--- stderr: px4_interface_node
+Errors while running CTest
+Output from these tests are in: /mnt/c/dev/drone_project/.phase6/phase1/build/px4_interface_node/Testing/Temporary/LastTest.log
+Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.
+---
+Finished <<< px4_interface_node [46.8s]	[ with test failures ]
+Starting >>> safety_monitor
+--- stderr: safety_monitor
+Errors while running CTest
+Output from these tests are in: /mnt/c/dev/drone_project/.phase6/phase1/build/safety_monitor/Testing/Temporary/LastTest.log
+Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.
+---
+Finished <<< safety_monitor [46.4s]	[ with test failures ]
+Starting >>> state_machine_manager
+--- stderr: state_machine_manager
+Errors while running CTest
+Output from these tests are in: /mnt/c/dev/drone_project/.phase6/phase1/build/state_machine_manager/Testing/Temporary/LastTest.log
+Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.
+---
+Finished <<< state_machine_manager [22.9s]	[ with test failures ]
+
+Summary: 3 packages finished [1min 57s]
+  3 packages had stderr output: px4_interface_node safety_monitor state_machine_manager
+  3 packages had test failures: px4_interface_node safety_monitor state_machine_manager

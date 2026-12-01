@@ -1,0 +1,108 @@
+{
+  "trials": [
+    {
+      "scenario": "valid",
+      "returncode": 1,
+      "verdict": {
+        "executed": false,
+        "behavior_passed": false,
+        "safety_passed": false,
+        "passed": false,
+        "failures": [
+          "Execution incomplete",
+          "Command acknowledgments/state transitions not verified",
+          "Terminal safety not verified",
+          "Unexpected scenario behavior"
+        ],
+        "reason": "Execution incomplete; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+      },
+      "passed": false,
+      "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase1/evidence/sitl-evidence-fsafc8n0/000",
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/simulation/tools/run_stack.py\", line 89, in <module>\n    if __name__ == '__main__': raise SystemExit(main())\n  File \"/mnt/c/dev/drone_project/drone_project/simulation/tools/run_stack.py\", line 62, in main\n    raise RuntimeError('SITL dependency exited during test; inspect '+str(run))\nRuntimeError: SITL dependency exited during test; inspect docs/qa/phase1/evidence/sitl-evidence-fsafc8n0/000\n"
+    },
+    {
+      "scenario": "unfavorable_orientation",
+      "returncode": 1,
+      "verdict": {
+        "executed": false,
+        "behavior_passed": false,
+        "safety_passed": false,
+        "passed": false,
+        "failures": [
+          "Execution incomplete",
+          "Command acknowledgments/state transitions not verified",
+          "Terminal safety not verified",
+          "Unexpected scenario behavior"
+        ],
+        "reason": "Execution incomplete; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+      },
+      "passed": false,
+      "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase1/evidence/sitl-evidence-fsafc8n0/001",
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/simulation/tools/run_stack.py\", line 89, in <module>\n    if __name__ == '__main__': raise SystemExit(main())\n  File \"/mnt/c/dev/drone_project/drone_project/simulation/tools/run_stack.py\", line 62, in main\n    raise RuntimeError('SITL dependency exited during test; inspect '+str(run))\nRuntimeError: SITL dependency exited during test; inspect docs/qa/phase1/evidence/sitl-evidence-fsafc8n0/001\n"
+    },
+    {
+      "scenario": "below_threshold",
+      "returncode": 1,
+      "verdict": {
+        "executed": false,
+        "behavior_passed": false,
+        "safety_passed": false,
+        "passed": false,
+        "failures": [
+          "Execution incomplete",
+          "Command acknowledgments/state transitions not verified",
+          "Terminal safety not verified",
+          "Unexpected scenario behavior"
+        ],
+        "reason": "Execution incomplete; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+      },
+      "passed": false,
+      "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase1/evidence/sitl-evidence-fsafc8n0/002",
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/simulation/tools/run_stack.py\", line 89, in <module>\n    if __name__ == '__main__': raise SystemExit(main())\n  File \"/mnt/c/dev/drone_project/drone_project/simulation/tools/run_stack.py\", line 62, in main\n    raise RuntimeError('SITL dependency exited during test; inspect '+str(run))\nRuntimeError: SITL dependency exited during test; inspect docs/qa/phase1/evidence/sitl-evidence-fsafc8n0/002\n"
+    },
+    {
+      "scenario": "launch_timeout",
+      "returncode": 1,
+      "verdict": {
+        "executed": false,
+        "behavior_passed": false,
+        "safety_passed": false,
+        "passed": false,
+        "failures": [
+          "Execution incomplete",
+          "Command acknowledgments/state transitions not verified",
+          "Terminal safety not verified",
+          "Unexpected scenario behavior"
+        ],
+        "reason": "Execution incomplete; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+      },
+      "passed": false,
+      "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase1/evidence/sitl-evidence-fsafc8n0/003",
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/simulation/tools/run_stack.py\", line 89, in <module>\n    if __name__ == '__main__': raise SystemExit(main())\n  File \"/mnt/c/dev/drone_project/drone_project/simulation/tools/run_stack.py\", line 62, in main\n    raise RuntimeError('SITL dependency exited during test; inspect '+str(run))\nRuntimeError: SITL dependency exited during test; inspect docs/qa/phase1/evidence/sitl-evidence-fsafc8n0/003\n"
+    },
+    {
+      "scenario": "operator_abort",
+      "returncode": 1,
+      "verdict": {
+        "executed": false,
+        "behavior_passed": false,
+        "safety_passed": false,
+        "passed": false,
+        "failures": [
+          "Execution incomplete",
+          "Command acknowledgments/state transitions not verified",
+          "Terminal safety not verified",
+          "Unexpected scenario behavior"
+        ],
+        "reason": "Execution incomplete; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+      },
+      "passed": false,
+      "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase1/evidence/sitl-evidence-fsafc8n0/004",
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/c/dev/drone_project/drone_project/simulation/tools/run_stack.py\", line 89, in <module>\n    if __name__ == '__main__': raise SystemExit(main())\n  File \"/mnt/c/dev/drone_project/drone_project/simulation/tools/run_stack.py\", line 62, in main\n    raise RuntimeError('SITL dependency exited during test; inspect '+str(run))\nRuntimeError: SITL dependency exited during test; inspect docs/qa/phase1/evidence/sitl-evidence-fsafc8n0/004\n"
+    }
+  ],
+  "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase1/evidence/sitl-evidence-fsafc8n0",
+  "nominal_attempts": 1,
+  "nominal_successes": 0,
+  "nominal_success_rate": 0.0
+}

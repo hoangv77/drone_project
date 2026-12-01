@@ -13,11 +13,13 @@ def main():
     parser.add_argument('--scenario', default='valid')
     parser.add_argument('--test', action='store_true', help='Explicit permission to request launch and run selected test')
     parser.add_argument('--metrics', type=Path, help='Report path for --test')
+    parser.add_argument('--evidence-dir', type=Path, help='Retained logs and simulator runtime for this trial')
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[3]
     tools = Path(__file__).resolve().parent
     px4 = Path(os.environ.get('PX4_ROOT', str(Path.home()/'PX4-Autopilot'))).resolve()
-    run = repo/'.phase6/sim'; run.mkdir(parents=True, exist_ok=True)
+    run = (args.evidence_dir or repo/'.phase6/sim').resolve()
+    run.mkdir(parents=True, exist_ok=True)
     # Runtime state must be fresh per scenario; never reuse persisted settings.
     trial=args.scenario+'-'+time.strftime('%Y%m%d-%H%M%S')
     runtime = run/('runtime-'+trial)
@@ -47,15 +49,21 @@ def main():
                       'observer_script:='+str(tools/'native_observer.py')])
         if args.test:
             metrics = args.metrics or run/(trial+'-metrics.json')
-            with subprocess.Popen(['python3', str(tools/'run_scenario.py'), '--scenario', args.scenario,
-                                   '--output', str(metrics)], env=env, start_new_session=True) as test:
-                children.append(test)
-                while test.poll() is None:
-                    if any(child.poll() is not None for child in children if child is not test):
-                        test.terminate()
-                        raise RuntimeError('SITL dependency exited during test; inspect '+str(run))
-                    time.sleep(0.1)
-                return test.returncode
+            # Do not use Popen's context manager: __exit__ would wait for a
+            # hung test before our finally block can terminate its group.
+            test = subprocess.Popen(['python3', str(tools/'run_scenario.py'), '--scenario', args.scenario,
+                                     '--output', str(metrics), '--command-log', str(run/(trial+'-ros.log'))],
+                                    env=env, start_new_session=True)
+            children.append(test)
+            deadline = time.monotonic() + 210
+            while test.poll() is None:
+                if time.monotonic() >= deadline:
+                    raise RuntimeError('Scenario exceeded 210-second wall deadline; inspect '+str(run))
+                if any(child.poll() is not None for child in children if child is not test):
+                    test.terminate()
+                    raise RuntimeError('SITL dependency exited during test; inspect '+str(run))
+                time.sleep(0.1)
+            return test.returncode
         print('SITL stack started. Launch requires /drone/mission/start or a separate run_scenario.py request.', flush=True)
         while True:
             for child in children:
@@ -71,7 +79,12 @@ def main():
                 else: os.killpg(child.pid, signal.SIGINT)
         for child in children:
             try: child.wait(timeout=5)
-            except subprocess.TimeoutExpired: os.killpg(child.pid,signal.SIGTERM)
+            except subprocess.TimeoutExpired:
+                os.killpg(child.pid,signal.SIGTERM)
+                try: child.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    os.killpg(child.pid,signal.SIGKILL)
+                    child.wait()
         for handle in handles: handle.close()
 
 

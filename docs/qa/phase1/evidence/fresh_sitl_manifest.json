@@ -1,0 +1,432 @@
+[
+  {
+    "file": "sitl-evidence-674fgsqo/000/metrics.json",
+    "bytes": 1084997,
+    "sha256": "f2da79fbe6337cbaf35b49e3d6580fd55dc0495ba612fc9fb6de3dac5f064a5e"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/000/runtime-valid-20261130-214009/model_report.json",
+    "bytes": 2016,
+    "sha256": "882476cebabc1a9cfba21933fe7eba5d72ce557877aff47f40b0958f7a94231b"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/000/runtime-valid-20261130-214009/model_report.stdout.json",
+    "bytes": 2016,
+    "sha256": "882476cebabc1a9cfba21933fe7eba5d72ce557877aff47f40b0958f7a94231b"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/000/runtime-valid-20261130-214009/px4.env",
+    "bytes": 932,
+    "sha256": "404f2422a3dcdb888a3404bf5e29b7e4707339129e179a830ee6f3765d7f574b"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/000/runtime-valid-20261130-214009/runtime/fs/log/2026-12-01/03_40_55.ulg",
+    "bytes": 15308294,
+    "sha256": "535b0d4ff4ff1fd8c3a8e262cba14b56a9998c0ce5b61f1cc589f8ceeb21eeb4"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/000/stack.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/000/stack.stdout.log",
+    "bytes": 86555,
+    "sha256": "26e89df04aee3d356c0fdabc1612e4ab6dbb28b718b522f3903b32fa62c7682e"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/000/valid-20261130-214009-agent.log",
+    "bytes": 44051,
+    "sha256": "0e14d505f8f8794bd55e83853a56358ca072f53d558b1fefedd6e9d6ab116c03"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/000/valid-20261130-214009-operator.log",
+    "bytes": 205,
+    "sha256": "7333f92e96c4120984f7e6da7f28b7537821ed854d448a89b7a2caf9bb052052"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/000/valid-20261130-214009-ros.log",
+    "bytes": 85699,
+    "sha256": "1f885e3a4107892ed821652de55e40f2c256cffabf715e4cf57ebd74d4b8602e"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/000/valid-20261130-214009-sitl.log",
+    "bytes": 20522,
+    "sha256": "75d82810f67c91fab502281807cbb1fe8308df002f6f643ba8300ac35a1bbe48"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/001/metrics.json",
+    "bytes": 755534,
+    "sha256": "74729e02e6feb80612fc385ea74d20f1d30e7316fd9375ba1e564fff489074c3"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/001/runtime-unfavorable_orientation-20261130-214202/model_report.json",
+    "bytes": 2034,
+    "sha256": "29eb7b48ed2aa7b1b0ef145ee8ef712372acf11597cfc3d8944eb7a36e2abcdd"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/001/runtime-unfavorable_orientation-20261130-214202/model_report.stdout.json",
+    "bytes": 2034,
+    "sha256": "29eb7b48ed2aa7b1b0ef145ee8ef712372acf11597cfc3d8944eb7a36e2abcdd"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/001/runtime-unfavorable_orientation-20261130-214202/px4.env",
+    "bytes": 932,
+    "sha256": "404f2422a3dcdb888a3404bf5e29b7e4707339129e179a830ee6f3765d7f574b"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/001/runtime-unfavorable_orientation-20261130-214202/runtime/fs/log/2026-12-01/03_42_21.ulg",
+    "bytes": 10301618,
+    "sha256": "4174dabdc7eff09dba4b66a2ac6230203082be0190354d40dca7c7a863d3120c"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/001/stack.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/001/stack.stdout.log",
+    "bytes": 78211,
+    "sha256": "c854f60f4729e3fef2900fe3e4c1487dc8a5e44301a6d2aa059cb298a2f02fc4"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/001/unfavorable_orientation-20261130-214202-agent.log",
+    "bytes": 44051,
+    "sha256": "6f84ff7fc78a039b4e8ff12be9f38f01d66c8047852db2a26076f3aa7fba061e"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/001/unfavorable_orientation-20261130-214202-operator.log",
+    "bytes": 164,
+    "sha256": "9b79e84cfe925ff74c98db80f506a13b845a6ae071a72be26925e9ada2ac6831"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/001/unfavorable_orientation-20261130-214202-ros.log",
+    "bytes": 22837,
+    "sha256": "af8c394537093735ce07c349cfaba695189aa69298221566e596134f043cf6ac"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/001/unfavorable_orientation-20261130-214202-sitl.log",
+    "bytes": 8575,
+    "sha256": "07cd9e33abb2860d9f941dc9d58a5f2d5ee8a22cda8bb0e6dfaca7fba72c7d28"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/002/below_threshold-20261130-214305-agent.log",
+    "bytes": 44051,
+    "sha256": "d9917cf4a18a37b99321586d83d55f161c5a7dd1d6766b797beee74d93baa798"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/002/below_threshold-20261130-214305-operator.log",
+    "bytes": 164,
+    "sha256": "af2189fbfe72b3aa83f6cefe083c7395c55ae3ab165ef54fffc4902c7cbc59a1"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/002/below_threshold-20261130-214305-ros.log",
+    "bytes": 15742,
+    "sha256": "c47cacc174cc175b621d53cfee96d4f0fba879ef66e5654b6faeac2fec974841"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/002/below_threshold-20261130-214305-sitl.log",
+    "bytes": 8468,
+    "sha256": "3e7262d0e62d3a6fc63fedf4028ab7e3e3a69562b3f945bc2ee38aedda68975c"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/002/metrics.json",
+    "bytes": 336567,
+    "sha256": "44a3ae6221194db93d7e736511facdba63e5c611835883eb093e8f16539dcc7d"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/002/runtime-below_threshold-20261130-214305/model_report.json",
+    "bytes": 1995,
+    "sha256": "0dc058ef9f72d6d8bbfe560c03f0992658b50dbbaea1a4ef7214374b594ac1d2"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/002/runtime-below_threshold-20261130-214305/model_report.stdout.json",
+    "bytes": 1995,
+    "sha256": "0dc058ef9f72d6d8bbfe560c03f0992658b50dbbaea1a4ef7214374b594ac1d2"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/002/runtime-below_threshold-20261130-214305/px4.env",
+    "bytes": 932,
+    "sha256": "404f2422a3dcdb888a3404bf5e29b7e4707339129e179a830ee6f3765d7f574b"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/002/runtime-below_threshold-20261130-214305/runtime/fs/log/2026-12-01/03_43_23.ulg",
+    "bytes": 4446590,
+    "sha256": "81da1ba90b14c228028e261b8d77055994d5962907a413797ef6bae6a9f75eaa"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/002/stack.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/002/stack.stdout.log",
+    "bytes": 46680,
+    "sha256": "a9ee60a0013a253757481c5322f05d832eb36e591868f7ad7f6533b3e0fbfcc3"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/003/launch_timeout-20261130-214349-agent.log",
+    "bytes": 44049,
+    "sha256": "a8ef720d12650bf96dc831afe2fa995fb276858226b085548c98582ca0bd68a9"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/003/launch_timeout-20261130-214349-operator.log",
+    "bytes": 164,
+    "sha256": "7b95bba570e11027329cf270f8fb21d148599c7d69816513772bc9469767cd32"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/003/launch_timeout-20261130-214349-ros.log",
+    "bytes": 17042,
+    "sha256": "3274661b85864693e9f7a4bddb0f3fe2e055d4198848ff0325a58095edb553d3"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/003/launch_timeout-20261130-214349-sitl.log",
+    "bytes": 8537,
+    "sha256": "e4fc090eec9d38d592d5b3ccf900a32de2a2761255180da76e2cbbb4dcc23d97"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/003/metrics.json",
+    "bytes": 269098,
+    "sha256": "80666687b1a04bb7e2601aef4df63fae2cc5021ee2d8f4ab210bd6b8423fd836"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/003/runtime-launch_timeout-20261130-214349/model_report.json",
+    "bytes": 1978,
+    "sha256": "2ffea659d370048d6f30f3dbf0519e1ddd631a680cf31e1c875bad03e317f90b"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/003/runtime-launch_timeout-20261130-214349/model_report.stdout.json",
+    "bytes": 1978,
+    "sha256": "2ffea659d370048d6f30f3dbf0519e1ddd631a680cf31e1c875bad03e317f90b"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/003/runtime-launch_timeout-20261130-214349/px4.env",
+    "bytes": 932,
+    "sha256": "404f2422a3dcdb888a3404bf5e29b7e4707339129e179a830ee6f3765d7f574b"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/003/runtime-launch_timeout-20261130-214349/runtime/fs/log/2026-12-01/03_44_00.ulg",
+    "bytes": 4165000,
+    "sha256": "5cf675acd4951c6065a7073dd312f5832563518aecc0047f04326f6bb98d41db"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/003/stack.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/003/stack.stdout.log",
+    "bytes": 8165,
+    "sha256": "57184e81b162a437df3afc76e6844a02f40e895049d1f6137ee406112884bb3e"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/004/metrics.json",
+    "bytes": 502727,
+    "sha256": "1ec6d01baeaf08a33fd986c47a45bdb8c80b0604df488b2476cc134c24e7a295"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/004/operator_abort-20261130-214417-agent.log",
+    "bytes": 44051,
+    "sha256": "631b10ad9a1ab058565a1c8fa509e6d4edb37d5eb4fb1360c6f5600bef08ceed"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/004/operator_abort-20261130-214417-operator.log",
+    "bytes": 164,
+    "sha256": "0b411696e1ce52d05bff8d1f9a5c081767bc4b8d1242e1b453c80df9917ffea1"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/004/operator_abort-20261130-214417-ros.log",
+    "bytes": 19492,
+    "sha256": "67ca885b0dc728c9bdbbdd7f7fc76e304cbe89eb1169dad3a8fd4262f2dc56d5"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/004/operator_abort-20261130-214417-sitl.log",
+    "bytes": 8537,
+    "sha256": "ebbc8ba27958ba27afb6a95373e7c0fd51bc80a8fca87a74924bbf632e4cee83"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/004/runtime-operator_abort-20261130-214417/model_report.json",
+    "bytes": 1994,
+    "sha256": "48250f0d8eaf389f86a41e3da055710e02818ba2ae603f87978efac56d3c6c28"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/004/runtime-operator_abort-20261130-214417/model_report.stdout.json",
+    "bytes": 1994,
+    "sha256": "48250f0d8eaf389f86a41e3da055710e02818ba2ae603f87978efac56d3c6c28"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/004/runtime-operator_abort-20261130-214417/px4.env",
+    "bytes": 932,
+    "sha256": "404f2422a3dcdb888a3404bf5e29b7e4707339129e179a830ee6f3765d7f574b"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/004/runtime-operator_abort-20261130-214417/runtime/fs/log/2026-12-01/03_44_35.ulg",
+    "bytes": 7100323,
+    "sha256": "938dd353a029e85a93f91518d4f01d9b6a10a50f15b7abfa1c5665354b690213"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/004/stack.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "sitl-evidence-674fgsqo/004/stack.stdout.log",
+    "bytes": 46445,
+    "sha256": "18fd42bc1d34ad4e685801c4127994a37c53e28d51908d10388c3d6adee0df4a"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/000/stack.stderr.log",
+    "bytes": 476,
+    "sha256": "6f1d8847af7e0e58e92167e1faa0ea20ad40674ba545dafbe16350a4878a0418"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/000/stack.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/000/valid-20261130-213929-agent.log",
+    "bytes": 301,
+    "sha256": "c598f29269640a665e671e4a29c30bb048c4b699a8c9307f1d16947548f5753f"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/000/valid-20261130-213929-operator.log",
+    "bytes": 183,
+    "sha256": "97ac9d32ae83bc8600ad3a9cb7f797398d8be5ee8281b73de2ff3c6ee8b96906"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/000/valid-20261130-213929-ros.log",
+    "bytes": 760,
+    "sha256": "79b195c0f5fc80bc555598fedb93be85d6fedfed0be533bd25a30e3d41473d06"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/000/valid-20261130-213929-sitl.log",
+    "bytes": 113,
+    "sha256": "82908003cee030abdede29942eccf64dcdb1e3e958325f739bca2aa09d499fd5"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/001/stack.stderr.log",
+    "bytes": 476,
+    "sha256": "f1e78e68be80efc9879d0ae1296a362003466a9dd38dee52cbb0933f87bc917e"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/001/stack.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/001/unfavorable_orientation-20261130-213930-agent.log",
+    "bytes": 301,
+    "sha256": "6ec584ed25e71c8ad568446923f5bda4f59a947c713bc0e178d05231995cc2de"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/001/unfavorable_orientation-20261130-213930-operator.log",
+    "bytes": 809,
+    "sha256": "0bbde130df8d3541f4a7f3ae05491d681c25cacaeb685b747a435ddccdc44b73"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/001/unfavorable_orientation-20261130-213930-ros.log",
+    "bytes": 998,
+    "sha256": "a181e434ba28f8801ee9748c2d55fe4c5987f20aef1e196f6ff099feec8f8844"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/001/unfavorable_orientation-20261130-213930-sitl.log",
+    "bytes": 113,
+    "sha256": "82908003cee030abdede29942eccf64dcdb1e3e958325f739bca2aa09d499fd5"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/002/below_threshold-20261130-213931-agent.log",
+    "bytes": 301,
+    "sha256": "6030b15a8f7ebf56b096e7515963af6523beb860bfd5ffb8e50e4cf792452072"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/002/below_threshold-20261130-213931-operator.log",
+    "bytes": 1202,
+    "sha256": "2dfe35069d97660719147472230663d2886215f6c1d21e3e6af3f9dfe389c3c3"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/002/below_threshold-20261130-213931-ros.log",
+    "bytes": 363,
+    "sha256": "e4940b27c6ba3f9c3f1239c479c96f11762066a4b4f91fda0b6f780ca5029904"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/002/below_threshold-20261130-213931-sitl.log",
+    "bytes": 113,
+    "sha256": "82908003cee030abdede29942eccf64dcdb1e3e958325f739bca2aa09d499fd5"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/002/stack.stderr.log",
+    "bytes": 476,
+    "sha256": "b71fb0b4558ff3fa5bcdcce1c80c1e9c73672b040a4de96da10c4cfef3044f9c"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/002/stack.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/003/launch_timeout-20261130-213932-agent.log",
+    "bytes": 301,
+    "sha256": "ded8883ebfe535903d281e2f00fb851744f7bc160dc12fb1fd3b054acf6b7b1f"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/003/launch_timeout-20261130-213932-operator.log",
+    "bytes": 709,
+    "sha256": "d0e75bca853aeb4f78e49aaa65c010dba50828e2e3fc0cc1116a161cbc658734"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/003/launch_timeout-20261130-213932-ros.log",
+    "bytes": 760,
+    "sha256": "31ab6eea9d32865cfb2b5e4a133d876b398a003979b2a714ec454d622c91af6c"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/003/launch_timeout-20261130-213932-sitl.log",
+    "bytes": 113,
+    "sha256": "82908003cee030abdede29942eccf64dcdb1e3e958325f739bca2aa09d499fd5"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/003/stack.stderr.log",
+    "bytes": 476,
+    "sha256": "fab094f834ca9b54ecb7284529de7a3938f468a87f4d67e7aef333fd6ee395be"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/003/stack.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/004/operator_abort-20261130-213932-agent.log",
+    "bytes": 301,
+    "sha256": "c1c43e0e85d0c580d01a3b96190e8085c2af2c50c7e539b3b64b47aa0626ba26"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/004/operator_abort-20261130-213932-operator.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/004/operator_abort-20261130-213932-ros.log",
+    "bytes": 1659,
+    "sha256": "fa8d8c77bbcb489f9188acdc5853091d83d62184b126ee9b1560c2c62141d7ef"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/004/operator_abort-20261130-213932-sitl.log",
+    "bytes": 113,
+    "sha256": "82908003cee030abdede29942eccf64dcdb1e3e958325f739bca2aa09d499fd5"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/004/stack.stderr.log",
+    "bytes": 476,
+    "sha256": "27bb961d0ff41d5dfc8e3ae8af3481bbe43ce8f5d05370ed1e6865902ef4be7c"
+  },
+  {
+    "file": "sitl-evidence-fsafc8n0/004/stack.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "sitl-suite-original.json",
+    "bytes": 3471975,
+    "sha256": "eef08830bcd3d84d4e1264afa14bc4672baff08e6a8206fbf6daf53e4d28a2b3"
+  }
+]

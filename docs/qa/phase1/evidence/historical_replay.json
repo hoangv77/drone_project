@@ -1,0 +1,181 @@
+{
+  "source_directory": "/var/tmp/drone-audit-sitl.GSFXVlzE/.phase6/sim",
+  "note": "Historical replay; missing fields remain unknown. Ground contact uses z < 0.05 m, not a calibrated collision measurement.",
+  "trials": [
+    {
+      "scenario": "below_threshold",
+      "outcome": "fault",
+      "detail": "Recovery timed out; operator intervention required",
+      "final_armed": true,
+      "ground_truth_stable": true,
+      "ground_truth_peak_altitude_m": 1.022406399999995,
+      "release_sim_time_s": 11.6,
+      "native_detected": false,
+      "release_to_detection_s": null,
+      "release_to_stable_s": null,
+      "release_to_ground_truth_stable_s": null,
+      "maximum_altitude_loss_m": 0.23871763356177023,
+      "estimator_altitude_loss_m": 0,
+      "maximum_tilt_rad": 0.0,
+      "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+      "returncode": 0,
+      "verdict": {
+        "executed": false,
+        "behavior_passed": false,
+        "safety_passed": false,
+        "passed": false,
+        "failures": [
+          "Execution incomplete",
+          "Armed terminal FAULT",
+          "Command acknowledgments/state transitions not verified",
+          "Terminal safety not verified",
+          "Unexpected scenario behavior"
+        ],
+        "reason": "Execution incomplete; Armed terminal FAULT; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+      },
+      "passed": false,
+      "source_file": "below_threshold-20261102-230406-metrics.json",
+      "source_sha256": {
+        "below_threshold-20261102-230406-metrics.json": "3756a898e13e36879cf41c00ad455e5e858a4efdf946b169b0f2e1665850c1a0",
+        "below_threshold-20261102-230406-ros.log": "a28c6e59e41df48f612f1951426376a165127e07f2f5fb2623c9fcaa73ec708e",
+        "below_threshold-20261102-230406-sitl.log": "b6d83322f4c8bb5632720502a5be981208e14e54c2df1a7fbd2af44c5720b15a"
+      },
+      "historical_exit_provenance": "suite.json and orientation-repeat.json in source audit",
+      "release_to_ground_contact_sim_s": null,
+      "minimum_pose_z_m": 0.5992887664382271,
+      "transition_and_command_log": [
+        "[throw_launch_manager-3] [INFO] [1793682262.877140322] [throw_launch_manager]: Mission PREFLIGHT: Operator started mission; awaiting verified external arming",
+        "[px4_interface_node-1] [INFO] [1793682262.879448775] [px4_interface_node]: Request 1 command 3: PX4 accepted preflight check and reports checks passed",
+        "[px4_interface_node-1] [INFO] [1793682262.987870629] [px4_interface_node]: Request 2 command 0: PX4 accepted and fresh telemetry confirmed requested state",
+        "[px4_interface_node-1] [INFO] [1793682263.100385098] [px4_interface_node]: Request 3 command 1: PX4 accepted and fresh telemetry confirmed requested state",
+        "[throw_launch_manager-3] [INFO] [1793682263.278812518] [throw_launch_manager]: Mission ARMED_WAITING: PX4 telemetry verified external arming while landed",
+        "[throw_launch_manager-3] [INFO] [1793682266.193946570] [throw_launch_manager]: Mission RECOVERY: Airborne without timely verified throw feedback",
+        "[px4_interface_node-1] [INFO] [1793682266.208234663] [px4_interface_node]: Request 4 command 0: PX4 accepted and fresh telemetry confirmed requested state",
+        "[throw_launch_manager-3] [INFO] [1793682266.208439483] [throw_launch_manager]: Recovery command confirmed=true: PX4 accepted and fresh telemetry confirmed requested state",
+        "[px4_interface_node-1] [INFO] [1793682267.204655982] [px4_interface_node]: Request 5 command 0: PX4 accepted and fresh telemetry confirmed requested state",
+        "[throw_launch_manager-3] [INFO] [1793682267.204871604] [throw_launch_manager]: Recovery command confirmed=true: PX4 accepted and fresh telemetry confirmed requested state",
+        "[px4_interface_node-1] [INFO] [1793682268.212239749] [px4_interface_node]: Request 6 command 0: PX4 accepted and fresh telemetry confirmed requested state",
+        "[throw_launch_manager-3] [INFO] [1793682268.212431576] [throw_launch_manager]: Recovery command confirmed=true: PX4 accepted and fresh telemetry confirmed requested state",
+        "[throw_launch_manager-3] [INFO] [1793682295.784054794] [throw_launch_manager]: Mission FAULT: Recovery timed out; operator intervention required"
+      ]
+    },
+    {
+      "scenario": "unfavorable_orientation",
+      "outcome": "fault",
+      "detail": "Recovery timed out; operator intervention required",
+      "final_armed": true,
+      "ground_truth_stable": false,
+      "ground_truth_peak_altitude_m": 2.476007063355868,
+      "release_sim_time_s": 11.464,
+      "native_detected": true,
+      "release_to_detection_s": 0.44256793300002073,
+      "release_to_stable_s": null,
+      "release_to_ground_truth_stable_s": null,
+      "maximum_altitude_loss_m": 1.8376312820169796,
+      "estimator_altitude_loss_m": 28.364501953125,
+      "maximum_tilt_rad": 3.1415916683086085,
+      "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+      "returncode": 0,
+      "verdict": {
+        "executed": false,
+        "behavior_passed": false,
+        "safety_passed": false,
+        "passed": false,
+        "failures": [
+          "Execution incomplete",
+          "Armed terminal FAULT",
+          "Command acknowledgments/state transitions not verified",
+          "Terminal safety not verified",
+          "Unexpected scenario behavior"
+        ],
+        "reason": "Execution incomplete; Armed terminal FAULT; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+      },
+      "passed": false,
+      "source_file": "unfavorable_orientation-20261102-230546-metrics.json",
+      "source_sha256": {
+        "unfavorable_orientation-20261102-230546-metrics.json": "5813a9d29de13360fc823f06bf8935bcdde130e98ae9dc8644eb35c352f8044d",
+        "unfavorable_orientation-20261102-230546-ros.log": "89527035538c526d34d832e9249e31cfe9fa577a5b2b0e36ac5f8fc54c4828d3",
+        "unfavorable_orientation-20261102-230546-sitl.log": "d01edd1121d06e6d35ddcc58f8394f7b4240f208eae67e7c94d3570f54d256f6"
+      },
+      "historical_exit_provenance": "suite.json and orientation-repeat.json in source audit",
+      "release_to_ground_contact_sim_s": 0.6920000000000002,
+      "minimum_pose_z_m": 0.015952685902740245,
+      "transition_and_command_log": [
+        "[px4_interface_node-1] [INFO] [1793682362.868922541] [px4_interface_node]: Request 1 command 3: PX4 accepted preflight check and reports checks passed",
+        "[throw_launch_manager-3] [INFO] [1793682362.876144380] [throw_launch_manager]: Mission PREFLIGHT: Operator started mission; awaiting verified external arming",
+        "[px4_interface_node-1] [INFO] [1793682362.988997042] [px4_interface_node]: Request 2 command 0: PX4 accepted and fresh telemetry confirmed requested state",
+        "[px4_interface_node-1] [INFO] [1793682363.085214794] [px4_interface_node]: Request 3 command 1: PX4 accepted and fresh telemetry confirmed requested state",
+        "[throw_launch_manager-3] [INFO] [1793682363.181072872] [throw_launch_manager]: Mission ARMED_WAITING: PX4 telemetry verified external arming while landed",
+        "[throw_launch_manager-3] [INFO] [1793682363.648660921] [throw_launch_manager]: Mission THROW_LAUNCH: Verified throw feedback and armed airborne PX4 state",
+        "[throw_launch_manager-3] [INFO] [1793682363.668929926] [throw_launch_manager]: Mission STABILIZE: External launch stage verified completion",
+        "[throw_launch_manager-3] [INFO] [1793682378.688198570] [throw_launch_manager]: Mission RECOVERY: STABILIZE timed out",
+        "[px4_interface_node-1] [INFO] [1793682378.710138041] [px4_interface_node]: Request 4 command 0: PX4 accepted and fresh telemetry confirmed requested state",
+        "[throw_launch_manager-3] [INFO] [1793682378.710355521] [throw_launch_manager]: Recovery command confirmed=true: PX4 accepted and fresh telemetry confirmed requested state",
+        "[px4_interface_node-1] [INFO] [1793682379.706590591] [px4_interface_node]: Request 5 command 0: PX4 accepted and fresh telemetry confirmed requested state",
+        "[throw_launch_manager-3] [INFO] [1793682379.706828941] [throw_launch_manager]: Recovery command confirmed=true: PX4 accepted and fresh telemetry confirmed requested state",
+        "[px4_interface_node-1] [INFO] [1793682380.714240521] [px4_interface_node]: Request 6 command 0: PX4 accepted and fresh telemetry confirmed requested state",
+        "[throw_launch_manager-3] [INFO] [1793682380.714410140] [throw_launch_manager]: Recovery command confirmed=true: PX4 accepted and fresh telemetry confirmed requested state",
+        "[throw_launch_manager-3] [INFO] [1793682408.697667374] [throw_launch_manager]: Mission FAULT: Recovery timed out; operator intervention required"
+      ]
+    },
+    {
+      "scenario": "unfavorable_orientation",
+      "outcome": "fault",
+      "detail": "Recovery timed out; operator intervention required",
+      "final_armed": true,
+      "ground_truth_stable": false,
+      "ground_truth_peak_altitude_m": 2.475682727117696,
+      "release_sim_time_s": 11.504,
+      "native_detected": true,
+      "release_to_detection_s": 0.5237380819999657,
+      "release_to_stable_s": null,
+      "release_to_ground_truth_stable_s": null,
+      "maximum_altitude_loss_m": 1.8452013451310303,
+      "estimator_altitude_loss_m": 28.708892822265625,
+      "maximum_tilt_rad": 3.141592230019208,
+      "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+      "returncode": 0,
+      "verdict": {
+        "executed": false,
+        "behavior_passed": false,
+        "safety_passed": false,
+        "passed": false,
+        "failures": [
+          "Execution incomplete",
+          "Armed terminal FAULT",
+          "Command acknowledgments/state transitions not verified",
+          "Terminal safety not verified",
+          "Unexpected scenario behavior"
+        ],
+        "reason": "Execution incomplete; Armed terminal FAULT; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+      },
+      "passed": false,
+      "source_file": "unfavorable_orientation-20261102-230649-metrics.json",
+      "source_sha256": {
+        "unfavorable_orientation-20261102-230649-metrics.json": "1c2bb132bd9e5383e9b1c9cdbd613feb4e5556793b36ebbb85beaa8b22655e72",
+        "unfavorable_orientation-20261102-230649-ros.log": "940afb139843266624eb6a8c913321f61d9f4cb8ce98a8ac68fab4e38e7bf39f",
+        "unfavorable_orientation-20261102-230649-sitl.log": "13f3ca48608127ed19763d3d8106fbff78feb8465480cb24b4658b94785377a7"
+      },
+      "historical_exit_provenance": "suite.json and orientation-repeat.json in source audit",
+      "release_to_ground_contact_sim_s": 0.6920000000000002,
+      "minimum_pose_z_m": 0.008313735577956116,
+      "transition_and_command_log": [
+        "[px4_interface_node-1] [INFO] [1793682425.531537307] [px4_interface_node]: Request 1 command 3: PX4 accepted preflight check and reports checks passed",
+        "[throw_launch_manager-3] [INFO] [1793682425.540808246] [throw_launch_manager]: Mission PREFLIGHT: Operator started mission; awaiting verified external arming",
+        "[px4_interface_node-1] [INFO] [1793682425.651370282] [px4_interface_node]: Request 2 command 0: PX4 accepted and fresh telemetry confirmed requested state",
+        "[px4_interface_node-1] [INFO] [1793682425.747338485] [px4_interface_node]: Request 3 command 1: PX4 accepted and fresh telemetry confirmed requested state",
+        "[throw_launch_manager-3] [INFO] [1793682425.844763587] [throw_launch_manager]: Mission ARMED_WAITING: PX4 telemetry verified external arming while landed",
+        "[throw_launch_manager-3] [INFO] [1793682426.270374964] [throw_launch_manager]: Mission THROW_LAUNCH: Verified throw feedback and armed airborne PX4 state",
+        "[throw_launch_manager-3] [INFO] [1793682426.290670176] [throw_launch_manager]: Mission STABILIZE: External launch stage verified completion",
+        "[throw_launch_manager-3] [INFO] [1793682440.894930990] [throw_launch_manager]: Mission RECOVERY: STABILIZE timed out",
+        "[px4_interface_node-1] [INFO] [1793682440.915803439] [px4_interface_node]: Request 4 command 0: PX4 accepted and fresh telemetry confirmed requested state",
+        "[throw_launch_manager-3] [INFO] [1793682440.916117456] [throw_launch_manager]: Recovery command confirmed=true: PX4 accepted and fresh telemetry confirmed requested state",
+        "[px4_interface_node-1] [INFO] [1793682441.911923438] [px4_interface_node]: Request 5 command 0: PX4 accepted and fresh telemetry confirmed requested state",
+        "[throw_launch_manager-3] [INFO] [1793682441.912220858] [throw_launch_manager]: Recovery command confirmed=true: PX4 accepted and fresh telemetry confirmed requested state",
+        "[px4_interface_node-1] [INFO] [1793682442.920065981] [px4_interface_node]: Request 6 command 0: PX4 accepted and fresh telemetry confirmed requested state",
+        "[throw_launch_manager-3] [INFO] [1793682442.920273981] [throw_launch_manager]: Recovery command confirmed=true: PX4 accepted and fresh telemetry confirmed requested state",
+        "[throw_launch_manager-3] [INFO] [1793682470.911636699] [throw_launch_manager]: Mission FAULT: Recovery timed out; operator intervention required"
+      ]
+    }
+  ]
+}

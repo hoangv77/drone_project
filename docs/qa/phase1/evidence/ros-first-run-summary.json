@@ -1,0 +1,44 @@
+[
+  {
+    "file": "state_machine_manager\\test_results\\state_machine_manager\\test_mission_machine.gtest.xml",
+    "tests": "37",
+    "failures": "0",
+    "errors": "0",
+    "skipped": null
+  },
+  {
+    "file": "state_machine_manager\\test_results\\state_machine_manager\\test_test_mission_node.py.xunit.xml",
+    "tests": "9",
+    "failures": "8",
+    "errors": "0",
+    "skipped": null
+  },
+  {
+    "file": "state_machine_manager\\test_results\\state_machine_manager\\test_test_throw_node.py.xunit.xml",
+    "tests": "11",
+    "failures": "8",
+    "errors": "0",
+    "skipped": null
+  },
+  {
+    "file": "safety_monitor\\test_results\\safety_monitor\\test_safety_policy.gtest.xml",
+    "tests": "23",
+    "failures": "0",
+    "errors": "0",
+    "skipped": null
+  },
+  {
+    "file": "safety_monitor\\test_results\\safety_monitor\\test_test_safety_pipeline.py.xunit.xml",
+    "tests": "9",
+    "failures": "3",
+    "errors": "0",
+    "skipped": null
+  },
+  {
+    "file": "px4_interface_node\\test_results\\px4_interface_node\\test_test_flight_mode.py.xunit.xml",
+    "tests": "41",
+    "failures": "20",
+    "errors": "0",
+    "skipped": null
+  }
+]

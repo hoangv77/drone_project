@@ -1,0 +1,19 @@
+{
+  "note": "Hashes of final review sources; live SITL preceded final harness-only refinements described in TEST_RESULTS.md",
+  "sha256": {
+    "drone_project/simulation/tools/evidence.py": "6bb32ba1cbcbc5c8155c0d56f258715c303b79faf6df6fc81ec0f254ff9835ed",
+    "drone_project/simulation/tools/extract_cad.py": "0747a2d90d14a4b6a55fd31af162fdeac95a475acf5b4a2cb1b59b327fb5e99c",
+    "drone_project/simulation/tools/native_observer.py": "99a9aa790be4fb1edba057af8d3afd4da861a284215e1ab771b36aaea83814a1",
+    "drone_project/simulation/tools/operator_link.py": "de5e2ec5b8cdcd792452954a8243a9820fb9fe222a19fb51f286198937a58a60",
+    "drone_project/simulation/tools/prepare_model.py": "6ae011425218b4de1a45aae972eacc9c261da421b45573584da226f4308b1bcb",
+    "drone_project/simulation/tools/prepare_px4_msgs.py": "60bbbf51999105f21a58bcce5dae90e780219e099f30764f6b8a8ad592eb0a8f",
+    "drone_project/simulation/tools/probe_clock.py": "1698bc98ede7668887c2a4f55f762bf8a677d7fa804bde800d28012c64cbf5b2",
+    "drone_project/simulation/tools/replay_history.py": "2ce65a0d0d0879ac9e068ee5f9cdce7ee05763376d7f3b5e5952f176095ac005",
+    "drone_project/simulation/tools/run_scenario.py": "df752030e4beb0fc550dc911ec7c5c7bb200a583bb71ac4b93f7863363f8ecf5",
+    "drone_project/simulation/tools/run_stack.py": "6b0db2fcc43097980f9bff4415f5551b06d0c257b9a11bb986baee98113cf780",
+    "drone_project/simulation/tools/run_suite.py": "a7cf5bf9b22a850e8ba2c82b06403317b1e9e98f1d655019694de0129fc88900",
+    "drone_project/simulation/tools/verdict.py": "3416de69b50d032b5acfd0ebfcf7152993014b44c05dbbd0f73b528f861322c2",
+    "drone_project/simulation/tools/verify_release_physics.py": "885018f02156a9c0ad60fc6cbeaa0b688cc34102299d3363d198ece9b029344f",
+    "drone_project/state_machine_manager/src/throw_launch_node.cpp": "3144c51a77b494be19a65a4da71e6893c1426d2d8348f4da1cf6e6b5e9f6013e"
+  }
+}

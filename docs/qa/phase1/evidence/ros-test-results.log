@@ -1,0 +1,966 @@
+build/px4_interface_node/Testing/20261201-0339/Test.xml: 1 test, 0 errors, 1 failure, 0 skipped
+- test_test_flight_mode.py
+  <<< failure message
+    -- run_test.py: invoking following command in '/mnt/c/dev/drone_project/.phase6/phase1/build/px4_interface_node':
+     - /usr/bin/python3 -m launch_testing.launch_test /mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py --junit-xml=/mnt/c/dev/drone_project/.phase6/phase1/build/px4_interface_node/test_results/px4_interface_node/test_test_flight_mode.py.xunit.xml --package-name=px4_interface_node
+    [INFO] [launch]: All log files can be found below /home/hoang/.ros/log/2026-11-30-21-39-32-135452-DESKTOP-S8FK48P-487
+    [INFO] [launch]: Default logging verbosity is set to INFO
+    [INFO] [px4_interface_node-1]: process started with pid [532]
+    [px4_interface_node-1] [INFO] [1796096372.318629190] [px4_interface_under_test]: PX4 interface profile=modern_px4; publishing /drone/state at 10 Hz; command services enabled.
+    test_00_missing_status (px4_interface_node.TestFlightMode) ... ok
+    test_01_success_requires_ack_and_actual_mode (px4_interface_node.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796096372.696389377] [px4_interface_under_test]: Request 2 command 0: PX4 accepted and fresh telemetry confirmed requested state
+    ok
+    test_02_status_can_arrive_before_ack (px4_interface_node.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796096372.969369312] [px4_interface_under_test]: Request 3 command 0: PX4 accepted and fresh telemetry confirmed requested state
+    ok
+    test_03_terminal_rejections (px4_interface_node.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796096373.165869562] [px4_interface_under_test]: Request 4 command 0: PX4 rejected command (ACK result 1)
+    [px4_interface_node-1] [INFO] [1796096373.275461976] [px4_interface_under_test]: Request 5 command 0: PX4 rejected command (ACK result 2)
+    [px4_interface_node-1] [INFO] [1796096373.383695063] [px4_interface_under_test]: Request 6 command 0: PX4 rejected command (ACK result 3)
+    [px4_interface_node-1] [INFO] [1796096373.493009334] [px4_interface_under_test]: Request 7 command 0: PX4 rejected command (ACK result 4)
+    [px4_interface_node-1] [INFO] [1796096373.602377176] [px4_interface_under_test]: Request 8 command 0: PX4 rejected command (ACK result 6)
+    [px4_interface_node-1] [INFO] [1796096373.710413565] [px4_interface_under_test]: Request 9 command 0: PX4 rejected command (ACK result 99)
+    ok
+    test_04_mode_without_ack_times_out (px4_interface_node.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796096374.527279063] [px4_interface_under_test]: Request 10 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+    ok
+    test_05_accepted_without_mode_times_out (px4_interface_node.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796096381.100117780] [px4_interface_under_test]: Request 11 command 0: System clock changed during command
+    FAIL
+    test_06_in_progress_then_accepted (px4_interface_node.TestFlightMode) ... FAIL
+    test_07_progress_does_not_extend_ack_deadline (px4_interface_node.TestFlightMode) ... FAIL
+    test_08_concurrent_request_is_busy (px4_interface_node.TestFlightMode) ... FAIL
+    test_09_invalid_modes_do_not_publish (px4_interface_node.TestFlightMode) ... ok
+    test_10_stale_status_blocks_commands (px4_interface_node.TestFlightMode) ... ok
+    test_11_unrelated_or_stale_acks_are_ignored (px4_interface_node.TestFlightMode) ... FAIL
+    test_12_cached_matching_status_cannot_confirm_entry (px4_interface_node.TestFlightMode) ... FAIL
+    test_13_already_in_mode_still_needs_ack_and_new_status (px4_interface_node.TestFlightMode) ... FAIL
+    test_14_late_ack_from_previous_request_is_ignored (px4_interface_node.TestFlightMode) ... FAIL
+    test_15_all_mode_mappings_and_command_fields (px4_interface_node.TestFlightMode) ... test_16_latest_status_must_match (px4_interface_node.TestFlightMode) ... FAIL
+    test_17_wrong_vehicle_status_cannot_confirm_entry (px4_interface_node.TestFlightMode) ... FAIL
+    test_18_paused_ros_clock_does_not_stop_timeout (px4_interface_node.TestFlightMode) ... FAIL
+    test_19_gps_telemetry_validity (px4_interface_node.TestFlightMode) ... ok
+    test_20_arm_preconditions_block_publication (px4_interface_node.TestFlightMode) ... test_21_arm_requires_ack_and_armed_telemetry (px4_interface_node.TestFlightMode) ... FAIL
+    test_22_disarm_requires_ack_and_disarmed_telemetry (px4_interface_node.TestFlightMode) ... FAIL
+    test_23_airborne_disarm_is_blocked (px4_interface_node.TestFlightMode) ... FAIL
+    test_24_stale_land_detection_blocks_arm_and_disarm (px4_interface_node.TestFlightMode) ... ok
+    test_25_armed_state_without_ack_is_not_success (px4_interface_node.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796096424.383670426] [px4_interface_under_test]: Request 42 command 1: Timed out waiting for terminal acknowledgment or confirmed state transition
+    ok
+    test_26_disarm_ack_without_transition_times_out (px4_interface_node.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796096425.179070316] [px4_interface_under_test]: Request 43 command 2: Timed out waiting for terminal acknowledgment or confirmed state transition
+    ok
+    test_27_services_share_one_pending_command (px4_interface_node.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796096425.394015007] [px4_interface_under_test]: Request 44 command 0: PX4 accepted and fresh telemetry confirmed requested state
+    ok
+    test_28_arm_ignores_mode_ack_and_preserves_denial_details (px4_interface_node.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796096425.671834832] [px4_interface_under_test]: Request 46 command 1: PX4 rejected command (ACK result 2)
+    ok
+    test_29_preflight_check_reports_actual_outcome (px4_interface_node.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796096425.869462775] [px4_interface_under_test]: Request 47 command 3: PX4 accepted preflight check but reports failed checks
+    [px4_interface_node-1] [INFO] [1796096426.077410483] [px4_interface_under_test]: Request 48 command 3: PX4 accepted preflight check and reports checks passed
+    ok
+    test_30_invalid_commands_are_not_published (px4_interface_node.TestFlightMode) ... ok
+    test_31_failsafe_allows_only_recovery_modes (px4_interface_node.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796096426.463753888] [px4_interface_under_test]: Request 54 command 0: PX4 accepted and fresh telemetry confirmed requested state
+    ok
+    test_32_status_loss_during_transition_is_reported (px4_interface_node.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796096428.645830458] [px4_interface_under_test]: Request 55 command 0: VehicleStatus became stale during command
+    ok
+    test_33_command_relevant_state_is_exposed (px4_interface_node.TestFlightMode) ... ok
+    test_34_late_arm_ack_cannot_complete_disarm (px4_interface_node.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796096429.049078346] [px4_interface_under_test]: Request 56 command 1: PX4 accepted and fresh telemetry confirmed requested state
+    [px4_interface_node-1] [INFO] [1796096429.346467772] [px4_interface_under_test]: Request 57 command 2: PX4 accepted and fresh telemetry confirmed requested state
+    ok
+    test_35_user_intention_does_not_confirm_active_mode (px4_interface_node.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796096430.230753627] [px4_interface_under_test]: Request 58 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+    ok
+    test_36_boundary_rejects_blocked_and_stale_safety (px4_interface_node.TestFlightMode) ... ok
+    test_37_repeated_and_future_samples_do_not_renew_status (px4_interface_node.TestFlightMode) ... ok
+    test_38_prior_ack_and_status_above_old_watermark_cannot_confirm_retry (px4_interface_node.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796096434.786964490] [px4_interface_under_test]: Request 61 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+    [px4_interface_node-1] [INFO] [1796096434.972809846] [px4_interface_under_test]: Request 62 command 0: PX4 accepted and fresh telemetry confirmed requested state
+    ok
+    test_39_safety_restart_and_duplicate_writer_fail_closed (px4_interface_node.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796096435.637348825] [px4_interface_under_test]: Request 65 command 1: PX4 rejected command (ACK result 2)
+    ok
+    
+    ======================================================================
+    FAIL: test_05_accepted_without_mode_times_out (px4_interface_node.TestFlightMode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 300, in test_05_accepted_without_mode_times_out
+        self.response(future, R.MODE_TIMEOUT, True, A.VEHICLE_CMD_RESULT_ACCEPTED)
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 240, in response
+        self.assertEqual(response.result, result, response.message)
+    AssertionError: 3 != 6 : System clock changed during command
+    
+    ======================================================================
+    FAIL: test_06_in_progress_then_accepted (px4_interface_node.TestFlightMode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 304, in test_06_in_progress_then_accepted
+        future = self.request()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 215, in request
+        self.assertGreater(len(self.commands), count, future.result().message if future.done() else '')
+    AssertionError: 10 not greater than 10 : SITL command authorization denied
+    
+    ======================================================================
+    FAIL: test_07_progress_does_not_extend_ack_deadline (px4_interface_node.TestFlightMode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 315, in test_07_progress_does_not_extend_ack_deadline
+        future = self.request()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 215, in request
+        self.assertGreater(len(self.commands), count, future.result().message if future.done() else '')
+    AssertionError: 10 not greater than 10 : SITL command authorization denied
+    
+    ======================================================================
+    FAIL: test_08_concurrent_request_is_busy (px4_interface_node.TestFlightMode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 324, in test_08_concurrent_request_is_busy
+        first = self.request()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 215, in request
+        self.assertGreater(len(self.commands), count, future.result().message if future.done() else '')
+    AssertionError: 10 not greater than 10 : SITL command authorization denied
+    
+    ======================================================================
+    FAIL: test_11_unrelated_or_stale_acks_are_ignored (px4_interface_node.TestFlightMode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 352, in test_11_unrelated_or_stale_acks_are_ignored
+        future = self.request()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 215, in request
+        self.assertGreater(len(self.commands), count, future.result().message if future.done() else '')
+    AssertionError: 10 not greater than 10 : SITL command authorization denied
+    
+    ======================================================================
+    FAIL: test_12_cached_matching_status_cannot_confirm_entry (px4_interface_node.TestFlightMode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 366, in test_12_cached_matching_status_cannot_confirm_entry
+        self.prepare_status(V.NAVIGATION_STATE_AUTO_LOITER)
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 196, in prepare_status
+        self.until(lambda: len(self.states) > count and self.states[-1].status_fresh and
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 188, in until
+        self.assertLess(time.monotonic(), deadline, 'Condition timed out')
+    AssertionError: 473.663129643 not less than 473.658354696 : Condition timed out
+    
+    ======================================================================
+    FAIL: test_13_already_in_mode_still_needs_ack_and_new_status (px4_interface_node.TestFlightMode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 374, in test_13_already_in_mode_still_needs_ack_and_new_status
+        future = self.request()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 215, in request
+        self.assertGreater(len(self.commands), count, future.result().message if future.done() else '')
+    AssertionError: 10 not greater than 10 : SITL command authorization denied
+    
+    ======================================================================
+    FAIL: test_14_late_ack_from_previous_request_is_ignored (px4_interface_node.TestFlightMode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 381, in test_14_late_ack_from_previous_request_is_ignored
+        self.prepare_status()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 196, in prepare_status
+        self.until(lambda: len(self.states) > count and self.states[-1].status_fresh and
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 188, in until
+        self.assertLess(time.monotonic(), deadline, 'Condition timed out')
+    AssertionError: 479.111816872 not less than 479.107806215 : Condition timed out
+    
+    ======================================================================
+    FAIL: test_15_all_mode_mappings_and_command_fields (px4_interface_node.TestFlightMode) (mode='LOITER')
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 414, in test_15_all_mode_mappings_and_command_fields
+        future = self.request(name)
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 215, in request
+        self.assertGreater(len(self.commands), count, future.result().message if future.done() else '')
+    AssertionError: 10 not greater than 10 : SITL command authorization denied
+    
+    ======================================================================
+    FAIL: test_16_latest_status_must_match (px4_interface_node.TestFlightMode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 432, in test_16_latest_status_must_match
+        future = self.request()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 215, in request
+        self.assertGreater(len(self.commands), count, future.result().message if future.done() else '')
+    AssertionError: 10 not greater than 10 : SITL command authorization denied
+    
+    ======================================================================
+    FAIL: test_17_wrong_vehicle_status_cannot_confirm_entry (px4_interface_node.TestFlightMode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 448, in test_17_wrong_vehicle_status_cannot_confirm_entry
+        future = self.request()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 215, in request
+        self.assertGreater(len(self.commands), count, future.result().message if future.done() else '')
+    AssertionError: 10 not greater than 10 : SITL command authorization denied
+    
+    ======================================================================
+    FAIL: test_18_paused_ros_clock_does_not_stop_timeout (px4_interface_node.TestFlightMode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 468, in test_18_paused_ros_clock_does_not_stop_timeout
+        future = self.request()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 215, in request
+        self.assertGreater(len(self.commands), count, future.result().message if future.done() else '')
+    AssertionError: 10 not greater than 10 : SITL command authorization denied
+    
+    ======================================================================
+    FAIL: test_20_arm_preconditions_block_publication (px4_interface_node.TestFlightMode) (field='preflight')
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 509, in test_20_arm_preconditions_block_publication
+        self.prepare_status()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 196, in prepare_status
+        self.until(lambda: len(self.states) > count and self.states[-1].status_fresh and
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 188, in until
+        self.assertLess(time.monotonic(), deadline, 'Condition timed out')
+    AssertionError: 486.217850143 not less than 486.213926531 : Condition timed out
+    
+    ======================================================================
+    FAIL: test_20_arm_preconditions_block_publication (px4_interface_node.TestFlightMode) (field='failsafe')
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 509, in test_20_arm_preconditions_block_publication
+        self.prepare_status()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 196, in prepare_status
+        self.until(lambda: len(self.states) > count and self.states[-1].status_fresh and
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 188, in until
+        self.assertLess(time.monotonic(), deadline, 'Condition timed out')
+    AssertionError: 490.064831914 not less than 490.057540547 : Condition timed out
+    
+    ======================================================================
+    FAIL: test_20_arm_preconditions_block_publication (px4_interface_node.TestFlightMode) (field='safety_off')
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 512, in test_20_arm_preconditions_block_publication
+        self.response(self.execute(Q.ARM, expect_command=False), result)
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 240, in response
+        self.assertEqual(response.result, result, response.message)
+    AssertionError: 9 != 7 : PX4 failsafe is active
+    
+    ======================================================================
+    FAIL: test_20_arm_preconditions_block_publication (px4_interface_node.TestFlightMode) (field='calibration')
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 509, in test_20_arm_preconditions_block_publication
+        self.prepare_status()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 196, in prepare_status
+        self.until(lambda: len(self.states) > count and self.states[-1].status_fresh and
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 188, in until
+        self.assertLess(time.monotonic(), deadline, 'Condition timed out')
+    AssertionError: 495.513744873 not less than 495.506108842 : Condition timed out
+    
+    ======================================================================
+    FAIL: test_20_arm_preconditions_block_publication (px4_interface_node.TestFlightMode) (field='landed')
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 512, in test_20_arm_preconditions_block_publication
+        self.response(self.execute(Q.ARM, expect_command=False), result)
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 240, in response
+        self.assertEqual(response.result, result, response.message)
+    AssertionError: 9 != 7 : PX4 failsafe is active
+    
+    ======================================================================
+    FAIL: test_21_arm_requires_ack_and_armed_telemetry (px4_interface_node.TestFlightMode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 517, in test_21_arm_requires_ack_and_armed_telemetry
+        self.prepare_status()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 196, in prepare_status
+        self.until(lambda: len(self.states) > count and self.states[-1].status_fresh and
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 188, in until
+        self.assertLess(time.monotonic(), deadline, 'Condition timed out')
+    AssertionError: 500.973820309 not less than 500.97250668 : Condition timed out
+    
+    ======================================================================
+    FAIL: test_22_disarm_requires_ack_and_disarmed_telemetry (px4_interface_node.TestFlightMode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 535, in test_22_disarm_requires_ack_and_disarmed_telemetry
+        future = self.execute(Q.DISARM)
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 234, in execute
+        self.assertGreater(len(self.commands), count, future.result().message if future.done() else '')
+    AssertionError: 10 not greater than 10 : SITL command authorization denied
+    
+    ======================================================================
+    FAIL: test_23_airborne_disarm_is_blocked (px4_interface_node.TestFlightMode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 549, in test_23_airborne_disarm_is_blocked
+        self.prepare_status()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 196, in prepare_status
+        self.until(lambda: len(self.states) > count and self.states[-1].status_fresh and
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 188, in until
+        self.assertLess(time.monotonic(), deadline, 'Condition timed out')
+    AssertionError: 506.358003415 not less than 506.352678164 : Condition timed out
+    
+    ----------------------------------------------------------------------
+    Ran 40 tests in 61.104s
+    
+    FAILED (failures=20)
+    [INFO] [px4_interface_node-1]: sending signal 'SIGINT' to process[px4_interface_node-1]
+    [px4_interface_node-1] [INFO] [1796096435.649079642] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+    [INFO] [px4_interface_node-1]: process has finished cleanly [pid 532]
+    test_clean_exit (px4_interface_node.TestShutdown) ... ok
+    
+    ----------------------------------------------------------------------
+    Ran 1 test in 0.000s
+    
+    OK
+    -- run_test.py: return code 1
+    -- run_test.py: verify result file '/mnt/c/dev/drone_project/.phase6/phase1/build/px4_interface_node/test_results/px4_interface_node/test_test_flight_mode.py.xunit.xml'
+  >>>
+build/px4_interface_node/test_results/px4_interface_node/test_test_flight_mode.py.xunit.xml: 41 tests, 0 errors, 20 failures, 0 skipped
+- px4_interface_node.TestFlightMode test_05_accepted_without_mode_times_out
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 300, in test_05_accepted_without_mode_times_out
+        self.response(future, R.MODE_TIMEOUT, True, A.VEHICLE_CMD_RESULT_ACCEPTED)
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 240, in response
+        self.assertEqual(response.result, result, response.message)
+    AssertionError: 3 != 6 : System clock changed during command
+  >>>
+- px4_interface_node.TestFlightMode test_06_in_progress_then_accepted
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 304, in test_06_in_progress_then_accepted
+        future = self.request()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 215, in request
+        self.assertGreater(len(self.commands), count, future.result().message if future.done() else '')
+    AssertionError: 10 not greater than 10 : SITL command authorization denied
+  >>>
+- px4_interface_node.TestFlightMode test_07_progress_does_not_extend_ack_deadline
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 315, in test_07_progress_does_not_extend_ack_deadline
+        future = self.request()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 215, in request
+        self.assertGreater(len(self.commands), count, future.result().message if future.done() else '')
+    AssertionError: 10 not greater than 10 : SITL command authorization denied
+  >>>
+- px4_interface_node.TestFlightMode test_08_concurrent_request_is_busy
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 324, in test_08_concurrent_request_is_busy
+        first = self.request()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 215, in request
+        self.assertGreater(len(self.commands), count, future.result().message if future.done() else '')
+    AssertionError: 10 not greater than 10 : SITL command authorization denied
+  >>>
+- px4_interface_node.TestFlightMode test_11_unrelated_or_stale_acks_are_ignored
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 352, in test_11_unrelated_or_stale_acks_are_ignored
+        future = self.request()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 215, in request
+        self.assertGreater(len(self.commands), count, future.result().message if future.done() else '')
+    AssertionError: 10 not greater than 10 : SITL command authorization denied
+  >>>
+- px4_interface_node.TestFlightMode test_12_cached_matching_status_cannot_confirm_entry
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 366, in test_12_cached_matching_status_cannot_confirm_entry
+        self.prepare_status(V.NAVIGATION_STATE_AUTO_LOITER)
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 196, in prepare_status
+        self.until(lambda: len(self.states) > count and self.states[-1].status_fresh and
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 188, in until
+        self.assertLess(time.monotonic(), deadline, 'Condition timed out')
+    AssertionError: 473.663129643 not less than 473.658354696 : Condition timed out
+  >>>
+- px4_interface_node.TestFlightMode test_13_already_in_mode_still_needs_ack_and_new_status
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 374, in test_13_already_in_mode_still_needs_ack_and_new_status
+        future = self.request()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 215, in request
+        self.assertGreater(len(self.commands), count, future.result().message if future.done() else '')
+    AssertionError: 10 not greater than 10 : SITL command authorization denied
+  >>>
+- px4_interface_node.TestFlightMode test_14_late_ack_from_previous_request_is_ignored
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 381, in test_14_late_ack_from_previous_request_is_ignored
+        self.prepare_status()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 196, in prepare_status
+        self.until(lambda: len(self.states) > count and self.states[-1].status_fresh and
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 188, in until
+        self.assertLess(time.monotonic(), deadline, 'Condition timed out')
+    AssertionError: 479.111816872 not less than 479.107806215 : Condition timed out
+  >>>
+- px4_interface_node.TestFlightMode test_16_latest_status_must_match
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 432, in test_16_latest_status_must_match
+        future = self.request()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 215, in request
+        self.assertGreater(len(self.commands), count, future.result().message if future.done() else '')
+    AssertionError: 10 not greater than 10 : SITL command authorization denied
+  >>>
+- px4_interface_node.TestFlightMode test_17_wrong_vehicle_status_cannot_confirm_entry
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 448, in test_17_wrong_vehicle_status_cannot_confirm_entry
+        future = self.request()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 215, in request
+        self.assertGreater(len(self.commands), count, future.result().message if future.done() else '')
+    AssertionError: 10 not greater than 10 : SITL command authorization denied
+  >>>
+- px4_interface_node.TestFlightMode test_18_paused_ros_clock_does_not_stop_timeout
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 468, in test_18_paused_ros_clock_does_not_stop_timeout
+        future = self.request()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 215, in request
+        self.assertGreater(len(self.commands), count, future.result().message if future.done() else '')
+    AssertionError: 10 not greater than 10 : SITL command authorization denied
+  >>>
+- px4_interface_node.TestFlightMode test_21_arm_requires_ack_and_armed_telemetry
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 517, in test_21_arm_requires_ack_and_armed_telemetry
+        self.prepare_status()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 196, in prepare_status
+        self.until(lambda: len(self.states) > count and self.states[-1].status_fresh and
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 188, in until
+        self.assertLess(time.monotonic(), deadline, 'Condition timed out')
+    AssertionError: 500.973820309 not less than 500.97250668 : Condition timed out
+  >>>
+- px4_interface_node.TestFlightMode test_22_disarm_requires_ack_and_disarmed_telemetry
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 535, in test_22_disarm_requires_ack_and_disarmed_telemetry
+        future = self.execute(Q.DISARM)
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 234, in execute
+        self.assertGreater(len(self.commands), count, future.result().message if future.done() else '')
+    AssertionError: 10 not greater than 10 : SITL command authorization denied
+  >>>
+- px4_interface_node.TestFlightMode test_23_airborne_disarm_is_blocked
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 549, in test_23_airborne_disarm_is_blocked
+        self.prepare_status()
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 196, in prepare_status
+        self.until(lambda: len(self.states) > count and self.states[-1].status_fresh and
+      File "/mnt/c/dev/drone_project/drone_project/px4_interface_node/test/test_flight_mode.py", line 188, in until
+        self.assertLess(time.monotonic(), deadline, 'Condition timed out')
+    AssertionError: 506.358003415 not less than 506.352678164 : Condition timed out
+  >>>
+build/safety_monitor/Testing/20261201-0340/Test.xml: 2 tests, 0 errors, 1 failure, 0 skipped
+- test_test_safety_pipeline.py
+  <<< failure message
+    -- run_test.py: invoking following command in '/mnt/c/dev/drone_project/.phase6/phase1/build/safety_monitor':
+     - /usr/bin/python3 -m launch_testing.launch_test /mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py --junit-xml=/mnt/c/dev/drone_project/.phase6/phase1/build/safety_monitor/test_results/safety_monitor/test_test_safety_pipeline.py.xunit.xml --package-name=safety_monitor
+    [INFO] [launch]: All log files can be found below /home/hoang/.ros/log/2026-11-30-21-40-31-057965-DESKTOP-S8FK48P-1155
+    [INFO] [launch]: Default logging verbosity is set to INFO
+    [INFO] [px4_interface_node-1]: process started with pid [1183]
+    [INFO] [safety_monitor-2]: process started with pid [1185]
+    [INFO] [safety_monitor-3]: process started with pid [1187]
+    [px4_interface_node-1] [INFO] [1796096431.164839644] [safety_interface_under_test]: PX4 interface profile=modern_px4; publishing /drone/state at 10 Hz; command services disabled (read-only).
+    [safety_monitor-2] [INFO] [1796096431.170868838] [safety_under_test]: Safety permissions publishing at 10 Hz; RC=yes GCS=yes GNSS=yes required
+    [safety_monitor-3] [INFO] [1796096431.176392766] [direct_safety_under_test]: Safety permissions publishing at 10 Hz; RC=yes GCS=yes GNSS=yes required
+    [safety_monitor-2] [INFO] [1796096431.270091044] [safety_under_test]: Safety level 3: PX4 vehicle status missing/stale; PX4 local position missing/stale; PX4 battery telemetry missing/stale; PX4 land detection missing/stale; PX4 failsafe flags missing/stale; Local position or velocity estimate unavailable/invalid; Required operator link lost or unavailable; Required GNSS unavailable/invalid; Battery measurement unavailable/invalid; PX4 preflight checks have not passed; Safety enabled or calibration active; Launch requires disarmed, confirmed landed state; Current mode does not permit launch; Battery does not meet launch reserve requirements
+    [safety_monitor-3] [INFO] [1796096431.276398939] [direct_safety_under_test]: Safety level 0: Waiting for /drone/state
+    test_00_startup_unknown (safety_monitor.TestSafetyPipeline) ... ok
+    test_01_healthy_pipeline_and_preflight (safety_monitor.TestSafetyPipeline) ... [safety_monitor-2] [INFO] [1796096431.369098919] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796096431.468170877] [safety_under_test]: Safety level 3: PX4 preflight checks have not passed
+    ok
+    test_02_rc_and_gcs_loss_from_px4 (safety_monitor.TestSafetyPipeline) ... [safety_monitor-2] [INFO] [1796096431.567238072] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796096431.666275026] [safety_under_test]: Safety level 3: Required operator link lost or unavailable
+    [safety_monitor-2] [INFO] [1796096431.765341286] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796096431.864388664] [safety_under_test]: Safety level 3: Required operator link lost or unavailable
+    [safety_monitor-2] [INFO] [1796096431.963426161] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796096432.062490919] [safety_under_test]: Safety level 3: Required operator link lost or unavailable
+    ok
+    test_03_failsafe_and_diagnostic_failure (safety_monitor.TestSafetyPipeline) ... [safety_monitor-2] [INFO] [1796096432.161539767] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796096432.359630148] [safety_under_test]: Safety level 4: PX4 failsafe active; defer to PX4 recovery
+    [safety_monitor-2] [INFO] [1796096432.458834945] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796096432.656798782] [safety_under_test]: Safety level 4: PX4 critical flight-control failure
+    [safety_monitor-2] [INFO] [1796096432.755844211] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796096432.954025222] [safety_under_test]: Safety level 4: PX4 geofence breached
+    ok
+    test_04_battery_and_invalid_position (safety_monitor.TestSafetyPipeline) ... [safety_monitor-2] [INFO] [1796096433.053007381] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796096433.251110155] [safety_under_test]: Safety level 2: Low battery reserve; launch blocked
+    [safety_monitor-2] [INFO] [1796096433.350157710] [safety_under_test]: Safety level 4: Critical battery condition; defer to PX4 recovery
+    [safety_monitor-2] [INFO] [1796096433.449223670] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796096433.647325686] [safety_under_test]: Safety level 4: Critical battery condition; defer to PX4 recovery
+    [safety_monitor-2] [INFO] [1796096433.746400538] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796096433.944471334] [safety_under_test]: Safety level 4: Critical battery condition; defer to PX4 recovery
+    [safety_monitor-2] [INFO] [1796096434.043610393] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796096434.241637338] [safety_under_test]: Safety level 4: Local position or velocity estimate unavailable/invalid
+    ok
+    test_05_source_loss_while_interface_keeps_publishing (safety_monitor.TestSafetyPipeline) ... [safety_monitor-2] [INFO] [1796096434.340705941] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796096435.614694261] [safety_under_test]: Safety level 4: PX4 local position missing/stale; Local position or velocity estimate unavailable/invalid
+    FAIL
+    test_06_manual_takeover_and_visual_mode (safety_monitor.TestSafetyPipeline) ... [safety_monitor-2] [INFO] [1796096437.100520656] [safety_under_test]: Safety level 4: PX4 vehicle status missing/stale; PX4 local position missing/stale; PX4 battery telemetry missing/stale; PX4 land detection missing/stale; Local position or velocity estimate unavailable/invalid; Required operator link lost or unavailable; Required GNSS unavailable/invalid; Battery measurement unavailable/invalid
+    [safety_monitor-2] [INFO] [1796096439.874868064] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796096440.370129157] [safety_under_test]: Safety level 3: PX4 local position missing/stale; Local position or velocity estimate unavailable/invalid
+    [safety_monitor-2] [INFO] [1796096441.873519365] [safety_under_test]: Safety level 3: PX4 vehicle status missing/stale; PX4 local position missing/stale; PX4 battery telemetry missing/stale; PX4 land detection missing/stale; PX4 failsafe flags missing/stale; Local position or velocity estimate unavailable/invalid; Required operator link lost or unavailable; Required GNSS unavailable/invalid; Battery measurement unavailable/invalid; PX4 preflight checks have not passed; Launch requires disarmed, confirmed landed state; Battery does not meet launch reserve requirements
+    FAIL
+    test_07_adapter_loss_and_flight_latch_with_paused_ros_clock (safety_monitor.TestSafetyPipeline) ... [safety_monitor-2] [INFO] [1796096444.882172672] [safety_under_test]: Safety level 1: All required checks for the current phase passed
+    [safety_monitor-2] [INFO] [1796096445.385186050] [safety_under_test]: Safety level 3: PX4 local position missing/stale; Local position or velocity estimate unavailable/invalid
+    [safety_monitor-2] [INFO] [1796096446.894185383] [safety_under_test]: Safety level 3: PX4 vehicle status missing/stale; PX4 local position missing/stale; PX4 battery telemetry missing/stale; PX4 land detection missing/stale; PX4 failsafe flags missing/stale; Local position or velocity estimate unavailable/invalid; Required operator link lost or unavailable; Required GNSS unavailable/invalid; Battery measurement unavailable/invalid; PX4 preflight checks have not passed; Launch requires disarmed, confirmed landed state; Battery does not meet launch reserve requirements
+    FAIL
+    
+    ======================================================================
+    FAIL: test_05_source_loss_while_interface_keeps_publishing (safety_monitor.TestSafetyPipeline)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py", line 222, in test_05_source_loss_while_interface_keeps_publishing
+        self.assertFalse(self.states[-1].failsafe_flags_fresh)
+    AssertionError: True is not false
+    
+    ======================================================================
+    FAIL: test_06_manual_takeover_and_visual_mode (safety_monitor.TestSafetyPipeline)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py", line 233, in test_06_manual_takeover_and_visual_mode
+        self.flying()
+      File "/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py", line 152, in flying
+        self.until(lambda: self.statuses[-1].autonomous_flight_permitted)
+      File "/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py", line 113, in until
+        self.assertLess(time.monotonic(), deadline, 'Condition timed out')
+    AssertionError: 537.668495607 not less than 537.664216654 : Condition timed out
+    
+    ======================================================================
+    FAIL: test_07_adapter_loss_and_flight_latch_with_paused_ros_clock (safety_monitor.TestSafetyPipeline)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py", line 244, in test_07_adapter_loss_and_flight_latch_with_paused_ros_clock
+        self.flying()
+      File "/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py", line 152, in flying
+        self.until(lambda: self.statuses[-1].autonomous_flight_permitted)
+      File "/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py", line 113, in until
+        self.assertLess(time.monotonic(), deadline, 'Condition timed out')
+    AssertionError: 542.682203202 not less than 542.680821245 : Condition timed out
+    
+    ----------------------------------------------------------------------
+    Ran 8 tests in 17.710s
+    
+    FAILED (failures=3)
+    [INFO] [safety_monitor-3]: sending signal 'SIGINT' to process[safety_monitor-3]
+    [INFO] [safety_monitor-2]: sending signal 'SIGINT' to process[safety_monitor-2]
+    [INFO] [px4_interface_node-1]: sending signal 'SIGINT' to process[px4_interface_node-1]
+    [safety_monitor-3] [INFO] [1796096448.896536289] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+    [safety_monitor-2] [INFO] [1796096448.896918704] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+    [px4_interface_node-1] [INFO] [1796096448.897265393] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+    [INFO] [safety_monitor-3]: process has finished cleanly [pid 1187]
+    [INFO] [safety_monitor-2]: process has finished cleanly [pid 1185]
+    [INFO] [px4_interface_node-1]: process has finished cleanly [pid 1183]
+    test_clean_exit (safety_monitor.TestShutdown) ... ok
+    
+    ----------------------------------------------------------------------
+    Ran 1 test in 0.000s
+    
+    OK
+    -- run_test.py: return code 1
+    -- run_test.py: verify result file '/mnt/c/dev/drone_project/.phase6/phase1/build/safety_monitor/test_results/safety_monitor/test_test_safety_pipeline.py.xunit.xml'
+  >>>
+build/safety_monitor/test_results/safety_monitor/test_test_safety_pipeline.py.xunit.xml: 9 tests, 0 errors, 3 failures, 0 skipped
+- safety_monitor.TestSafetyPipeline test_05_source_loss_while_interface_keeps_publishing
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py", line 222, in test_05_source_loss_while_interface_keeps_publishing
+        self.assertFalse(self.states[-1].failsafe_flags_fresh)
+    AssertionError: True is not false
+  >>>
+- safety_monitor.TestSafetyPipeline test_06_manual_takeover_and_visual_mode
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py", line 233, in test_06_manual_takeover_and_visual_mode
+        self.flying()
+      File "/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py", line 152, in flying
+        self.until(lambda: self.statuses[-1].autonomous_flight_permitted)
+      File "/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py", line 113, in until
+        self.assertLess(time.monotonic(), deadline, 'Condition timed out')
+    AssertionError: 537.668495607 not less than 537.664216654 : Condition timed out
+  >>>
+- safety_monitor.TestSafetyPipeline test_07_adapter_loss_and_flight_latch_with_paused_ros_clock
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py", line 244, in test_07_adapter_loss_and_flight_latch_with_paused_ros_clock
+        self.flying()
+      File "/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py", line 152, in flying
+        self.until(lambda: self.statuses[-1].autonomous_flight_permitted)
+      File "/mnt/c/dev/drone_project/drone_project/safety_monitor/test/test_safety_pipeline.py", line 113, in until
+        self.assertLess(time.monotonic(), deadline, 'Condition timed out')
+    AssertionError: 542.682203202 not less than 542.680821245 : Condition timed out
+  >>>
+build/state_machine_manager/Testing/20261201-0340/Test.xml: 3 tests, 0 errors, 2 failures, 0 skipped
+- test_test_mission_node.py
+  <<< failure message
+    -- run_test.py: invoking following command in '/mnt/c/dev/drone_project/.phase6/phase1/build/state_machine_manager':
+     - /usr/bin/python3 -m launch_testing.launch_test /mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py --junit-xml=/mnt/c/dev/drone_project/.phase6/phase1/build/state_machine_manager/test_results/state_machine_manager/test_test_mission_node.py.xunit.xml --package-name=state_machine_manager
+    [INFO] [launch]: All log files can be found below /home/hoang/.ros/log/2026-11-30-21-40-50-865950-DESKTOP-S8FK48P-1869
+    [INFO] [launch]: Default logging verbosity is set to INFO
+    [INFO] [state_machine_manager-1]: process started with pid [1894]
+    [INFO] [state_machine_manager-2]: process started with pid [1896]
+    [state_machine_manager-1] [INFO] [1796096451.008655620] [mission_passive]: Mission manager started in STANDBY; passive observation only
+    [state_machine_manager-2] [INFO] [1796096451.035524946] [mission_future]: Mission manager started in STANDBY; passive observation only
+    test_00_missing_input_and_no_flight_control_endpoints (state_machine_manager.TestMissionNode) ... [state_machine_manager-1] [INFO] [1796096451.364971293] [mission_passive]: {"event":"operator_request","service":"/drone/mission/start","accepted":false,"reason":"Missing/stale drone telemetry or status/land source"}
+    ok
+    test_01_operator_start_abort_reset_and_metadata (state_machine_manager.TestMissionNode) ... [state_machine_manager-1] [INFO] [1796096451.733504524] [mission_passive]: {"event":"operator_request","service":"/drone/mission/start","accepted":true,"reason":"Operator started mission; awaiting verified external arming"}
+    [state_machine_manager-1] [INFO] [1796096451.733603026] [mission_passive]: {"event":"mission_transition","mission_id":10688506433196840816,"sequence":1,"from":"STANDBY","to":"PREFLIGHT","reason":"Operator started mission; awaiting verified external arming"}
+    [state_machine_manager-1] [INFO] [1796096451.734798756] [mission_passive]: {"event":"operator_request","service":"/drone/mission/start","accepted":false,"reason":"Start requires STANDBY"}
+    [state_machine_manager-1] [INFO] [1796096451.944669905] [mission_passive]: {"event":"operator_request","service":"/drone/mission/abort","accepted":true,"reason":"Operator aborted mission; no flight command sent"}
+    [state_machine_manager-1] [INFO] [1796096451.944748171] [mission_passive]: {"event":"mission_transition","mission_id":10688506433196840816,"sequence":2,"from":"PREFLIGHT","to":"ABORTED","reason":"Operator aborted mission; no flight command sent"}
+    [state_machine_manager-1] [INFO] [1796096451.945487328] [mission_passive]: {"event":"operator_request","service":"/drone/mission/reset","accepted":true,"reason":"Operator reset after safe disarmed ground verification"}
+    [state_machine_manager-1] [INFO] [1796096451.945513807] [mission_passive]: {"event":"mission_transition","mission_id":10688506433196840816,"sequence":3,"from":"ABORTED","to":"STANDBY","reason":"Operator reset after safe disarmed ground verification"}
+    ok
+    test_02_safety_permission_is_required (state_machine_manager.TestMissionNode) ... [state_machine_manager-1] [INFO] [1796096452.493755756] [mission_passive]: {"event":"operator_request","service":"/drone/mission/start","accepted":false,"reason":"Safety permission, PX4 readiness, active mode, or pending-command guard failed"}
+    ok
+    test_03_stale_safety_blocks_active_mission_and_reset (state_machine_manager.TestMissionNode) ... [state_machine_manager-1] [INFO] [1796096452.866367197] [mission_passive]: {"event":"operator_request","service":"/drone/mission/start","accepted":true,"reason":"Operator started mission; awaiting verified external arming"}
+    [state_machine_manager-1] [INFO] [1796096452.866431123] [mission_passive]: {"event":"mission_transition","mission_id":10688506433196840817,"sequence":4,"from":"STANDBY","to":"PREFLIGHT","reason":"Operator started mission; awaiting verified external arming"}
+    [state_machine_manager-1] [INFO] [1796096453.070031692] [mission_passive]: {"event":"mission_transition","mission_id":10688506433196840817,"sequence":5,"from":"PREFLIGHT","to":"ABORTED","reason":"Missing/stale safety status"}
+    [state_machine_manager-1] [INFO] [1796096453.070743891] [mission_passive]: {"event":"operator_request","service":"/drone/mission/reset","accepted":false,"reason":"Reset requires safe disarmed ground: Missing/stale safety status"}
+    [state_machine_manager-1] [INFO] [1796096453.259665619] [mission_passive]: {"event":"operator_request","service":"/drone/mission/reset","accepted":true,"reason":"Operator reset after safe disarmed ground verification"}
+    ok
+    test_04_default_feedback_cannot_enter_flight_states (state_machine_manager.TestMissionNode) ... [state_machine_manager-1] [INFO] [1796096453.259729337] [mission_passive]: {"event":"mission_transition","mission_id":10688506433196840817,"sequence":6,"from":"ABORTED","to":"STANDBY","reason":"Operator reset after safe disarmed ground verification"}
+    [state_machine_manager-1] [INFO] [1796096453.446218507] [mission_passive]: {"event":"operator_request","service":"/drone/mission/start","accepted":true,"reason":"Operator started mission; awaiting verified external arming"}
+    [state_machine_manager-1] [INFO] [1796096453.446283381] [mission_passive]: {"event":"mission_transition","mission_id":10688506433196840818,"sequence":7,"from":"STANDBY","to":"PREFLIGHT","reason":"Operator started mission; awaiting verified external arming"}
+    [state_machine_manager-1] [INFO] [1796096453.462382924] [mission_passive]: {"event":"mission_transition","mission_id":10688506433196840818,"sequence":8,"from":"PREFLIGHT","to":"ARMED_WAITING","reason":"PX4 telemetry verified external arming while landed"}
+    [state_machine_manager-1] [INFO] [1796096453.992351874] [mission_passive]: {"event":"mission_transition","mission_id":10688506433196840818,"sequence":9,"from":"ARMED_WAITING","to":"RECOVERY","reason":"Airborne without timely verified throw feedback"}
+    [state_machine_manager-1] [INFO] [1796096454.892720301] [mission_passive]: {"event":"mission_transition","mission_id":10688506433196840818,"sequence":10,"from":"RECOVERY","to":"FAULT","reason":"Recovery timed out; operator intervention required"}
+    [state_machine_manager-1] [INFO] [1796096454.893730914] [mission_passive]: {"event":"operator_request","service":"/drone/mission/reset","accepted":false,"reason":"Reset requires safe disarmed ground: Safety permission, PX4 readiness, active mode, or pending-command guard failed"}
+    [state_machine_manager-1] [INFO] [1796096455.078124091] [mission_passive]: {"event":"operator_request","service":"/drone/mission/reset","accepted":false,"reason":"Reset requires safe disarmed ground: Missing/stale drone telemetry or status/land source"}
+    [state_machine_manager-1] [INFO] [1796096455.268823444] [mission_passive]: {"event":"operator_request","service":"/drone/mission/reset","accepted":false,"reason":"Reset requires safe disarmed ground: Missing/stale drone telemetry or status/land source"}
+    FAIL
+    FAIL
+    test_05_future_observation_path_and_tag_loss (state_machine_manager.TestMissionNode) ... [state_machine_manager-2] [INFO] [1796096455.485099002] [mission_future]: {"event":"operator_request","service":"/drone/mission/start","accepted":false,"reason":"Missing/stale drone telemetry or status/land source"}
+    [state_machine_manager-1] [INFO] [1796096455.666813287] [mission_passive]: {"event":"operator_request","service":"/drone/mission/reset","accepted":false,"reason":"Reset requires safe disarmed ground: Missing/stale drone telemetry or status/land source"}
+    FAIL
+    FAIL
+    test_06_timeout_runs_with_paused_ros_clock (state_machine_manager.TestMissionNode) ... [state_machine_manager-1] [INFO] [1796096455.857401405] [mission_passive]: {"event":"operator_request","service":"/drone/mission/start","accepted":false,"reason":"Start requires STANDBY"}
+    [state_machine_manager-1] [INFO] [1796096456.038818276] [mission_passive]: {"event":"operator_request","service":"/drone/mission/reset","accepted":false,"reason":"Reset requires safe disarmed ground: Missing/stale drone telemetry or status/land source"}
+    FAIL
+    FAIL
+    test_07_replayed_snapshots_cannot_extend_mission_leases (state_machine_manager.TestMissionNode) ... [state_machine_manager-1] [INFO] [1796096456.228781739] [mission_passive]: {"event":"operator_request","service":"/drone/mission/start","accepted":false,"reason":"Start requires STANDBY"}
+    [state_machine_manager-1] [INFO] [1796096456.416565032] [mission_passive]: {"event":"operator_request","service":"/drone/mission/reset","accepted":false,"reason":"Reset requires safe disarmed ground: Missing/stale drone telemetry or status/land source"}
+    FAIL
+    FAIL
+    
+    ======================================================================
+    FAIL: test_04_default_feedback_cannot_enter_flight_states (state_machine_manager.TestMissionNode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py", line 226, in test_04_default_feedback_cannot_enter_flight_states
+        self.assertTrue(self.call('reset').success)
+    AssertionError: False is not true
+    
+    ======================================================================
+    FAIL: test_04_default_feedback_cannot_enter_flight_states (state_machine_manager.TestMissionNode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py", line 138, in tearDown
+        self.assertTrue(self.call('reset', name).success)
+    AssertionError: False is not true
+    
+    ======================================================================
+    FAIL: test_05_future_observation_path_and_tag_loss (state_machine_manager.TestMissionNode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py", line 230, in test_05_future_observation_path_and_tag_loss
+        self.arm('future')
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py", line 143, in arm
+        self.assertTrue(self.call('start', name).success)
+    AssertionError: False is not true
+    
+    ======================================================================
+    FAIL: test_05_future_observation_path_and_tag_loss (state_machine_manager.TestMissionNode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py", line 138, in tearDown
+        self.assertTrue(self.call('reset', name).success)
+    AssertionError: False is not true
+    
+    ======================================================================
+    FAIL: test_06_timeout_runs_with_paused_ros_clock (state_machine_manager.TestMissionNode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py", line 248, in test_06_timeout_runs_with_paused_ros_clock
+        self.assertTrue(self.call('start').success)
+    AssertionError: False is not true
+    
+    ======================================================================
+    FAIL: test_06_timeout_runs_with_paused_ros_clock (state_machine_manager.TestMissionNode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py", line 138, in tearDown
+        self.assertTrue(self.call('reset', name).success)
+    AssertionError: False is not true
+    
+    ======================================================================
+    FAIL: test_07_replayed_snapshots_cannot_extend_mission_leases (state_machine_manager.TestMissionNode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py", line 256, in test_07_replayed_snapshots_cannot_extend_mission_leases
+        self.assertTrue(self.call('start').success)
+    AssertionError: False is not true
+    
+    ======================================================================
+    FAIL: test_07_replayed_snapshots_cannot_extend_mission_leases (state_machine_manager.TestMissionNode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py", line 138, in tearDown
+        self.assertTrue(self.call('reset', name).success)
+    AssertionError: False is not true
+    
+    ----------------------------------------------------------------------
+    Ran 8 tests in 5.437s
+    
+    FAILED (failures=8)
+    [INFO] [state_machine_manager-2]: sending signal 'SIGINT' to process[state_machine_manager-2]
+    [INFO] [state_machine_manager-1]: sending signal 'SIGINT' to process[state_machine_manager-1]
+    [state_machine_manager-2] [INFO] [1796096456.442138655] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+    [state_machine_manager-1] [INFO] [1796096456.442469959] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+    [INFO] [state_machine_manager-2]: process has finished cleanly [pid 1896]
+    [INFO] [state_machine_manager-1]: process has finished cleanly [pid 1894]
+    test_clean_exit (state_machine_manager.TestShutdown) ... ok
+    
+    ----------------------------------------------------------------------
+    Ran 1 test in 0.000s
+    
+    OK
+    -- run_test.py: return code 1
+    -- run_test.py: verify result file '/mnt/c/dev/drone_project/.phase6/phase1/build/state_machine_manager/test_results/state_machine_manager/test_test_mission_node.py.xunit.xml'
+  >>>
+- test_test_throw_node.py
+  <<< failure message
+    -- run_test.py: invoking following command in '/mnt/c/dev/drone_project/.phase6/phase1/build/state_machine_manager':
+     - /usr/bin/python3 -m launch_testing.launch_test /mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py --junit-xml=/mnt/c/dev/drone_project/.phase6/phase1/build/state_machine_manager/test_results/state_machine_manager/test_test_throw_node.py.xunit.xml --package-name=state_machine_manager
+    [INFO] [launch]: All log files can be found below /home/hoang/.ros/log/2026-11-30-21-40-57-456625-DESKTOP-S8FK48P-2351
+    [INFO] [launch]: Default logging verbosity is set to INFO
+    [INFO] [throw_launch_manager-1]: process started with pid [2384]
+    test_01_no_automatic_arming (state_machine_manager.TestThrowNode) ... ok
+    test_02_safety_denial (state_machine_manager.TestThrowNode) ... ok
+    test_03_command_rejection (state_machine_manager.TestThrowNode) ... [throw_launch_manager-1] [INFO] [1796096460.156269667] [throw_launch_manager]: Mission PREFLIGHT: Operator started mission; awaiting verified external arming
+    [throw_launch_manager-1] [INFO] [1796096460.254242498] [throw_launch_manager]: Command requested kind=3 mode= recovery=false
+    [throw_launch_manager-1] [INFO] [1796096460.255095949] [throw_launch_manager]: Command result request=0 kind=0 result=4 success=false accepted=false ack=0 fresh=true armed=false mode=LOITER
+    [throw_launch_manager-1] [ERROR] [1796096460.255131277] [throw_launch_manager]: PX4 command failed: isolated peer response
+    [throw_launch_manager-1] [INFO] [1796096460.274146881] [throw_launch_manager]: Mission RECOVERY: Stage reported failure: PX4 command failed: isolated peer response
+    [throw_launch_manager-1] [INFO] [1796096471.222117798] [throw_launch_manager]: Mission ABORTED: External recovery confirmed disarmed and landed; reset required
+    ok
+    test_04_abort_before_release (state_machine_manager.TestThrowNode) ... [throw_launch_manager-1] [INFO] [1796096465.235928134] [throw_launch_manager]: Mission STANDBY: Operator reset after safe disarmed ground verification
+    FAIL
+    test_05_airborne_alone_does_not_prove_native_detection (state_machine_manager.TestThrowNode) ... FAIL
+    test_06_native_observer_loss (state_machine_manager.TestThrowNode) ... FAIL
+    test_07_telemetry_loss (state_machine_manager.TestThrowNode) ... FAIL
+    test_08_native_detection_and_stabilization (state_machine_manager.TestThrowNode) ... FAIL
+    test_09_unfavorable_attitude_cannot_complete (state_machine_manager.TestThrowNode) ... FAIL
+    test_10_rejected_airborne_land_faults_without_forced_disarm (state_machine_manager.TestThrowNode) ... FAIL
+    test_11_expired_attitude_cannot_stabilize (state_machine_manager.TestThrowNode) ... [throw_launch_manager-1] [INFO] [1796096476.261481706] [throw_launch_manager]: Mission PREFLIGHT: Operator started mission; awaiting verified external arming
+    [throw_launch_manager-1] [INFO] [1796096469.961820607] [throw_launch_manager]: Command requested kind=3 mode= recovery=false
+    [throw_launch_manager-1] [INFO] [1796096469.962653290] [throw_launch_manager]: Command result request=0 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+    [throw_launch_manager-1] [INFO] [1796096470.373711661] [throw_launch_manager]: Mission RECOVERY: Missing/stale drone telemetry or status/land source
+    FAIL
+    
+    ======================================================================
+    FAIL: test_04_abort_before_release (state_machine_manager.TestThrowNode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 130, in test_04_abort_before_release
+        self.arm(); self.assertTrue(self.call('abort').success)
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 114, in arm
+        self.assertTrue(self.call('start').success)
+    AssertionError: False is not true
+    
+    ======================================================================
+    FAIL: test_05_airborne_alone_does_not_prove_native_detection (state_machine_manager.TestThrowNode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 135, in test_05_airborne_alone_does_not_prove_native_detection
+        self.arm(); type(self).drone.landed = False; self.spin(0.3)
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 114, in arm
+        self.assertTrue(self.call('start').success)
+    AssertionError: False is not true
+    
+    ======================================================================
+    FAIL: test_06_native_observer_loss (state_machine_manager.TestThrowNode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 139, in test_06_native_observer_loss
+        self.arm(); type(self).native_enabled = False
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 114, in arm
+        self.assertTrue(self.call('start').success)
+    AssertionError: False is not true
+    
+    ======================================================================
+    FAIL: test_07_telemetry_loss (state_machine_manager.TestThrowNode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 144, in test_07_telemetry_loss
+        self.arm(); type(self).telemetry = False
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 114, in arm
+        self.assertTrue(self.call('start').success)
+    AssertionError: False is not true
+    
+    ======================================================================
+    FAIL: test_08_native_detection_and_stabilization (state_machine_manager.TestThrowNode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 148, in test_08_native_detection_and_stabilization
+        self.arm(); type(self).lockdown = False; type(self).drone.landed = False
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 114, in arm
+        self.assertTrue(self.call('start').success)
+    AssertionError: False is not true
+    
+    ======================================================================
+    FAIL: test_09_unfavorable_attitude_cannot_complete (state_machine_manager.TestThrowNode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 157, in test_09_unfavorable_attitude_cannot_complete
+        self.arm(); type(self).lockdown = False; type(self).drone.landed = False
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 114, in arm
+        self.assertTrue(self.call('start').success)
+    AssertionError: False is not true
+    
+    ======================================================================
+    FAIL: test_10_rejected_airborne_land_faults_without_forced_disarm (state_machine_manager.TestThrowNode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 163, in test_10_rejected_airborne_land_faults_without_forced_disarm
+        self.arm(); type(self).lockdown = False; type(self).drone.landed = False
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 114, in arm
+        self.assertTrue(self.call('start').success)
+    AssertionError: False is not true
+    
+    ======================================================================
+    FAIL: test_11_expired_attitude_cannot_stabilize (state_machine_manager.TestThrowNode)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 175, in test_11_expired_attitude_cannot_stabilize
+        self.arm(); type(self).attitude_enabled = False
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 115, in arm
+        self.until(lambda: self.states[-1].current_state == M.ARMED_WAITING)
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 89, in until
+        self.assertLess(time.monotonic(), deadline, 'contract condition timed out')
+    AssertionError: 568.311316656 not less than 568.304139364 : contract condition timed out
+    
+    ----------------------------------------------------------------------
+    Ran 11 tests in 17.100s
+    
+    FAILED (failures=8)
+    [INFO] [throw_launch_manager-1]: sending signal 'SIGINT' to process[throw_launch_manager-1]
+    [throw_launch_manager-1] [INFO] [1796096474.875737302] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+    [INFO] [throw_launch_manager-1]: process has finished cleanly [pid 2384]
+    
+    ----------------------------------------------------------------------
+    Ran 0 tests in 0.000s
+    
+    OK
+    -- run_test.py: return code 1
+    -- run_test.py: verify result file '/mnt/c/dev/drone_project/.phase6/phase1/build/state_machine_manager/test_results/state_machine_manager/test_test_throw_node.py.xunit.xml'
+  >>>
+build/state_machine_manager/test_results/state_machine_manager/test_test_mission_node.py.xunit.xml: 9 tests, 0 errors, 8 failures, 0 skipped
+- state_machine_manager.TestMissionNode test_04_default_feedback_cannot_enter_flight_states
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py", line 226, in test_04_default_feedback_cannot_enter_flight_states
+        self.assertTrue(self.call('reset').success)
+    AssertionError: False is not true
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py", line 138, in tearDown
+        self.assertTrue(self.call('reset', name).success)
+    AssertionError: False is not true
+  >>>
+- state_machine_manager.TestMissionNode test_05_future_observation_path_and_tag_loss
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py", line 230, in test_05_future_observation_path_and_tag_loss
+        self.arm('future')
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py", line 143, in arm
+        self.assertTrue(self.call('start', name).success)
+    AssertionError: False is not true
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py", line 138, in tearDown
+        self.assertTrue(self.call('reset', name).success)
+    AssertionError: False is not true
+  >>>
+- state_machine_manager.TestMissionNode test_06_timeout_runs_with_paused_ros_clock
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py", line 248, in test_06_timeout_runs_with_paused_ros_clock
+        self.assertTrue(self.call('start').success)
+    AssertionError: False is not true
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py", line 138, in tearDown
+        self.assertTrue(self.call('reset', name).success)
+    AssertionError: False is not true
+  >>>
+- state_machine_manager.TestMissionNode test_07_replayed_snapshots_cannot_extend_mission_leases
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py", line 256, in test_07_replayed_snapshots_cannot_extend_mission_leases
+        self.assertTrue(self.call('start').success)
+    AssertionError: False is not true
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_node.py", line 138, in tearDown
+        self.assertTrue(self.call('reset', name).success)
+    AssertionError: False is not true
+  >>>
+build/state_machine_manager/test_results/state_machine_manager/test_test_throw_node.py.xunit.xml: 11 tests, 0 errors, 8 failures, 0 skipped
+- state_machine_manager.TestThrowNode test_04_abort_before_release
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 130, in test_04_abort_before_release
+        self.arm(); self.assertTrue(self.call('abort').success)
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 114, in arm
+        self.assertTrue(self.call('start').success)
+    AssertionError: False is not true
+  >>>
+- state_machine_manager.TestThrowNode test_05_airborne_alone_does_not_prove_native_detection
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 135, in test_05_airborne_alone_does_not_prove_native_detection
+        self.arm(); type(self).drone.landed = False; self.spin(0.3)
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 114, in arm
+        self.assertTrue(self.call('start').success)
+    AssertionError: False is not true
+  >>>
+- state_machine_manager.TestThrowNode test_06_native_observer_loss
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 139, in test_06_native_observer_loss
+        self.arm(); type(self).native_enabled = False
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 114, in arm
+        self.assertTrue(self.call('start').success)
+    AssertionError: False is not true
+  >>>
+- state_machine_manager.TestThrowNode test_07_telemetry_loss
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 144, in test_07_telemetry_loss
+        self.arm(); type(self).telemetry = False
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 114, in arm
+        self.assertTrue(self.call('start').success)
+    AssertionError: False is not true
+  >>>
+- state_machine_manager.TestThrowNode test_08_native_detection_and_stabilization
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 148, in test_08_native_detection_and_stabilization
+        self.arm(); type(self).lockdown = False; type(self).drone.landed = False
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 114, in arm
+        self.assertTrue(self.call('start').success)
+    AssertionError: False is not true
+  >>>
+- state_machine_manager.TestThrowNode test_09_unfavorable_attitude_cannot_complete
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 157, in test_09_unfavorable_attitude_cannot_complete
+        self.arm(); type(self).lockdown = False; type(self).drone.landed = False
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 114, in arm
+        self.assertTrue(self.call('start').success)
+    AssertionError: False is not true
+  >>>
+- state_machine_manager.TestThrowNode test_10_rejected_airborne_land_faults_without_forced_disarm
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 163, in test_10_rejected_airborne_land_faults_without_forced_disarm
+        self.arm(); type(self).lockdown = False; type(self).drone.landed = False
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 114, in arm
+        self.assertTrue(self.call('start').success)
+    AssertionError: False is not true
+  >>>
+- state_machine_manager.TestThrowNode test_11_expired_attitude_cannot_stabilize
+  <<< failure message
+    Traceback (most recent call last):
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 175, in test_11_expired_attitude_cannot_stabilize
+        self.arm(); type(self).attitude_enabled = False
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 115, in arm
+        self.until(lambda: self.states[-1].current_state == M.ARMED_WAITING)
+      File "/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_node.py", line 89, in until
+        self.assertLess(time.monotonic(), deadline, 'contract condition timed out')
+    AssertionError: 568.311316656 not less than 568.304139364 : contract condition timed out
+  >>>
+
+Summary: 136 tests, 0 errors, 43 failures, 0 skipped

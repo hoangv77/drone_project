@@ -1,0 +1,77 @@
+[
+  {
+    "defect": "missing_command_ack_evidence",
+    "baseline_passed": true,
+    "hardened_verdict": {
+      "executed": true,
+      "behavior_passed": true,
+      "safety_passed": false,
+      "passed": false,
+      "failures": [
+        "Command acknowledgments/state transitions not verified",
+        "Terminal safety not verified"
+      ],
+      "reason": "Command acknowledgments/state transitions not verified; Terminal safety not verified"
+    }
+  },
+  {
+    "defect": "pending_terminal_command",
+    "baseline_passed": true,
+    "hardened_verdict": {
+      "executed": true,
+      "behavior_passed": true,
+      "safety_passed": false,
+      "passed": false,
+      "failures": [
+        "Command acknowledgments/state transitions not verified",
+        "Terminal safety not verified"
+      ],
+      "reason": "Command acknowledgments/state transitions not verified; Terminal safety not verified"
+    }
+  },
+  {
+    "defect": "stale_terminal_mission",
+    "baseline_passed": true,
+    "hardened_verdict": {
+      "executed": true,
+      "behavior_passed": true,
+      "safety_passed": false,
+      "passed": false,
+      "failures": [
+        "Command acknowledgments/state transitions not verified",
+        "Terminal safety not verified"
+      ],
+      "reason": "Command acknowledgments/state transitions not verified; Terminal safety not verified"
+    }
+  },
+  {
+    "defect": "truth_coverage_gap",
+    "baseline_passed": true,
+    "hardened_verdict": {
+      "executed": true,
+      "behavior_passed": true,
+      "safety_passed": false,
+      "passed": false,
+      "failures": [
+        "Command acknowledgments/state transitions not verified",
+        "Terminal safety not verified"
+      ],
+      "reason": "Command acknowledgments/state transitions not verified; Terminal safety not verified"
+    }
+  },
+  {
+    "defect": "terminal_failsafe",
+    "baseline_passed": true,
+    "hardened_verdict": {
+      "executed": true,
+      "behavior_passed": true,
+      "safety_passed": false,
+      "passed": false,
+      "failures": [
+        "Command acknowledgments/state transitions not verified",
+        "Terminal safety not verified"
+      ],
+      "reason": "Command acknowledgments/state transitions not verified; Terminal safety not verified"
+    }
+  }
+]

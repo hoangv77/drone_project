@@ -1,0 +1,4 @@
+# The SITL entry point is executed by Linux Bash from Windows checkouts.
+drone_project/simulation/tools/*.sh text eol=lf
+# Preserve captured output, including intentional trailing whitespace.
+docs/qa/phase1/evidence/*.log text eol=lf -whitespace

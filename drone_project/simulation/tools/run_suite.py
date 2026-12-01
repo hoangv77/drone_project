@@ -16,22 +16,27 @@ def main():
     p.add_argument('--output',type=Path,required=True)
     args=p.parse_args();results=[]
     args.output.parent.mkdir(parents=True,exist_ok=True)
+    evidence = Path(tempfile.mkdtemp(prefix=args.output.stem+'-evidence-', dir=args.output.parent))
     for index,case in enumerate(args.cases):
-        with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / 'metrics.json'
-            result = subprocess.run([sys.executable, str(Path(__file__).with_name('run_stack.py')),
-                                     '--scenario', case, '--test', '--metrics', str(path)],
-                                    capture_output=True, text=True)
-            try:
-                metrics = json.loads(path.read_text())
-            except (OSError, ValueError):
-                metrics = None
+        directory = evidence / f'{index:03d}'
+        directory.mkdir()
+        path = directory / 'metrics.json'
+        result = subprocess.run([sys.executable, str(Path(__file__).with_name('run_stack.py')),
+                                 '--scenario', case, '--test', '--metrics', str(path),
+                                 '--evidence-dir', str(directory)], capture_output=True, text=True)
+        (directory / 'stack.stdout.log').write_text(result.stdout)
+        (directory / 'stack.stderr.log').write_text(result.stderr)
+        try:
+            metrics = json.loads(path.read_text())
+        except (OSError, ValueError):
+            metrics = None
         record = suite_record(case, result.returncode, metrics)
+        record['evidence_directory'] = str(directory.resolve())
         if metrics is None:
             record['detail'] = result.stdout + result.stderr
         results.append(record)
         valid=[r for r in results if r['scenario']=='valid']
-        report={'trials':results,'nominal_attempts':len(valid),
+        report={'trials':results,'evidence_directory':str(evidence.resolve()),'nominal_attempts':len(valid),
                 'nominal_successes':sum(r['passed'] for r in valid)}
         report['nominal_success_rate']=report['nominal_successes']/len(valid) if valid else None
         args.output.write_text(json.dumps(report,indent=2)+'\n')

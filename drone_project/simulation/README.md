@@ -1,5 +1,18 @@
 # Phase 6: native PX4 throw launch in SITL
 
+Phase 1 safety investigation, QA changes, expanded test design, and unresolved
+flight blockers: [report](../../docs/qa/phase1/REPORT.md) and
+[executed results](../../docs/qa/phase1/TEST_RESULTS.md). The mechanical spring
+wing mechanism is manually activated before release; this simulator assumes
+deployed, latched wings and does not implement software deployment or sensing.
+
+`run_suite.py --output <path>` retains per-trial metrics, child logs, stdout,
+stderr and runtime beside the output in an evidence directory. Direct use of
+`run_scenario.py` also requires `--command-log <current-trial-ros.log>` for a
+passing verdict. Missing command results, stale terminal evidence, truth gaps,
+ground contact during required recovery, or armed FAULT always fail, even if a
+process exits zero. The height contact proxy does not certify a safe landing.
+
 This integration is opt-in and uses the existing safety policy, mission core,
 and guarded command service. The normal passive mission launch is unchanged.
 No physical configuration is provided. Hardware throw launch requires separate

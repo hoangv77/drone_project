@@ -1,0 +1,3 @@
+# Live per-trial worlds include generated meshes and runtime state. Raw logs,
+# metrics and flight logs are archived for review; live directories remain local.
+sitl-evidence-*/

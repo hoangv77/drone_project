@@ -1,0 +1,796 @@
+{
+  "schema_version": 1,
+  "status": "design_only_except_explicit_existing_runner_mappings",
+  "baseline_main": "a3a0ca8d5c89db4a47b08f0bfc1ab1adf0173945",
+  "repeat_count": 3,
+  "proposed_seed": 42,
+  "seed_status": "must_be_plumbed_and_verified_before_claiming_repeatability",
+  "fixed_conditions": {
+    "px4_commit": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+    "profile": "modern_px4",
+    "push_duration_s": 0.2,
+    "wind_m_s": [
+      0,
+      0,
+      0
+    ],
+    "model": "current_provisional_model_no_tuning",
+    "physical_mechanism": "manual_spring_predeployment_no_software_actuation"
+  },
+  "cases": [
+    {
+      "id": "nominal",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "stabilized_LOITER_airborne",
+      "runner": "existing_valid"
+    },
+    {
+      "id": "roll_30",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.524,
+        0,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_SITL"
+    },
+    {
+      "id": "roll_60",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        1.047,
+        0,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_SITL"
+    },
+    {
+      "id": "roll_90",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_SITL"
+    },
+    {
+      "id": "roll_160",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        2.8,
+        0,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_SITL"
+    },
+    {
+      "id": "inverted",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        3.141592653589793,
+        0,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_SITL"
+    },
+    {
+      "id": "pitch_90",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_SITL"
+    },
+    {
+      "id": "pitch_minus90",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_SITL"
+    },
+    {
+      "id": "yaw_180",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        3.141592653589793
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_SITL"
+    },
+    {
+      "id": "height_0.3",
+      "height_m": 0.3,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_SITL"
+    },
+    {
+      "id": "height_0.6",
+      "height_m": 0.6,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_SITL"
+    },
+    {
+      "id": "height_2.0",
+      "height_m": 2.0,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_SITL"
+    },
+    {
+      "id": "height_3.0",
+      "height_m": 3.0,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_SITL"
+    },
+    {
+      "id": "below_2",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0,
+        0,
+        2
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "unsupported_until_envelope_validated_fail_on_contact_or_unverified_recovery",
+      "runner": "planned_SITL"
+    },
+    {
+      "id": "below_4_9",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0,
+        0,
+        4.9
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "unsupported_until_envelope_validated_fail_on_contact_or_unverified_recovery",
+      "runner": "planned_SITL"
+    },
+    {
+      "id": "at_5",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0,
+        0,
+        5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "unsupported_until_envelope_validated_fail_on_contact_or_unverified_recovery",
+      "runner": "planned_SITL"
+    },
+    {
+      "id": "above_5_1",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0,
+        0,
+        5.1
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "unsupported_until_envelope_validated_fail_on_contact_or_unverified_recovery",
+      "runner": "planned_SITL"
+    },
+    {
+      "id": "upward",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "unsupported_until_envelope_validated_fail_on_contact_or_unverified_recovery",
+      "runner": "planned_SITL"
+    },
+    {
+      "id": "sideways",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        6.5,
+        0,
+        0
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "unsupported_until_envelope_validated_fail_on_contact_or_unverified_recovery",
+      "runner": "planned_SITL"
+    },
+    {
+      "id": "sideways_y",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0,
+        -6.5,
+        0
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "unsupported_until_envelope_validated_fail_on_contact_or_unverified_recovery",
+      "runner": "planned_SITL"
+    },
+    {
+      "id": "downward",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0,
+        0,
+        -6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "unsupported_until_envelope_validated_fail_on_contact_or_unverified_recovery",
+      "runner": "planned_SITL"
+    },
+    {
+      "id": "diagonal_down",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        4.6,
+        0,
+        -4.6
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "unsupported_until_envelope_validated_fail_on_contact_or_unverified_recovery",
+      "runner": "planned_SITL"
+    },
+    {
+      "id": "diagonal_up",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        4.6,
+        0,
+        4.6
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "unsupported_until_envelope_validated_fail_on_contact_or_unverified_recovery",
+      "runner": "planned_SITL"
+    },
+    {
+      "id": "status_loss",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "drop_VehicleStatus_after_native_unlock_for_3s",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_isolated_fault_injection"
+    },
+    {
+      "id": "land_loss",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "drop_VehicleLandDetected_in_RECOVERY_for_3s",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_isolated_fault_injection"
+    },
+    {
+      "id": "native_loss",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "stop_native_observer_after_ARMED_WAITING",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_isolated_fault_injection"
+    },
+    {
+      "id": "ack_loss",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "drop_LAND_ACK_until_adapter_deadline",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_isolated_fault_injection"
+    },
+    {
+      "id": "land_reject",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "DENIED_LAND_ACK",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_isolated_fault_injection"
+    },
+    {
+      "id": "land_delayed_ack",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "deliver_LAND_ACK_after_ack_deadline",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_isolated_fault_injection"
+    },
+    {
+      "id": "land_no_transition",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "ACCEPTED_LAND_ACK_keep_LOITER_beyond_transition_deadline",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_isolated_fault_injection"
+    },
+    {
+      "id": "response_loss",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "suppress_execute_command_response_after_dispatch",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_isolated_fault_injection"
+    },
+    {
+      "id": "status_replay",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "repeat_old_source_timestamp_with_fresh_receipts",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_isolated_fault_injection"
+    },
+    {
+      "id": "attitude_replay",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "replay_advancing_but_old_attitude_timestamps",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_isolated_fault_injection"
+    },
+    {
+      "id": "attitude_frozen",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "repeat_identical_attitude_timestamp",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_isolated_fault_injection"
+    },
+    {
+      "id": "future_reports",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "source_time_ahead_of_Agent",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_isolated_fault_injection"
+    },
+    {
+      "id": "truth_gap",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "drop_pose_for_0_6_sim_seconds_then_resume",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_isolated_fault_injection"
+    },
+    {
+      "id": "post_impact_loss",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "drop_pose_after_first_ground_contact",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "characterize_recovery_no_contact_then_disarmed_ground",
+      "runner": "planned_isolated_fault_injection"
+    },
+    {
+      "id": "wings_folded",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "folded",
+      "acceptance": "reject_before_arm_and_release",
+      "runner": "planned_operator_readiness_gate_no_free_flight"
+    },
+    {
+      "id": "wings_partial",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "partially_deployed",
+      "acceptance": "reject_before_arm_and_release",
+      "runner": "planned_operator_readiness_gate_no_free_flight"
+    },
+    {
+      "id": "wing_unlatched",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "deployed_unlatched",
+      "acceptance": "reject_before_arm_and_release",
+      "runner": "planned_operator_readiness_gate_no_free_flight"
+    },
+    {
+      "id": "wings_unknown",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0.4,
+        0,
+        6.5
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "unknown",
+      "acceptance": "reject_before_arm_and_release",
+      "runner": "planned_operator_readiness_gate_no_free_flight"
+    },
+    {
+      "id": "no_release_timeout",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0,
+        0,
+        0
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "no_release_disarmed_landed",
+      "runner": "existing_launch_timeout"
+    },
+    {
+      "id": "operator_abort_before_release",
+      "height_m": 1.2,
+      "velocity_enu_m_s": [
+        0,
+        0,
+        0
+      ],
+      "rpy_rad": [
+        0.08,
+        -0.05,
+        0
+      ],
+      "injection": "none",
+      "wing_readiness": "manually_deployed_and_latched",
+      "acceptance": "no_release_disarmed_landed",
+      "runner": "existing_operator_abort"
+    }
+  ]
+}

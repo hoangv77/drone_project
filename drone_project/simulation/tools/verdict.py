@@ -33,8 +33,14 @@ def evaluate(report):
         if case == 'unfavorable_orientation':
             tilt = report.get('maximum_tilt_rad')
             behavior = behavior and type(tilt) in (int, float) and 2.5 <= tilt <= pi
+        commands = report.get('command_evidence')
         evidence = (report.get('terminal_telemetry_fresh') is True
-                    and report.get('prohibited_impact') is False)
+                    and report.get('terminal_mission_fresh') is True
+                    and report.get('terminal_command_pending') is False
+                    and report.get('terminal_failsafe') is False
+                    and report.get('ground_truth_coverage') is True
+                    and report.get('prohibited_impact') is False
+                    and isinstance(commands, dict) and commands.get('complete') is True)
         if case == 'valid':
             safety = (evidence and report.get('outcome') == 'stabilized'
                       and report.get('ground_truth_stable') is True
@@ -46,11 +52,20 @@ def evaluate(report):
             safety = (evidence and report.get('final_armed') is False
                       and report.get('final_landed') is True
                       and report.get('outcome') in ('aborted', 'rejected'))
+    failures = []
+    if not executed: failures.append('Execution incomplete')
+    if report.get('prohibited_impact') is True:
+        failures.append('Ground contact during required airborne recovery (pose-height proxy)')
+    if report.get('outcome') == 'fault' and report.get('final_armed') is True:
+        failures.append('Armed terminal FAULT')
+    commands = report.get('command_evidence')
+    if not isinstance(commands, dict) or commands.get('complete') is not True:
+        failures.append('Command acknowledgments/state transitions not verified')
+    if not safety: failures.append('Terminal safety not verified')
+    if not behavior: failures.append('Unexpected scenario behavior')
     return dict(executed=executed, behavior_passed=behavior, safety_passed=safety,
                 passed=executed and behavior and safety,
-                reason=('Execution incomplete' if not executed else
-                        'Terminal safety not verified' if not safety else
-                        'Unexpected scenario behavior' if not behavior else 'Accepted'))
+                failures=failures, reason='; '.join(failures) if failures else 'Accepted')
 
 
 def suite_record(case, returncode, metrics):

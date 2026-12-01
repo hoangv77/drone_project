@@ -144,12 +144,21 @@ private:
     if (pending_ || awaiting_command_state_ || !client_->service_is_ready()) {return;}
     auto request = std::make_shared<Command::Request>();
     request->command = kind; request->mode = mode;
+    RCLCPP_INFO(get_logger(), "Command requested kind=%u mode=%s recovery=%s",
+      kind, mode.c_str(), recovery ? "true" : "false");
     pending_ = true; command_started_ = sm::Clock::now();
     machine_->set_external_command_pending(true);
     client_->async_send_request(request,
       [this, recovery](rclcpp::Client<Command>::SharedFuture future) {
         pending_ = false;
         const auto response = future.get();
+        RCLCPP_INFO(get_logger(),
+          "Command result request=%llu kind=%u result=%u success=%s accepted=%s ack=%u fresh=%s armed=%s mode=%s",
+          static_cast<unsigned long long>(response->request_id), response->command, response->result,
+          response->success ? "true" : "false",
+          response->accepted ? "true" : "false", response->ack_result,
+          response->status_fresh ? "true" : "false", response->armed ? "true" : "false",
+          response->current_mode.c_str());
         // Keep the core's local in-flight latch until the state stream catches
         // up to the service result. An abort before the first 10 Hz pending
         // snapshot must not complete on cached disarmed telemetry.
