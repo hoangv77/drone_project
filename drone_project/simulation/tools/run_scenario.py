@@ -38,6 +38,7 @@ def main():
     drone_progress = SourceProgress(); mission_progress = SourceProgress(); safety_progress = SourceProgress()
     startup_qualified_at = None
     acknowledgments = []; statuses = []; mission_records = []
+    drone_records = []; safety_records = []; native_records = []
     trajectory_verified = False
     gz_node = GzNode()
     def truth(message):
@@ -79,8 +80,18 @@ def main():
         t = time.monotonic()
         if key == 'drone':
             drone_sequence += 1
+            drone_records.append(dict(t=t-started, **{k:getattr(message,k) for k in
+                ('armed','landed','command_pending','ready_to_arm','pre_flight_checks_pass',
+                 'status_fresh','local_position_fresh','land_detected_fresh','flight_mode')}))
             records.append({'t':t-started,'z_ned':message.z if math.isfinite(message.z) else None,
                             'landed':message.landed,'armed':message.armed})
+        if key == 'safety':
+            safety_records.append(dict(t=t-started, **{k:getattr(message,k) for k in
+                ('level','phase','telemetry_healthy','launch_permitted','autonomous_flight_permitted',
+                 'reason','launch_block_reason','autonomous_flight_block_reason')}))
+        if key == 'native':
+            native_records.append(dict(t=t-started, **{k:getattr(message,k) for k in
+                ('px4_timestamp','armed','lockdown','kill','termination')}))
         if key == 'native' and release_at is not None and message.armed and not message.lockdown and native_detection is None:
             native_detection = t
         if key == 'mission':
@@ -232,12 +243,14 @@ def main():
             'records':records,'ground_truth_records':list(truth_records),
             'wire_acknowledgments':acknowledgments,
             'wire_statuses':statuses,'mission_records':mission_records,
+            'drone_records':drone_records,'safety_records':safety_records,'native_records':native_records,
             'wing_readiness_assumption':'Manually deployed and latched before launch; no software actuator or readiness sensor',
             'limitations':'Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional'}
         report['verdict'] = evaluate(report)
         args.output.parent.mkdir(parents=True,exist_ok=True)
         args.output.write_text(json.dumps(report,indent=2)+'\n')
-        print(json.dumps({k:v for k,v in report.items() if k not in ['records','ground_truth_records']},indent=2))
+        print(json.dumps({k:v for k,v in report.items() if k not in
+            ['records','ground_truth_records','drone_records','safety_records','native_records']},indent=2))
         gz_node.unsubscribe('/world/throw_world/pose/info')
         gz_node.unsubscribe('/phase6/released')
         node.destroy_node();rclpy.shutdown()

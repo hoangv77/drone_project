@@ -546,6 +546,11 @@ TEST_F(MissionTest, NativeIntegrationRequiresArmingAcknowledgment)
   drone.command_pending = true; drone.ready_to_arm = false;
   core.receive_drone(drone, now); core.tick(now);
   EXPECT_EQ(core.snapshot(now).current_state, M::PREFLIGHT);
+  // Armed native status can precede the service/aggregate pending handoff.
+  drone.armed = true;
+  safety.phase = S::FLIGHT; safety.autonomous_flight_permitted = true;
+  core.receive_drone(drone, now); core.receive_safety(safety, now); core.tick(now);
+  EXPECT_EQ(core.snapshot(now).current_state, M::PREFLIGHT);
   drone.command_pending = false; drone.armed = true;
   safety.phase = S::FLIGHT; safety.autonomous_flight_permitted = true;
   core.receive_drone(drone, now); core.receive_safety(safety, now); core.tick(now);

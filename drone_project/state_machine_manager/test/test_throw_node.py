@@ -59,6 +59,8 @@ class TestThrowNode(unittest.TestCase):
             if request.command == C.Request.SET_MODE: cls.drone.flight_mode = request.mode
             if request.command == C.Request.ARM: cls.drone.armed = True
             if request.command == C.Request.DISARM: cls.drone.armed = False
+        if request.command == C.Request.ARM:
+            cls.arm_pending_until = time.monotonic() + cls.arm_pending_duration
         response.armed = cls.drone.armed
         response.current_mode = cls.drone.flight_mode
         return response
@@ -68,6 +70,7 @@ class TestThrowNode(unittest.TestCase):
         if not cls.enabled: return
         stamp = Clock(clock_type=ClockType.SYSTEM_TIME).now().to_msg()
         cls.drone.last_update_time = stamp
+        cls.drone.command_pending = time.monotonic() < cls.arm_pending_until
         cls.safety.timestamp = stamp
         if cls.telemetry: cls.dp.publish(cls.drone)
         cls.safety.phase = S.FLIGHT if cls.drone.armed else S.GROUNDED
@@ -111,6 +114,7 @@ class TestThrowNode(unittest.TestCase):
                 self.spin(.05)
         cls.reject = False; cls.telemetry = True; cls.native_enabled = True; cls.attitude_enabled = True
         cls.lockdown = True; cls.quaternion = [1.,0.,0.,0.]
+        cls.arm_pending_duration = 0.; cls.arm_pending_until = 0.
         d = DroneState()
         for name in ['status_fresh','local_position_fresh','land_detected_fresh','failsafe_flags_fresh',
                      'battery_fresh','position_valid','ready_to_arm','pre_flight_checks_pass','safety_off','landed']:
@@ -210,6 +214,18 @@ class TestThrowNode(unittest.TestCase):
         self.spin(1.2)
         self.assertEqual(self.states[-1].current_state, M.STABILIZE)
         self.target_reached(['ARMED_WAITING', 'STABILIZE', 'attitude_expired', 'no_stabilization'])
+
+    def test_12_arm_reply_precedes_pending_state_handoff(self):
+        # Independent DDS streams may expose armed/native lockdown before the
+        # aggregate pending=false report catches up with the service response.
+        type(self).arm_pending_duration = .25
+        self.arm()
+        self.assertFalse(self.drone.command_pending)
+        self.assertFalse(any(s.current_state in (M.RECOVERY, M.ABORTED, M.FAULT)
+                             for s in self.states[self.state_start:]))
+        self.assertNotIn(C.Request.DISARM, self.commands)
+        self.target_reached(['armed_lockdown_with_pending_state', 'wait_for_command_handoff',
+                             'ARMED_WAITING', 'no_recovery_or_disarm'])
 
     @classmethod
     def tearDownClass(cls):
