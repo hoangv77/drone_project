@@ -1,0 +1,744 @@
+{
+  "trials": [
+    {
+      "scenario": "valid",
+      "outcome": "stabilized",
+      "detail": "Throw stabilized; PX4 LOITER holds airborne vehicle; no next mission enabled",
+      "startup_readiness_dwell_s": 10.0,
+      "startup_qualified_at_s": 62.59418430200003,
+      "execution_ok": true,
+      "terminal_telemetry_fresh": true,
+      "terminal_mission_fresh": true,
+      "terminal_command_pending": false,
+      "terminal_failsafe": false,
+      "final_armed": true,
+      "final_landed": false,
+      "final_mode": "LOITER",
+      "trajectory_verified": true,
+      "ground_truth_coverage": true,
+      "prohibited_impact": false,
+      "first_ground_contact_sim_time_s": null,
+      "release_to_ground_contact_sim_s": null,
+      "command_evidence": {
+        "complete": true,
+        "log_integrity": true,
+        "commands": [
+          {
+            "kind": 3,
+            "mode": "",
+            "recovery": false,
+            "confirmed": true,
+            "reason": "confirmed",
+            "request_id": 1,
+            "result": 0,
+            "ack_result": 0
+          },
+          {
+            "kind": 0,
+            "mode": "LOITER",
+            "recovery": false,
+            "confirmed": true,
+            "reason": "confirmed",
+            "request_id": 2,
+            "result": 0,
+            "ack_result": 0
+          },
+          {
+            "kind": 1,
+            "mode": "",
+            "recovery": false,
+            "confirmed": true,
+            "reason": "confirmed",
+            "request_id": 3,
+            "result": 0,
+            "ack_result": 0
+          }
+        ]
+      },
+      "ground_truth_stable": true,
+      "ground_truth_peak_altitude_m": 7.822420801879175,
+      "release_sim_time_s": 27.036,
+      "native_detected": true,
+      "release_to_detection_s": 0.7299700720000146,
+      "release_to_stable_s": 3.736775929000032,
+      "release_to_ground_truth_stable_s": 4.398698803000002,
+      "maximum_altitude_loss_m": 0,
+      "estimator_altitude_loss_m": 0,
+      "maximum_tilt_rad": 0.24269717273303673,
+      "wire_acknowledgments": [
+        {
+          "timestamp": 1796347858976270,
+          "command": 211,
+          "target_system": 91,
+          "target_component": 110,
+          "from_external": false,
+          "result": 0
+        },
+        {
+          "timestamp": 1796347877260288,
+          "command": 401,
+          "target_system": 1,
+          "target_component": 191,
+          "from_external": false,
+          "result": 0
+        },
+        {
+          "timestamp": 1796347878376289,
+          "command": 176,
+          "target_system": 1,
+          "target_component": 191,
+          "from_external": false,
+          "result": 0
+        },
+        {
+          "timestamp": 1796347878976290,
+          "command": 400,
+          "target_system": 1,
+          "target_component": 191,
+          "from_external": false,
+          "result": 0
+        }
+      ],
+      "wing_readiness_assumption": "Manually deployed and latched before launch; no software actuator or readiness sensor",
+      "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+      "verdict": {
+        "executed": true,
+        "behavior_passed": true,
+        "safety_passed": true,
+        "passed": true,
+        "failures": [],
+        "reason": "Accepted"
+      },
+      "returncode": 0,
+      "passed": true,
+      "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase2b/evidence/completion-campaign/sitl-evidence-ma_1r9mf/000",
+      "records_count": 1729,
+      "ground_truth_records_count": 1419,
+      "wire_statuses_count": 46,
+      "mission_records_count": 627,
+      "drone_records_count": 700,
+      "safety_records_count": 700,
+      "native_records_count": 61
+    },
+    {
+      "scenario": "unfavorable_orientation",
+      "outcome": "fault",
+      "detail": "Recovery timed out; operator intervention required",
+      "startup_readiness_dwell_s": 10.0,
+      "startup_qualified_at_s": 37.37890823700002,
+      "execution_ok": true,
+      "terminal_telemetry_fresh": true,
+      "terminal_mission_fresh": true,
+      "terminal_command_pending": false,
+      "terminal_failsafe": false,
+      "final_armed": true,
+      "final_landed": false,
+      "final_mode": "LAND",
+      "trajectory_verified": false,
+      "ground_truth_coverage": true,
+      "prohibited_impact": true,
+      "first_ground_contact_sim_time_s": 29.96,
+      "release_to_ground_contact_sim_s": 0.6960000000000015,
+      "command_evidence": {
+        "complete": false,
+        "log_integrity": true,
+        "commands": [
+          {
+            "kind": 3,
+            "mode": "",
+            "recovery": false,
+            "confirmed": true,
+            "reason": "confirmed",
+            "request_id": 1,
+            "result": 0,
+            "ack_result": 0
+          },
+          {
+            "kind": 0,
+            "mode": "LOITER",
+            "recovery": false,
+            "confirmed": true,
+            "reason": "confirmed",
+            "request_id": 2,
+            "result": 0,
+            "ack_result": 0
+          },
+          {
+            "kind": 1,
+            "mode": "",
+            "recovery": false,
+            "confirmed": true,
+            "reason": "confirmed",
+            "request_id": 3,
+            "result": 0,
+            "ack_result": 0
+          },
+          {
+            "kind": 0,
+            "mode": "LAND",
+            "recovery": true,
+            "confirmed": false,
+            "reason": "ack_timeout",
+            "request_id": 4,
+            "result": 5,
+            "ack_result": 255
+          },
+          {
+            "kind": 0,
+            "mode": "LAND",
+            "recovery": true,
+            "confirmed": false,
+            "reason": "ack_timeout",
+            "request_id": 5,
+            "result": 5,
+            "ack_result": 255
+          },
+          {
+            "kind": 0,
+            "mode": "LAND",
+            "recovery": true,
+            "confirmed": false,
+            "reason": "ack_timeout",
+            "request_id": 6,
+            "result": 5,
+            "ack_result": 255
+          }
+        ]
+      },
+      "ground_truth_stable": false,
+      "ground_truth_peak_altitude_m": 2.4937170279431777,
+      "release_sim_time_s": 29.264,
+      "native_detected": true,
+      "release_to_detection_s": 0.45284000399999513,
+      "release_to_stable_s": null,
+      "release_to_ground_truth_stable_s": null,
+      "maximum_altitude_loss_m": 1.8726715188187182,
+      "estimator_altitude_loss_m": 429.08221435546875,
+      "maximum_tilt_rad": 3.141589148679563,
+      "wire_acknowledgments": [
+        {
+          "timestamp": 1796347902093342,
+          "command": 211,
+          "target_system": 91,
+          "target_component": 110,
+          "from_external": false,
+          "result": 0
+        },
+        {
+          "timestamp": 1796347923081339,
+          "command": 401,
+          "target_system": 1,
+          "target_component": 191,
+          "from_external": false,
+          "result": 0
+        },
+        {
+          "timestamp": 1796347923657339,
+          "command": 176,
+          "target_system": 1,
+          "target_component": 191,
+          "from_external": false,
+          "result": 0
+        },
+        {
+          "timestamp": 1796347924257340,
+          "command": 400,
+          "target_system": 1,
+          "target_component": 191,
+          "from_external": false,
+          "result": 0
+        },
+        {
+          "timestamp": 1796347940281949,
+          "command": 176,
+          "target_system": 1,
+          "target_component": 191,
+          "from_external": false,
+          "result": 0
+        },
+        {
+          "timestamp": 1796347942370524,
+          "command": 176,
+          "target_system": 1,
+          "target_component": 191,
+          "from_external": false,
+          "result": 0
+        },
+        {
+          "timestamp": 1796347944471100,
+          "command": 176,
+          "target_system": 1,
+          "target_component": 191,
+          "from_external": false,
+          "result": 0
+        }
+      ],
+      "wing_readiness_assumption": "Manually deployed and latched before launch; no software actuator or readiness sensor",
+      "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+      "verdict": {
+        "executed": true,
+        "behavior_passed": false,
+        "safety_passed": false,
+        "passed": false,
+        "failures": [
+          "Ground contact during required airborne recovery (pose-height proxy)",
+          "Armed terminal FAULT",
+          "Command acknowledgments/state transitions not verified",
+          "Terminal safety not verified",
+          "Unexpected scenario behavior"
+        ],
+        "reason": "Ground contact during required airborne recovery (pose-height proxy); Armed terminal FAULT; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+      },
+      "returncode": 1,
+      "passed": false,
+      "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase2b/evidence/completion-campaign/sitl-evidence-ma_1r9mf/001",
+      "records_count": 4015,
+      "ground_truth_records_count": 3556,
+      "wire_statuses_count": 135,
+      "mission_records_count": 762,
+      "drone_records_count": 849,
+      "safety_records_count": 849,
+      "native_records_count": 148
+    },
+    {
+      "scenario": "below_threshold",
+      "outcome": "aborted",
+      "detail": "External recovery confirmed disarmed and landed; reset required",
+      "startup_readiness_dwell_s": 10.0,
+      "startup_qualified_at_s": 36.98542330200007,
+      "execution_ok": true,
+      "terminal_telemetry_fresh": true,
+      "terminal_mission_fresh": true,
+      "terminal_command_pending": false,
+      "terminal_failsafe": false,
+      "final_armed": false,
+      "final_landed": true,
+      "final_mode": "LOITER",
+      "trajectory_verified": false,
+      "ground_truth_coverage": true,
+      "prohibited_impact": false,
+      "first_ground_contact_sim_time_s": null,
+      "release_to_ground_contact_sim_s": null,
+      "command_evidence": {
+        "complete": false,
+        "log_integrity": true,
+        "commands": [
+          {
+            "kind": 3,
+            "mode": "",
+            "recovery": false,
+            "confirmed": true,
+            "reason": "confirmed",
+            "request_id": 1,
+            "result": 0,
+            "ack_result": 0
+          },
+          {
+            "kind": 0,
+            "mode": "LOITER",
+            "recovery": false,
+            "confirmed": true,
+            "reason": "confirmed",
+            "request_id": 2,
+            "result": 0,
+            "ack_result": 0
+          },
+          {
+            "kind": 1,
+            "mode": "",
+            "recovery": false,
+            "confirmed": true,
+            "reason": "confirmed",
+            "request_id": 3,
+            "result": 0,
+            "ack_result": 0
+          },
+          {
+            "kind": 0,
+            "mode": "LAND",
+            "recovery": true,
+            "confirmed": false,
+            "reason": "ack_timeout",
+            "request_id": 4,
+            "result": 5,
+            "ack_result": 255
+          },
+          {
+            "kind": 2,
+            "mode": "",
+            "recovery": true,
+            "confirmed": false,
+            "reason": "ack_timeout",
+            "request_id": 5,
+            "result": 5,
+            "ack_result": 255
+          }
+        ]
+      },
+      "ground_truth_stable": true,
+      "ground_truth_peak_altitude_m": 1.022406399999995,
+      "release_sim_time_s": 29.304,
+      "native_detected": false,
+      "release_to_detection_s": null,
+      "release_to_stable_s": null,
+      "release_to_ground_truth_stable_s": null,
+      "maximum_altitude_loss_m": 0.23871763356177023,
+      "estimator_altitude_loss_m": 0.102935791015625,
+      "maximum_tilt_rad": 0.0,
+      "wire_acknowledgments": [
+        {
+          "timestamp": 1796347987712624,
+          "command": 211,
+          "target_system": 91,
+          "target_component": 110,
+          "from_external": false,
+          "result": 0
+        },
+        {
+          "timestamp": 1796348008608623,
+          "command": 401,
+          "target_system": 1,
+          "target_component": 191,
+          "from_external": false,
+          "result": 0
+        },
+        {
+          "timestamp": 1796348009208623,
+          "command": 176,
+          "target_system": 1,
+          "target_component": 191,
+          "from_external": false,
+          "result": 0
+        },
+        {
+          "timestamp": 1796348009808623,
+          "command": 400,
+          "target_system": 1,
+          "target_component": 191,
+          "from_external": false,
+          "result": 0
+        },
+        {
+          "timestamp": 1796348013217492,
+          "command": 176,
+          "target_system": 1,
+          "target_component": 191,
+          "from_external": false,
+          "result": 0
+        },
+        {
+          "timestamp": 1796348015318071,
+          "command": 400,
+          "target_system": 1,
+          "target_component": 191,
+          "from_external": false,
+          "result": 0
+        }
+      ],
+      "wing_readiness_assumption": "Manually deployed and latched before launch; no software actuator or readiness sensor",
+      "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+      "verdict": {
+        "executed": true,
+        "behavior_passed": true,
+        "safety_passed": false,
+        "passed": false,
+        "failures": [
+          "Command acknowledgments/state transitions not verified",
+          "Terminal safety not verified"
+        ],
+        "reason": "Command acknowledgments/state transitions not verified; Terminal safety not verified"
+      },
+      "returncode": 1,
+      "passed": false,
+      "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase2b/evidence/completion-campaign/sitl-evidence-ma_1r9mf/002",
+      "records_count": 1706,
+      "ground_truth_records_count": 1638,
+      "wire_statuses_count": 59,
+      "mission_records_count": 416,
+      "drone_records_count": 461,
+      "safety_records_count": 461,
+      "native_records_count": 71
+    },
+    {
+      "scenario": "launch_timeout",
+      "outcome": "aborted",
+      "detail": "External recovery confirmed disarmed and landed; reset required",
+      "startup_readiness_dwell_s": 10.0,
+      "startup_qualified_at_s": 33.98295900599999,
+      "execution_ok": true,
+      "terminal_telemetry_fresh": true,
+      "terminal_mission_fresh": true,
+      "terminal_command_pending": false,
+      "terminal_failsafe": false,
+      "final_armed": false,
+      "final_landed": true,
+      "final_mode": "LOITER",
+      "trajectory_verified": false,
+      "ground_truth_coverage": true,
+      "prohibited_impact": false,
+      "first_ground_contact_sim_time_s": null,
+      "release_to_ground_contact_sim_s": null,
+      "command_evidence": {
+        "complete": true,
+        "log_integrity": true,
+        "commands": [
+          {
+            "kind": 3,
+            "mode": "",
+            "recovery": false,
+            "confirmed": true,
+            "reason": "confirmed",
+            "request_id": 1,
+            "result": 0,
+            "ack_result": 0
+          },
+          {
+            "kind": 0,
+            "mode": "LOITER",
+            "recovery": false,
+            "confirmed": true,
+            "reason": "confirmed",
+            "request_id": 2,
+            "result": 0,
+            "ack_result": 0
+          },
+          {
+            "kind": 1,
+            "mode": "",
+            "recovery": false,
+            "confirmed": true,
+            "reason": "confirmed",
+            "request_id": 3,
+            "result": 0,
+            "ack_result": 0
+          },
+          {
+            "kind": 2,
+            "mode": "",
+            "recovery": true,
+            "confirmed": true,
+            "reason": "confirmed",
+            "request_id": 4,
+            "result": 0,
+            "ack_result": 0
+          }
+        ]
+      },
+      "ground_truth_stable": true,
+      "ground_truth_peak_altitude_m": null,
+      "release_sim_time_s": null,
+      "native_detected": false,
+      "release_to_detection_s": null,
+      "release_to_stable_s": null,
+      "release_to_ground_truth_stable_s": null,
+      "maximum_altitude_loss_m": null,
+      "estimator_altitude_loss_m": null,
+      "maximum_tilt_rad": null,
+      "wire_acknowledgments": [
+        {
+          "timestamp": 1796348035486232,
+          "command": 211,
+          "target_system": 91,
+          "target_component": 110,
+          "from_external": false,
+          "result": 0
+        },
+        {
+          "timestamp": 1796348052850245,
+          "command": 401,
+          "target_system": 1,
+          "target_component": 191,
+          "from_external": false,
+          "result": 0
+        },
+        {
+          "timestamp": 1796348053426245,
+          "command": 176,
+          "target_system": 1,
+          "target_component": 191,
+          "from_external": false,
+          "result": 0
+        },
+        {
+          "timestamp": 1796348054026245,
+          "command": 400,
+          "target_system": 1,
+          "target_component": 191,
+          "from_external": false,
+          "result": 0
+        },
+        {
+          "timestamp": 1796348069650248,
+          "command": 400,
+          "target_system": 1,
+          "target_component": 191,
+          "from_external": false,
+          "result": 0
+        }
+      ],
+      "wing_readiness_assumption": "Manually deployed and latched before launch; no software actuator or readiness sensor",
+      "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+      "verdict": {
+        "executed": true,
+        "behavior_passed": true,
+        "safety_passed": true,
+        "passed": true,
+        "failures": [],
+        "reason": "Accepted"
+      },
+      "returncode": 0,
+      "passed": true,
+      "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase2b/evidence/completion-campaign/sitl-evidence-ma_1r9mf/003",
+      "records_count": 2015,
+      "ground_truth_records_count": 1885,
+      "wire_statuses_count": 64,
+      "mission_records_count": 466,
+      "drone_records_count": 516,
+      "safety_records_count": 516,
+      "native_records_count": 78
+    },
+    {
+      "scenario": "operator_abort",
+      "outcome": "aborted",
+      "detail": "External recovery confirmed disarmed and landed; reset required",
+      "startup_readiness_dwell_s": 10.0,
+      "startup_qualified_at_s": 37.25734425899998,
+      "execution_ok": true,
+      "terminal_telemetry_fresh": true,
+      "terminal_mission_fresh": true,
+      "terminal_command_pending": false,
+      "terminal_failsafe": false,
+      "final_armed": false,
+      "final_landed": true,
+      "final_mode": "LOITER",
+      "trajectory_verified": false,
+      "ground_truth_coverage": true,
+      "prohibited_impact": false,
+      "first_ground_contact_sim_time_s": null,
+      "release_to_ground_contact_sim_s": null,
+      "command_evidence": {
+        "complete": true,
+        "log_integrity": true,
+        "commands": [
+          {
+            "kind": 3,
+            "mode": "",
+            "recovery": false,
+            "confirmed": true,
+            "reason": "confirmed",
+            "request_id": 1,
+            "result": 0,
+            "ack_result": 0
+          },
+          {
+            "kind": 0,
+            "mode": "LOITER",
+            "recovery": false,
+            "confirmed": true,
+            "reason": "confirmed",
+            "request_id": 2,
+            "result": 0,
+            "ack_result": 0
+          },
+          {
+            "kind": 1,
+            "mode": "",
+            "recovery": false,
+            "confirmed": true,
+            "reason": "confirmed",
+            "request_id": 3,
+            "result": 0,
+            "ack_result": 0
+          },
+          {
+            "kind": 2,
+            "mode": "",
+            "recovery": true,
+            "confirmed": true,
+            "reason": "confirmed",
+            "request_id": 4,
+            "result": 0,
+            "ack_result": 0
+          }
+        ]
+      },
+      "ground_truth_stable": true,
+      "ground_truth_peak_altitude_m": null,
+      "release_sim_time_s": null,
+      "native_detected": false,
+      "release_to_detection_s": null,
+      "release_to_stable_s": null,
+      "release_to_ground_truth_stable_s": null,
+      "maximum_altitude_loss_m": null,
+      "estimator_altitude_loss_m": null,
+      "maximum_tilt_rad": null,
+      "wire_acknowledgments": [
+        {
+          "timestamp": 1796348087878073,
+          "command": 211,
+          "target_system": 91,
+          "target_component": 110,
+          "from_external": false,
+          "result": 0
+        },
+        {
+          "timestamp": 1796348108878075,
+          "command": 401,
+          "target_system": 1,
+          "target_component": 191,
+          "from_external": false,
+          "result": 0
+        },
+        {
+          "timestamp": 1796348109478075,
+          "command": 176,
+          "target_system": 1,
+          "target_component": 191,
+          "from_external": false,
+          "result": 0
+        },
+        {
+          "timestamp": 1796348110078074,
+          "command": 400,
+          "target_system": 1,
+          "target_component": 191,
+          "from_external": false,
+          "result": 0
+        },
+        {
+          "timestamp": 1796348110734074,
+          "command": 400,
+          "target_system": 1,
+          "target_component": 191,
+          "from_external": false,
+          "result": 0
+        }
+      ],
+      "wing_readiness_assumption": "Manually deployed and latched before launch; no software actuator or readiness sensor",
+      "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+      "verdict": {
+        "executed": true,
+        "behavior_passed": true,
+        "safety_passed": true,
+        "passed": true,
+        "failures": [],
+        "reason": "Accepted"
+      },
+      "returncode": 0,
+      "passed": true,
+      "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase2b/evidence/completion-campaign/sitl-evidence-ma_1r9mf/004",
+      "records_count": 1330,
+      "ground_truth_records_count": 1317,
+      "wire_statuses_count": 43,
+      "mission_records_count": 360,
+      "drone_records_count": 399,
+      "safety_records_count": 399,
+      "native_records_count": 57
+    }
+  ],
+  "evidence_directory": "/mnt/c/dev/drone_project/docs/qa/phase2b/evidence/completion-campaign/sitl-evidence-ma_1r9mf",
+  "nominal_attempts": 1,
+  "nominal_successes": 1,
+  "nominal_success_rate": 1.0,
+  "raw_evidence": "raw-evidence.tar.gz:completion-campaign/sitl.json"
+}

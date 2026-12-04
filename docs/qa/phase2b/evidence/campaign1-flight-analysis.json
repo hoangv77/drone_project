@@ -1,0 +1,2241 @@
+{
+  "trials": [
+    {
+      "directory": "docs/qa/phase2b/evidence/campaign1/sitl-evidence-wtzu17vm/000",
+      "scenario": "valid",
+      "metrics": {
+        "scenario": "valid",
+        "outcome": "aborted",
+        "detail": "Mission terminated before release: External recovery confirmed disarmed and landed; reset required",
+        "startup_readiness_dwell_s": 10.0,
+        "startup_qualified_at_s": 63.805640400000016,
+        "execution_ok": false,
+        "terminal_telemetry_fresh": true,
+        "terminal_mission_fresh": true,
+        "terminal_command_pending": false,
+        "terminal_failsafe": false,
+        "final_armed": false,
+        "final_landed": true,
+        "final_mode": "LOITER",
+        "trajectory_verified": false,
+        "ground_truth_coverage": true,
+        "prohibited_impact": false,
+        "first_ground_contact_sim_time_s": null,
+        "release_to_ground_contact_sim_s": null,
+        "command_evidence": {
+          "complete": true,
+          "log_integrity": true,
+          "commands": [
+            {
+              "kind": 3,
+              "mode": "",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 1,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 0,
+              "mode": "LOITER",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 2,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 1,
+              "mode": "",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 3,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 2,
+              "mode": "",
+              "recovery": true,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 4,
+              "result": 0,
+              "ack_result": 0
+            }
+          ]
+        },
+        "ground_truth_stable": true,
+        "ground_truth_peak_altitude_m": null,
+        "release_sim_time_s": null,
+        "native_detected": false,
+        "release_to_detection_s": null,
+        "release_to_stable_s": null,
+        "release_to_ground_truth_stable_s": null,
+        "maximum_altitude_loss_m": null,
+        "estimator_altitude_loss_m": null,
+        "maximum_tilt_rad": null,
+        "wire_acknowledgments": [
+          {
+            "timestamp": 1796102866673388,
+            "command": 211,
+            "target_system": 91,
+            "target_component": 110,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796102887877387,
+            "command": 401,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796102888477387,
+            "command": 176,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796102889077387,
+            "command": 400,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796102889677387,
+            "command": 400,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          }
+        ],
+        "wing_readiness_assumption": "Manually deployed and latched before launch; no software actuator or readiness sensor",
+        "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+        "verdict": {
+          "executed": false,
+          "behavior_passed": false,
+          "safety_passed": false,
+          "passed": false,
+          "failures": [
+            "Execution incomplete",
+            "Terminal safety not verified",
+            "Unexpected scenario behavior"
+          ],
+          "reason": "Execution incomplete; Terminal safety not verified; Unexpected scenario behavior"
+        }
+      },
+      "mission_transitions": [
+        {
+          "t": 0.04585694700000431,
+          "state": "STANDBY",
+          "sequence": 0,
+          "reason": "Initialized in STANDBY; no flight actions enabled"
+        },
+        {
+          "t": 63.82594976000007,
+          "state": "PREFLIGHT",
+          "sequence": 1,
+          "reason": "Operator started mission; awaiting verified external arming"
+        },
+        {
+          "t": 65.64585082899998,
+          "state": "RECOVERY",
+          "sequence": 2,
+          "reason": "External arming/airborne condition not permitted by current safety"
+        },
+        {
+          "t": 66.32580213799997,
+          "state": "ABORTED",
+          "sequence": 3,
+          "reason": "External recovery confirmed disarmed and landed; reset required"
+        }
+      ],
+      "models_sha256": {
+        "runtime-valid-20261130-232703/model_report.json": "882476cebabc1a9cfba21933fe7eba5d72ce557877aff47f40b0958f7a94231b",
+        "runtime-valid-20261130-232703/px4.env": "404f2422a3dcdb888a3404bf5e29b7e4707339129e179a830ee6f3765d7f574b",
+        "runtime-valid-20261130-232703/models/drone_phase6/model.sdf": "0472cc32996771e0d9d5e741585f24d39d11ffa1ccae8a16df9dfa3435185156",
+        "runtime-valid-20261130-232703/worlds/throw_world.sdf": "2845b19084056b87bcfe685e06447b67c810583bc0c7b7f5565dd31b269eefbc"
+      },
+      "native": [
+        {
+          "file": "docs/qa/phase2b/evidence/campaign1/sitl-evidence-wtzu17vm/000/runtime-valid-20261130-232703/runtime/fs/log/2026-12-01/05_27_46.ulg",
+          "sha256": "01e99f164cc6f6eab20a46fed08bdc940cdaddf40f636eb359aef520292ae522",
+          "firmware": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+          "transitions": {
+            "vehicle_status": [
+              {
+                "native_t": 6.152,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 0.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 8.648,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 12.56,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 0.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 17.636,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 29.144,
+                "nav_state": 4.0,
+                "arming_state": 2.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 29.744,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              }
+            ],
+            "actuator_armed": [
+              {
+                "native_t": 6.152,
+                "armed": 0.0,
+                "lockdown": 1.0
+              },
+              {
+                "native_t": 29.144,
+                "armed": 1.0,
+                "lockdown": 1.0
+              },
+              {
+                "native_t": 29.744,
+                "armed": 0.0,
+                "lockdown": 1.0
+              }
+            ],
+            "vehicle_land_detected": [
+              {
+                "native_t": 6.276,
+                "landed": 1.0,
+                "ground_contact": 1.0,
+                "maybe_landed": 1.0
+              }
+            ],
+            "vehicle_command_ack": [
+              {
+                "native_t": 5.74,
+                "command": 211.0,
+                "result": 5.0
+              },
+              {
+                "native_t": 6.74,
+                "command": 211.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 27.944,
+                "command": 401.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 28.544,
+                "command": 176.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 29.144,
+                "command": 400.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 29.744,
+                "command": 400.0,
+                "result": 0.0
+              }
+            ]
+          },
+          "logs": [
+            {
+              "native_t": 6.588,
+              "message": "[logger] No log directories found to clean up"
+            },
+            {
+              "native_t": 6.588,
+              "message": "[logger] Start file log (type: full)"
+            },
+            {
+              "native_t": 6.6,
+              "message": "[logger] [logger] ./fs/log/2026-12-01/05_27_46.ulg\t"
+            },
+            {
+              "native_t": 6.608,
+              "message": "[logger] Opened full log file: ./fs/log/2026-12-01/05_27_46.ulg"
+            },
+            {
+              "native_t": 6.616,
+              "message": "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+            },
+            {
+              "native_t": 6.616,
+              "message": "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+            },
+            {
+              "native_t": 6.652,
+              "message": "[px4] Startup script returned successfully"
+            },
+            {
+              "native_t": 6.668,
+              "message": "[health_and_arming_checks] Preflight Fail: no heading reference"
+            },
+            {
+              "native_t": 6.668,
+              "message": "[health_and_arming_checks] Preflight Fail: No connection to the GCS"
+            },
+            {
+              "native_t": 6.8,
+              "message": "[mavlink] partner IP: 127.0.0.1"
+            },
+            {
+              "native_t": 8.648,
+              "message": "[commander] \u001b[32mReady for takeoff!\u001b[0m"
+            },
+            {
+              "native_t": 11.152,
+              "message": "[uxrce_dds_client] synchronized with time offset 1796102859933388us"
+            },
+            {
+              "native_t": 11.252,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/register_ext_component_reply_v1 data writer, topic id: 225"
+            },
+            {
+              "native_t": 11.256,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/arming_check_request_v1 data writer, topic id: 16"
+            },
+            {
+              "native_t": 11.26,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/setpoint_config_reply data writer, topic id: 270"
+            },
+            {
+              "native_t": 11.264,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/mode_completed data writer, topic id: 170"
+            },
+            {
+              "native_t": 11.264,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/battery_status_v1 data writer, topic id: 20"
+            },
+            {
+              "native_t": 11.268,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/collision_constraints data writer, topic id: 27"
+            },
+            {
+              "native_t": 11.272,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/estimator_status_flags data writer, topic id: 91"
+            },
+            {
+              "native_t": 11.276,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/failsafe_flags data writer, topic id: 98"
+            },
+            {
+              "native_t": 11.28,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/manual_control_setpoint_v1 data writer, topic id: 161"
+            },
+            {
+              "native_t": 11.28,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/message_format_response data writer, topic id: 167"
+            },
+            {
+              "native_t": 11.284,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/position_setpoint_triplet data writer, topic id: 207"
+            },
+            {
+              "native_t": 11.284,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/sensor_combined data writer, topic id: 247"
+            },
+            {
+              "native_t": 11.288,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/timesync_status data writer, topic id: 279"
+            },
+            {
+              "native_t": 11.292,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/transponder_report data writer, topic id: 282"
+            },
+            {
+              "native_t": 11.296,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_land_detected data writer, topic id: 308"
+            },
+            {
+              "native_t": 11.304,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_attitude data writer, topic id: 294"
+            },
+            {
+              "native_t": 11.32,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_control_mode data writer, topic id: 301"
+            },
+            {
+              "native_t": 11.332,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_command_ack_v1 data writer, topic id: 298"
+            },
+            {
+              "native_t": 11.336,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_global_position data writer, topic id: 302"
+            },
+            {
+              "native_t": 11.34,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_gnss data writer, topic id: 304"
+            },
+            {
+              "native_t": 11.344,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_local_position_v1 data writer, topic id: 309"
+            },
+            {
+              "native_t": 11.348,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_odometry data writer, topic id: 314"
+            },
+            {
+              "native_t": 11.348,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_status_v4 data writer, topic id: 319"
+            },
+            {
+              "native_t": 11.352,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/airspeed_validated_v1 data writer, topic id: 13"
+            },
+            {
+              "native_t": 11.356,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vtol_vehicle_status data writer, topic id: 338"
+            },
+            {
+              "native_t": 11.356,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/home_position_v2 data writer, topic id: 140"
+            },
+            {
+              "native_t": 11.36,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/wind data writer, topic id: 341"
+            },
+            {
+              "native_t": 11.364,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/gimbal_device_attitude_status data writer, topic id: 122"
+            },
+            {
+              "native_t": 11.368,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/config_overrides_confirm_v1 data writer, topic id: 29"
+            },
+            {
+              "native_t": 11.368,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vtx data writer, topic id: 339"
+            },
+            {
+              "native_t": 11.372,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/input_rc data writer, topic id: 142"
+            },
+            {
+              "native_t": 12.56,
+              "message": "[health_and_arming_checks] Preflight Fail: height estimate not stable"
+            },
+            {
+              "native_t": 29.144,
+              "message": "[commander] Armed by external command\t"
+            },
+            {
+              "native_t": 29.144,
+              "message": "[tone_alarm] arming warning"
+            },
+            {
+              "native_t": 29.744,
+              "message": "[commander] Disarmed by external command\t"
+            },
+            {
+              "native_t": 29.744,
+              "message": "[tone_alarm] notify neutral"
+            }
+          ],
+          "raw_sample_count": 8
+        }
+      ]
+    },
+    {
+      "directory": "docs/qa/phase2b/evidence/campaign1/sitl-evidence-wtzu17vm/001",
+      "scenario": "unfavorable_orientation",
+      "metrics": {
+        "scenario": "unfavorable_orientation",
+        "outcome": "aborted",
+        "detail": "Mission terminated before release: External recovery confirmed disarmed and landed; reset required",
+        "startup_readiness_dwell_s": 10.0,
+        "startup_qualified_at_s": 33.58986237700003,
+        "execution_ok": false,
+        "terminal_telemetry_fresh": true,
+        "terminal_mission_fresh": true,
+        "terminal_command_pending": false,
+        "terminal_failsafe": false,
+        "final_armed": false,
+        "final_landed": true,
+        "final_mode": "LOITER",
+        "trajectory_verified": false,
+        "ground_truth_coverage": true,
+        "prohibited_impact": false,
+        "first_ground_contact_sim_time_s": null,
+        "release_to_ground_contact_sim_s": null,
+        "command_evidence": {
+          "complete": true,
+          "log_integrity": true,
+          "commands": [
+            {
+              "kind": 3,
+              "mode": "",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 1,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 0,
+              "mode": "LOITER",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 2,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 1,
+              "mode": "",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 3,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 2,
+              "mode": "",
+              "recovery": true,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 4,
+              "result": 0,
+              "ack_result": 0
+            }
+          ]
+        },
+        "ground_truth_stable": true,
+        "ground_truth_peak_altitude_m": null,
+        "release_sim_time_s": null,
+        "native_detected": false,
+        "release_to_detection_s": null,
+        "release_to_stable_s": null,
+        "release_to_ground_truth_stable_s": null,
+        "maximum_altitude_loss_m": null,
+        "estimator_altitude_loss_m": null,
+        "maximum_tilt_rad": null,
+        "wire_acknowledgments": [
+          {
+            "timestamp": 1796102907702285,
+            "command": 211,
+            "target_system": 91,
+            "target_component": 110,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796102924922288,
+            "command": 401,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796102925534288,
+            "command": 176,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796102926134289,
+            "command": 400,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796102926734289,
+            "command": 400,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          }
+        ],
+        "wing_readiness_assumption": "Manually deployed and latched before launch; no software actuator or readiness sensor",
+        "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+        "verdict": {
+          "executed": false,
+          "behavior_passed": false,
+          "safety_passed": true,
+          "passed": false,
+          "failures": [
+            "Execution incomplete",
+            "Unexpected scenario behavior"
+          ],
+          "reason": "Execution incomplete; Unexpected scenario behavior"
+        }
+      },
+      "mission_transitions": [
+        {
+          "t": 0.03390136099994834,
+          "state": "STANDBY",
+          "sequence": 0,
+          "reason": "Initialized in STANDBY; no flight actions enabled"
+        },
+        {
+          "t": 33.593663169000024,
+          "state": "PREFLIGHT",
+          "sequence": 1,
+          "reason": "Operator started mission; awaiting verified external arming"
+        },
+        {
+          "t": 35.43366402100003,
+          "state": "RECOVERY",
+          "sequence": 2,
+          "reason": "External arming/airborne condition not permitted by current safety"
+        },
+        {
+          "t": 36.113696599000036,
+          "state": "ABORTED",
+          "sequence": 3,
+          "reason": "External recovery confirmed disarmed and landed; reset required"
+        }
+      ],
+      "models_sha256": {
+        "runtime-unfavorable_orientation-20261130-232810/model_report.json": "29eb7b48ed2aa7b1b0ef145ee8ef712372acf11597cfc3d8944eb7a36e2abcdd",
+        "runtime-unfavorable_orientation-20261130-232810/px4.env": "404f2422a3dcdb888a3404bf5e29b7e4707339129e179a830ee6f3765d7f574b",
+        "runtime-unfavorable_orientation-20261130-232810/models/drone_phase6/model.sdf": "e590271fd4a681ae21395f2fe2ba51fa9d383847d7a370f70754e3dbe412133a",
+        "runtime-unfavorable_orientation-20261130-232810/worlds/throw_world.sdf": "2845b19084056b87bcfe685e06447b67c810583bc0c7b7f5565dd31b269eefbc"
+      },
+      "native": [
+        {
+          "file": "docs/qa/phase2b/evidence/campaign1/sitl-evidence-wtzu17vm/001/runtime-unfavorable_orientation-20261130-232810/runtime/fs/log/2026-12-01/05_28_27.ulg",
+          "sha256": "374da66a43ba402b11f0ae874a5b078eebb637edf5db155a7d08c5e5b5e9c777",
+          "firmware": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+          "transitions": {
+            "vehicle_status": [
+              {
+                "native_t": 5.976,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 0.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 8.448,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 12.252,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 0.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 13.548,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 24.996,
+                "nav_state": 4.0,
+                "arming_state": 2.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 25.596,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              }
+            ],
+            "actuator_armed": [
+              {
+                "native_t": 5.976,
+                "armed": 0.0,
+                "lockdown": 1.0
+              },
+              {
+                "native_t": 24.996,
+                "armed": 1.0,
+                "lockdown": 1.0
+              },
+              {
+                "native_t": 25.596,
+                "armed": 0.0,
+                "lockdown": 1.0
+              }
+            ],
+            "vehicle_land_detected": [
+              {
+                "native_t": 5.988,
+                "landed": 1.0,
+                "ground_contact": 1.0,
+                "maybe_landed": 1.0
+              }
+            ],
+            "vehicle_command_ack": [
+              {
+                "native_t": 5.564,
+                "command": 211.0,
+                "result": 5.0
+              },
+              {
+                "native_t": 6.564,
+                "command": 211.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 23.784,
+                "command": 401.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 24.396,
+                "command": 176.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 24.996,
+                "command": 400.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 25.596,
+                "command": 400.0,
+                "result": 0.0
+              }
+            ]
+          },
+          "logs": [
+            {
+              "native_t": 6.22,
+              "message": "[logger] [logger] ./fs/log/2026-12-01/05_28_27.ulg\t"
+            },
+            {
+              "native_t": 6.224,
+              "message": "[logger] Opened full log file: ./fs/log/2026-12-01/05_28_27.ulg"
+            },
+            {
+              "native_t": 6.228,
+              "message": "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+            },
+            {
+              "native_t": 6.228,
+              "message": "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+            },
+            {
+              "native_t": 6.252,
+              "message": "[px4] Startup script returned successfully"
+            },
+            {
+              "native_t": 6.6,
+              "message": "[mavlink] partner IP: 127.0.0.1"
+            },
+            {
+              "native_t": 6.936,
+              "message": "[health_and_arming_checks] Preflight Fail: no heading reference"
+            },
+            {
+              "native_t": 8.448,
+              "message": "[commander] \u001b[32mReady for takeoff!\u001b[0m"
+            },
+            {
+              "native_t": 11.356,
+              "message": "[uxrce_dds_client] synchronized with time offset 1796102901138285us"
+            },
+            {
+              "native_t": 11.5,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/register_ext_component_reply_v1 data writer, topic id: 225"
+            },
+            {
+              "native_t": 11.504,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/arming_check_request_v1 data writer, topic id: 16"
+            },
+            {
+              "native_t": 11.512,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/setpoint_config_reply data writer, topic id: 270"
+            },
+            {
+              "native_t": 11.516,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/mode_completed data writer, topic id: 170"
+            },
+            {
+              "native_t": 11.516,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/battery_status_v1 data writer, topic id: 20"
+            },
+            {
+              "native_t": 11.52,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/collision_constraints data writer, topic id: 27"
+            },
+            {
+              "native_t": 11.524,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/failsafe_flags data writer, topic id: 98"
+            },
+            {
+              "native_t": 11.528,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/manual_control_setpoint_v1 data writer, topic id: 161"
+            },
+            {
+              "native_t": 11.532,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/position_setpoint_triplet data writer, topic id: 207"
+            },
+            {
+              "native_t": 11.532,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/sensor_combined data writer, topic id: 247"
+            },
+            {
+              "native_t": 11.54,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/transponder_report data writer, topic id: 282"
+            },
+            {
+              "native_t": 11.54,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_land_detected data writer, topic id: 308"
+            },
+            {
+              "native_t": 11.544,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_attitude data writer, topic id: 294"
+            },
+            {
+              "native_t": 11.544,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_control_mode data writer, topic id: 301"
+            },
+            {
+              "native_t": 11.548,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_command_ack_v1 data writer, topic id: 298"
+            },
+            {
+              "native_t": 11.56,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_global_position data writer, topic id: 302"
+            },
+            {
+              "native_t": 11.564,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_gnss data writer, topic id: 304"
+            },
+            {
+              "native_t": 11.572,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_local_position_v1 data writer, topic id: 309"
+            },
+            {
+              "native_t": 11.576,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_odometry data writer, topic id: 314"
+            },
+            {
+              "native_t": 11.58,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_status_v4 data writer, topic id: 319"
+            },
+            {
+              "native_t": 11.588,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/airspeed_validated_v1 data writer, topic id: 13"
+            },
+            {
+              "native_t": 11.592,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vtol_vehicle_status data writer, topic id: 338"
+            },
+            {
+              "native_t": 11.592,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/home_position_v2 data writer, topic id: 140"
+            },
+            {
+              "native_t": 11.596,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/wind data writer, topic id: 341"
+            },
+            {
+              "native_t": 11.6,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/gimbal_device_attitude_status data writer, topic id: 122"
+            },
+            {
+              "native_t": 11.6,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/config_overrides_confirm_v1 data writer, topic id: 29"
+            },
+            {
+              "native_t": 11.604,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vtx data writer, topic id: 339"
+            },
+            {
+              "native_t": 11.608,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/input_rc data writer, topic id: 142"
+            },
+            {
+              "native_t": 12.252,
+              "message": "[health_and_arming_checks] Preflight Fail: height estimate not stable"
+            },
+            {
+              "native_t": 24.996,
+              "message": "[commander] Armed by external command\t"
+            },
+            {
+              "native_t": 24.996,
+              "message": "[tone_alarm] arming warning"
+            },
+            {
+              "native_t": 25.596,
+              "message": "[commander] Disarmed by external command\t"
+            },
+            {
+              "native_t": 25.596,
+              "message": "[tone_alarm] notify neutral"
+            }
+          ],
+          "raw_sample_count": 7
+        }
+      ]
+    },
+    {
+      "directory": "docs/qa/phase2b/evidence/campaign1/sitl-evidence-wtzu17vm/002",
+      "scenario": "below_threshold",
+      "metrics": {
+        "scenario": "below_threshold",
+        "outcome": "aborted",
+        "detail": "Mission terminated before release: External recovery confirmed disarmed and landed; reset required",
+        "startup_readiness_dwell_s": 10.0,
+        "startup_qualified_at_s": 37.39896334499997,
+        "execution_ok": false,
+        "terminal_telemetry_fresh": true,
+        "terminal_mission_fresh": true,
+        "terminal_command_pending": false,
+        "terminal_failsafe": false,
+        "final_armed": false,
+        "final_landed": true,
+        "final_mode": "LOITER",
+        "trajectory_verified": false,
+        "ground_truth_coverage": true,
+        "prohibited_impact": false,
+        "first_ground_contact_sim_time_s": null,
+        "release_to_ground_contact_sim_s": null,
+        "command_evidence": {
+          "complete": true,
+          "log_integrity": true,
+          "commands": [
+            {
+              "kind": 3,
+              "mode": "",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 1,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 0,
+              "mode": "LOITER",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 2,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 1,
+              "mode": "",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 3,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 2,
+              "mode": "",
+              "recovery": true,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 4,
+              "result": 0,
+              "ack_result": 0
+            }
+          ]
+        },
+        "ground_truth_stable": true,
+        "ground_truth_peak_altitude_m": null,
+        "release_sim_time_s": null,
+        "native_detected": false,
+        "release_to_detection_s": null,
+        "release_to_stable_s": null,
+        "release_to_ground_truth_stable_s": null,
+        "maximum_altitude_loss_m": null,
+        "estimator_altitude_loss_m": null,
+        "maximum_tilt_rad": null,
+        "wire_acknowledgments": [
+          {
+            "timestamp": 1796102944730968,
+            "command": 211,
+            "target_system": 91,
+            "target_component": 110,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796102965746966,
+            "command": 401,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796102966346966,
+            "command": 176,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796102966946966,
+            "command": 400,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796102967546966,
+            "command": 400,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          }
+        ],
+        "wing_readiness_assumption": "Manually deployed and latched before launch; no software actuator or readiness sensor",
+        "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+        "verdict": {
+          "executed": false,
+          "behavior_passed": false,
+          "safety_passed": true,
+          "passed": false,
+          "failures": [
+            "Execution incomplete",
+            "Unexpected scenario behavior"
+          ],
+          "reason": "Execution incomplete; Unexpected scenario behavior"
+        }
+      },
+      "mission_transitions": [
+        {
+          "t": 0.03913965200001712,
+          "state": "STANDBY",
+          "sequence": 0,
+          "reason": "Initialized in STANDBY; no flight actions enabled"
+        },
+        {
+          "t": 37.41915404500003,
+          "state": "PREFLIGHT",
+          "sequence": 1,
+          "reason": "Operator started mission; awaiting verified external arming"
+        },
+        {
+          "t": 39.23904277899999,
+          "state": "RECOVERY",
+          "sequence": 2,
+          "reason": "External arming/airborne condition not permitted by current safety"
+        },
+        {
+          "t": 39.91912023500004,
+          "state": "ABORTED",
+          "sequence": 3,
+          "reason": "External recovery confirmed disarmed and landed; reset required"
+        }
+      ],
+      "models_sha256": {
+        "runtime-below_threshold-20261130-232847/model_report.json": "0dc058ef9f72d6d8bbfe560c03f0992658b50dbbaea1a4ef7214374b594ac1d2",
+        "runtime-below_threshold-20261130-232847/px4.env": "404f2422a3dcdb888a3404bf5e29b7e4707339129e179a830ee6f3765d7f574b",
+        "runtime-below_threshold-20261130-232847/models/drone_phase6/model.sdf": "4ef5c827d188950ef27fa1065f9980f4c8b900737ec27d56aadd57f1a9974e7a",
+        "runtime-below_threshold-20261130-232847/worlds/throw_world.sdf": "c29da1ff042940c750ca791b9f26abdeff2a17c97c0aa9d9b17c503555a631da"
+      },
+      "native": [
+        {
+          "file": "docs/qa/phase2b/evidence/campaign1/sitl-evidence-wtzu17vm/002/runtime-below_threshold-20261130-232847/runtime/fs/log/2026-12-01/05_29_04.ulg",
+          "sha256": "8c377c5ca7f23df49a2e0cd6feabd11eda00f6dccc280f04de8dd990934b02d4",
+          "firmware": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+          "transitions": {
+            "vehicle_status": [
+              {
+                "native_t": 5.584,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 0.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 8.02,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 11.836,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 0.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 16.912,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 28.384,
+                "nav_state": 4.0,
+                "arming_state": 2.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 28.984,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              }
+            ],
+            "actuator_armed": [
+              {
+                "native_t": 5.584,
+                "armed": 0.0,
+                "lockdown": 1.0
+              },
+              {
+                "native_t": 28.384,
+                "armed": 1.0,
+                "lockdown": 1.0
+              },
+              {
+                "native_t": 28.984,
+                "armed": 0.0,
+                "lockdown": 1.0
+              }
+            ],
+            "vehicle_land_detected": [
+              {
+                "native_t": 5.6,
+                "landed": 1.0,
+                "ground_contact": 1.0,
+                "maybe_landed": 1.0
+              }
+            ],
+            "vehicle_command_ack": [
+              {
+                "native_t": 5.168,
+                "command": 211.0,
+                "result": 5.0
+              },
+              {
+                "native_t": 6.168,
+                "command": 211.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 27.184,
+                "command": 401.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 27.784,
+                "command": 176.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 28.384,
+                "command": 400.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 28.984,
+                "command": 400.0,
+                "result": 0.0
+              }
+            ]
+          },
+          "logs": [
+            {
+              "native_t": 5.784,
+              "message": "[logger] No log directories found to clean up"
+            },
+            {
+              "native_t": 5.784,
+              "message": "[logger] Start file log (type: full)"
+            },
+            {
+              "native_t": 5.788,
+              "message": "[logger] [logger] ./fs/log/2026-12-01/05_29_04.ulg\t"
+            },
+            {
+              "native_t": 5.792,
+              "message": "[logger] Opened full log file: ./fs/log/2026-12-01/05_29_04.ulg"
+            },
+            {
+              "native_t": 5.796,
+              "message": "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+            },
+            {
+              "native_t": 5.796,
+              "message": "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+            },
+            {
+              "native_t": 5.816,
+              "message": "[px4] Startup script returned successfully"
+            },
+            {
+              "native_t": 6.176,
+              "message": "[mavlink] partner IP: 127.0.0.1"
+            },
+            {
+              "native_t": 6.508,
+              "message": "[health_and_arming_checks] Preflight Fail: no heading reference"
+            },
+            {
+              "native_t": 8.02,
+              "message": "[commander] \u001b[32mReady for takeoff!\u001b[0m"
+            },
+            {
+              "native_t": 10.896,
+              "message": "[uxrce_dds_client] synchronized with time offset 1796102938562968us"
+            },
+            {
+              "native_t": 10.972,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/register_ext_component_reply_v1 data writer, topic id: 225"
+            },
+            {
+              "native_t": 10.972,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/arming_check_request_v1 data writer, topic id: 16"
+            },
+            {
+              "native_t": 10.976,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/setpoint_config_reply data writer, topic id: 270"
+            },
+            {
+              "native_t": 10.976,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/mode_completed data writer, topic id: 170"
+            },
+            {
+              "native_t": 10.98,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/battery_status_v1 data writer, topic id: 20"
+            },
+            {
+              "native_t": 10.98,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/collision_constraints data writer, topic id: 27"
+            },
+            {
+              "native_t": 10.984,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/failsafe_flags data writer, topic id: 98"
+            },
+            {
+              "native_t": 10.992,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/message_format_response data writer, topic id: 167"
+            },
+            {
+              "native_t": 10.996,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/sensor_combined data writer, topic id: 247"
+            },
+            {
+              "native_t": 11.0,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/transponder_report data writer, topic id: 282"
+            },
+            {
+              "native_t": 11.004,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_attitude data writer, topic id: 294"
+            },
+            {
+              "native_t": 11.004,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_control_mode data writer, topic id: 301"
+            },
+            {
+              "native_t": 11.008,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_global_position data writer, topic id: 302"
+            },
+            {
+              "native_t": 11.016,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_local_position_v1 data writer, topic id: 309"
+            },
+            {
+              "native_t": 11.016,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_odometry data writer, topic id: 314"
+            },
+            {
+              "native_t": 11.02,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_status_v4 data writer, topic id: 319"
+            },
+            {
+              "native_t": 11.024,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/airspeed_validated_v1 data writer, topic id: 13"
+            },
+            {
+              "native_t": 11.024,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vtol_vehicle_status data writer, topic id: 338"
+            },
+            {
+              "native_t": 11.028,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/home_position_v2 data writer, topic id: 140"
+            },
+            {
+              "native_t": 11.032,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/wind data writer, topic id: 341"
+            },
+            {
+              "native_t": 11.036,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/gimbal_device_attitude_status data writer, topic id: 122"
+            },
+            {
+              "native_t": 11.04,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/config_overrides_confirm_v1 data writer, topic id: 29"
+            },
+            {
+              "native_t": 11.044,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vtx data writer, topic id: 339"
+            },
+            {
+              "native_t": 11.052,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/input_rc data writer, topic id: 142"
+            },
+            {
+              "native_t": 11.836,
+              "message": "[health_and_arming_checks] Preflight Fail: height estimate not stable"
+            },
+            {
+              "native_t": 28.384,
+              "message": "[commander] Armed by external command\t"
+            },
+            {
+              "native_t": 28.384,
+              "message": "[tone_alarm] arming warning"
+            },
+            {
+              "native_t": 28.984,
+              "message": "[commander] Disarmed by external command\t"
+            },
+            {
+              "native_t": 28.984,
+              "message": "[tone_alarm] notify neutral"
+            }
+          ],
+          "raw_sample_count": 8
+        }
+      ]
+    },
+    {
+      "directory": "docs/qa/phase2b/evidence/campaign1/sitl-evidence-wtzu17vm/003",
+      "scenario": "launch_timeout",
+      "metrics": {
+        "scenario": "launch_timeout",
+        "outcome": "aborted",
+        "detail": "Mission terminated before release: External recovery confirmed disarmed and landed; reset required",
+        "startup_readiness_dwell_s": 10.0,
+        "startup_qualified_at_s": 37.19193622699993,
+        "execution_ok": false,
+        "terminal_telemetry_fresh": true,
+        "terminal_mission_fresh": true,
+        "terminal_command_pending": false,
+        "terminal_failsafe": false,
+        "final_armed": false,
+        "final_landed": true,
+        "final_mode": "LOITER",
+        "trajectory_verified": false,
+        "ground_truth_coverage": true,
+        "prohibited_impact": false,
+        "first_ground_contact_sim_time_s": null,
+        "release_to_ground_contact_sim_s": null,
+        "command_evidence": {
+          "complete": true,
+          "log_integrity": true,
+          "commands": [
+            {
+              "kind": 3,
+              "mode": "",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 1,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 0,
+              "mode": "LOITER",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 2,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 1,
+              "mode": "",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 3,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 2,
+              "mode": "",
+              "recovery": true,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 4,
+              "result": 0,
+              "ack_result": 0
+            }
+          ]
+        },
+        "ground_truth_stable": true,
+        "ground_truth_peak_altitude_m": null,
+        "release_sim_time_s": null,
+        "native_detected": false,
+        "release_to_detection_s": null,
+        "release_to_stable_s": null,
+        "release_to_ground_truth_stable_s": null,
+        "maximum_altitude_loss_m": null,
+        "estimator_altitude_loss_m": null,
+        "maximum_tilt_rad": null,
+        "wire_acknowledgments": [
+          {
+            "timestamp": 1796102985481205,
+            "command": 211,
+            "target_system": 91,
+            "target_component": 110,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103006437210,
+            "command": 401,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103007049210,
+            "command": 176,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103007649210,
+            "command": 400,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103008249210,
+            "command": 400,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          }
+        ],
+        "wing_readiness_assumption": "Manually deployed and latched before launch; no software actuator or readiness sensor",
+        "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+        "verdict": {
+          "executed": false,
+          "behavior_passed": true,
+          "safety_passed": true,
+          "passed": false,
+          "failures": [
+            "Execution incomplete"
+          ],
+          "reason": "Execution incomplete"
+        }
+      },
+      "mission_transitions": [
+        {
+          "t": 0.03804075300001841,
+          "state": "STANDBY",
+          "sequence": 0,
+          "reason": "Initialized in STANDBY; no flight actions enabled"
+        },
+        {
+          "t": 37.197905325999955,
+          "state": "PREFLIGHT",
+          "sequence": 1,
+          "reason": "Operator started mission; awaiting verified external arming"
+        },
+        {
+          "t": 39.03790329399999,
+          "state": "RECOVERY",
+          "sequence": 2,
+          "reason": "External arming/airborne condition not permitted by current safety"
+        },
+        {
+          "t": 39.71797369000001,
+          "state": "ABORTED",
+          "sequence": 3,
+          "reason": "External recovery confirmed disarmed and landed; reset required"
+        }
+      ],
+      "models_sha256": {
+        "runtime-launch_timeout-20261130-232928/model_report.json": "2ffea659d370048d6f30f3dbf0519e1ddd631a680cf31e1c875bad03e317f90b",
+        "runtime-launch_timeout-20261130-232928/px4.env": "404f2422a3dcdb888a3404bf5e29b7e4707339129e179a830ee6f3765d7f574b",
+        "runtime-launch_timeout-20261130-232928/models/drone_phase6/model.sdf": "c126d712aab0fc4b555c6137757c4efa4576158edb8cabc0fe1d679fca9adf3a",
+        "runtime-launch_timeout-20261130-232928/worlds/throw_world.sdf": "2845b19084056b87bcfe685e06447b67c810583bc0c7b7f5565dd31b269eefbc"
+      },
+      "native": [
+        {
+          "file": "docs/qa/phase2b/evidence/campaign1/sitl-evidence-wtzu17vm/003/runtime-launch_timeout-20261130-232928/runtime/fs/log/2026-12-01/05_29_44.ulg",
+          "sha256": "1755e77ca32eda314836d58094755f54701bcf2af374e9cfda6f5d140ec2d7e9",
+          "firmware": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+          "transitions": {
+            "vehicle_status": [
+              {
+                "native_t": 5.604,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 0.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 8.064,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 11.892,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 0.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 16.968,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 28.464,
+                "nav_state": 4.0,
+                "arming_state": 2.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 29.064,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              }
+            ],
+            "actuator_armed": [
+              {
+                "native_t": 5.604,
+                "armed": 0.0,
+                "lockdown": 1.0
+              },
+              {
+                "native_t": 28.464,
+                "armed": 1.0,
+                "lockdown": 1.0
+              },
+              {
+                "native_t": 29.064,
+                "armed": 0.0,
+                "lockdown": 1.0
+              }
+            ],
+            "vehicle_land_detected": [
+              {
+                "native_t": 5.62,
+                "landed": 1.0,
+                "ground_contact": 1.0,
+                "maybe_landed": 1.0
+              }
+            ],
+            "vehicle_command_ack": [
+              {
+                "native_t": 5.296,
+                "command": 211.0,
+                "result": 5.0
+              },
+              {
+                "native_t": 6.296,
+                "command": 211.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 27.252,
+                "command": 401.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 27.864,
+                "command": 176.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 28.464,
+                "command": 400.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 29.064,
+                "command": 400.0,
+                "result": 0.0
+              }
+            ]
+          },
+          "logs": [
+            {
+              "native_t": 5.8,
+              "message": "[logger] No log directories found to clean up"
+            },
+            {
+              "native_t": 5.8,
+              "message": "[logger] Start file log (type: full)"
+            },
+            {
+              "native_t": 5.804,
+              "message": "[logger] [logger] ./fs/log/2026-12-01/05_29_44.ulg\t"
+            },
+            {
+              "native_t": 5.808,
+              "message": "[logger] Opened full log file: ./fs/log/2026-12-01/05_29_44.ulg"
+            },
+            {
+              "native_t": 5.812,
+              "message": "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+            },
+            {
+              "native_t": 5.812,
+              "message": "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+            },
+            {
+              "native_t": 5.836,
+              "message": "[px4] Startup script returned successfully"
+            },
+            {
+              "native_t": 6.216,
+              "message": "[mavlink] partner IP: 127.0.0.1"
+            },
+            {
+              "native_t": 6.552,
+              "message": "[health_and_arming_checks] Preflight Fail: no heading reference"
+            },
+            {
+              "native_t": 8.064,
+              "message": "[commander] \u001b[32mReady for takeoff!\u001b[0m"
+            },
+            {
+              "native_t": 10.876,
+              "message": "[uxrce_dds_client] synchronized with time offset 1796102979185205us"
+            },
+            {
+              "native_t": 10.944,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/register_ext_component_reply_v1 data writer, topic id: 225"
+            },
+            {
+              "native_t": 10.948,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/arming_check_request_v1 data writer, topic id: 16"
+            },
+            {
+              "native_t": 10.948,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/setpoint_config_reply data writer, topic id: 270"
+            },
+            {
+              "native_t": 10.952,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/mode_completed data writer, topic id: 170"
+            },
+            {
+              "native_t": 10.956,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/battery_status_v1 data writer, topic id: 20"
+            },
+            {
+              "native_t": 10.96,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/estimator_status_flags data writer, topic id: 91"
+            },
+            {
+              "native_t": 10.964,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/manual_control_setpoint_v1 data writer, topic id: 161"
+            },
+            {
+              "native_t": 10.968,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/position_setpoint_triplet data writer, topic id: 207"
+            },
+            {
+              "native_t": 10.972,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/timesync_status data writer, topic id: 279"
+            },
+            {
+              "native_t": 10.976,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/transponder_report data writer, topic id: 282"
+            },
+            {
+              "native_t": 10.98,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_attitude data writer, topic id: 294"
+            },
+            {
+              "native_t": 10.984,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_command_ack_v1 data writer, topic id: 298"
+            },
+            {
+              "native_t": 10.988,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_gnss data writer, topic id: 304"
+            },
+            {
+              "native_t": 10.992,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_odometry data writer, topic id: 314"
+            },
+            {
+              "native_t": 10.996,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/airspeed_validated_v1 data writer, topic id: 13"
+            },
+            {
+              "native_t": 11.0,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/home_position_v2 data writer, topic id: 140"
+            },
+            {
+              "native_t": 11.004,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/wind data writer, topic id: 341"
+            },
+            {
+              "native_t": 11.004,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/gimbal_device_attitude_status data writer, topic id: 122"
+            },
+            {
+              "native_t": 11.008,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/config_overrides_confirm_v1 data writer, topic id: 29"
+            },
+            {
+              "native_t": 11.008,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vtx data writer, topic id: 339"
+            },
+            {
+              "native_t": 11.012,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/input_rc data writer, topic id: 142"
+            },
+            {
+              "native_t": 11.892,
+              "message": "[health_and_arming_checks] Preflight Fail: height estimate not stable"
+            },
+            {
+              "native_t": 28.464,
+              "message": "[commander] Armed by external command\t"
+            },
+            {
+              "native_t": 28.464,
+              "message": "[tone_alarm] arming warning"
+            },
+            {
+              "native_t": 29.064,
+              "message": "[commander] Disarmed by external command\t"
+            },
+            {
+              "native_t": 29.064,
+              "message": "[tone_alarm] notify neutral"
+            }
+          ],
+          "raw_sample_count": 8
+        }
+      ]
+    },
+    {
+      "directory": "docs/qa/phase2b/evidence/campaign1/sitl-evidence-wtzu17vm/004",
+      "scenario": "operator_abort",
+      "metrics": {
+        "scenario": "operator_abort",
+        "outcome": "aborted",
+        "detail": "Mission terminated before release: External recovery confirmed disarmed and landed; reset required",
+        "startup_readiness_dwell_s": 10.0,
+        "startup_qualified_at_s": 37.177434806000065,
+        "execution_ok": false,
+        "terminal_telemetry_fresh": true,
+        "terminal_mission_fresh": true,
+        "terminal_command_pending": false,
+        "terminal_failsafe": false,
+        "final_armed": false,
+        "final_landed": true,
+        "final_mode": "LOITER",
+        "trajectory_verified": false,
+        "ground_truth_coverage": true,
+        "prohibited_impact": false,
+        "first_ground_contact_sim_time_s": null,
+        "release_to_ground_contact_sim_s": null,
+        "command_evidence": {
+          "complete": true,
+          "log_integrity": true,
+          "commands": [
+            {
+              "kind": 3,
+              "mode": "",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 1,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 0,
+              "mode": "LOITER",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 2,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 1,
+              "mode": "",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 3,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 2,
+              "mode": "",
+              "recovery": true,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 4,
+              "result": 0,
+              "ack_result": 0
+            }
+          ]
+        },
+        "ground_truth_stable": true,
+        "ground_truth_peak_altitude_m": null,
+        "release_sim_time_s": null,
+        "native_detected": false,
+        "release_to_detection_s": null,
+        "release_to_stable_s": null,
+        "release_to_ground_truth_stable_s": null,
+        "maximum_altitude_loss_m": null,
+        "estimator_altitude_loss_m": null,
+        "maximum_tilt_rad": null,
+        "wire_acknowledgments": [
+          {
+            "timestamp": 1796103026025887,
+            "command": 211,
+            "target_system": 91,
+            "target_component": 110,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103047117895,
+            "command": 401,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103047717895,
+            "command": 176,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103048317895,
+            "command": 400,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103048917895,
+            "command": 400,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          }
+        ],
+        "wing_readiness_assumption": "Manually deployed and latched before launch; no software actuator or readiness sensor",
+        "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+        "verdict": {
+          "executed": false,
+          "behavior_passed": true,
+          "safety_passed": true,
+          "passed": false,
+          "failures": [
+            "Execution incomplete"
+          ],
+          "reason": "Execution incomplete"
+        }
+      },
+      "mission_transitions": [
+        {
+          "t": 0.017156299000021136,
+          "state": "STANDBY",
+          "sequence": 0,
+          "reason": "Initialized in STANDBY; no flight actions enabled"
+        },
+        {
+          "t": 37.19709071800003,
+          "state": "PREFLIGHT",
+          "sequence": 1,
+          "reason": "Operator started mission; awaiting verified external arming"
+        },
+        {
+          "t": 39.01701334899997,
+          "state": "RECOVERY",
+          "sequence": 2,
+          "reason": "External arming/airborne condition not permitted by current safety"
+        },
+        {
+          "t": 39.69694757399998,
+          "state": "ABORTED",
+          "sequence": 3,
+          "reason": "External recovery confirmed disarmed and landed; reset required"
+        }
+      ],
+      "models_sha256": {
+        "runtime-operator_abort-20261130-233009/model_report.json": "48250f0d8eaf389f86a41e3da055710e02818ba2ae603f87978efac56d3c6c28",
+        "runtime-operator_abort-20261130-233009/px4.env": "404f2422a3dcdb888a3404bf5e29b7e4707339129e179a830ee6f3765d7f574b",
+        "runtime-operator_abort-20261130-233009/models/drone_phase6/model.sdf": "6ca69571b58accadc89adf2fd3cc5c801b1f0d91ba267fea2d1ad35d87d7f700",
+        "runtime-operator_abort-20261130-233009/worlds/throw_world.sdf": "2845b19084056b87bcfe685e06447b67c810583bc0c7b7f5565dd31b269eefbc"
+      },
+      "native": [
+        {
+          "file": "docs/qa/phase2b/evidence/campaign1/sitl-evidence-wtzu17vm/004/runtime-operator_abort-20261130-233009/runtime/fs/log/2026-12-01/05_30_25.ulg",
+          "sha256": "936d8d25faa3c3fb1d7a5ab1e49516e13647b075a4e59767e17a09d67bddae97",
+          "firmware": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+          "transitions": {
+            "vehicle_status": [
+              {
+                "native_t": 5.592,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 0.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 8.052,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 11.892,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 0.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 16.968,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 28.476,
+                "nav_state": 4.0,
+                "arming_state": 2.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 29.076,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              }
+            ],
+            "actuator_armed": [
+              {
+                "native_t": 5.592,
+                "armed": 0.0,
+                "lockdown": 1.0
+              },
+              {
+                "native_t": 28.476,
+                "armed": 1.0,
+                "lockdown": 1.0
+              },
+              {
+                "native_t": 29.076,
+                "armed": 0.0,
+                "lockdown": 1.0
+              }
+            ],
+            "vehicle_land_detected": [
+              {
+                "native_t": 5.616,
+                "landed": 1.0,
+                "ground_contact": 1.0,
+                "maybe_landed": 1.0
+              }
+            ],
+            "vehicle_command_ack": [
+              {
+                "native_t": 5.184,
+                "command": 211.0,
+                "result": 5.0
+              },
+              {
+                "native_t": 6.184,
+                "command": 211.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 27.276,
+                "command": 401.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 27.876,
+                "command": 176.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 28.476,
+                "command": 400.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 29.076,
+                "command": 400.0,
+                "result": 0.0
+              }
+            ]
+          },
+          "logs": [
+            {
+              "native_t": 5.84,
+              "message": "[logger] No log directories found to clean up"
+            },
+            {
+              "native_t": 5.84,
+              "message": "[logger] Start file log (type: full)"
+            },
+            {
+              "native_t": 5.84,
+              "message": "[logger] [logger] ./fs/log/2026-12-01/05_30_25.ulg\t"
+            },
+            {
+              "native_t": 5.844,
+              "message": "[logger] Opened full log file: ./fs/log/2026-12-01/05_30_25.ulg"
+            },
+            {
+              "native_t": 5.852,
+              "message": "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+            },
+            {
+              "native_t": 5.852,
+              "message": "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+            },
+            {
+              "native_t": 5.872,
+              "message": "[px4] Startup script returned successfully"
+            },
+            {
+              "native_t": 6.2,
+              "message": "[mavlink] partner IP: 127.0.0.1"
+            },
+            {
+              "native_t": 6.54,
+              "message": "[health_and_arming_checks] Preflight Fail: no heading reference"
+            },
+            {
+              "native_t": 8.052,
+              "message": "[commander] \u001b[32mReady for takeoff!\u001b[0m"
+            },
+            {
+              "native_t": 10.904,
+              "message": "[uxrce_dds_client] synchronized with time offset 1796103019841887us"
+            },
+            {
+              "native_t": 10.976,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/register_ext_component_reply_v1 data writer, topic id: 225"
+            },
+            {
+              "native_t": 10.98,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/arming_check_request_v1 data writer, topic id: 16"
+            },
+            {
+              "native_t": 10.98,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/setpoint_config_reply data writer, topic id: 270"
+            },
+            {
+              "native_t": 10.984,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/mode_completed data writer, topic id: 170"
+            },
+            {
+              "native_t": 10.988,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/collision_constraints data writer, topic id: 27"
+            },
+            {
+              "native_t": 10.992,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/failsafe_flags data writer, topic id: 98"
+            },
+            {
+              "native_t": 10.996,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/manual_control_setpoint_v1 data writer, topic id: 161"
+            },
+            {
+              "native_t": 10.996,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/message_format_response data writer, topic id: 167"
+            },
+            {
+              "native_t": 11.0,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/sensor_combined data writer, topic id: 247"
+            },
+            {
+              "native_t": 11.004,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/timesync_status data writer, topic id: 279"
+            },
+            {
+              "native_t": 11.008,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/transponder_report data writer, topic id: 282"
+            },
+            {
+              "native_t": 11.012,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_land_detected data writer, topic id: 308"
+            },
+            {
+              "native_t": 11.016,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_control_mode data writer, topic id: 301"
+            },
+            {
+              "native_t": 11.02,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_command_ack_v1 data writer, topic id: 298"
+            },
+            {
+              "native_t": 11.024,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_global_position data writer, topic id: 302"
+            },
+            {
+              "native_t": 11.028,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_gnss data writer, topic id: 304"
+            },
+            {
+              "native_t": 11.032,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_local_position_v1 data writer, topic id: 309"
+            },
+            {
+              "native_t": 11.036,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_odometry data writer, topic id: 314"
+            },
+            {
+              "native_t": 11.04,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_status_v4 data writer, topic id: 319"
+            },
+            {
+              "native_t": 11.044,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/airspeed_validated_v1 data writer, topic id: 13"
+            },
+            {
+              "native_t": 11.044,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vtol_vehicle_status data writer, topic id: 338"
+            },
+            {
+              "native_t": 11.048,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/home_position_v2 data writer, topic id: 140"
+            },
+            {
+              "native_t": 11.06,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/gimbal_device_attitude_status data writer, topic id: 122"
+            },
+            {
+              "native_t": 11.06,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/config_overrides_confirm_v1 data writer, topic id: 29"
+            },
+            {
+              "native_t": 11.064,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vtx data writer, topic id: 339"
+            },
+            {
+              "native_t": 11.064,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/input_rc data writer, topic id: 142"
+            },
+            {
+              "native_t": 11.892,
+              "message": "[health_and_arming_checks] Preflight Fail: height estimate not stable"
+            },
+            {
+              "native_t": 28.476,
+              "message": "[commander] Armed by external command\t"
+            },
+            {
+              "native_t": 28.476,
+              "message": "[tone_alarm] arming warning"
+            },
+            {
+              "native_t": 29.076,
+              "message": "[commander] Disarmed by external command\t"
+            },
+            {
+              "native_t": 29.076,
+              "message": "[tone_alarm] notify neutral"
+            }
+          ],
+          "raw_sample_count": 7
+        }
+      ]
+    }
+  ],
+  "clock_domains": "native_t is PX4 timestamp; mission t is ROS receipt elapsed; truth sim_t is Gazebo. Do not subtract domains without alignment.",
+  "raw_evidence": "raw-evidence.tar.gz:campaign1-flight-analysis.json"
+}

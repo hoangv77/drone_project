@@ -1,0 +1,4936 @@
+{
+  "campaign": "docs\\qa\\phase2b\\evidence\\campaign2",
+  "validation": {
+    "workspace": "/var/tmp/drone-phase2a-axfyrnyq",
+    "source": "/mnt/c/dev/drone_project",
+    "px4_commit": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+    "phases": {
+      "clock-preflight": 0,
+      "python-venv": 0,
+      "python-dependencies": 0,
+      "python-runtime": 0,
+      "schema-prepare": 0,
+      "build": 0,
+      "schema-verify": 0,
+      "ros-tests": 0,
+      "ros-results": 0,
+      "simulation-unit": 0,
+      "sitl-suite": 1
+    },
+    "environment_validated": true,
+    "flight_safety_passed": false,
+    "agent_binary": "/var/tmp/drone-phase7-agent-final/build/MicroXRCEAgent",
+    "agent_sha256": "40168f047e431242c316f9f85a2beef82faef97afaa990c63ccc355fe10e0e46",
+    "runtime_requirements_sha256": "4d96355bfae1f949655ac5442675f3ee7075065dd9990d450f3368ecd124e271",
+    "orchestrator_sha256": "de29bd3a9c6428177550989ba3e301f2f936f404227c9e2072d8f70e076c85be",
+    "target_assertions_executed": true,
+    "qa_source_hashes": {
+      "test_clock.py": "581ab53772c4a4fe82d23a464a3fce248d848cd2307bfdf5309a099117830661",
+      "test_evidence.py": "4a2e214b77edcb786a12dc4766c023b69ab5821e86592c1a5604e63c6d41c8a5",
+      "test_lab_gate.py": "25d159b13b0a0269cd323dc6702305348378983011d9eea14531e9daa30b2a52",
+      "test_model.py": "6ac2afd321cb523fe85288a963c858b9b732725767ddc7503cd1e185c6e998bd",
+      "test_suite.py": "ad81f5557757c36c2ef3b8ac9b45df48463d9b3087fb15c9ed75d7927322d379",
+      "test_verdict.py": "256ffcebe55f446589c215649c451b28c8da52eae97ed18242748ce426aff776"
+    },
+    "sitl_terminal_sources_fresh": true,
+    "clock_monitor_covered_workload": true,
+    "workload_clock_passed": true,
+    "ros_environment_validated": true
+  },
+  "clocks": {
+    "clock-preflight": {
+      "duration_s": 60.0,
+      "observed_duration_s": 60.024470459,
+      "maximum_absolute_step_s": 4.6271e-05,
+      "maximum_absolute_offset_change_s": 5.0031e-05,
+      "maximum_sampling_gap_s": 0.053088245,
+      "monotonic_regressions": 0,
+      "steps_above_adapter_50ms_limit": 0,
+      "passed": true
+    },
+    "clock-workload": {
+      "duration_s": 3600.0,
+      "observed_duration_s": 753.067257071,
+      "maximum_absolute_step_s": 0.000209251,
+      "maximum_absolute_offset_change_s": 0.000213688,
+      "maximum_sampling_gap_s": 0.074965052,
+      "monotonic_regressions": 0,
+      "steps_above_adapter_50ms_limit": 0,
+      "passed": true
+    }
+  },
+  "trials": [
+    {
+      "directory": "sitl-evidence-2nwxi8ac/000",
+      "metrics_sha256": "9531520d31df558bfe1cc69136f0dbfab613d132143a2f2cce07159ac129b831",
+      "metrics": {
+        "scenario": "valid",
+        "outcome": "stabilized",
+        "detail": "Throw stabilized; PX4 LOITER holds airborne vehicle; no next mission enabled",
+        "startup_readiness_dwell_s": 10.0,
+        "startup_qualified_at_s": 61.18234811299999,
+        "execution_ok": true,
+        "terminal_telemetry_fresh": true,
+        "terminal_mission_fresh": true,
+        "terminal_command_pending": false,
+        "terminal_failsafe": false,
+        "final_armed": true,
+        "final_landed": false,
+        "final_mode": "LOITER",
+        "trajectory_verified": true,
+        "ground_truth_coverage": true,
+        "prohibited_impact": false,
+        "first_ground_contact_sim_time_s": null,
+        "release_to_ground_contact_sim_s": null,
+        "command_evidence": {
+          "complete": true,
+          "log_integrity": true,
+          "commands": [
+            {
+              "kind": 3,
+              "mode": "",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 1,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 0,
+              "mode": "LOITER",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 2,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 1,
+              "mode": "",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 3,
+              "result": 0,
+              "ack_result": 0
+            }
+          ]
+        },
+        "ground_truth_stable": true,
+        "ground_truth_peak_altitude_m": 7.47278299191957,
+        "release_sim_time_s": 29.052,
+        "native_detected": true,
+        "release_to_detection_s": 0.7514354679999542,
+        "release_to_stable_s": 3.938944560999971,
+        "release_to_ground_truth_stable_s": 3.9392789799999264,
+        "maximum_altitude_loss_m": 0,
+        "estimator_altitude_loss_m": 0,
+        "maximum_tilt_rad": 0.23519440398706112,
+        "wire_acknowledgments": [
+          {
+            "timestamp": 1796103577971569,
+            "command": 211,
+            "target_system": 91,
+            "target_component": 110,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103598927578,
+            "command": 401,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103599527578,
+            "command": 176,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103600127578,
+            "command": 400,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          }
+        ],
+        "wing_readiness_assumption": "Manually deployed and latched before launch; no software actuator or readiness sensor",
+        "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+        "verdict": {
+          "executed": true,
+          "behavior_passed": true,
+          "safety_passed": true,
+          "passed": true,
+          "failures": [],
+          "reason": "Accepted"
+        }
+      },
+      "mission_transitions": [
+        {
+          "t": 0.020257350000065344,
+          "state": "STANDBY",
+          "sequence": 0,
+          "reason": "Initialized in STANDBY; no flight actions enabled"
+        },
+        {
+          "t": 61.2000827490001,
+          "state": "PREFLIGHT",
+          "sequence": 1,
+          "reason": "Operator started mission; awaiting verified external arming"
+        },
+        {
+          "t": 63.099924312999974,
+          "state": "ARMED_WAITING",
+          "sequence": 2,
+          "reason": "PX4 telemetry verified external arming while landed"
+        },
+        {
+          "t": 64.33988844300006,
+          "state": "THROW_LAUNCH",
+          "sequence": 3,
+          "reason": "Verified throw feedback and armed airborne PX4 state"
+        },
+        {
+          "t": 64.35996668100006,
+          "state": "STABILIZE",
+          "sequence": 4,
+          "reason": "External launch stage verified completion"
+        },
+        {
+          "t": 67.51990925099994,
+          "state": "STANDBY",
+          "sequence": 5,
+          "reason": "Throw stabilized; PX4 LOITER holds airborne vehicle; no next mission enabled"
+        }
+      ],
+      "mode_transitions": [
+        {
+          "t": 0.08221963100004359,
+          "flight_mode": "UNKNOWN",
+          "armed": false,
+          "landed": false
+        },
+        {
+          "t": 45.382357230000025,
+          "flight_mode": "LOITER",
+          "armed": false,
+          "landed": true
+        },
+        {
+          "t": 62.582281748000014,
+          "flight_mode": "LOITER",
+          "armed": true,
+          "landed": true
+        },
+        {
+          "t": 63.482178159000114,
+          "flight_mode": "LOITER",
+          "armed": true,
+          "landed": false
+        }
+      ],
+      "native_transitions": [
+        {
+          "t": 38.74979281099991,
+          "armed": false,
+          "lockdown": true,
+          "kill": false,
+          "termination": false
+        },
+        {
+          "t": 62.551189083000054,
+          "armed": true,
+          "lockdown": true,
+          "kill": false,
+          "termination": false
+        },
+        {
+          "t": 64.33240015799993,
+          "armed": true,
+          "lockdown": false,
+          "kill": false,
+          "termination": false
+        }
+      ],
+      "ack_correlation": [
+        {
+          "request_wall_us": 1796103598925006,
+          "kind": 3,
+          "mode": "",
+          "recovery": false,
+          "nearby_wire_acks": [
+            {
+              "timestamp": 1796103598927578,
+              "command": 401,
+              "target_system": 1,
+              "target_component": 191,
+              "from_external": false,
+              "result": 0,
+              "source_minus_logged_request_ms": 2.572
+            }
+          ]
+        },
+        {
+          "request_wall_us": 1796103599524982,
+          "kind": 0,
+          "mode": "LOITER",
+          "recovery": false,
+          "nearby_wire_acks": [
+            {
+              "timestamp": 1796103599527578,
+              "command": 176,
+              "target_system": 1,
+              "target_component": 191,
+              "from_external": false,
+              "result": 0,
+              "source_minus_logged_request_ms": 2.596
+            }
+          ]
+        },
+        {
+          "request_wall_us": 1796103600124964,
+          "kind": 1,
+          "mode": "",
+          "recovery": false,
+          "nearby_wire_acks": [
+            {
+              "timestamp": 1796103600127578,
+              "command": 400,
+              "target_system": 1,
+              "target_component": 191,
+              "from_external": false,
+              "result": 0,
+              "source_minus_logged_request_ms": 2.614
+            }
+          ]
+        }
+      ],
+      "truth_max_receipt_gap_s": 0.11449426399985896,
+      "native": [
+        {
+          "file": "docs/qa/phase2b/evidence/campaign2/sitl-evidence-2nwxi8ac/000/runtime-valid-20261130-233857/runtime/fs/log/2026-12-01/05_39_37.ulg",
+          "sha256": "1f1eb509f355718edfb6f346523457d313036cbc606c27ef54774483697a93e9",
+          "firmware": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+          "transitions": {
+            "vehicle_status": [
+              {
+                "native_t": 5.328,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 0.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 7.752,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 11.532,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 0.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 16.608,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 28.068,
+                "nav_state": 4.0,
+                "arming_state": 2.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              }
+            ],
+            "actuator_armed": [
+              {
+                "native_t": 5.328,
+                "armed": 0.0,
+                "lockdown": 1.0
+              },
+              {
+                "native_t": 28.068,
+                "armed": 1.0,
+                "lockdown": 1.0
+              },
+              {
+                "native_t": 29.712,
+                "armed": 1.0,
+                "lockdown": 0.0
+              }
+            ],
+            "vehicle_land_detected": [
+              {
+                "native_t": 5.292,
+                "landed": 1.0,
+                "ground_contact": 1.0,
+                "maybe_landed": 1.0
+              },
+              {
+                "native_t": 28.876,
+                "landed": 0.0,
+                "ground_contact": 0.0,
+                "maybe_landed": 0.0
+              }
+            ],
+            "vehicle_command_ack": [
+              {
+                "native_t": 4.912,
+                "command": 211.0,
+                "result": 5.0
+              },
+              {
+                "native_t": 5.912,
+                "command": 211.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 26.868,
+                "command": 401.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 27.468,
+                "command": 176.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 28.068,
+                "command": 400.0,
+                "result": 0.0
+              }
+            ]
+          },
+          "logs": [
+            {
+              "native_t": 5.544,
+              "message": "[logger] No log directories found to clean up"
+            },
+            {
+              "native_t": 5.544,
+              "message": "[logger] Start file log (type: full)"
+            },
+            {
+              "native_t": 5.548,
+              "message": "[logger] [logger] ./fs/log/2026-12-01/05_39_37.ulg\t"
+            },
+            {
+              "native_t": 5.548,
+              "message": "[logger] Opened full log file: ./fs/log/2026-12-01/05_39_37.ulg"
+            },
+            {
+              "native_t": 5.556,
+              "message": "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+            },
+            {
+              "native_t": 5.556,
+              "message": "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+            },
+            {
+              "native_t": 5.584,
+              "message": "[px4] Startup script returned successfully"
+            },
+            {
+              "native_t": 5.912,
+              "message": "[mavlink] partner IP: 127.0.0.1"
+            },
+            {
+              "native_t": 6.348,
+              "message": "[health_and_arming_checks] Preflight Fail: no heading reference"
+            },
+            {
+              "native_t": 7.752,
+              "message": "[commander] \u001b[32mReady for takeoff!\u001b[0m"
+            },
+            {
+              "native_t": 10.672,
+              "message": "[uxrce_dds_client] synchronized with time offset 1796103572059569us"
+            },
+            {
+              "native_t": 10.756,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/register_ext_component_reply_v1 data writer, topic id: 225"
+            },
+            {
+              "native_t": 10.76,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/arming_check_request_v1 data writer, topic id: 16"
+            },
+            {
+              "native_t": 10.76,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/setpoint_config_reply data writer, topic id: 270"
+            },
+            {
+              "native_t": 10.764,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/mode_completed data writer, topic id: 170"
+            },
+            {
+              "native_t": 10.768,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/battery_status_v1 data writer, topic id: 20"
+            },
+            {
+              "native_t": 10.768,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/collision_constraints data writer, topic id: 27"
+            },
+            {
+              "native_t": 10.772,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/estimator_status_flags data writer, topic id: 91"
+            },
+            {
+              "native_t": 10.776,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/failsafe_flags data writer, topic id: 98"
+            },
+            {
+              "native_t": 10.78,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/manual_control_setpoint_v1 data writer, topic id: 161"
+            },
+            {
+              "native_t": 10.788,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/position_setpoint_triplet data writer, topic id: 207"
+            },
+            {
+              "native_t": 10.788,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/sensor_combined data writer, topic id: 247"
+            },
+            {
+              "native_t": 10.796,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/transponder_report data writer, topic id: 282"
+            },
+            {
+              "native_t": 10.796,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_land_detected data writer, topic id: 308"
+            },
+            {
+              "native_t": 10.8,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_attitude data writer, topic id: 294"
+            },
+            {
+              "native_t": 10.804,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_command_ack_v1 data writer, topic id: 298"
+            },
+            {
+              "native_t": 10.808,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_global_position data writer, topic id: 302"
+            },
+            {
+              "native_t": 10.812,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_gnss data writer, topic id: 304"
+            },
+            {
+              "native_t": 10.816,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_odometry data writer, topic id: 314"
+            },
+            {
+              "native_t": 10.82,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_status_v4 data writer, topic id: 319"
+            },
+            {
+              "native_t": 10.828,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vtol_vehicle_status data writer, topic id: 338"
+            },
+            {
+              "native_t": 10.828,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/home_position_v2 data writer, topic id: 140"
+            },
+            {
+              "native_t": 10.832,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/wind data writer, topic id: 341"
+            },
+            {
+              "native_t": 10.836,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/gimbal_device_attitude_status data writer, topic id: 122"
+            },
+            {
+              "native_t": 10.836,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/config_overrides_confirm_v1 data writer, topic id: 29"
+            },
+            {
+              "native_t": 10.844,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vtx data writer, topic id: 339"
+            },
+            {
+              "native_t": 10.844,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/input_rc data writer, topic id: 142"
+            },
+            {
+              "native_t": 11.532,
+              "message": "[health_and_arming_checks] Preflight Fail: height estimate not stable"
+            },
+            {
+              "native_t": 28.068,
+              "message": "[commander] Armed by external command\t"
+            },
+            {
+              "native_t": 28.068,
+              "message": "[tone_alarm] arming warning"
+            },
+            {
+              "native_t": 28.884,
+              "message": "[commander] Takeoff detected\t"
+            },
+            {
+              "native_t": 29.016,
+              "message": "[MulticopterThrowLaunch] Throw detected, motors will start once falling"
+            },
+            {
+              "native_t": 29.712,
+              "message": "[MulticopterThrowLaunch] Throw and fall detected, starting motors"
+            }
+          ],
+          "dds_timesync": [
+            {
+              "native_t": 6.472,
+              "remote_timestamp": 1796103578531512,
+              "observed_offset": -1796103572059512,
+              "estimated_offset": -1796103572059947,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.435
+            },
+            {
+              "native_t": 7.468,
+              "remote_timestamp": 1796103579527522,
+              "observed_offset": -1796103572059522,
+              "estimated_offset": -1796103572059434,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.088
+            },
+            {
+              "native_t": 8.476,
+              "remote_timestamp": 1796103580535502,
+              "observed_offset": -1796103572059502,
+              "estimated_offset": -1796103572059463,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.039
+            },
+            {
+              "native_t": 9.472,
+              "remote_timestamp": 1796103581531528,
+              "observed_offset": -1796103572059528,
+              "estimated_offset": -1796103572059517,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.011
+            },
+            {
+              "native_t": 10.468,
+              "remote_timestamp": 1796103582527675,
+              "observed_offset": -1796103572059675,
+              "estimated_offset": -1796103572059558,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.117
+            },
+            {
+              "native_t": 11.852,
+              "remote_timestamp": 1796103583911370,
+              "observed_offset": -1796103572059370,
+              "estimated_offset": -1796103572059575,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.205
+            },
+            {
+              "native_t": 12.856,
+              "remote_timestamp": 1796103584915544,
+              "observed_offset": -1796103572059544,
+              "estimated_offset": -1796103572059576,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.032
+            },
+            {
+              "native_t": 13.86,
+              "remote_timestamp": 1796103585919429,
+              "observed_offset": -1796103572059429,
+              "estimated_offset": -1796103572059576,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.147
+            },
+            {
+              "native_t": 14.864,
+              "remote_timestamp": 1796103586923383,
+              "observed_offset": -1796103572059383,
+              "estimated_offset": -1796103572059576,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.193
+            },
+            {
+              "native_t": 15.868,
+              "remote_timestamp": 1796103587927418,
+              "observed_offset": -1796103572059418,
+              "estimated_offset": -1796103572059576,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.158
+            },
+            {
+              "native_t": 16.872,
+              "remote_timestamp": 1796103588931446,
+              "observed_offset": -1796103572059446,
+              "estimated_offset": -1796103572059576,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.13
+            },
+            {
+              "native_t": 17.876,
+              "remote_timestamp": 1796103589935463,
+              "observed_offset": -1796103572059463,
+              "estimated_offset": -1796103572059576,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.113
+            },
+            {
+              "native_t": 18.88,
+              "remote_timestamp": 1796103590939746,
+              "observed_offset": -1796103572059746,
+              "estimated_offset": -1796103572059577,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.169
+            },
+            {
+              "native_t": 19.884,
+              "remote_timestamp": 1796103591943605,
+              "observed_offset": -1796103572059605,
+              "estimated_offset": -1796103572059578,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.027
+            },
+            {
+              "native_t": 20.888,
+              "remote_timestamp": 1796103592947477,
+              "observed_offset": -1796103572059477,
+              "estimated_offset": -1796103572059578,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.101
+            },
+            {
+              "native_t": 21.892,
+              "remote_timestamp": 1796103593951439,
+              "observed_offset": -1796103572059439,
+              "estimated_offset": -1796103572059578,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.139
+            },
+            {
+              "native_t": 22.896,
+              "remote_timestamp": 1796103594955485,
+              "observed_offset": -1796103572059485,
+              "estimated_offset": -1796103572059578,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.093
+            },
+            {
+              "native_t": 23.9,
+              "remote_timestamp": 1796103595959421,
+              "observed_offset": -1796103572059421,
+              "estimated_offset": -1796103572059578,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.157
+            },
+            {
+              "native_t": 24.904,
+              "remote_timestamp": 1796103596963487,
+              "observed_offset": -1796103572059487,
+              "estimated_offset": -1796103572059578,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.091
+            },
+            {
+              "native_t": 25.908,
+              "remote_timestamp": 1796103597967430,
+              "observed_offset": -1796103572059430,
+              "estimated_offset": -1796103572059578,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.148
+            },
+            {
+              "native_t": 26.912,
+              "remote_timestamp": 1796103598971374,
+              "observed_offset": -1796103572059374,
+              "estimated_offset": -1796103572059578,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.204
+            },
+            {
+              "native_t": 27.916,
+              "remote_timestamp": 1796103599975423,
+              "observed_offset": -1796103572059423,
+              "estimated_offset": -1796103572059578,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.155
+            },
+            {
+              "native_t": 28.92,
+              "remote_timestamp": 1796103601074429,
+              "observed_offset": -1796103572154429,
+              "estimated_offset": -1796103572059863,
+              "round_trip_time": 0,
+              "mapping_error_ms": 94.566
+            },
+            {
+              "native_t": 29.924,
+              "remote_timestamp": 1796103602078411,
+              "observed_offset": -1796103572154411,
+              "estimated_offset": -1796103572060148,
+              "round_trip_time": 0,
+              "mapping_error_ms": 94.263
+            },
+            {
+              "native_t": 30.928,
+              "remote_timestamp": 1796103603082465,
+              "observed_offset": -1796103572154465,
+              "estimated_offset": -1796103572060434,
+              "round_trip_time": 0,
+              "mapping_error_ms": 94.031
+            },
+            {
+              "native_t": 31.932,
+              "remote_timestamp": 1796103604086461,
+              "observed_offset": -1796103572154461,
+              "estimated_offset": -1796103572060719,
+              "round_trip_time": 0,
+              "mapping_error_ms": 93.742
+            }
+          ],
+          "sampled_attitude_max_tilt_rad": 0.1471968729082532,
+          "sampled_motor_demand_range": [
+            0.0,
+            1.0
+          ],
+          "sampled_actuator_output_range": [
+            0.0,
+            1000.0
+          ]
+        }
+      ]
+    },
+    {
+      "directory": "sitl-evidence-2nwxi8ac/001",
+      "metrics_sha256": "295fa9bffa6e69dde5a65e6ead9ad8504b6c00fe32aa0336c3114588045841ba",
+      "metrics": {
+        "scenario": "unfavorable_orientation",
+        "outcome": "fault",
+        "detail": "Recovery timed out; operator intervention required",
+        "startup_readiness_dwell_s": 10.0,
+        "startup_qualified_at_s": 36.88133137099999,
+        "execution_ok": true,
+        "terminal_telemetry_fresh": true,
+        "terminal_mission_fresh": true,
+        "terminal_command_pending": false,
+        "terminal_failsafe": false,
+        "final_armed": true,
+        "final_landed": false,
+        "final_mode": "LAND",
+        "trajectory_verified": false,
+        "ground_truth_coverage": true,
+        "prohibited_impact": true,
+        "first_ground_contact_sim_time_s": 30.196,
+        "release_to_ground_contact_sim_s": 0.7119999999999997,
+        "command_evidence": {
+          "complete": false,
+          "log_integrity": true,
+          "commands": [
+            {
+              "kind": 3,
+              "mode": "",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 1,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 0,
+              "mode": "LOITER",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 2,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 1,
+              "mode": "",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 3,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 0,
+              "mode": "LAND",
+              "recovery": true,
+              "confirmed": false,
+              "reason": "ack_timeout",
+              "request_id": 4,
+              "result": 5,
+              "ack_result": 255
+            },
+            {
+              "kind": 0,
+              "mode": "LAND",
+              "recovery": true,
+              "confirmed": false,
+              "reason": "ack_timeout",
+              "request_id": 5,
+              "result": 5,
+              "ack_result": 255
+            },
+            {
+              "kind": 0,
+              "mode": "LAND",
+              "recovery": true,
+              "confirmed": false,
+              "reason": "ack_timeout",
+              "request_id": 6,
+              "result": 5,
+              "ack_result": 255
+            }
+          ]
+        },
+        "ground_truth_stable": false,
+        "ground_truth_peak_altitude_m": 2.5116152833851806,
+        "release_sim_time_s": 29.484,
+        "native_detected": true,
+        "release_to_detection_s": 0.5341860220000854,
+        "release_to_stable_s": null,
+        "release_to_ground_truth_stable_s": null,
+        "maximum_altitude_loss_m": 1.84510488000656,
+        "estimator_altitude_loss_m": 428.61138916015625,
+        "maximum_tilt_rad": 3.141589101045458,
+        "wire_acknowledgments": [
+          {
+            "timestamp": 1796103622109703,
+            "command": 211,
+            "target_system": 91,
+            "target_component": 110,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103643177700,
+            "command": 401,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103643789700,
+            "command": 176,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103644389699,
+            "command": 400,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103660366041,
+            "command": 176,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103662406619,
+            "command": 176,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103664507199,
+            "command": 176,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          }
+        ],
+        "wing_readiness_assumption": "Manually deployed and latched before launch; no software actuator or readiness sensor",
+        "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+        "verdict": {
+          "executed": true,
+          "behavior_passed": false,
+          "safety_passed": false,
+          "passed": false,
+          "failures": [
+            "Ground contact during required airborne recovery (pose-height proxy)",
+            "Armed terminal FAULT",
+            "Command acknowledgments/state transitions not verified",
+            "Terminal safety not verified",
+            "Unexpected scenario behavior"
+          ],
+          "reason": "Ground contact during required airborne recovery (pose-height proxy); Armed terminal FAULT; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+        }
+      },
+      "mission_transitions": [
+        {
+          "t": 0.027334917999951358,
+          "state": "STANDBY",
+          "sequence": 0,
+          "reason": "Initialized in STANDBY; no flight actions enabled"
+        },
+        {
+          "t": 36.88719357299988,
+          "state": "PREFLIGHT",
+          "sequence": 1,
+          "reason": "Operator started mission; awaiting verified external arming"
+        },
+        {
+          "t": 38.807172852999884,
+          "state": "ARMED_WAITING",
+          "sequence": 2,
+          "reason": "PX4 telemetry verified external arming while landed"
+        },
+        {
+          "t": 39.24729697499993,
+          "state": "THROW_LAUNCH",
+          "sequence": 3,
+          "reason": "Verified throw feedback and armed airborne PX4 state"
+        },
+        {
+          "t": 39.26715032099992,
+          "state": "STABILIZE",
+          "sequence": 4,
+          "reason": "External launch stage verified completion"
+        },
+        {
+          "t": 54.267390939999814,
+          "state": "RECOVERY",
+          "sequence": 5,
+          "reason": "STABILIZE timed out"
+        },
+        {
+          "t": 84.287174005,
+          "state": "FAULT",
+          "sequence": 6,
+          "reason": "Recovery timed out; operator intervention required"
+        }
+      ],
+      "mode_transitions": [
+        {
+          "t": 0.08790671999986444,
+          "flight_mode": "UNKNOWN",
+          "armed": false,
+          "landed": false
+        },
+        {
+          "t": 20.887782111999968,
+          "flight_mode": "LOITER",
+          "armed": false,
+          "landed": true
+        },
+        {
+          "t": 38.28798690799999,
+          "flight_mode": "LOITER",
+          "armed": true,
+          "landed": true
+        },
+        {
+          "t": 39.187829419999844,
+          "flight_mode": "LOITER",
+          "armed": true,
+          "landed": false
+        },
+        {
+          "t": 54.387729201999946,
+          "flight_mode": "LAND",
+          "armed": true,
+          "landed": false
+        }
+      ],
+      "native_transitions": [
+        {
+          "t": 14.283555167000031,
+          "armed": false,
+          "lockdown": true,
+          "kill": false,
+          "termination": false
+        },
+        {
+          "t": 38.27119860699986,
+          "armed": true,
+          "lockdown": true,
+          "kill": false,
+          "termination": false
+        },
+        {
+          "t": 39.22828562799987,
+          "armed": true,
+          "lockdown": false,
+          "kill": false,
+          "termination": false
+        }
+      ],
+      "ack_correlation": [
+        {
+          "request_wall_us": 1796103643166535,
+          "kind": 3,
+          "mode": "",
+          "recovery": false,
+          "nearby_wire_acks": [
+            {
+              "timestamp": 1796103643177700,
+              "command": 401,
+              "target_system": 1,
+              "target_component": 191,
+              "from_external": false,
+              "result": 0,
+              "source_minus_logged_request_ms": 11.165
+            }
+          ]
+        },
+        {
+          "request_wall_us": 1796103643786549,
+          "kind": 0,
+          "mode": "LOITER",
+          "recovery": false,
+          "nearby_wire_acks": [
+            {
+              "timestamp": 1796103643789700,
+              "command": 176,
+              "target_system": 1,
+              "target_component": 191,
+              "from_external": false,
+              "result": 0,
+              "source_minus_logged_request_ms": 3.151
+            }
+          ]
+        },
+        {
+          "request_wall_us": 1796103644386577,
+          "kind": 1,
+          "mode": "",
+          "recovery": false,
+          "nearby_wire_acks": [
+            {
+              "timestamp": 1796103644389699,
+              "command": 400,
+              "target_system": 1,
+              "target_component": 191,
+              "from_external": false,
+              "result": 0,
+              "source_minus_logged_request_ms": 3.122
+            }
+          ]
+        },
+        {
+          "request_wall_us": 1796103660446703,
+          "kind": 0,
+          "mode": "LAND",
+          "recovery": true,
+          "nearby_wire_acks": [
+            {
+              "timestamp": 1796103660366041,
+              "command": 176,
+              "target_system": 1,
+              "target_component": 191,
+              "from_external": false,
+              "result": 0,
+              "source_minus_logged_request_ms": -80.662
+            }
+          ]
+        },
+        {
+          "request_wall_us": 1796103662486567,
+          "kind": 0,
+          "mode": "LAND",
+          "recovery": true,
+          "nearby_wire_acks": [
+            {
+              "timestamp": 1796103662406619,
+              "command": 176,
+              "target_system": 1,
+              "target_component": 191,
+              "from_external": false,
+              "result": 0,
+              "source_minus_logged_request_ms": -79.948
+            }
+          ]
+        },
+        {
+          "request_wall_us": 1796103664586547,
+          "kind": 0,
+          "mode": "LAND",
+          "recovery": true,
+          "nearby_wire_acks": [
+            {
+              "timestamp": 1796103664507199,
+              "command": 176,
+              "target_system": 1,
+              "target_component": 191,
+              "from_external": false,
+              "result": 0,
+              "source_minus_logged_request_ms": -79.348
+            }
+          ]
+        }
+      ],
+      "truth_max_receipt_gap_s": 0.1079242969999541,
+      "native": [
+        {
+          "file": "docs/qa/phase2b/evidence/campaign2/sitl-evidence-2nwxi8ac/001/runtime-unfavorable_orientation-20261130-234005/runtime/fs/log/2026-12-01/05_40_21.ulg",
+          "sha256": "38d2ff693a873bb4ef4669134f6c68df9da84760690dc3ca207c14da1cc1de51",
+          "firmware": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+          "transitions": {
+            "vehicle_status": [
+              {
+                "native_t": 5.632,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 0.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 8.104,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 11.932,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 0.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 17.008,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 28.504,
+                "nav_state": 4.0,
+                "arming_state": 2.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 33.424,
+                "nav_state": 4.0,
+                "arming_state": 2.0,
+                "pre_flight_checks_pass": 0.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 44.488,
+                "nav_state": 18.0,
+                "arming_state": 2.0,
+                "pre_flight_checks_pass": 0.0,
+                "failsafe": 0.0
+              }
+            ],
+            "actuator_armed": [
+              {
+                "native_t": 5.632,
+                "armed": 0.0,
+                "lockdown": 1.0
+              },
+              {
+                "native_t": 28.504,
+                "armed": 1.0,
+                "lockdown": 1.0
+              },
+              {
+                "native_t": 29.404,
+                "armed": 1.0,
+                "lockdown": 0.0
+              }
+            ],
+            "vehicle_land_detected": [
+              {
+                "native_t": 5.68,
+                "landed": 1.0,
+                "ground_contact": 1.0,
+                "maybe_landed": 1.0
+              },
+              {
+                "native_t": 29.296,
+                "landed": 0.0,
+                "ground_contact": 0.0,
+                "maybe_landed": 0.0
+              }
+            ],
+            "vehicle_command_ack": [
+              {
+                "native_t": 5.224,
+                "command": 211.0,
+                "result": 5.0
+              },
+              {
+                "native_t": 6.224,
+                "command": 211.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 27.292,
+                "command": 401.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 27.904,
+                "command": 176.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 28.504,
+                "command": 400.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 44.476,
+                "command": 176.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 46.516,
+                "command": 176.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 48.616,
+                "command": 176.0,
+                "result": 0.0
+              }
+            ]
+          },
+          "logs": [
+            {
+              "native_t": 5.896,
+              "message": "[logger] No log directories found to clean up"
+            },
+            {
+              "native_t": 5.9,
+              "message": "[logger] Start file log (type: full)"
+            },
+            {
+              "native_t": 5.9,
+              "message": "[logger] [logger] ./fs/log/2026-12-01/05_40_21.ulg\t"
+            },
+            {
+              "native_t": 5.904,
+              "message": "[logger] Opened full log file: ./fs/log/2026-12-01/05_40_21.ulg"
+            },
+            {
+              "native_t": 5.912,
+              "message": "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+            },
+            {
+              "native_t": 5.912,
+              "message": "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+            },
+            {
+              "native_t": 5.952,
+              "message": "[px4] Startup script returned successfully"
+            },
+            {
+              "native_t": 6.256,
+              "message": "[mavlink] partner IP: 127.0.0.1"
+            },
+            {
+              "native_t": 6.592,
+              "message": "[health_and_arming_checks] Preflight Fail: no heading reference"
+            },
+            {
+              "native_t": 8.104,
+              "message": "[commander] \u001b[32mReady for takeoff!\u001b[0m"
+            },
+            {
+              "native_t": 10.932,
+              "message": "[uxrce_dds_client] synchronized with time offset 1796103615885703us"
+            },
+            {
+              "native_t": 11.008,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/register_ext_component_reply_v1 data writer, topic id: 225"
+            },
+            {
+              "native_t": 11.008,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/arming_check_request_v1 data writer, topic id: 16"
+            },
+            {
+              "native_t": 11.012,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/setpoint_config_reply data writer, topic id: 270"
+            },
+            {
+              "native_t": 11.012,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/mode_completed data writer, topic id: 170"
+            },
+            {
+              "native_t": 11.016,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/battery_status_v1 data writer, topic id: 20"
+            },
+            {
+              "native_t": 11.016,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/collision_constraints data writer, topic id: 27"
+            },
+            {
+              "native_t": 11.024,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/failsafe_flags data writer, topic id: 98"
+            },
+            {
+              "native_t": 11.024,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/manual_control_setpoint_v1 data writer, topic id: 161"
+            },
+            {
+              "native_t": 11.032,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/position_setpoint_triplet data writer, topic id: 207"
+            },
+            {
+              "native_t": 11.032,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/sensor_combined data writer, topic id: 247"
+            },
+            {
+              "native_t": 11.036,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/transponder_report data writer, topic id: 282"
+            },
+            {
+              "native_t": 11.04,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_land_detected data writer, topic id: 308"
+            },
+            {
+              "native_t": 11.044,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_attitude data writer, topic id: 294"
+            },
+            {
+              "native_t": 11.048,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_command_ack_v1 data writer, topic id: 298"
+            },
+            {
+              "native_t": 11.056,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_gnss data writer, topic id: 304"
+            },
+            {
+              "native_t": 11.056,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_local_position_v1 data writer, topic id: 309"
+            },
+            {
+              "native_t": 11.064,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_status_v4 data writer, topic id: 319"
+            },
+            {
+              "native_t": 11.064,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/airspeed_validated_v1 data writer, topic id: 13"
+            },
+            {
+              "native_t": 11.068,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/home_position_v2 data writer, topic id: 140"
+            },
+            {
+              "native_t": 11.072,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/wind data writer, topic id: 341"
+            },
+            {
+              "native_t": 11.076,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/gimbal_device_attitude_status data writer, topic id: 122"
+            },
+            {
+              "native_t": 11.076,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/config_overrides_confirm_v1 data writer, topic id: 29"
+            },
+            {
+              "native_t": 11.08,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vtx data writer, topic id: 339"
+            },
+            {
+              "native_t": 11.084,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/input_rc data writer, topic id: 142"
+            },
+            {
+              "native_t": 11.932,
+              "message": "[health_and_arming_checks] Preflight Fail: height estimate not stable"
+            },
+            {
+              "native_t": 28.504,
+              "message": "[commander] Armed by external command\t"
+            },
+            {
+              "native_t": 28.504,
+              "message": "[tone_alarm] arming warning"
+            },
+            {
+              "native_t": 29.308,
+              "message": "[commander] Takeoff detected\t"
+            },
+            {
+              "native_t": 29.392,
+              "message": "[MulticopterThrowLaunch] Throw detected, motors will start once falling"
+            },
+            {
+              "native_t": 29.404,
+              "message": "[MulticopterThrowLaunch] Throw and fall detected, starting motors"
+            },
+            {
+              "native_t": 33.424,
+              "message": "[health_and_arming_checks] Preflight Fail: High Accelerometer Bias"
+            }
+          ],
+          "dds_timesync": [
+            {
+              "native_t": 6.828,
+              "remote_timestamp": 1796103622713717,
+              "observed_offset": -1796103615885717,
+              "estimated_offset": -1796103615885869,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.152
+            },
+            {
+              "native_t": 7.824,
+              "remote_timestamp": 1796103623709921,
+              "observed_offset": -1796103615885921,
+              "estimated_offset": -1796103615885767,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.154
+            },
+            {
+              "native_t": 8.832,
+              "remote_timestamp": 1796103624717846,
+              "observed_offset": -1796103615885846,
+              "estimated_offset": -1796103615885808,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.038
+            },
+            {
+              "native_t": 9.828,
+              "remote_timestamp": 1796103625713742,
+              "observed_offset": -1796103615885742,
+              "estimated_offset": -1796103615885755,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.013
+            },
+            {
+              "native_t": 10.824,
+              "remote_timestamp": 1796103626709671,
+              "observed_offset": -1796103615885671,
+              "estimated_offset": -1796103615885706,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.035
+            },
+            {
+              "native_t": 11.088,
+              "remote_timestamp": 1796103626974663,
+              "observed_offset": -1796103615886663,
+              "estimated_offset": -1796103615885706,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.957
+            },
+            {
+              "native_t": 12.092,
+              "remote_timestamp": 1796103627977753,
+              "observed_offset": -1796103615885753,
+              "estimated_offset": -1796103615885706,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.047
+            },
+            {
+              "native_t": 13.096,
+              "remote_timestamp": 1796103628981694,
+              "observed_offset": -1796103615885694,
+              "estimated_offset": -1796103615885705,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.011
+            },
+            {
+              "native_t": 14.1,
+              "remote_timestamp": 1796103629985630,
+              "observed_offset": -1796103615885630,
+              "estimated_offset": -1796103615885705,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.075
+            },
+            {
+              "native_t": 15.104,
+              "remote_timestamp": 1796103630989896,
+              "observed_offset": -1796103615885896,
+              "estimated_offset": -1796103615885705,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.191
+            },
+            {
+              "native_t": 16.108,
+              "remote_timestamp": 1796103631993614,
+              "observed_offset": -1796103615885614,
+              "estimated_offset": -1796103615885704,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.09
+            },
+            {
+              "native_t": 17.112,
+              "remote_timestamp": 1796103632997750,
+              "observed_offset": -1796103615885750,
+              "estimated_offset": -1796103615885704,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.046
+            },
+            {
+              "native_t": 18.116,
+              "remote_timestamp": 1796103634001711,
+              "observed_offset": -1796103615885711,
+              "estimated_offset": -1796103615885704,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.007
+            },
+            {
+              "native_t": 19.12,
+              "remote_timestamp": 1796103635005888,
+              "observed_offset": -1796103615885888,
+              "estimated_offset": -1796103615885704,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.184
+            },
+            {
+              "native_t": 20.124,
+              "remote_timestamp": 1796103636009615,
+              "observed_offset": -1796103615885615,
+              "estimated_offset": -1796103615885703,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.088
+            },
+            {
+              "native_t": 21.128,
+              "remote_timestamp": 1796103637013603,
+              "observed_offset": -1796103615885603,
+              "estimated_offset": -1796103615885702,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.099
+            },
+            {
+              "native_t": 22.132,
+              "remote_timestamp": 1796103638017760,
+              "observed_offset": -1796103615885760,
+              "estimated_offset": -1796103615885702,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.058
+            },
+            {
+              "native_t": 23.136,
+              "remote_timestamp": 1796103639021604,
+              "observed_offset": -1796103615885604,
+              "estimated_offset": -1796103615885701,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.097
+            },
+            {
+              "native_t": 24.14,
+              "remote_timestamp": 1796103640025716,
+              "observed_offset": -1796103615885716,
+              "estimated_offset": -1796103615885701,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.015
+            },
+            {
+              "native_t": 25.144,
+              "remote_timestamp": 1796103641029679,
+              "observed_offset": -1796103615885679,
+              "estimated_offset": -1796103615885701,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.022
+            },
+            {
+              "native_t": 26.148,
+              "remote_timestamp": 1796103642033714,
+              "observed_offset": -1796103615885714,
+              "estimated_offset": -1796103615885700,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.014
+            },
+            {
+              "native_t": 27.152,
+              "remote_timestamp": 1796103643037618,
+              "observed_offset": -1796103615885618,
+              "estimated_offset": -1796103615885700,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.082
+            },
+            {
+              "native_t": 28.156,
+              "remote_timestamp": 1796103644041658,
+              "observed_offset": -1796103615885658,
+              "estimated_offset": -1796103615885699,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.041
+            },
+            {
+              "native_t": 29.16,
+              "remote_timestamp": 1796103645045719,
+              "observed_offset": -1796103615885719,
+              "estimated_offset": -1796103615885699,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.02
+            },
+            {
+              "native_t": 30.164,
+              "remote_timestamp": 1796103646146358,
+              "observed_offset": -1796103615982358,
+              "estimated_offset": -1796103615885988,
+              "round_trip_time": 0,
+              "mapping_error_ms": 96.37
+            },
+            {
+              "native_t": 31.168,
+              "remote_timestamp": 1796103647150354,
+              "observed_offset": -1796103615982354,
+              "estimated_offset": -1796103615886278,
+              "round_trip_time": 0,
+              "mapping_error_ms": 96.076
+            },
+            {
+              "native_t": 32.172,
+              "remote_timestamp": 1796103648154372,
+              "observed_offset": -1796103615982372,
+              "estimated_offset": -1796103615886567,
+              "round_trip_time": 0,
+              "mapping_error_ms": 95.805
+            },
+            {
+              "native_t": 33.176,
+              "remote_timestamp": 1796103649158346,
+              "observed_offset": -1796103615982346,
+              "estimated_offset": -1796103615886857,
+              "round_trip_time": 0,
+              "mapping_error_ms": 95.489
+            },
+            {
+              "native_t": 34.18,
+              "remote_timestamp": 1796103650162426,
+              "observed_offset": -1796103615982426,
+              "estimated_offset": -1796103615887147,
+              "round_trip_time": 0,
+              "mapping_error_ms": 95.279
+            },
+            {
+              "native_t": 35.184,
+              "remote_timestamp": 1796103651166329,
+              "observed_offset": -1796103615982329,
+              "estimated_offset": -1796103615887436,
+              "round_trip_time": 0,
+              "mapping_error_ms": 94.893
+            },
+            {
+              "native_t": 36.188,
+              "remote_timestamp": 1796103652170423,
+              "observed_offset": -1796103615982423,
+              "estimated_offset": -1796103615887726,
+              "round_trip_time": 0,
+              "mapping_error_ms": 94.697
+            },
+            {
+              "native_t": 37.192,
+              "remote_timestamp": 1796103653174320,
+              "observed_offset": -1796103615982320,
+              "estimated_offset": -1796103615888015,
+              "round_trip_time": 0,
+              "mapping_error_ms": 94.305
+            },
+            {
+              "native_t": 38.196,
+              "remote_timestamp": 1796103654178398,
+              "observed_offset": -1796103615982398,
+              "estimated_offset": -1796103615888305,
+              "round_trip_time": 0,
+              "mapping_error_ms": 94.093
+            },
+            {
+              "native_t": 39.2,
+              "remote_timestamp": 1796103655182307,
+              "observed_offset": -1796103615982307,
+              "estimated_offset": -1796103615888594,
+              "round_trip_time": 0,
+              "mapping_error_ms": 93.713
+            },
+            {
+              "native_t": 40.204,
+              "remote_timestamp": 1796103656186313,
+              "observed_offset": -1796103615982313,
+              "estimated_offset": -1796103615888884,
+              "round_trip_time": 0,
+              "mapping_error_ms": 93.429
+            },
+            {
+              "native_t": 41.208,
+              "remote_timestamp": 1796103657190311,
+              "observed_offset": -1796103615982311,
+              "estimated_offset": -1796103615889173,
+              "round_trip_time": 0,
+              "mapping_error_ms": 93.138
+            },
+            {
+              "native_t": 42.212,
+              "remote_timestamp": 1796103658194389,
+              "observed_offset": -1796103615982389,
+              "estimated_offset": -1796103615889462,
+              "round_trip_time": 0,
+              "mapping_error_ms": 92.927
+            },
+            {
+              "native_t": 43.216,
+              "remote_timestamp": 1796103659198333,
+              "observed_offset": -1796103615982333,
+              "estimated_offset": -1796103615889752,
+              "round_trip_time": 0,
+              "mapping_error_ms": 92.581
+            },
+            {
+              "native_t": 44.22,
+              "remote_timestamp": 1796103660202327,
+              "observed_offset": -1796103615982327,
+              "estimated_offset": -1796103615890041,
+              "round_trip_time": 0,
+              "mapping_error_ms": 92.286
+            },
+            {
+              "native_t": 45.224,
+              "remote_timestamp": 1796103661206348,
+              "observed_offset": -1796103615982348,
+              "estimated_offset": -1796103615890330,
+              "round_trip_time": 0,
+              "mapping_error_ms": 92.018
+            },
+            {
+              "native_t": 46.228,
+              "remote_timestamp": 1796103662210323,
+              "observed_offset": -1796103615982323,
+              "estimated_offset": -1796103615890619,
+              "round_trip_time": 0,
+              "mapping_error_ms": 91.704
+            },
+            {
+              "native_t": 47.232,
+              "remote_timestamp": 1796103663214430,
+              "observed_offset": -1796103615982430,
+              "estimated_offset": -1796103615890908,
+              "round_trip_time": 0,
+              "mapping_error_ms": 91.522
+            },
+            {
+              "native_t": 48.236,
+              "remote_timestamp": 1796103664218745,
+              "observed_offset": -1796103615982745,
+              "estimated_offset": -1796103615891199,
+              "round_trip_time": 0,
+              "mapping_error_ms": 91.546
+            },
+            {
+              "native_t": 49.24,
+              "remote_timestamp": 1796103665222321,
+              "observed_offset": -1796103615982321,
+              "estimated_offset": -1796103615891488,
+              "round_trip_time": 0,
+              "mapping_error_ms": 90.833
+            },
+            {
+              "native_t": 50.244,
+              "remote_timestamp": 1796103666226312,
+              "observed_offset": -1796103615982312,
+              "estimated_offset": -1796103615891777,
+              "round_trip_time": 0,
+              "mapping_error_ms": 90.535
+            },
+            {
+              "native_t": 51.248,
+              "remote_timestamp": 1796103667230444,
+              "observed_offset": -1796103615982444,
+              "estimated_offset": -1796103615892066,
+              "round_trip_time": 0,
+              "mapping_error_ms": 90.378
+            },
+            {
+              "native_t": 52.252,
+              "remote_timestamp": 1796103668234498,
+              "observed_offset": -1796103615982498,
+              "estimated_offset": -1796103615892355,
+              "round_trip_time": 0,
+              "mapping_error_ms": 90.143
+            },
+            {
+              "native_t": 53.256,
+              "remote_timestamp": 1796103669238533,
+              "observed_offset": -1796103615982533,
+              "estimated_offset": -1796103615892644,
+              "round_trip_time": 0,
+              "mapping_error_ms": 89.889
+            },
+            {
+              "native_t": 54.26,
+              "remote_timestamp": 1796103670243316,
+              "observed_offset": -1796103615983316,
+              "estimated_offset": -1796103615892936,
+              "round_trip_time": 0,
+              "mapping_error_ms": 90.38
+            },
+            {
+              "native_t": 55.264,
+              "remote_timestamp": 1796103671246418,
+              "observed_offset": -1796103615982418,
+              "estimated_offset": -1796103615893225,
+              "round_trip_time": 0,
+              "mapping_error_ms": 89.193
+            },
+            {
+              "native_t": 56.268,
+              "remote_timestamp": 1796103672250385,
+              "observed_offset": -1796103615982385,
+              "estimated_offset": -1796103615893513,
+              "round_trip_time": 0,
+              "mapping_error_ms": 88.872
+            },
+            {
+              "native_t": 57.272,
+              "remote_timestamp": 1796103673254438,
+              "observed_offset": -1796103615982438,
+              "estimated_offset": -1796103615893802,
+              "round_trip_time": 0,
+              "mapping_error_ms": 88.636
+            },
+            {
+              "native_t": 58.276,
+              "remote_timestamp": 1796103674258413,
+              "observed_offset": -1796103615982413,
+              "estimated_offset": -1796103615894091,
+              "round_trip_time": 0,
+              "mapping_error_ms": 88.322
+            },
+            {
+              "native_t": 59.28,
+              "remote_timestamp": 1796103675262345,
+              "observed_offset": -1796103615982345,
+              "estimated_offset": -1796103615894380,
+              "round_trip_time": 0,
+              "mapping_error_ms": 87.965
+            },
+            {
+              "native_t": 60.284,
+              "remote_timestamp": 1796103676266412,
+              "observed_offset": -1796103615982412,
+              "estimated_offset": -1796103615894668,
+              "round_trip_time": 0,
+              "mapping_error_ms": 87.744
+            },
+            {
+              "native_t": 61.288,
+              "remote_timestamp": 1796103677270306,
+              "observed_offset": -1796103615982306,
+              "estimated_offset": -1796103615894956,
+              "round_trip_time": 0,
+              "mapping_error_ms": 87.35
+            },
+            {
+              "native_t": 62.292,
+              "remote_timestamp": 1796103678274652,
+              "observed_offset": -1796103615982652,
+              "estimated_offset": -1796103615895245,
+              "round_trip_time": 0,
+              "mapping_error_ms": 87.407
+            },
+            {
+              "native_t": 63.296,
+              "remote_timestamp": 1796103679278407,
+              "observed_offset": -1796103615982407,
+              "estimated_offset": -1796103615895534,
+              "round_trip_time": 0,
+              "mapping_error_ms": 86.873
+            },
+            {
+              "native_t": 64.3,
+              "remote_timestamp": 1796103680282579,
+              "observed_offset": -1796103615982579,
+              "estimated_offset": -1796103615895823,
+              "round_trip_time": 0,
+              "mapping_error_ms": 86.756
+            },
+            {
+              "native_t": 65.304,
+              "remote_timestamp": 1796103681286361,
+              "observed_offset": -1796103615982361,
+              "estimated_offset": -1796103615896111,
+              "round_trip_time": 0,
+              "mapping_error_ms": 86.25
+            },
+            {
+              "native_t": 66.308,
+              "remote_timestamp": 1796103682290295,
+              "observed_offset": -1796103615982295,
+              "estimated_offset": -1796103615896398,
+              "round_trip_time": 0,
+              "mapping_error_ms": 85.897
+            },
+            {
+              "native_t": 67.312,
+              "remote_timestamp": 1796103683294475,
+              "observed_offset": -1796103615982475,
+              "estimated_offset": -1796103615896687,
+              "round_trip_time": 0,
+              "mapping_error_ms": 85.788
+            },
+            {
+              "native_t": 68.316,
+              "remote_timestamp": 1796103684298328,
+              "observed_offset": -1796103615982328,
+              "estimated_offset": -1796103615896974,
+              "round_trip_time": 0,
+              "mapping_error_ms": 85.354
+            },
+            {
+              "native_t": 69.32,
+              "remote_timestamp": 1796103685302421,
+              "observed_offset": -1796103615982421,
+              "estimated_offset": -1796103615897262,
+              "round_trip_time": 0,
+              "mapping_error_ms": 85.159
+            },
+            {
+              "native_t": 70.324,
+              "remote_timestamp": 1796103686306290,
+              "observed_offset": -1796103615982290,
+              "estimated_offset": -1796103615897549,
+              "round_trip_time": 0,
+              "mapping_error_ms": 84.741
+            },
+            {
+              "native_t": 71.328,
+              "remote_timestamp": 1796103687310335,
+              "observed_offset": -1796103615982335,
+              "estimated_offset": -1796103615897836,
+              "round_trip_time": 0,
+              "mapping_error_ms": 84.499
+            },
+            {
+              "native_t": 72.332,
+              "remote_timestamp": 1796103688314424,
+              "observed_offset": -1796103615982424,
+              "estimated_offset": -1796103615898124,
+              "round_trip_time": 0,
+              "mapping_error_ms": 84.3
+            },
+            {
+              "native_t": 73.336,
+              "remote_timestamp": 1796103689318489,
+              "observed_offset": -1796103615982489,
+              "estimated_offset": -1796103615898411,
+              "round_trip_time": 0,
+              "mapping_error_ms": 84.078
+            }
+          ],
+          "sampled_attitude_max_tilt_rad": 0.3111593800957172,
+          "sampled_motor_demand_range": [
+            0.0,
+            1.0
+          ],
+          "sampled_actuator_output_range": [
+            0.0,
+            1000.0
+          ]
+        }
+      ]
+    },
+    {
+      "directory": "sitl-evidence-2nwxi8ac/002",
+      "metrics_sha256": "50b7170358df5e760c9cac0294e34d00f1e0494747ec016e84806c597ad68485",
+      "metrics": {
+        "scenario": "below_threshold",
+        "outcome": "aborted",
+        "detail": "External recovery confirmed disarmed and landed; reset required",
+        "startup_readiness_dwell_s": 10.0,
+        "startup_qualified_at_s": 33.2045578100001,
+        "execution_ok": true,
+        "terminal_telemetry_fresh": true,
+        "terminal_mission_fresh": true,
+        "terminal_command_pending": false,
+        "terminal_failsafe": false,
+        "final_armed": false,
+        "final_landed": true,
+        "final_mode": "LOITER",
+        "trajectory_verified": false,
+        "ground_truth_coverage": true,
+        "prohibited_impact": false,
+        "first_ground_contact_sim_time_s": null,
+        "release_to_ground_contact_sim_s": null,
+        "command_evidence": {
+          "complete": false,
+          "log_integrity": true,
+          "commands": [
+            {
+              "kind": 3,
+              "mode": "",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 1,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 0,
+              "mode": "LOITER",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 2,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 1,
+              "mode": "",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 3,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 0,
+              "mode": "LAND",
+              "recovery": true,
+              "confirmed": false,
+              "reason": "ack_timeout",
+              "request_id": 4,
+              "result": 5,
+              "ack_result": 255
+            },
+            {
+              "kind": 0,
+              "mode": "LAND",
+              "recovery": true,
+              "confirmed": false,
+              "reason": "ack_timeout",
+              "request_id": 5,
+              "result": 5,
+              "ack_result": 255
+            },
+            {
+              "kind": 2,
+              "mode": "",
+              "recovery": true,
+              "confirmed": false,
+              "reason": "ack_timeout",
+              "request_id": 6,
+              "result": 5,
+              "ack_result": 255
+            }
+          ]
+        },
+        "ground_truth_stable": true,
+        "ground_truth_peak_altitude_m": 1.022406399999995,
+        "release_sim_time_s": 25.608,
+        "native_detected": false,
+        "release_to_detection_s": null,
+        "release_to_stable_s": null,
+        "release_to_ground_truth_stable_s": null,
+        "maximum_altitude_loss_m": 0.23871763356177023,
+        "estimator_altitude_loss_m": 2.153228759765625,
+        "maximum_tilt_rad": 0.0,
+        "wire_acknowledgments": [
+          {
+            "timestamp": 1796103707918192,
+            "command": 211,
+            "target_system": 91,
+            "target_component": 110,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103724978191,
+            "command": 401,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103725578191,
+            "command": 176,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103726178191,
+            "command": 400,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103729611036,
+            "command": 176,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103731687599,
+            "command": 176,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103733788161,
+            "command": 400,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          }
+        ],
+        "wing_readiness_assumption": "Manually deployed and latched before launch; no software actuator or readiness sensor",
+        "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+        "verdict": {
+          "executed": true,
+          "behavior_passed": true,
+          "safety_passed": false,
+          "passed": false,
+          "failures": [
+            "Command acknowledgments/state transitions not verified",
+            "Terminal safety not verified"
+          ],
+          "reason": "Command acknowledgments/state transitions not verified; Terminal safety not verified"
+        }
+      },
+      "mission_transitions": [
+        {
+          "t": 0.04494117500007633,
+          "state": "STANDBY",
+          "sequence": 0,
+          "reason": "Initialized in STANDBY; no flight actions enabled"
+        },
+        {
+          "t": 33.22509571399996,
+          "state": "PREFLIGHT",
+          "sequence": 1,
+          "reason": "Operator started mission; awaiting verified external arming"
+        },
+        {
+          "t": 35.12519947100009,
+          "state": "ARMED_WAITING",
+          "sequence": 2,
+          "reason": "PX4 telemetry verified external arming while landed"
+        },
+        {
+          "t": 38.045172041000114,
+          "state": "RECOVERY",
+          "sequence": 3,
+          "reason": "Airborne without timely verified throw feedback"
+        },
+        {
+          "t": 44.325175068000135,
+          "state": "ABORTED",
+          "sequence": 4,
+          "reason": "External recovery confirmed disarmed and landed; reset required"
+        }
+      ],
+      "mode_transitions": [
+        {
+          "t": 0.009675111999968067,
+          "flight_mode": "UNKNOWN",
+          "armed": false,
+          "landed": false
+        },
+        {
+          "t": 20.907588165000107,
+          "flight_mode": "LOITER",
+          "armed": false,
+          "landed": true
+        },
+        {
+          "t": 34.60752962400011,
+          "flight_mode": "LOITER",
+          "armed": true,
+          "landed": true
+        },
+        {
+          "t": 35.50749012699998,
+          "flight_mode": "LOITER",
+          "armed": true,
+          "landed": false
+        },
+        {
+          "t": 38.107551522999984,
+          "flight_mode": "LAND",
+          "armed": true,
+          "landed": false
+        },
+        {
+          "t": 41.10749880399999,
+          "flight_mode": "LAND",
+          "armed": true,
+          "landed": true
+        },
+        {
+          "t": 42.30751183699999,
+          "flight_mode": "LAND",
+          "armed": false,
+          "landed": true
+        },
+        {
+          "t": 42.407582047999995,
+          "flight_mode": "LOITER",
+          "armed": false,
+          "landed": true
+        }
+      ],
+      "native_transitions": [
+        {
+          "t": 14.415271799000038,
+          "armed": false,
+          "lockdown": true,
+          "kill": false,
+          "termination": false
+        },
+        {
+          "t": 34.56608200000005,
+          "armed": true,
+          "lockdown": true,
+          "kill": false,
+          "termination": false
+        },
+        {
+          "t": 42.31784954900013,
+          "armed": false,
+          "lockdown": true,
+          "kill": false,
+          "termination": false
+        }
+      ],
+      "ack_correlation": [
+        {
+          "request_wall_us": 1796103724976029,
+          "kind": 3,
+          "mode": "",
+          "recovery": false,
+          "nearby_wire_acks": [
+            {
+              "timestamp": 1796103724978191,
+              "command": 401,
+              "target_system": 1,
+              "target_component": 191,
+              "from_external": false,
+              "result": 0,
+              "source_minus_logged_request_ms": 2.162
+            }
+          ]
+        },
+        {
+          "request_wall_us": 1796103725575902,
+          "kind": 0,
+          "mode": "LOITER",
+          "recovery": false,
+          "nearby_wire_acks": [
+            {
+              "timestamp": 1796103725578191,
+              "command": 176,
+              "target_system": 1,
+              "target_component": 191,
+              "from_external": false,
+              "result": 0,
+              "source_minus_logged_request_ms": 2.289
+            }
+          ]
+        },
+        {
+          "request_wall_us": 1796103726175901,
+          "kind": 1,
+          "mode": "",
+          "recovery": false,
+          "nearby_wire_acks": [
+            {
+              "timestamp": 1796103726178191,
+              "command": 400,
+              "target_system": 1,
+              "target_component": 191,
+              "from_external": false,
+              "result": 0,
+              "source_minus_logged_request_ms": 2.29
+            }
+          ]
+        },
+        {
+          "request_wall_us": 1796103729695848,
+          "kind": 0,
+          "mode": "LAND",
+          "recovery": true,
+          "nearby_wire_acks": [
+            {
+              "timestamp": 1796103729611036,
+              "command": 176,
+              "target_system": 1,
+              "target_component": 191,
+              "from_external": false,
+              "result": 0,
+              "source_minus_logged_request_ms": -84.812
+            }
+          ]
+        },
+        {
+          "request_wall_us": 1796103731775888,
+          "kind": 0,
+          "mode": "LAND",
+          "recovery": true,
+          "nearby_wire_acks": [
+            {
+              "timestamp": 1796103731687599,
+              "command": 176,
+              "target_system": 1,
+              "target_component": 191,
+              "from_external": false,
+              "result": 0,
+              "source_minus_logged_request_ms": -88.289
+            }
+          ]
+        },
+        {
+          "request_wall_us": 1796103733875877,
+          "kind": 2,
+          "mode": "",
+          "recovery": true,
+          "nearby_wire_acks": [
+            {
+              "timestamp": 1796103733788161,
+              "command": 400,
+              "target_system": 1,
+              "target_component": 191,
+              "from_external": false,
+              "result": 0,
+              "source_minus_logged_request_ms": -87.716
+            }
+          ]
+        }
+      ],
+      "truth_max_receipt_gap_s": 0.11713595100013663,
+      "native": [
+        {
+          "file": "docs/qa/phase2b/evidence/campaign2/sitl-evidence-2nwxi8ac/002/runtime-below_threshold-20261130-234131/runtime/fs/log/2026-12-01/05_41_47.ulg",
+          "sha256": "22a04c0a5c9ec6a6640726d806fe79a040cc82f6735d4863a84b6c36e5ad4377",
+          "firmware": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+          "transitions": {
+            "vehicle_status": [
+              {
+                "native_t": 5.464,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 0.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 7.972,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 11.8,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 0.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 13.096,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 24.616,
+                "nav_state": 4.0,
+                "arming_state": 2.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 28.06,
+                "nav_state": 18.0,
+                "arming_state": 2.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 32.224,
+                "nav_state": 18.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 32.236,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              }
+            ],
+            "actuator_armed": [
+              {
+                "native_t": 5.464,
+                "armed": 0.0,
+                "lockdown": 1.0
+              },
+              {
+                "native_t": 24.616,
+                "armed": 1.0,
+                "lockdown": 1.0
+              },
+              {
+                "native_t": 32.224,
+                "armed": 0.0,
+                "lockdown": 1.0
+              }
+            ],
+            "vehicle_land_detected": [
+              {
+                "native_t": 5.524,
+                "landed": 1.0,
+                "ground_contact": 1.0,
+                "maybe_landed": 1.0
+              },
+              {
+                "native_t": 25.484,
+                "landed": 0.0,
+                "ground_contact": 0.0,
+                "maybe_landed": 0.0
+              },
+              {
+                "native_t": 30.412,
+                "landed": 0.0,
+                "ground_contact": 1.0,
+                "maybe_landed": 0.0
+              },
+              {
+                "native_t": 30.764,
+                "landed": 0.0,
+                "ground_contact": 1.0,
+                "maybe_landed": 1.0
+              },
+              {
+                "native_t": 31.1,
+                "landed": 1.0,
+                "ground_contact": 1.0,
+                "maybe_landed": 1.0
+              }
+            ],
+            "vehicle_command_ack": [
+              {
+                "native_t": 5.356,
+                "command": 211.0,
+                "result": 5.0
+              },
+              {
+                "native_t": 6.356,
+                "command": 211.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 23.416,
+                "command": 401.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 24.016,
+                "command": 176.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 24.616,
+                "command": 400.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 28.048,
+                "command": 176.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 30.124,
+                "command": 176.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 32.224,
+                "command": 400.0,
+                "result": 0.0
+              }
+            ]
+          },
+          "logs": [
+            {
+              "native_t": 5.72,
+              "message": "[logger] No log directories found to clean up"
+            },
+            {
+              "native_t": 5.72,
+              "message": "[logger] Start file log (type: full)"
+            },
+            {
+              "native_t": 5.724,
+              "message": "[logger] [logger] ./fs/log/2026-12-01/05_41_47.ulg\t"
+            },
+            {
+              "native_t": 5.728,
+              "message": "[logger] Opened full log file: ./fs/log/2026-12-01/05_41_47.ulg"
+            },
+            {
+              "native_t": 5.732,
+              "message": "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+            },
+            {
+              "native_t": 5.732,
+              "message": "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+            },
+            {
+              "native_t": 5.752,
+              "message": "[px4] Startup script returned successfully"
+            },
+            {
+              "native_t": 6.12,
+              "message": "[mavlink] partner IP: 127.0.0.1"
+            },
+            {
+              "native_t": 6.46,
+              "message": "[health_and_arming_checks] Preflight Fail: no heading reference"
+            },
+            {
+              "native_t": 7.972,
+              "message": "[commander] \u001b[32mReady for takeoff!\u001b[0m"
+            },
+            {
+              "native_t": 10.772,
+              "message": "[uxrce_dds_client] synchronized with time offset 1796103701562192us"
+            },
+            {
+              "native_t": 10.848,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/register_ext_component_reply_v1 data writer, topic id: 225"
+            },
+            {
+              "native_t": 10.852,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/arming_check_request_v1 data writer, topic id: 16"
+            },
+            {
+              "native_t": 10.856,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/setpoint_config_reply data writer, topic id: 270"
+            },
+            {
+              "native_t": 10.856,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/mode_completed data writer, topic id: 170"
+            },
+            {
+              "native_t": 10.86,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/battery_status_v1 data writer, topic id: 20"
+            },
+            {
+              "native_t": 10.86,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/collision_constraints data writer, topic id: 27"
+            },
+            {
+              "native_t": 10.868,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/failsafe_flags data writer, topic id: 98"
+            },
+            {
+              "native_t": 10.868,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/manual_control_setpoint_v1 data writer, topic id: 161"
+            },
+            {
+              "native_t": 10.872,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/position_setpoint_triplet data writer, topic id: 207"
+            },
+            {
+              "native_t": 10.88,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/timesync_status data writer, topic id: 279"
+            },
+            {
+              "native_t": 10.88,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/transponder_report data writer, topic id: 282"
+            },
+            {
+              "native_t": 10.888,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_attitude data writer, topic id: 294"
+            },
+            {
+              "native_t": 10.888,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_control_mode data writer, topic id: 301"
+            },
+            {
+              "native_t": 10.892,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_global_position data writer, topic id: 302"
+            },
+            {
+              "native_t": 10.896,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_gnss data writer, topic id: 304"
+            },
+            {
+              "native_t": 10.9,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_odometry data writer, topic id: 314"
+            },
+            {
+              "native_t": 10.908,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/airspeed_validated_v1 data writer, topic id: 13"
+            },
+            {
+              "native_t": 10.912,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/home_position_v2 data writer, topic id: 140"
+            },
+            {
+              "native_t": 10.912,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/wind data writer, topic id: 341"
+            },
+            {
+              "native_t": 10.916,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/gimbal_device_attitude_status data writer, topic id: 122"
+            },
+            {
+              "native_t": 10.92,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/config_overrides_confirm_v1 data writer, topic id: 29"
+            },
+            {
+              "native_t": 10.92,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vtx data writer, topic id: 339"
+            },
+            {
+              "native_t": 10.924,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/input_rc data writer, topic id: 142"
+            },
+            {
+              "native_t": 11.8,
+              "message": "[health_and_arming_checks] Preflight Fail: height estimate not stable"
+            },
+            {
+              "native_t": 24.616,
+              "message": "[commander] Armed by external command\t"
+            },
+            {
+              "native_t": 24.616,
+              "message": "[tone_alarm] arming warning"
+            },
+            {
+              "native_t": 25.492,
+              "message": "[commander] Takeoff detected\t"
+            },
+            {
+              "native_t": 27.628,
+              "message": "[tone_alarm] arming warning"
+            },
+            {
+              "native_t": 30.64,
+              "message": "[tone_alarm] arming warning"
+            },
+            {
+              "native_t": 31.108,
+              "message": "[commander] Landing detected\t"
+            },
+            {
+              "native_t": 32.224,
+              "message": "[commander] Disarmed by external command\t"
+            },
+            {
+              "native_t": 32.224,
+              "message": "[tone_alarm] notify neutral"
+            }
+          ],
+          "dds_timesync": [
+            {
+              "native_t": 6.644,
+              "remote_timestamp": 1796103708206292,
+              "observed_offset": -1796103701562292,
+              "estimated_offset": -1796103701562355,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.063
+            },
+            {
+              "native_t": 7.64,
+              "remote_timestamp": 1796103709202358,
+              "observed_offset": -1796103701562358,
+              "estimated_offset": -1796103701562294,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.064
+            },
+            {
+              "native_t": 8.648,
+              "remote_timestamp": 1796103710210225,
+              "observed_offset": -1796103701562225,
+              "estimated_offset": -1796103701562245,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.02
+            },
+            {
+              "native_t": 9.644,
+              "remote_timestamp": 1796103711206282,
+              "observed_offset": -1796103701562282,
+              "estimated_offset": -1796103701562199,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.083
+            },
+            {
+              "native_t": 10.652,
+              "remote_timestamp": 1796103712214287,
+              "observed_offset": -1796103701562287,
+              "estimated_offset": -1796103701562193,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.094
+            },
+            {
+              "native_t": 11.932,
+              "remote_timestamp": 1796103713494260,
+              "observed_offset": -1796103701562260,
+              "estimated_offset": -1796103701562192,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.068
+            },
+            {
+              "native_t": 12.936,
+              "remote_timestamp": 1796103714498236,
+              "observed_offset": -1796103701562236,
+              "estimated_offset": -1796103701562192,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.044
+            },
+            {
+              "native_t": 13.94,
+              "remote_timestamp": 1796103715502153,
+              "observed_offset": -1796103701562153,
+              "estimated_offset": -1796103701562192,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.039
+            },
+            {
+              "native_t": 14.944,
+              "remote_timestamp": 1796103716506338,
+              "observed_offset": -1796103701562338,
+              "estimated_offset": -1796103701562192,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.146
+            },
+            {
+              "native_t": 15.948,
+              "remote_timestamp": 1796103717510155,
+              "observed_offset": -1796103701562155,
+              "estimated_offset": -1796103701562191,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.036
+            },
+            {
+              "native_t": 16.952,
+              "remote_timestamp": 1796103718514234,
+              "observed_offset": -1796103701562234,
+              "estimated_offset": -1796103701562191,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.043
+            },
+            {
+              "native_t": 17.956,
+              "remote_timestamp": 1796103719518166,
+              "observed_offset": -1796103701562166,
+              "estimated_offset": -1796103701562190,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.024
+            },
+            {
+              "native_t": 18.96,
+              "remote_timestamp": 1796103720522429,
+              "observed_offset": -1796103701562429,
+              "estimated_offset": -1796103701562191,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.238
+            },
+            {
+              "native_t": 19.964,
+              "remote_timestamp": 1796103721526226,
+              "observed_offset": -1796103701562226,
+              "estimated_offset": -1796103701562190,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.036
+            },
+            {
+              "native_t": 20.968,
+              "remote_timestamp": 1796103722530482,
+              "observed_offset": -1796103701562482,
+              "estimated_offset": -1796103701562191,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.291
+            },
+            {
+              "native_t": 21.972,
+              "remote_timestamp": 1796103723534200,
+              "observed_offset": -1796103701562200,
+              "estimated_offset": -1796103701562191,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.009
+            },
+            {
+              "native_t": 22.976,
+              "remote_timestamp": 1796103724538212,
+              "observed_offset": -1796103701562212,
+              "estimated_offset": -1796103701562191,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.021
+            },
+            {
+              "native_t": 23.98,
+              "remote_timestamp": 1796103725542484,
+              "observed_offset": -1796103701562484,
+              "estimated_offset": -1796103701562191,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.293
+            },
+            {
+              "native_t": 24.984,
+              "remote_timestamp": 1796103726546351,
+              "observed_offset": -1796103701562351,
+              "estimated_offset": -1796103701562192,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.159
+            },
+            {
+              "native_t": 25.988,
+              "remote_timestamp": 1796103727644351,
+              "observed_offset": -1796103701656351,
+              "estimated_offset": -1796103701562474,
+              "round_trip_time": 0,
+              "mapping_error_ms": 93.877
+            },
+            {
+              "native_t": 26.992,
+              "remote_timestamp": 1796103728648087,
+              "observed_offset": -1796103701656087,
+              "estimated_offset": -1796103701562755,
+              "round_trip_time": 0,
+              "mapping_error_ms": 93.332
+            },
+            {
+              "native_t": 27.996,
+              "remote_timestamp": 1796103729652109,
+              "observed_offset": -1796103701656109,
+              "estimated_offset": -1796103701563036,
+              "round_trip_time": 0,
+              "mapping_error_ms": 93.073
+            },
+            {
+              "native_t": 29.0,
+              "remote_timestamp": 1796103730655982,
+              "observed_offset": -1796103701655982,
+              "estimated_offset": -1796103701563318,
+              "round_trip_time": 0,
+              "mapping_error_ms": 92.664
+            },
+            {
+              "native_t": 30.004,
+              "remote_timestamp": 1796103731660074,
+              "observed_offset": -1796103701656074,
+              "estimated_offset": -1796103701563599,
+              "round_trip_time": 0,
+              "mapping_error_ms": 92.475
+            },
+            {
+              "native_t": 31.008,
+              "remote_timestamp": 1796103732664010,
+              "observed_offset": -1796103701656010,
+              "estimated_offset": -1796103701563880,
+              "round_trip_time": 0,
+              "mapping_error_ms": 92.13
+            },
+            {
+              "native_t": 32.012,
+              "remote_timestamp": 1796103733668066,
+              "observed_offset": -1796103701656066,
+              "estimated_offset": -1796103701564161,
+              "round_trip_time": 0,
+              "mapping_error_ms": 91.905
+            }
+          ],
+          "sampled_attitude_max_tilt_rad": 0.0008922571128708173,
+          "sampled_motor_demand_range": [
+            0.000673288363032043,
+            1.0
+          ],
+          "sampled_actuator_output_range": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "directory": "sitl-evidence-2nwxi8ac/003",
+      "metrics_sha256": "f62feb13e952daff538e9da188c30075fec87ce0ab77483cdf73d93989223d50",
+      "metrics": {
+        "scenario": "launch_timeout",
+        "outcome": "aborted",
+        "detail": "External recovery confirmed disarmed and landed; reset required",
+        "startup_readiness_dwell_s": 10.0,
+        "startup_qualified_at_s": 36.61169249799991,
+        "execution_ok": true,
+        "terminal_telemetry_fresh": true,
+        "terminal_mission_fresh": true,
+        "terminal_command_pending": false,
+        "terminal_failsafe": false,
+        "final_armed": false,
+        "final_landed": true,
+        "final_mode": "LOITER",
+        "trajectory_verified": false,
+        "ground_truth_coverage": true,
+        "prohibited_impact": false,
+        "first_ground_contact_sim_time_s": null,
+        "release_to_ground_contact_sim_s": null,
+        "command_evidence": {
+          "complete": true,
+          "log_integrity": true,
+          "commands": [
+            {
+              "kind": 3,
+              "mode": "",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 1,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 0,
+              "mode": "LOITER",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 2,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 1,
+              "mode": "",
+              "recovery": false,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 3,
+              "result": 0,
+              "ack_result": 0
+            },
+            {
+              "kind": 2,
+              "mode": "",
+              "recovery": true,
+              "confirmed": true,
+              "reason": "confirmed",
+              "request_id": 4,
+              "result": 0,
+              "ack_result": 0
+            }
+          ]
+        },
+        "ground_truth_stable": true,
+        "ground_truth_peak_altitude_m": null,
+        "release_sim_time_s": null,
+        "native_detected": false,
+        "release_to_detection_s": null,
+        "release_to_stable_s": null,
+        "release_to_ground_truth_stable_s": null,
+        "maximum_altitude_loss_m": null,
+        "estimator_altitude_loss_m": null,
+        "maximum_tilt_rad": null,
+        "wire_acknowledgments": [
+          {
+            "timestamp": 1796103752795354,
+            "command": 211,
+            "target_system": 91,
+            "target_component": 110,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103773855352,
+            "command": 401,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103774455352,
+            "command": 176,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103775055352,
+            "command": 400,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          },
+          {
+            "timestamp": 1796103790655345,
+            "command": 400,
+            "target_system": 1,
+            "target_component": 191,
+            "from_external": false,
+            "result": 0
+          }
+        ],
+        "wing_readiness_assumption": "Manually deployed and latched before launch; no software actuator or readiness sensor",
+        "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+        "verdict": {
+          "executed": true,
+          "behavior_passed": true,
+          "safety_passed": true,
+          "passed": true,
+          "failures": [],
+          "reason": "Accepted"
+        }
+      },
+      "mission_transitions": [
+        {
+          "t": 0.04787254500001836,
+          "state": "STANDBY",
+          "sequence": 0,
+          "reason": "Initialized in STANDBY; no flight actions enabled"
+        },
+        {
+          "t": 36.62797078099993,
+          "state": "PREFLIGHT",
+          "sequence": 1,
+          "reason": "Operator started mission; awaiting verified external arming"
+        },
+        {
+          "t": 38.527892030999965,
+          "state": "ARMED_WAITING",
+          "sequence": 2,
+          "reason": "PX4 telemetry verified external arming while landed"
+        },
+        {
+          "t": 53.52838383900007,
+          "state": "RECOVERY",
+          "sequence": 3,
+          "reason": "ARMED_WAITING timed out"
+        },
+        {
+          "t": 54.12798806599994,
+          "state": "ABORTED",
+          "sequence": 4,
+          "reason": "External recovery confirmed disarmed and landed; reset required"
+        }
+      ],
+      "mode_transitions": [
+        {
+          "t": 0.011609531999965839,
+          "flight_mode": "UNKNOWN",
+          "armed": false,
+          "landed": false
+        },
+        {
+          "t": 20.611670173999983,
+          "flight_mode": "LOITER",
+          "armed": false,
+          "landed": true
+        },
+        {
+          "t": 38.01205029800008,
+          "flight_mode": "LOITER",
+          "armed": true,
+          "landed": true
+        },
+        {
+          "t": 53.61185917700004,
+          "flight_mode": "LOITER",
+          "armed": false,
+          "landed": true
+        }
+      ],
+      "native_transitions": [
+        {
+          "t": 14.054660365000018,
+          "armed": false,
+          "lockdown": true,
+          "kill": false,
+          "termination": false
+        },
+        {
+          "t": 37.96812334700007,
+          "armed": true,
+          "lockdown": true,
+          "kill": false,
+          "termination": false
+        },
+        {
+          "t": 53.55311892999998,
+          "armed": false,
+          "lockdown": true,
+          "kill": false,
+          "termination": false
+        }
+      ],
+      "ack_correlation": [
+        {
+          "request_wall_us": 1796103773847959,
+          "kind": 3,
+          "mode": "",
+          "recovery": false,
+          "nearby_wire_acks": [
+            {
+              "timestamp": 1796103773855352,
+              "command": 401,
+              "target_system": 1,
+              "target_component": 191,
+              "from_external": false,
+              "result": 0,
+              "source_minus_logged_request_ms": 7.393
+            }
+          ]
+        },
+        {
+          "request_wall_us": 1796103774447992,
+          "kind": 0,
+          "mode": "LOITER",
+          "recovery": false,
+          "nearby_wire_acks": [
+            {
+              "timestamp": 1796103774455352,
+              "command": 176,
+              "target_system": 1,
+              "target_component": 191,
+              "from_external": false,
+              "result": 0,
+              "source_minus_logged_request_ms": 7.36
+            }
+          ]
+        },
+        {
+          "request_wall_us": 1796103775048061,
+          "kind": 1,
+          "mode": "",
+          "recovery": false,
+          "nearby_wire_acks": [
+            {
+              "timestamp": 1796103775055352,
+              "command": 400,
+              "target_system": 1,
+              "target_component": 191,
+              "from_external": false,
+              "result": 0,
+              "source_minus_logged_request_ms": 7.291
+            }
+          ]
+        },
+        {
+          "request_wall_us": 1796103790648134,
+          "kind": 2,
+          "mode": "",
+          "recovery": true,
+          "nearby_wire_acks": [
+            {
+              "timestamp": 1796103790655345,
+              "command": 400,
+              "target_system": 1,
+              "target_component": 191,
+              "from_external": false,
+              "result": 0,
+              "source_minus_logged_request_ms": 7.211
+            }
+          ]
+        }
+      ],
+      "truth_max_receipt_gap_s": 0.02539405600009559,
+      "native": [
+        {
+          "file": "docs/qa/phase2b/evidence/campaign2/sitl-evidence-2nwxi8ac/003/runtime-launch_timeout-20261130-234216/runtime/fs/log/2026-12-01/05_42_32.ulg",
+          "sha256": "6925fbac5be82880b48d3a5a22f204c901582eeec41e6ddefcebbbb4cc1144b1",
+          "firmware": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+          "transitions": {
+            "vehicle_status": [
+              {
+                "native_t": 5.636,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 0.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 8.096,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 11.9,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 0.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 16.976,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 28.484,
+                "nav_state": 4.0,
+                "arming_state": 2.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 44.084,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              }
+            ],
+            "actuator_armed": [
+              {
+                "native_t": 5.636,
+                "armed": 0.0,
+                "lockdown": 1.0
+              },
+              {
+                "native_t": 28.484,
+                "armed": 1.0,
+                "lockdown": 1.0
+              },
+              {
+                "native_t": 44.084,
+                "armed": 0.0,
+                "lockdown": 1.0
+              }
+            ],
+            "vehicle_land_detected": [
+              {
+                "native_t": 5.656,
+                "landed": 1.0,
+                "ground_contact": 1.0,
+                "maybe_landed": 1.0
+              }
+            ],
+            "vehicle_command_ack": [
+              {
+                "native_t": 5.224,
+                "command": 211.0,
+                "result": 5.0
+              },
+              {
+                "native_t": 6.224,
+                "command": 211.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 27.284,
+                "command": 401.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 27.884,
+                "command": 176.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 28.484,
+                "command": 400.0,
+                "result": 0.0
+              },
+              {
+                "native_t": 44.084,
+                "command": 400.0,
+                "result": 0.0
+              }
+            ]
+          },
+          "logs": [
+            {
+              "native_t": 5.86,
+              "message": "[logger] No log directories found to clean up"
+            },
+            {
+              "native_t": 5.86,
+              "message": "[logger] Start file log (type: full)"
+            },
+            {
+              "native_t": 5.864,
+              "message": "[logger] [logger] ./fs/log/2026-12-01/05_42_32.ulg\t"
+            },
+            {
+              "native_t": 5.868,
+              "message": "[logger] Opened full log file: ./fs/log/2026-12-01/05_42_32.ulg"
+            },
+            {
+              "native_t": 5.872,
+              "message": "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+            },
+            {
+              "native_t": 5.872,
+              "message": "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+            },
+            {
+              "native_t": 5.896,
+              "message": "[px4] Startup script returned successfully"
+            },
+            {
+              "native_t": 6.248,
+              "message": "[mavlink] partner IP: 127.0.0.1"
+            },
+            {
+              "native_t": 6.584,
+              "message": "[health_and_arming_checks] Preflight Fail: no heading reference"
+            },
+            {
+              "native_t": 8.096,
+              "message": "[commander] \u001b[32mReady for takeoff!\u001b[0m"
+            },
+            {
+              "native_t": 10.932,
+              "message": "[uxrce_dds_client] synchronized with time offset 1796103746571354us"
+            },
+            {
+              "native_t": 11.008,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/register_ext_component_reply_v1 data writer, topic id: 225"
+            },
+            {
+              "native_t": 11.012,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/arming_check_request_v1 data writer, topic id: 16"
+            },
+            {
+              "native_t": 11.016,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/setpoint_config_reply data writer, topic id: 270"
+            },
+            {
+              "native_t": 11.016,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/mode_completed data writer, topic id: 170"
+            },
+            {
+              "native_t": 11.02,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/battery_status_v1 data writer, topic id: 20"
+            },
+            {
+              "native_t": 11.024,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/estimator_status_flags data writer, topic id: 91"
+            },
+            {
+              "native_t": 11.024,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/failsafe_flags data writer, topic id: 98"
+            },
+            {
+              "native_t": 11.032,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/message_format_response data writer, topic id: 167"
+            },
+            {
+              "native_t": 11.036,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/sensor_combined data writer, topic id: 247"
+            },
+            {
+              "native_t": 11.036,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/timesync_status data writer, topic id: 279"
+            },
+            {
+              "native_t": 11.04,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_land_detected data writer, topic id: 308"
+            },
+            {
+              "native_t": 11.044,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_attitude data writer, topic id: 294"
+            },
+            {
+              "native_t": 11.052,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_command_ack_v1 data writer, topic id: 298"
+            },
+            {
+              "native_t": 11.056,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_gnss data writer, topic id: 304"
+            },
+            {
+              "native_t": 11.056,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_local_position_v1 data writer, topic id: 309"
+            },
+            {
+              "native_t": 11.064,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_status_v4 data writer, topic id: 319"
+            },
+            {
+              "native_t": 11.068,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vtol_vehicle_status data writer, topic id: 338"
+            },
+            {
+              "native_t": 11.072,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/wind data writer, topic id: 341"
+            },
+            {
+              "native_t": 11.072,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/gimbal_device_attitude_status data writer, topic id: 122"
+            },
+            {
+              "native_t": 11.076,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/config_overrides_confirm_v1 data writer, topic id: 29"
+            },
+            {
+              "native_t": 11.08,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vtx data writer, topic id: 339"
+            },
+            {
+              "native_t": 11.08,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/input_rc data writer, topic id: 142"
+            },
+            {
+              "native_t": 11.9,
+              "message": "[health_and_arming_checks] Preflight Fail: height estimate not stable"
+            },
+            {
+              "native_t": 28.484,
+              "message": "[commander] Armed by external command\t"
+            },
+            {
+              "native_t": 28.484,
+              "message": "[tone_alarm] arming warning"
+            },
+            {
+              "native_t": 31.496,
+              "message": "[tone_alarm] arming warning"
+            },
+            {
+              "native_t": 34.508,
+              "message": "[tone_alarm] arming warning"
+            },
+            {
+              "native_t": 37.52,
+              "message": "[tone_alarm] arming warning"
+            },
+            {
+              "native_t": 40.532,
+              "message": "[tone_alarm] arming warning"
+            },
+            {
+              "native_t": 43.544,
+              "message": "[tone_alarm] arming warning"
+            },
+            {
+              "native_t": 44.084,
+              "message": "[commander] Disarmed by external command\t"
+            },
+            {
+              "native_t": 44.084,
+              "message": "[tone_alarm] notify neutral"
+            }
+          ],
+          "dds_timesync": [
+            {
+              "native_t": 6.78,
+              "remote_timestamp": 1796103753351441,
+              "observed_offset": -1796103746571441,
+              "estimated_offset": -1796103746571642,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.201
+            },
+            {
+              "native_t": 7.788,
+              "remote_timestamp": 1796103754359466,
+              "observed_offset": -1796103746571466,
+              "estimated_offset": -1796103746571603,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.137
+            },
+            {
+              "native_t": 8.784,
+              "remote_timestamp": 1796103755355650,
+              "observed_offset": -1796103746571650,
+              "estimated_offset": -1796103746571453,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.197
+            },
+            {
+              "native_t": 9.792,
+              "remote_timestamp": 1796103756363522,
+              "observed_offset": -1796103746571522,
+              "estimated_offset": -1796103746571391,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.131
+            },
+            {
+              "native_t": 10.788,
+              "remote_timestamp": 1796103757359432,
+              "observed_offset": -1796103746571432,
+              "estimated_offset": -1796103746571357,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.075
+            },
+            {
+              "native_t": 11.084,
+              "remote_timestamp": 1796103757656903,
+              "observed_offset": -1796103746572903,
+              "estimated_offset": -1796103746571358,
+              "round_trip_time": 0,
+              "mapping_error_ms": 1.545
+            },
+            {
+              "native_t": 12.088,
+              "remote_timestamp": 1796103758659734,
+              "observed_offset": -1796103746571734,
+              "estimated_offset": -1796103746571358,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.376
+            },
+            {
+              "native_t": 13.092,
+              "remote_timestamp": 1796103759663673,
+              "observed_offset": -1796103746571673,
+              "estimated_offset": -1796103746571358,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.315
+            },
+            {
+              "native_t": 14.096,
+              "remote_timestamp": 1796103760667670,
+              "observed_offset": -1796103746571670,
+              "estimated_offset": -1796103746571359,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.311
+            },
+            {
+              "native_t": 15.1,
+              "remote_timestamp": 1796103761671466,
+              "observed_offset": -1796103746571466,
+              "estimated_offset": -1796103746571358,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.108
+            },
+            {
+              "native_t": 16.104,
+              "remote_timestamp": 1796103762675463,
+              "observed_offset": -1796103746571463,
+              "estimated_offset": -1796103746571358,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.105
+            },
+            {
+              "native_t": 17.108,
+              "remote_timestamp": 1796103763679373,
+              "observed_offset": -1796103746571373,
+              "estimated_offset": -1796103746571357,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.016
+            },
+            {
+              "native_t": 18.112,
+              "remote_timestamp": 1796103764683402,
+              "observed_offset": -1796103746571402,
+              "estimated_offset": -1796103746571357,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.045
+            },
+            {
+              "native_t": 19.116,
+              "remote_timestamp": 1796103765687402,
+              "observed_offset": -1796103746571402,
+              "estimated_offset": -1796103746571356,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.046
+            },
+            {
+              "native_t": 20.12,
+              "remote_timestamp": 1796103766691407,
+              "observed_offset": -1796103746571407,
+              "estimated_offset": -1796103746571356,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.051
+            },
+            {
+              "native_t": 21.124,
+              "remote_timestamp": 1796103767695471,
+              "observed_offset": -1796103746571471,
+              "estimated_offset": -1796103746571356,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.115
+            },
+            {
+              "native_t": 22.128,
+              "remote_timestamp": 1796103768699449,
+              "observed_offset": -1796103746571449,
+              "estimated_offset": -1796103746571355,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.094
+            },
+            {
+              "native_t": 23.132,
+              "remote_timestamp": 1796103769703509,
+              "observed_offset": -1796103746571509,
+              "estimated_offset": -1796103746571355,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.154
+            },
+            {
+              "native_t": 24.136,
+              "remote_timestamp": 1796103770707374,
+              "observed_offset": -1796103746571374,
+              "estimated_offset": -1796103746571354,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.02
+            },
+            {
+              "native_t": 25.14,
+              "remote_timestamp": 1796103771711396,
+              "observed_offset": -1796103746571396,
+              "estimated_offset": -1796103746571354,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.042
+            },
+            {
+              "native_t": 26.144,
+              "remote_timestamp": 1796103772715442,
+              "observed_offset": -1796103746571442,
+              "estimated_offset": -1796103746571353,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.089
+            },
+            {
+              "native_t": 27.148,
+              "remote_timestamp": 1796103773719360,
+              "observed_offset": -1796103746571360,
+              "estimated_offset": -1796103746571352,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.008
+            },
+            {
+              "native_t": 28.152,
+              "remote_timestamp": 1796103774723475,
+              "observed_offset": -1796103746571475,
+              "estimated_offset": -1796103746571352,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.123
+            },
+            {
+              "native_t": 29.156,
+              "remote_timestamp": 1796103775727357,
+              "observed_offset": -1796103746571357,
+              "estimated_offset": -1796103746571351,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.006
+            },
+            {
+              "native_t": 30.16,
+              "remote_timestamp": 1796103776731419,
+              "observed_offset": -1796103746571419,
+              "estimated_offset": -1796103746571351,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.068
+            },
+            {
+              "native_t": 31.164,
+              "remote_timestamp": 1796103777735422,
+              "observed_offset": -1796103746571422,
+              "estimated_offset": -1796103746571350,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.072
+            },
+            {
+              "native_t": 32.168,
+              "remote_timestamp": 1796103778739441,
+              "observed_offset": -1796103746571441,
+              "estimated_offset": -1796103746571350,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.091
+            },
+            {
+              "native_t": 33.172,
+              "remote_timestamp": 1796103779743405,
+              "observed_offset": -1796103746571405,
+              "estimated_offset": -1796103746571349,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.056
+            },
+            {
+              "native_t": 34.176,
+              "remote_timestamp": 1796103780747409,
+              "observed_offset": -1796103746571409,
+              "estimated_offset": -1796103746571349,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.06
+            },
+            {
+              "native_t": 35.18,
+              "remote_timestamp": 1796103781751425,
+              "observed_offset": -1796103746571425,
+              "estimated_offset": -1796103746571348,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.077
+            },
+            {
+              "native_t": 36.184,
+              "remote_timestamp": 1796103782755372,
+              "observed_offset": -1796103746571372,
+              "estimated_offset": -1796103746571348,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.024
+            },
+            {
+              "native_t": 37.188,
+              "remote_timestamp": 1796103783759362,
+              "observed_offset": -1796103746571362,
+              "estimated_offset": -1796103746571347,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.015
+            },
+            {
+              "native_t": 38.192,
+              "remote_timestamp": 1796103784763428,
+              "observed_offset": -1796103746571428,
+              "estimated_offset": -1796103746571346,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.082
+            },
+            {
+              "native_t": 39.196,
+              "remote_timestamp": 1796103785767515,
+              "observed_offset": -1796103746571515,
+              "estimated_offset": -1796103746571346,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.169
+            },
+            {
+              "native_t": 40.2,
+              "remote_timestamp": 1796103786771461,
+              "observed_offset": -1796103746571461,
+              "estimated_offset": -1796103746571346,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.115
+            },
+            {
+              "native_t": 41.204,
+              "remote_timestamp": 1796103787775666,
+              "observed_offset": -1796103746571666,
+              "estimated_offset": -1796103746571346,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.32
+            },
+            {
+              "native_t": 42.208,
+              "remote_timestamp": 1796103788779301,
+              "observed_offset": -1796103746571301,
+              "estimated_offset": -1796103746571345,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.044
+            },
+            {
+              "native_t": 43.212,
+              "remote_timestamp": 1796103789783323,
+              "observed_offset": -1796103746571323,
+              "estimated_offset": -1796103746571345,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.022
+            },
+            {
+              "native_t": 44.216,
+              "remote_timestamp": 1796103790787606,
+              "observed_offset": -1796103746571606,
+              "estimated_offset": -1796103746571345,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.261
+            }
+          ],
+          "sampled_attitude_max_tilt_rad": 0.0006396371321823555,
+          "sampled_motor_demand_range": [
+            0.0007736047264188528,
+            0.12048304826021194
+          ],
+          "sampled_actuator_output_range": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "directory": "sitl-evidence-2nwxi8ac/004",
+      "metrics_sha256": "9fe3ad68c45cf8f40e2be973362c820e67778a3cef35bdee983b1db7f40a5c6b",
+      "metrics": {
+        "scenario": "operator_abort",
+        "outcome": "error",
+        "detail": "SITL readiness/outcome deadline: {'mission': \"state_machine_manager.msg.MissionState(timestamp=builtin_interfaces.msg.Time(sec=1796103903, nanosec=167926102), current_state=0, previous_state=0, state_name='STANDBY', transition_reason='Initialized in STANDBY; no flight actions enabled', mission_result=0, mission_id=0, transition_sequence=0, mission_active=False, abort_requested=False, telemetry_fresh=True, safety_fresh=True, stage_feedback_enabled=True, state_elapsed_ms=110826, entry_action='AWAIT_OPERATOR_START', last_rejection='', rejected_requests=0)\", 'safety': \"safety_monitor.msg.SafetyStatus(timestamp=builtin_interfaces.msg.Time(sec=1796103903, nanosec=239555051), level=1, phase=1, telemetry_healthy=True, preflight_passed=True, battery_healthy=True, position_healthy=True, px4_failsafe_active=False, operator_link_healthy=True, gnss_healthy=True, landed=True, launch_permitted=True, autonomous_flight_permitted=False, visual_landing_permitted=False, reason='All required checks for the current phase passed', launch_block_reason='', autonomous_flight_block_reason='Autonomous flight requires confirmed armed state', visual_landing_block_reason='AprilTag tracking and landing envelope checks not implemented')\"}",
+        "startup_readiness_dwell_s": 10.0,
+        "startup_qualified_at_s": null,
+        "execution_ok": false,
+        "terminal_telemetry_fresh": true,
+        "terminal_mission_fresh": true,
+        "terminal_command_pending": false,
+        "terminal_failsafe": false,
+        "final_armed": false,
+        "final_landed": true,
+        "final_mode": "LOITER",
+        "trajectory_verified": false,
+        "ground_truth_coverage": true,
+        "prohibited_impact": false,
+        "first_ground_contact_sim_time_s": null,
+        "release_to_ground_contact_sim_s": null,
+        "command_evidence": {
+          "complete": false,
+          "log_integrity": true,
+          "commands": []
+        },
+        "ground_truth_stable": true,
+        "ground_truth_peak_altitude_m": null,
+        "release_sim_time_s": null,
+        "native_detected": false,
+        "release_to_detection_s": null,
+        "release_to_stable_s": null,
+        "release_to_ground_truth_stable_s": null,
+        "maximum_altitude_loss_m": null,
+        "estimator_altitude_loss_m": null,
+        "maximum_tilt_rad": null,
+        "wire_acknowledgments": [
+          {
+            "timestamp": 1796103808162835,
+            "command": 211,
+            "target_system": 91,
+            "target_component": 110,
+            "from_external": false,
+            "result": 0
+          }
+        ],
+        "wing_readiness_assumption": "Manually deployed and latched before launch; no software actuator or readiness sensor",
+        "limitations": "Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional",
+        "verdict": {
+          "executed": false,
+          "behavior_passed": false,
+          "safety_passed": false,
+          "passed": false,
+          "failures": [
+            "Execution incomplete",
+            "Command acknowledgments/state transitions not verified",
+            "Terminal safety not verified",
+            "Unexpected scenario behavior"
+          ],
+          "reason": "Execution incomplete; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+        }
+      },
+      "mission_transitions": [
+        {
+          "t": 0.026822287999948458,
+          "state": "STANDBY",
+          "sequence": 0,
+          "reason": "Initialized in STANDBY; no flight actions enabled"
+        }
+      ],
+      "mode_transitions": [
+        {
+          "t": 0.010062690000040675,
+          "flight_mode": "UNKNOWN",
+          "armed": false,
+          "landed": false
+        },
+        {
+          "t": 20.706356487999983,
+          "flight_mode": "LOITER",
+          "armed": false,
+          "landed": true
+        }
+      ],
+      "native_transitions": [
+        {
+          "t": 14.173047215999986,
+          "armed": false,
+          "lockdown": true,
+          "kill": false,
+          "termination": false
+        }
+      ],
+      "ack_correlation": [],
+      "truth_max_receipt_gap_s": 0.024497933999782617,
+      "native": [
+        {
+          "file": "docs/qa/phase2b/evidence/campaign2/sitl-evidence-2nwxi8ac/004/runtime-operator_abort-20261130-234312/runtime/fs/log/2026-12-01/05_43_27.ulg",
+          "sha256": "1e638de1f77b0ae506f5995a2694d3609a57165d282e9a44f0eb3ba7c6d5ff41",
+          "firmware": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+          "transitions": {
+            "vehicle_status": [
+              {
+                "native_t": 5.436,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 0.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 7.884,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 11.676,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 0.0,
+                "failsafe": 0.0
+              },
+              {
+                "native_t": 16.752,
+                "nav_state": 4.0,
+                "arming_state": 1.0,
+                "pre_flight_checks_pass": 1.0,
+                "failsafe": 0.0
+              }
+            ],
+            "actuator_armed": [
+              {
+                "native_t": 5.436,
+                "armed": 0.0,
+                "lockdown": 1.0
+              }
+            ],
+            "vehicle_land_detected": [
+              {
+                "native_t": 5.384,
+                "landed": 1.0,
+                "ground_contact": 1.0,
+                "maybe_landed": 1.0
+              }
+            ],
+            "vehicle_command_ack": [
+              {
+                "native_t": 5.02,
+                "command": 211.0,
+                "result": 5.0
+              },
+              {
+                "native_t": 6.02,
+                "command": 211.0,
+                "result": 0.0
+              }
+            ]
+          },
+          "logs": [
+            {
+              "native_t": 5.596,
+              "message": "[logger] No log directories found to clean up"
+            },
+            {
+              "native_t": 5.596,
+              "message": "[logger] Start file log (type: full)"
+            },
+            {
+              "native_t": 5.6,
+              "message": "[logger] [logger] ./fs/log/2026-12-01/05_43_27.ulg\t"
+            },
+            {
+              "native_t": 5.604,
+              "message": "[logger] Opened full log file: ./fs/log/2026-12-01/05_43_27.ulg"
+            },
+            {
+              "native_t": 5.612,
+              "message": "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+            },
+            {
+              "native_t": 5.612,
+              "message": "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+            },
+            {
+              "native_t": 5.632,
+              "message": "[px4] Startup script returned successfully"
+            },
+            {
+              "native_t": 6.032,
+              "message": "[mavlink] partner IP: 127.0.0.1"
+            },
+            {
+              "native_t": 6.48,
+              "message": "[health_and_arming_checks] Preflight Fail: no heading reference"
+            },
+            {
+              "native_t": 7.884,
+              "message": "[commander] \u001b[32mReady for takeoff!\u001b[0m"
+            },
+            {
+              "native_t": 10.792,
+              "message": "[uxrce_dds_client] synchronized with time offset 1796103802142835us"
+            },
+            {
+              "native_t": 10.864,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/register_ext_component_reply_v1 data writer, topic id: 225"
+            },
+            {
+              "native_t": 10.868,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/arming_check_request_v1 data writer, topic id: 16"
+            },
+            {
+              "native_t": 10.868,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/setpoint_config_reply data writer, topic id: 270"
+            },
+            {
+              "native_t": 10.872,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/mode_completed data writer, topic id: 170"
+            },
+            {
+              "native_t": 10.876,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/collision_constraints data writer, topic id: 27"
+            },
+            {
+              "native_t": 10.88,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/failsafe_flags data writer, topic id: 98"
+            },
+            {
+              "native_t": 10.884,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/manual_control_setpoint_v1 data writer, topic id: 161"
+            },
+            {
+              "native_t": 10.888,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/position_setpoint_triplet data writer, topic id: 207"
+            },
+            {
+              "native_t": 10.892,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/timesync_status data writer, topic id: 279"
+            },
+            {
+              "native_t": 10.896,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_land_detected data writer, topic id: 308"
+            },
+            {
+              "native_t": 10.9,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_control_mode data writer, topic id: 301"
+            },
+            {
+              "native_t": 10.904,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_command_ack_v1 data writer, topic id: 298"
+            },
+            {
+              "native_t": 10.908,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_gnss data writer, topic id: 304"
+            },
+            {
+              "native_t": 10.912,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vehicle_odometry data writer, topic id: 314"
+            },
+            {
+              "native_t": 10.916,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/airspeed_validated_v1 data writer, topic id: 13"
+            },
+            {
+              "native_t": 10.916,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vtol_vehicle_status data writer, topic id: 338"
+            },
+            {
+              "native_t": 10.92,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/wind data writer, topic id: 341"
+            },
+            {
+              "native_t": 10.924,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/gimbal_device_attitude_status data writer, topic id: 122"
+            },
+            {
+              "native_t": 10.928,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/config_overrides_confirm_v1 data writer, topic id: 29"
+            },
+            {
+              "native_t": 10.928,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/vtx data writer, topic id: 339"
+            },
+            {
+              "native_t": 10.932,
+              "message": "[uxrce_dds_client] successfully created rt/fmu/out/input_rc data writer, topic id: 142"
+            },
+            {
+              "native_t": 11.676,
+              "message": "[health_and_arming_checks] Preflight Fail: height estimate not stable"
+            }
+          ],
+          "dds_timesync": [
+            {
+              "native_t": 6.532,
+              "remote_timestamp": 1796103808674617,
+              "observed_offset": -1796103802142617,
+              "estimated_offset": -1796103802145178,
+              "round_trip_time": 0,
+              "mapping_error_ms": -2.561
+            },
+            {
+              "native_t": 7.528,
+              "remote_timestamp": 1796103809670568,
+              "observed_offset": -1796103802142568,
+              "estimated_offset": -1796103802142071,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.497
+            },
+            {
+              "native_t": 8.524,
+              "remote_timestamp": 1796103810666576,
+              "observed_offset": -1796103802142576,
+              "estimated_offset": -1796103802142602,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.026
+            },
+            {
+              "native_t": 9.532,
+              "remote_timestamp": 1796103811674685,
+              "observed_offset": -1796103802142685,
+              "estimated_offset": -1796103802142742,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.057
+            },
+            {
+              "native_t": 10.528,
+              "remote_timestamp": 1796103812670699,
+              "observed_offset": -1796103802142699,
+              "estimated_offset": -1796103802142818,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.119
+            },
+            {
+              "native_t": 11.94,
+              "remote_timestamp": 1796103814082568,
+              "observed_offset": -1796103802142568,
+              "estimated_offset": -1796103802142837,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.269
+            },
+            {
+              "native_t": 12.944,
+              "remote_timestamp": 1796103815086754,
+              "observed_offset": -1796103802142754,
+              "estimated_offset": -1796103802142838,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.084
+            },
+            {
+              "native_t": 13.948,
+              "remote_timestamp": 1796103816090558,
+              "observed_offset": -1796103802142558,
+              "estimated_offset": -1796103802142839,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.281
+            },
+            {
+              "native_t": 14.952,
+              "remote_timestamp": 1796103817094506,
+              "observed_offset": -1796103802142506,
+              "estimated_offset": -1796103802142840,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.334
+            },
+            {
+              "native_t": 15.956,
+              "remote_timestamp": 1796103818098531,
+              "observed_offset": -1796103802142531,
+              "estimated_offset": -1796103802142840,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.309
+            },
+            {
+              "native_t": 16.96,
+              "remote_timestamp": 1796103819102492,
+              "observed_offset": -1796103802142492,
+              "estimated_offset": -1796103802142841,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.349
+            },
+            {
+              "native_t": 17.964,
+              "remote_timestamp": 1796103820106560,
+              "observed_offset": -1796103802142560,
+              "estimated_offset": -1796103802142841,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.281
+            },
+            {
+              "native_t": 18.968,
+              "remote_timestamp": 1796103821110537,
+              "observed_offset": -1796103802142537,
+              "estimated_offset": -1796103802142842,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.305
+            },
+            {
+              "native_t": 19.972,
+              "remote_timestamp": 1796103822114543,
+              "observed_offset": -1796103802142543,
+              "estimated_offset": -1796103802142843,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.3
+            },
+            {
+              "native_t": 20.976,
+              "remote_timestamp": 1796103823118522,
+              "observed_offset": -1796103802142522,
+              "estimated_offset": -1796103802142843,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.321
+            },
+            {
+              "native_t": 21.98,
+              "remote_timestamp": 1796103824122597,
+              "observed_offset": -1796103802142597,
+              "estimated_offset": -1796103802142844,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.247
+            },
+            {
+              "native_t": 22.984,
+              "remote_timestamp": 1796103825126488,
+              "observed_offset": -1796103802142488,
+              "estimated_offset": -1796103802142844,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.356
+            },
+            {
+              "native_t": 23.988,
+              "remote_timestamp": 1796103826130807,
+              "observed_offset": -1796103802142807,
+              "estimated_offset": -1796103802142846,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.039
+            },
+            {
+              "native_t": 24.992,
+              "remote_timestamp": 1796103827134779,
+              "observed_offset": -1796103802142779,
+              "estimated_offset": -1796103802142847,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.068
+            },
+            {
+              "native_t": 25.996,
+              "remote_timestamp": 1796103828138655,
+              "observed_offset": -1796103802142655,
+              "estimated_offset": -1796103802142848,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.193
+            },
+            {
+              "native_t": 27.0,
+              "remote_timestamp": 1796103829142636,
+              "observed_offset": -1796103802142636,
+              "estimated_offset": -1796103802142849,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.213
+            },
+            {
+              "native_t": 28.004,
+              "remote_timestamp": 1796103830146595,
+              "observed_offset": -1796103802142595,
+              "estimated_offset": -1796103802142850,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.255
+            },
+            {
+              "native_t": 29.008,
+              "remote_timestamp": 1796103831150464,
+              "observed_offset": -1796103802142464,
+              "estimated_offset": -1796103802142850,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.386
+            },
+            {
+              "native_t": 30.012,
+              "remote_timestamp": 1796103832154621,
+              "observed_offset": -1796103802142621,
+              "estimated_offset": -1796103802142851,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.23
+            },
+            {
+              "native_t": 31.016,
+              "remote_timestamp": 1796103833158467,
+              "observed_offset": -1796103802142467,
+              "estimated_offset": -1796103802142852,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.385
+            },
+            {
+              "native_t": 32.02,
+              "remote_timestamp": 1796103834162500,
+              "observed_offset": -1796103802142500,
+              "estimated_offset": -1796103802142852,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.352
+            },
+            {
+              "native_t": 33.024,
+              "remote_timestamp": 1796103835166529,
+              "observed_offset": -1796103802142529,
+              "estimated_offset": -1796103802142853,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.324
+            },
+            {
+              "native_t": 34.028,
+              "remote_timestamp": 1796103836170535,
+              "observed_offset": -1796103802142535,
+              "estimated_offset": -1796103802142853,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.318
+            },
+            {
+              "native_t": 35.032,
+              "remote_timestamp": 1796103837174490,
+              "observed_offset": -1796103802142490,
+              "estimated_offset": -1796103802142854,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.364
+            },
+            {
+              "native_t": 36.036,
+              "remote_timestamp": 1796103838178548,
+              "observed_offset": -1796103802142548,
+              "estimated_offset": -1796103802142854,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.306
+            },
+            {
+              "native_t": 37.04,
+              "remote_timestamp": 1796103839182471,
+              "observed_offset": -1796103802142471,
+              "estimated_offset": -1796103802142855,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.384
+            },
+            {
+              "native_t": 38.044,
+              "remote_timestamp": 1796103840186525,
+              "observed_offset": -1796103802142525,
+              "estimated_offset": -1796103802142855,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.33
+            },
+            {
+              "native_t": 39.048,
+              "remote_timestamp": 1796103841190537,
+              "observed_offset": -1796103802142537,
+              "estimated_offset": -1796103802142856,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.319
+            },
+            {
+              "native_t": 40.052,
+              "remote_timestamp": 1796103842194547,
+              "observed_offset": -1796103802142547,
+              "estimated_offset": -1796103802142857,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.31
+            },
+            {
+              "native_t": 41.056,
+              "remote_timestamp": 1796103843198538,
+              "observed_offset": -1796103802142538,
+              "estimated_offset": -1796103802142857,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.319
+            },
+            {
+              "native_t": 42.06,
+              "remote_timestamp": 1796103844202506,
+              "observed_offset": -1796103802142506,
+              "estimated_offset": -1796103802142858,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.352
+            },
+            {
+              "native_t": 43.064,
+              "remote_timestamp": 1796103845206572,
+              "observed_offset": -1796103802142572,
+              "estimated_offset": -1796103802142858,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.286
+            },
+            {
+              "native_t": 44.068,
+              "remote_timestamp": 1796103846210694,
+              "observed_offset": -1796103802142694,
+              "estimated_offset": -1796103802142859,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.165
+            },
+            {
+              "native_t": 45.072,
+              "remote_timestamp": 1796103847214561,
+              "observed_offset": -1796103802142561,
+              "estimated_offset": -1796103802142860,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.299
+            },
+            {
+              "native_t": 46.076,
+              "remote_timestamp": 1796103848218566,
+              "observed_offset": -1796103802142566,
+              "estimated_offset": -1796103802142861,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.295
+            },
+            {
+              "native_t": 47.08,
+              "remote_timestamp": 1796103849222756,
+              "observed_offset": -1796103802142756,
+              "estimated_offset": -1796103802142862,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.106
+            },
+            {
+              "native_t": 48.084,
+              "remote_timestamp": 1796103850226508,
+              "observed_offset": -1796103802142508,
+              "estimated_offset": -1796103802142863,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.355
+            },
+            {
+              "native_t": 49.088,
+              "remote_timestamp": 1796103851230550,
+              "observed_offset": -1796103802142550,
+              "estimated_offset": -1796103802142863,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.313
+            },
+            {
+              "native_t": 50.092,
+              "remote_timestamp": 1796103852234544,
+              "observed_offset": -1796103802142544,
+              "estimated_offset": -1796103802142864,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.32
+            },
+            {
+              "native_t": 51.096,
+              "remote_timestamp": 1796103853238626,
+              "observed_offset": -1796103802142626,
+              "estimated_offset": -1796103802142865,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.239
+            },
+            {
+              "native_t": 52.1,
+              "remote_timestamp": 1796103854242497,
+              "observed_offset": -1796103802142497,
+              "estimated_offset": -1796103802142866,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.369
+            },
+            {
+              "native_t": 53.104,
+              "remote_timestamp": 1796103855246786,
+              "observed_offset": -1796103802142786,
+              "estimated_offset": -1796103802142867,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.081
+            },
+            {
+              "native_t": 54.108,
+              "remote_timestamp": 1796103856250504,
+              "observed_offset": -1796103802142504,
+              "estimated_offset": -1796103802142867,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.363
+            },
+            {
+              "native_t": 55.112,
+              "remote_timestamp": 1796103857254584,
+              "observed_offset": -1796103802142584,
+              "estimated_offset": -1796103802142868,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.284
+            },
+            {
+              "native_t": 56.116,
+              "remote_timestamp": 1796103858258482,
+              "observed_offset": -1796103802142482,
+              "estimated_offset": -1796103802142869,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.387
+            },
+            {
+              "native_t": 57.12,
+              "remote_timestamp": 1796103859262513,
+              "observed_offset": -1796103802142513,
+              "estimated_offset": -1796103802142869,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.356
+            },
+            {
+              "native_t": 58.124,
+              "remote_timestamp": 1796103860266508,
+              "observed_offset": -1796103802142508,
+              "estimated_offset": -1796103802142870,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.362
+            },
+            {
+              "native_t": 59.128,
+              "remote_timestamp": 1796103861271003,
+              "observed_offset": -1796103802143003,
+              "estimated_offset": -1796103802142872,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.131
+            },
+            {
+              "native_t": 60.132,
+              "remote_timestamp": 1796103862274522,
+              "observed_offset": -1796103802142522,
+              "estimated_offset": -1796103802142872,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.35
+            },
+            {
+              "native_t": 61.136,
+              "remote_timestamp": 1796103863278495,
+              "observed_offset": -1796103802142495,
+              "estimated_offset": -1796103802142872,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.377
+            },
+            {
+              "native_t": 62.14,
+              "remote_timestamp": 1796103864282574,
+              "observed_offset": -1796103802142574,
+              "estimated_offset": -1796103802142873,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.299
+            },
+            {
+              "native_t": 63.144,
+              "remote_timestamp": 1796103865286624,
+              "observed_offset": -1796103802142624,
+              "estimated_offset": -1796103802142873,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.249
+            },
+            {
+              "native_t": 64.148,
+              "remote_timestamp": 1796103866290977,
+              "observed_offset": -1796103802142977,
+              "estimated_offset": -1796103802142875,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.102
+            },
+            {
+              "native_t": 65.152,
+              "remote_timestamp": 1796103867294498,
+              "observed_offset": -1796103802142498,
+              "estimated_offset": -1796103802142875,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.377
+            },
+            {
+              "native_t": 66.156,
+              "remote_timestamp": 1796103868298537,
+              "observed_offset": -1796103802142537,
+              "estimated_offset": -1796103802142875,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.338
+            },
+            {
+              "native_t": 67.16,
+              "remote_timestamp": 1796103869302657,
+              "observed_offset": -1796103802142657,
+              "estimated_offset": -1796103802142876,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.219
+            },
+            {
+              "native_t": 68.164,
+              "remote_timestamp": 1796103870306731,
+              "observed_offset": -1796103802142731,
+              "estimated_offset": -1796103802142877,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.146
+            },
+            {
+              "native_t": 69.168,
+              "remote_timestamp": 1796103871310504,
+              "observed_offset": -1796103802142504,
+              "estimated_offset": -1796103802142877,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.373
+            },
+            {
+              "native_t": 70.172,
+              "remote_timestamp": 1796103872314485,
+              "observed_offset": -1796103802142485,
+              "estimated_offset": -1796103802142878,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.393
+            },
+            {
+              "native_t": 71.176,
+              "remote_timestamp": 1796103873318528,
+              "observed_offset": -1796103802142528,
+              "estimated_offset": -1796103802142878,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.35
+            },
+            {
+              "native_t": 72.18,
+              "remote_timestamp": 1796103874322500,
+              "observed_offset": -1796103802142500,
+              "estimated_offset": -1796103802142878,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.378
+            },
+            {
+              "native_t": 73.184,
+              "remote_timestamp": 1796103875326467,
+              "observed_offset": -1796103802142467,
+              "estimated_offset": -1796103802142878,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.411
+            },
+            {
+              "native_t": 74.188,
+              "remote_timestamp": 1796103876330543,
+              "observed_offset": -1796103802142543,
+              "estimated_offset": -1796103802142879,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.336
+            },
+            {
+              "native_t": 75.192,
+              "remote_timestamp": 1796103877334602,
+              "observed_offset": -1796103802142602,
+              "estimated_offset": -1796103802142879,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.277
+            },
+            {
+              "native_t": 76.196,
+              "remote_timestamp": 1796103878339116,
+              "observed_offset": -1796103802143116,
+              "estimated_offset": -1796103802142881,
+              "round_trip_time": 0,
+              "mapping_error_ms": 0.235
+            },
+            {
+              "native_t": 77.2,
+              "remote_timestamp": 1796103879342706,
+              "observed_offset": -1796103802142706,
+              "estimated_offset": -1796103802142882,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.176
+            },
+            {
+              "native_t": 78.204,
+              "remote_timestamp": 1796103880346515,
+              "observed_offset": -1796103802142515,
+              "estimated_offset": -1796103802142882,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.367
+            },
+            {
+              "native_t": 79.208,
+              "remote_timestamp": 1796103881350595,
+              "observed_offset": -1796103802142595,
+              "estimated_offset": -1796103802142883,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.288
+            },
+            {
+              "native_t": 80.212,
+              "remote_timestamp": 1796103882354576,
+              "observed_offset": -1796103802142576,
+              "estimated_offset": -1796103802142883,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.307
+            },
+            {
+              "native_t": 81.216,
+              "remote_timestamp": 1796103883358511,
+              "observed_offset": -1796103802142511,
+              "estimated_offset": -1796103802142884,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.373
+            },
+            {
+              "native_t": 82.22,
+              "remote_timestamp": 1796103884362528,
+              "observed_offset": -1796103802142528,
+              "estimated_offset": -1796103802142884,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.356
+            },
+            {
+              "native_t": 83.224,
+              "remote_timestamp": 1796103885366535,
+              "observed_offset": -1796103802142535,
+              "estimated_offset": -1796103802142884,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.349
+            },
+            {
+              "native_t": 84.228,
+              "remote_timestamp": 1796103886370570,
+              "observed_offset": -1796103802142570,
+              "estimated_offset": -1796103802142885,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.315
+            },
+            {
+              "native_t": 85.232,
+              "remote_timestamp": 1796103887374485,
+              "observed_offset": -1796103802142485,
+              "estimated_offset": -1796103802142885,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.4
+            },
+            {
+              "native_t": 86.236,
+              "remote_timestamp": 1796103888378528,
+              "observed_offset": -1796103802142528,
+              "estimated_offset": -1796103802142885,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.357
+            },
+            {
+              "native_t": 87.24,
+              "remote_timestamp": 1796103889382517,
+              "observed_offset": -1796103802142517,
+              "estimated_offset": -1796103802142885,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.368
+            },
+            {
+              "native_t": 88.244,
+              "remote_timestamp": 1796103890386566,
+              "observed_offset": -1796103802142566,
+              "estimated_offset": -1796103802142885,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.319
+            },
+            {
+              "native_t": 89.248,
+              "remote_timestamp": 1796103891390828,
+              "observed_offset": -1796103802142828,
+              "estimated_offset": -1796103802142886,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.058
+            },
+            {
+              "native_t": 90.252,
+              "remote_timestamp": 1796103892394498,
+              "observed_offset": -1796103802142498,
+              "estimated_offset": -1796103802142886,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.388
+            },
+            {
+              "native_t": 91.256,
+              "remote_timestamp": 1796103893398540,
+              "observed_offset": -1796103802142540,
+              "estimated_offset": -1796103802142886,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.346
+            },
+            {
+              "native_t": 92.26,
+              "remote_timestamp": 1796103894402604,
+              "observed_offset": -1796103802142604,
+              "estimated_offset": -1796103802142886,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.282
+            },
+            {
+              "native_t": 93.264,
+              "remote_timestamp": 1796103895406489,
+              "observed_offset": -1796103802142489,
+              "estimated_offset": -1796103802142886,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.397
+            },
+            {
+              "native_t": 94.268,
+              "remote_timestamp": 1796103896410503,
+              "observed_offset": -1796103802142503,
+              "estimated_offset": -1796103802142886,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.383
+            },
+            {
+              "native_t": 95.272,
+              "remote_timestamp": 1796103897414480,
+              "observed_offset": -1796103802142480,
+              "estimated_offset": -1796103802142886,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.406
+            },
+            {
+              "native_t": 96.276,
+              "remote_timestamp": 1796103898418655,
+              "observed_offset": -1796103802142655,
+              "estimated_offset": -1796103802142887,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.232
+            },
+            {
+              "native_t": 97.28,
+              "remote_timestamp": 1796103899422550,
+              "observed_offset": -1796103802142550,
+              "estimated_offset": -1796103802142887,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.337
+            },
+            {
+              "native_t": 98.284,
+              "remote_timestamp": 1796103900426492,
+              "observed_offset": -1796103802142492,
+              "estimated_offset": -1796103802142887,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.395
+            },
+            {
+              "native_t": 99.288,
+              "remote_timestamp": 1796103901430521,
+              "observed_offset": -1796103802142521,
+              "estimated_offset": -1796103802142887,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.366
+            },
+            {
+              "native_t": 100.292,
+              "remote_timestamp": 1796103902434615,
+              "observed_offset": -1796103802142615,
+              "estimated_offset": -1796103802142887,
+              "round_trip_time": 0,
+              "mapping_error_ms": -0.272
+            }
+          ],
+          "sampled_attitude_max_tilt_rad": 0.0017128947052191751,
+          "sampled_motor_demand_range": [
+            0.0,
+            0.0021195034496486187
+          ],
+          "sampled_actuator_output_range": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": "Native timestamps, ROS receipt elapsed time and Gazebo simulated time remain separate. Motor demand/output ranges are 0.2-second samples, not measured rotor thrust. Pose-height contact is a proxy. Raw logs and ULogs are authoritative."
+}
