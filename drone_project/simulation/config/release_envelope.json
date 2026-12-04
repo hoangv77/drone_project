@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "scope": "modern_sitl_planned_inputs_only",
+  "qualification": "single previously measured nominal fixture, not a physical safety envelope",
+  "height_m": 1.2,
+  "velocity_enu_m_s": [0.4, 0.0, 6.5],
+  "rpy_rad": [0.08, -0.05, 0.0],
+  "angular_velocity_rad_s": [0.0, 0.0, 0.0],
+  "orientation_mode": "legacy_pose_step",
+  "manual_wing_state": "deployed_latched",
+  "limits": [
+    "Future actual release inputs and latch state are not inferred from PX4 preflight",
+    "Exact supported plan is a simulator fixture admission rule, not an aerodynamic tolerance",
+    "No supported physical release or arbitrary orientation recovery is established"
+  ]
+}

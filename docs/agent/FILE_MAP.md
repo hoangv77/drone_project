@@ -14,6 +14,7 @@ describes the discovery sequence.
 | Model / release | `drone_project/simulation/config/drone.json`, `config/scenarios.json`, `tools/prepare_model.py`, `gz/ThrowRelease.cpp` | Same simulation root `test/test_model.py`; provisional measurements in `config/cad_inventory.json` |
 | Scenario / acceptance | Same simulation root `tools/run_stack.py`, `tools/run_scenario.py`, `tools/run_suite.py`, `tools/evidence.py`, `tools/verdict.py`, `tools/native_observer.py` | `test/test_evidence.py`, `test/test_verdict.py`, `test/test_suite.py` |
 | Qualified lab / clock | Same simulation root `tools/run_lab_validation.py`, `tools/probe_clock.py`, `tools/wsl_clock_session.sh`, `requirements-lab.txt` | `test/test_lab_gate.py`, `test/test_clock.py`; [reproduction guide](../qa/phase2b/SETUP.md) |
+| Release admission / observations | Same simulation root `config/release_envelope.json`, `tools/release_envelope.py`, `tools/diagnostics.py`, `gz/ThrowDiagnostics.cpp` | `test/test_release_envelope.py`, `test/test_diagnostics.py`; [Phase 2C](../qa/phase2c/REPORT.md) |
 | Vision / detection | `drone_project/vision/drone_vision/camera_gate.py`, `calibration.py`, `detection_contract.py` in that module directory | `drone_project/vision/test/test_vision.py`, `test/test_detection_contract.py`, `test/test_ros_integration.py`; package `config/` and `launch/` |
 | Recording | Same vision module `recorder.py`, `recording_store.py`, `media_process.py` | Vision tests above; `drone_project/vision/config/recording.yaml` |
 | CM5 schemas / compatibility | `deployment/cm5/schema.py`, `legacy_contract.json`, `COMPATIBILITY.md`, `COMPATIBILITY_REPORT.md`, `build.sh` | Same CM5 root `tests/test_schema_profiles.py`, `tests/validate_profiles.sh` |
@@ -29,6 +30,10 @@ describes the discovery sequence.
 - Mission/feedback messages: core, both node wrappers and matching launch tests.
 - Throw sequencing: coordinator + native observation, command contract and
   scenario evidence/verdict tests; consult Phase 2B findings before changing gates.
+- Native observation: `NativeLaunchStatus.msg`, native observer and all throw test
+  peers must share the same ABI. Query wall time and native age are independent;
+  rebuild the mission package. Also see `test_throw_lost_response.py` and
+  `test_throw_readiness.py` in its test directory.
 - Scenario metrics/expectations: `run_scenario.py`, `evidence.py`, `verdict.py`,
   `run_suite.py` and their tests. Do not make expected failures pass by weakening
   evidence or terminal safety requirements.

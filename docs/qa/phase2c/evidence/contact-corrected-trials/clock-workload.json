@@ -1,0 +1,19 @@
+{
+  "duration_s": 3600.0,
+  "observed_duration_s": 159.456899539,
+  "samples": [],
+  "maximum_absolute_step_s": 7.6371e-05,
+  "maximum_absolute_offset_change_s": 8.174e-05,
+  "maximum_sampling_gap_s": 0.050615583,
+  "monotonic_regressions": 0,
+  "steps_above_adapter_50ms_limit": 0,
+  "passed": true,
+  "raw_evidence": {
+    "archive": "RAW_EVIDENCE.tar.gz",
+    "member": "contact-corrected-trials/clock-workload.json",
+    "original_sha256": "e995da942e2953d220f381a53f50f499e3f1dcd9e2fccae7d8bf91ca1f69a37e",
+    "archived_array_counts": {
+      "$.samples": 3182
+    }
+  }
+}

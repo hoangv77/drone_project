@@ -10,6 +10,8 @@ import rclpy
 from gz.transport13 import Node as GzNode
 from gz.msgs10.pose_v_pb2 import Pose_V
 from gz.msgs10.double_pb2 import Double
+from gz.msgs10.double_v_pb2 import Double_V
+from gz.msgs10.contacts_pb2 import Contacts
 from px4_interface_node.msg import DroneState
 from px4_interface_node.srv import ExecuteCommand
 from px4_msgs.msg import VehicleAttitude, VehicleCommandAck, VehicleStatus
@@ -18,6 +20,12 @@ from state_machine_manager.msg import MissionState as M, NativeLaunchStatus
 from std_srvs.srv import Trigger
 from verdict import evaluate
 from evidence import ReadinessDwell, SourceProgress, command_log_evidence, final_outcome, ground_evidence
+from release_envelope import assess_plan
+from diagnostics import motion_record, motion_coverage, contact_record
+
+
+class UnsupportedPlan(RuntimeError):
+    pass
 
 
 def main():
@@ -25,9 +33,11 @@ def main():
     parser.add_argument('--scenario', default='valid')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--command-log', type=Path, help='Current trial coordinator log from run_stack')
+    parser.add_argument('--diagnostic-drop', action='store_true')
     args = parser.parse_args()
     cases = json.loads((Path(__file__).resolve().parents[1]/'config/scenarios.json').read_text())
     case = cases[args.scenario]
+    admission = assess_plan(case)
     if args.scenario in ['command_rejection','communication_loss','safety_denial']:
         raise SystemExit('Use isolated ROS contract tests for controlled fault injection; see README')
     rclpy.init(); node = rclpy.create_node('explicit_sitl_throw_test')
@@ -40,6 +50,7 @@ def main():
     acknowledgments = []; statuses = []; mission_records = []
     drone_records = []; safety_records = []; native_records = []
     trajectory_verified = False
+    diagnostic_records = []; contact_records = []; launch_refused = False
     gz_node = GzNode()
     def truth(message):
         for pose in message.pose:
@@ -57,6 +68,13 @@ def main():
         nonlocal release_at, release_sim_t
         release_at=time.monotonic(); release_sim_t=message.data
     gz_node.subscribe(Double,'/phase6/released',released)
+    def motion(message):
+        row = motion_record(list(message.data),time.monotonic()-started)
+        if row is not None: diagnostic_records.append(row)
+    def contact(message):
+        contact_records.append(contact_record(message,time.monotonic()-started))
+    gz_node.subscribe(Double_V,'/phase2c/diagnostics',motion)
+    gz_node.subscribe(Contacts,'/phase2c/contacts',contact)
     def truth_stable():
         samples=list(truth_records)
         if len(samples)<3 or samples[-1]['t'] < time.monotonic()-started-0.3: return False
@@ -130,6 +148,11 @@ def main():
     def call(client, request):
         if not client.wait_for_service(timeout_sec=10): raise TimeoutError('Service unavailable')
         future=client.call_async(request); until(future.done,10); return future.result()
+    def release_model():
+        release=subprocess.run(['gz','service','-s','/phase6/release','--reqtype','gz.msgs.Boolean',
+            '--reptype','gz.msgs.Boolean','--timeout','2000','--req','data: true'],capture_output=True,text=True,timeout=4)
+        if release.returncode or 'data: true' not in release.stdout: raise RuntimeError('Simulator release failed: '+release.stdout+release.stderr)
+        until(lambda:release_at is not None,6)
     outcome = 'error'; detail = ''
     execution_ok = False
     try:
@@ -159,6 +182,16 @@ def main():
             return readiness.observe(ready, now)
         until(startup_ready,90)
         startup_qualified_at = time.monotonic()-started
+        if args.diagnostic_drop and admission['supported']:
+            raise RuntimeError('Diagnostic drop is only for unsupported inputs, without mission start')
+        if not admission['supported']:
+            launch_refused = True
+            if args.diagnostic_drop:
+                if data['drone'].armed or data['drone'].command_pending or data['native'].armed or not data['native'].lockdown:
+                    raise RuntimeError('Diagnostic drop requires disarmed native lockdown and no pending command')
+                release_model()
+                until(lambda: diagnostic_records and diagnostic_records[-1]['sim_t'] >= release_sim_t+3.,15)
+            raise UnsupportedPlan('Unsupported planned release: '+'; '.join(admission['reasons']))
         start=node.create_client(Trigger,'/drone/mission/start')
         result=call(start,Trigger.Request())
         if not result.success: raise RuntimeError(result.message)
@@ -170,10 +203,7 @@ def main():
         if args.scenario == 'operator_abort':
             call(node.create_client(Trigger,'/drone/mission/abort'),Trigger.Request())
         elif case.get('release',True):
-            release=subprocess.run(['gz','service','-s','/phase6/release','--reqtype','gz.msgs.Boolean',
-                '--reptype','gz.msgs.Boolean','--timeout','2000','--req','data: true'],capture_output=True,text=True,timeout=4)
-            if release.returncode or 'data: true' not in release.stdout: raise RuntimeError('Simulator release failed: '+release.stdout+release.stderr)
-            until(lambda:release_at is not None,6)
+            release_model()
         until(lambda: data['mission'].current_state in [M.ABORTED,M.FAULT] or stabilized_at is not None,70)
         state=data['mission']
         outcome=('stabilized' if state.current_state == M.STANDBY and
@@ -197,6 +227,8 @@ def main():
         outcome=('stabilized' if state.current_state == M.STANDBY and
                  state.mission_result == M.RESULT_SUCCEEDED else state.state_name.lower())
         execution_ok = True
+    except UnsupportedPlan as error:
+        outcome = 'unsupported'; detail = str(error); execution_ok = True
     except Exception as error:
         detail=str(error)
     finally:
@@ -216,6 +248,14 @@ def main():
         except OSError:
             command_log = ''
         report={'scenario':args.scenario,'outcome':outcome,'detail':detail,
+            'envelope_admission':admission,'launch_refused':launch_refused,
+            'diagnostic_drop':args.diagnostic_drop,
+            'diagnostics_required':True,
+            'diagnostics_coverage':motion_coverage(list(diagnostic_records),release_sim_t,time.monotonic()-started),
+            'contact_sensor_observed':bool(contact_records),
+            'actual_contact_after_release':bool(release_sim_t is not None and any(
+                r['contacts'] and r['sim_t'] >= release_sim_t for r in contact_records)),
+            'diagnostic_records':list(diagnostic_records),'contact_records':list(contact_records),
             'startup_readiness_dwell_s':10.0,
             'startup_qualified_at_s':startup_qualified_at,
             'execution_ok':execution_ok,
@@ -247,12 +287,18 @@ def main():
             'wing_readiness_assumption':'Manually deployed and latched before launch; no software actuator or readiness sensor',
             'limitations':'Detection timing uses ROS receipt time; altitude/tilt use independent Gazebo pose; model propulsion/mass provisional'}
         report['verdict'] = evaluate(report)
+        report['policy_refusal_verified'] = bool(launch_refused and execution_ok and not args.diagnostic_drop
+            and report['final_armed'] is False and report['terminal_command_pending'] is False
+            and report['terminal_telemetry_fresh'] and report['terminal_mission_fresh']
+            and report['release_sim_time_s'] is None and not report['command_evidence']['commands'])
         args.output.parent.mkdir(parents=True,exist_ok=True)
         args.output.write_text(json.dumps(report,indent=2)+'\n')
         print(json.dumps({k:v for k,v in report.items() if k not in
-            ['records','ground_truth_records','drone_records','safety_records','native_records']},indent=2))
+            ['records','ground_truth_records','drone_records','safety_records','native_records','diagnostic_records','contact_records']},indent=2))
         gz_node.unsubscribe('/world/throw_world/pose/info')
         gz_node.unsubscribe('/phase6/released')
+        gz_node.unsubscribe('/phase2c/diagnostics')
+        gz_node.unsubscribe('/phase2c/contacts')
         node.destroy_node();rclpy.shutdown()
     raise SystemExit(0 if report['verdict']['passed'] else 1)
 

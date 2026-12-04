@@ -18,6 +18,17 @@ import xml.etree.ElementTree as ET
 PIN = '97a3c7f01793e2b0b9e5a30425b8e88e69741f27'
 PACKAGES = ('px4_interface_node', 'safety_monitor', 'state_machine_manager')
 TARGETS = {'test_03_command_rejection',
+           'test_43_translated_clock_lag_cannot_confirm_land',
+           'test_13_advancing_old_attitude_starts_recovery',
+           'test_14_future_attitude_cannot_renew_stabilization',
+           'test_15_advancing_old_native_status_cannot_confirm_launch',
+           'test_16_future_native_status_cannot_renew_lease',
+           'test_17_repeated_attitude_expires_after_unlock',
+           'test_18_inverted_held_attitude_refuses_start',
+           'test_19_old_native_sample_with_fresh_query_is_rejected',
+           'test_20_unknown_native_age_is_not_verified',
+           'test_permanently_lost_arm_reply_faults_without_retry_or_reset',
+           'test_unknown_and_unlatched_refuse_without_commands',
            'test_12_arm_reply_precedes_pending_state_handoff',
            'test_40_airborne_land_rejection_and_lost_ack',
            'test_41_delayed_land_requires_ack_and_later_active_mode',

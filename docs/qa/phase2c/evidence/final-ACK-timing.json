@@ -1,0 +1,44 @@
+{
+  "trials": [
+    {
+      "scenario": "valid",
+      "metrics": "docs\\qa\\phase2c\\evidence\\final-nominal-recheck\\drop-evidence-valid\\metrics.json",
+      "sha256": "e95ce57b986361a344c85591f37cf3fe9fcca2b34fd88948b1135d39c31b6fc7",
+      "command_results": {
+        "complete": false,
+        "log_integrity": true,
+        "commands": [
+          {
+            "kind": 3,
+            "mode": "",
+            "recovery": false,
+            "confirmed": false,
+            "reason": "ack_timeout",
+            "request_id": 1,
+            "result": 5,
+            "ack_result": 255
+          }
+        ]
+      },
+      "requests": [
+        {
+          "kind": 3,
+          "mode": "",
+          "logged_wall_us": 1796353713030841,
+          "nearby_ACKs": [
+            {
+              "timestamp": 1796353713038155,
+              "command": 401,
+              "target_system": 1,
+              "target_component": 191,
+              "from_external": false,
+              "result": 0,
+              "source_minus_logged_request_ms": 7.314
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limit": "Source-clock comparison is diagnostic; nearby ACKs have no wire transaction ID and cannot authorize commands"
+}

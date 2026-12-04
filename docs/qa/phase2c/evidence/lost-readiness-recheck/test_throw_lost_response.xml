@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="test_throw_lost_response.test_throw_lost_response" tests="1" failures="0" errors="0" time="39.749"><testsuite name="test_throw_lost_response.test_throw_lost_response.launch_tests" tests="1" failures="0" errors="0" skipped="0" time="39.749"><testcase classname="test_throw_lost_response.TestUncertainResponse" name="test_permanently_lost_arm_reply_faults_without_retry_or_reset" time="39.749" /></testsuite></testsuites>

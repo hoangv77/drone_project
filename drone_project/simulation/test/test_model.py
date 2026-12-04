@@ -40,6 +40,14 @@ class ModelTest(unittest.TestCase):
         for name in ['operator_abort','launch_timeout','command_rejection','safety_denial','communication_loss']:
             self.assertFalse(cases[name]['release'])
 
+    def test_native_source_age_is_required_and_bounded(self):
+        parse = load('native_observer').parse_source_age
+        self.assertAlmostEqual(parse('timestamp: 123 (0.010000 seconds ago)'),.01)
+        for text in ('timestamp: 123','timestamp: 123 (1.200000 seconds ago)',
+                     'timestamp: 123 (-0.100000 seconds ago)',
+                     'timestamp: 123 (184467440000.000000 seconds ago)'):
+            with self.assertRaises(ValueError): parse(text)
+
     def test_generated_motor_allocation_matches_flu_to_frd(self):
         import os
         px4 = Path(os.environ.get('PX4_ROOT', str(Path.home()/'PX4-Autopilot')))
@@ -54,6 +62,10 @@ class ModelTest(unittest.TestCase):
             self.assertIn('PX4_PARAM_CA_ROTOR0_PY=0.1', env)
             self.assertNotIn('COM_ARM_', env)
             self.assertNotIn('COM_RC_IN_MODE', env)
+            self.assertIsNotNone(model.find("plugin[@name='ThrowDiagnostics']"))
+            self.assertEqual(model.find("link/sensor[@name='body_contact']/contact/collision").text,'cad_envelope_collision')
+            self.assertEqual(model.find("link/sensor[@name='body_contact']/contact/topic").text,'/phase2c/contacts')
+            self.assertIsNotNone(ET.parse(Path(tmp)/'worlds/throw_world.sdf').find("world/plugin[@name='gz::sim::systems::Contact']"))
 
 
 if __name__ == '__main__': unittest.main()

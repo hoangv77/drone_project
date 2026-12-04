@@ -47,12 +47,12 @@ Do not read every linked document at startup. Use
 
 ## Current verified baseline
 
-Phase 2B is complete as scoped; Phase 2C recovery work remains. The December 3,
-2026 repeat passed 142 ROS checks, 28 simulation tests and 272 schema checks.
-Nominal throw, launch timeout and operator abort passed; adverse orientation
-and below-threshold command confirmation failed. Full flight acceptance fails.
-Use PROJECT_STATUS and the linked phase reports instead of repeating resolved
-preflight/WSL investigations. Counts describe that revision and measured session.
+Phase 2B established nominal launch. Phase 2C adds source-age/wing-readiness
+guards, narrow simulator-plan admission and contact/motion diagnostics; acceptance
+remains incomplete for clock mapping and a measured recovery envelope. Read
+[the Phase 2C report](docs/qa/phase2c/REPORT.md) for version-matched validation and
+retained failures. Full flight acceptance fails. Use PROJECT_STATUS and linked
+reports instead of repeating resolved investigations; counts are session-specific.
 
 ## Keep exploration and execution small
 

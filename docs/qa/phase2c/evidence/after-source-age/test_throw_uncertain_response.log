@@ -1,0 +1,31 @@
+[INFO] [launch]: All log files can be found below /home/hoang/.ros/log/2026-12-03-20-18-39-071149-DESKTOP-S8FK48P-2506
+[INFO] [launch]: Default logging verbosity is set to INFO
+test_delayed_arm_reply_stops_progress_and_never_retries_arm (test_throw_uncertain_response.TestUncertainResponse) ... [INFO] [throw_launch_manager-1]: process started with pid [2530]
+[throw_launch_manager-1] [INFO] [1796350719.261455573] [throw_launch_manager]: Mission PREFLIGHT: Operator started mission; awaiting verified external arming
+[throw_launch_manager-1] [INFO] [1796350719.361465900] [throw_launch_manager]: Command requested kind=3 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350719.362382417] [throw_launch_manager]: Command result request=1 kind=3 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350719.401438228] [throw_launch_manager]: Command requested kind=0 mode=LOITER recovery=false
+[throw_launch_manager-1] [INFO] [1796350719.402096804] [throw_launch_manager]: Command result request=2 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350719.441463376] [throw_launch_manager]: Command requested kind=1 mode= recovery=false
+[throw_launch_manager-1] [ERROR] [1796350728.461445912] [throw_launch_manager]: Command service response timeout; request outcome uncertain, no retry of arming
+[throw_launch_manager-1] [INFO] [1796350728.461556985] [throw_launch_manager]: Mission RECOVERY: Stage reported failure: Command service response timeout; request outcome uncertain, no retry of arming
+[throw_launch_manager-1] [INFO] [1796350729.663877028] [throw_launch_manager]: Command result request=3 kind=1 result=0 success=true accepted=true ack=0 fresh=true armed=true mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350729.681439147] [throw_launch_manager]: Command requested kind=2 mode= recovery=true
+[throw_launch_manager-1] [INFO] [1796350729.682261765] [throw_launch_manager]: Command result request=4 kind=2 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350729.682286047] [throw_launch_manager]: Recovery command confirmed=true: isolated confirmed command; ARM reply deliberately delayed
+[throw_launch_manager-1] [INFO] [1796350729.721429461] [throw_launch_manager]: Mission ABORTED: External recovery confirmed disarmed and landed; reset required
+QA_TARGET {"test": "test_delayed_arm_reply_stops_progress_and_never_retries_arm", "prerequisites": ["fresh_sources", "operator_start", "ARM_dispatched"], "assertions": ["uncertain_response_RECOVERY", "reset_denied", "no_ARM_retry", "no_disarm_while_pending", "late_reply_no_launch", "safe_ground_ABORTED"], "reached_states": ["ABORTED", "PREFLIGHT", "RECOVERY", "STANDBY"], "requests": [[3, ""], [0, "LOITER"], [1, ""], [2, ""]]}
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 10.631s
+
+OK
+[INFO] [throw_launch_manager-1]: sending signal 'SIGINT' to process[throw_launch_manager-1]
+[throw_launch_manager-1] [INFO] [1796350729.733656378] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [throw_launch_manager-1]: process has finished cleanly [pid 2530]
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK

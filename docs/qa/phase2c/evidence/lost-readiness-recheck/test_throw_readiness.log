@@ -1,0 +1,22 @@
+[INFO] [launch]: All log files can be found below /home/hoang/.ros/log/2026-12-03-20-23-56-320874-DESKTOP-S8FK48P-552
+[INFO] [launch]: Default logging verbosity is set to INFO
+test_unknown_and_unlatched_refuse_without_commands (test_throw_readiness.ReadinessTests) ... [INFO] [throw_launch_manager-1]: process started with pid [570]
+[INFO] [throw_launch_manager-2]: process started with pid [572]
+QA_TARGET {"test": "test_unknown_and_unlatched_refuse_without_commands", "assertions": ["unknown_wings_refused", "unlatched_wings_refused", "no_PX4_request"]}
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.377s
+
+OK
+[INFO] [throw_launch_manager-2]: sending signal 'SIGINT' to process[throw_launch_manager-2]
+[INFO] [throw_launch_manager-1]: sending signal 'SIGINT' to process[throw_launch_manager-1]
+[throw_launch_manager-2] [INFO] [1796351036.774444824] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[throw_launch_manager-1] [INFO] [1796351036.775652930] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [throw_launch_manager-2]: process has finished cleanly [pid 572]
+[INFO] [throw_launch_manager-1]: process has finished cleanly [pid 570]
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK

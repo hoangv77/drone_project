@@ -1,0 +1,15 @@
+{
+  "workspace": "/var/tmp/drone-phase2c-focus",
+  "source_revision": "c622991f47d8f961e2fca791304fc3126f933a6f",
+  "tests": {
+    "drone_project/state_machine_manager/test/test_throw_node.py": 0,
+    "drone_project/state_machine_manager/test/test_throw_uncertain_response.py": 0
+  },
+  "source_hashes": {
+    "drone_project/state_machine_manager/test/test_throw_node.py": "8f1cfb4a46d1b69ce78596a1aa197fa6267d5e27df4cd05ef058b56194946a9c",
+    "drone_project/state_machine_manager/test/test_throw_uncertain_response.py": "c568f1de8517dd030a782a3336aa31f99af413d92bbebbfcde4b7500e2ce69d9",
+    "drone_project/state_machine_manager/test/test_throw_lost_response.py": "e4b83275357042a896cd2d3706a8a0c5bf1c727995ad71234acb220d584f225c",
+    "drone_project/state_machine_manager/test/test_throw_readiness.py": "7bb9bbb42dd763c0f81afa88ac37d5aaf0bf2c5fdbb0fe817ca832e44b1f9a46"
+  },
+  "clock_qualified": true
+}

@@ -29,6 +29,7 @@ def generate_test_description():
     endpoints += ['/drone/mission/' + s for s in ('start', 'abort', 'reset')]
     return launch.LaunchDescription([
         launch_ros.actions.Node(package='state_machine_manager', executable='throw_launch_manager',
+                                parameters=[{'manual_wing_state':'deployed_latched'}],
                                 remappings=[(s, P+s) for s in endpoints], output='screen'),
         launch_testing.actions.ReadyToTest()])
 
@@ -58,8 +59,10 @@ class TestUncertainResponse(unittest.TestCase):
             s.landed = drone.landed; s.launch_permitted = not drone.armed
             s.autonomous_flight_permitted = drone.armed; sp.publish(s)
             n = N(); n.px4_timestamp = time.monotonic_ns()//1000
+            n.source_stamp = stamp
+            n.sample_age_valid = True
             n.armed = drone.armed; n.lockdown = True; np.publish(n)
-            a = VehicleAttitude(); a.timestamp = n.px4_timestamp; a.q = [1., 0., 0., 0.]
+            a = VehicleAttitude(); a.timestamp = time.time_ns()//1000; a.q = [1., 0., 0., 0.]
             ap.publish(a)
 
         async def command(request, response):

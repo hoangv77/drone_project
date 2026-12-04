@@ -1,0 +1,34 @@
+{
+  "firmware_revision": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+  "firmware_tracked_tree_clean": true,
+  "profile": "modern_px4",
+  "baseline_revision": "c622991",
+  "branch": "codex/phase2c-throw-recovery",
+  "unchanged_final_source_inputs": 153,
+  "rebuilt_adapter_inputs": 12,
+  "final_source_delta": [
+    "drone_project/px4_interface_node/src/px4_interface_node.cpp"
+  ],
+  "binaries_sha256": {
+    "/home/hoang/PX4-Autopilot/build/px4_sitl_default/bin/px4": "c1c03b8cb0fa24ffa9456da4a16f83619a53a0b2208cc2b6c4df937dfc08e420",
+    "/var/tmp/drone-phase7-agent-final/build/MicroXRCEAgent": "40168f047e431242c316f9f85a2beef82faef97afaa990c63ccc355fe10e0e46",
+    "/var/tmp/drone-phase2c-final-2q6tafou/install/lib/state_machine_manager/throw_launch_manager": "4c7d971405383c8b867c8e60f38518ce98503ce474204bc7d19e8f2667a31db7",
+    "/var/tmp/drone-phase2c-adapter-trace/install/lib/px4_interface_node/px4_interface_node": "56b79a938c239d3d06ecdee9789c1b22b2ed2f92c04c61e1679fc40bf824826d",
+    "/var/tmp/drone-phase2a-bg5y3jz4/install/lib/safety_monitor/safety_monitor": "8ac6d31c81534e931cf2f3e9c9b86b2653157fea5b32b5eeef868cd67f00111d",
+    "/mnt/c/dev/drone_project/.phase6/gz-build/libThrowRelease.so": "b888cc483e74ea669ca9541d6f4193c29c6de915a0953ff824d572a64f9abf43",
+    "/mnt/c/dev/drone_project/.phase6/gz-build/libThrowDiagnostics.so": "b4f0e457184f886beceed24cdb957f83931a23eb3f5d62c02b3e440b7a15ffac"
+  },
+  "kernel": {
+    "system": "Linux",
+    "node": "DESKTOP-S8FK48P",
+    "release": "6.18.58.1-microsoft-standard-WSL2",
+    "version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+    "machine": "x86_64",
+    "processor": "x86_64"
+  },
+  "versions": "libgz-sensors8 8.2.2-1~jammy\nlibgz-sim8 8.15.0-1~jammy\nros-humble-rclcpp 16.0.21-1jammy.20260907.213403\n",
+  "clock_restored": {
+    "timesync_implicit": "Y",
+    "guest_ntp": "active"
+  }
+}

@@ -19,6 +19,16 @@ def parse_native(output):
     return result
 
 
+def parse_source_age(output):
+    match = re.search(r'^\s*timestamp:\s*\d+\s*\(([0-9.]+) seconds ago\)', output, re.M)
+    if not match:
+        raise ValueError('Native sample age unavailable')
+    age = float(match.group(1))
+    if not 0 <= age < 1.2:
+        raise ValueError('Native sample is stale')
+    return age
+
+
 def main():
     import rclpy
     from state_machine_manager.msg import NativeLaunchStatus
@@ -40,12 +50,18 @@ def main():
                                      capture_output=True, text=True, timeout=1, check=True)
             if enabled.stdout.strip() != '1':
                 raise ValueError('COM_THROW_EN is not 1')
+            query_started = time.time_ns()
             result = subprocess.run([str(binary/'px4-listener'), 'actuator_armed', '-n', '1'],
                                     capture_output=True, text=True, timeout=1, check=True)
             data = parse_native(result.stdout)
+            native_age_us = int(parse_source_age(result.stdout)*1e6)
             if data['timestamp'] > last:
                 message = NativeLaunchStatus()
                 message.px4_timestamp = data['timestamp']
+                message.source_stamp.sec = query_started//1000000000
+                message.source_stamp.nanosec = query_started%1000000000
+                message.sample_age_us = native_age_us
+                message.sample_age_valid = True
                 for field in ['armed', 'lockdown', 'kill', 'termination']:
                     setattr(message, field, bool(data[field]))
                 pub.publish(message)

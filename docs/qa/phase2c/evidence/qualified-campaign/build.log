@@ -1,0 +1,36 @@
+Starting >>> px4_msgs
+--- stderr: px4_msgs
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CATKIN_INSTALL_INTO_PREFIX_ROOT
+    PX4_COMPATIBILITY_PROFILE
+
+
+---
+[Processing: px4_msgs]
+[Processing: px4_msgs]
+[Processing: px4_msgs]
+[Processing: px4_msgs]
+[Processing: px4_msgs]
+[Processing: px4_msgs]
+Finished <<< px4_msgs [3min 29s]
+Starting >>> px4_interface_node
+[Processing: px4_interface_node]
+Finished <<< px4_interface_node [41.2s]
+Starting >>> safety_monitor
+Finished <<< safety_monitor [23.3s]
+Starting >>> state_machine_manager
+--- stderr: state_machine_manager
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    PX4_COMPATIBILITY_PROFILE
+
+
+---
+[Processing: state_machine_manager]
+Finished <<< state_machine_manager [33.4s]
+
+Summary: 4 packages finished [5min 8s]
+  2 packages had stderr output: px4_msgs state_machine_manager

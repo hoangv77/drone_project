@@ -1,0 +1,17 @@
+[
+  {
+    "archive": "qualified-campaign.tar.gz",
+    "files": 154,
+    "sha256": "db71e943d48236ee9595051a49f348623b32076cda03ecf5b2e11ae5fed44e5d"
+  },
+  {
+    "archive": "final-qualified.tar.gz",
+    "files": 154,
+    "sha256": "5d52f989a4ad37c5d593b0f17c939a86dcde3dd3923aef53c694e9d61258c95c"
+  },
+  {
+    "archive": "adapter-trace.tar.gz",
+    "files": 12,
+    "sha256": "9473d0f51c115debe02938d8ce025d48f97f3a78cc0552eec091cef17dc9cdee"
+  }
+]

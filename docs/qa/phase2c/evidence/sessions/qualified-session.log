@@ -1,0 +1,54 @@
+clock_session: timesync_implicit=Y -> Y; stopped guest NTP for this lab session
+clock_session: clocksource=tsc
+clock_session: running tests as hoang; suspend/resume is outside this session's validation
+PHASE clock-preflight
+PHASE python-venv
+PHASE python-dependencies
+PHASE python-runtime
+PHASE schema-prepare
+PHASE build
+PHASE schema-verify
+PHASE ros-tests
+PHASE ros-results
+PHASE simulation-unit
+PHASE sitl-suite
+{
+  "workspace": "/var/tmp/drone-phase2a-bg5y3jz4",
+  "source": "/mnt/c/dev/drone_project",
+  "px4_commit": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+  "phases": {
+    "clock-preflight": 0,
+    "python-venv": 0,
+    "python-dependencies": 0,
+    "python-runtime": 0,
+    "schema-prepare": 0,
+    "build": 0,
+    "schema-verify": 0,
+    "ros-tests": 0,
+    "ros-results": 0,
+    "simulation-unit": 0,
+    "sitl-suite": 1
+  },
+  "environment_validated": true,
+  "flight_safety_passed": false,
+  "agent_binary": "/var/tmp/drone-phase7-agent-final/build/MicroXRCEAgent",
+  "agent_sha256": "40168f047e431242c316f9f85a2beef82faef97afaa990c63ccc355fe10e0e46",
+  "runtime_requirements_sha256": "1eda44875a978bfbd934398a9d3246ecad769cd4aad5ddf879e58fc8dc49599c",
+  "orchestrator_sha256": "21c078cd11475ea81950b535c4541313c0a3940e8ea64be67547a6f58a58feae",
+  "target_assertions_executed": true,
+  "qa_source_hashes": {
+    "test_clock.py": "668885d525ee76f1cb91ff5394a8d3d0dc2d9a409f1c5b9de29a6433f2a4185b",
+    "test_diagnostics.py": "5b13066f9e2845b06eae4e7f9eaf571cd098dd68fc1d9cbe3ec283f609c5a142",
+    "test_evidence.py": "d679941c46503c2d51e42ffe6111bdac379f788bf7df2c362e74a8d85552c2df",
+    "test_lab_gate.py": "e0eced825d5b64a7448856ca8c7e4489b6e7ecf1fce02cba754c532c27d036c2",
+    "test_model.py": "a9583bf4d97b02757d78b63cf52fc8a4a0daed07af6bef2f96fdd9698b84bc8a",
+    "test_release_envelope.py": "2e3cf6358c7b6901ac8a7a90eea0733120e61c71a6037ccceee090f5fc31157e",
+    "test_suite.py": "31cd97e6fa7bd273dc1d2025acdb27d30cbf44e60b0ba265694102a56d4d0c07",
+    "test_verdict.py": "1922e0f8699279eb75a8b6f0ccaffa5b28da5aace943f662f44e76a59a9da69c"
+  },
+  "sitl_terminal_sources_fresh": true,
+  "clock_monitor_covered_workload": true,
+  "workload_clock_passed": true,
+  "ros_environment_validated": true
+}
+clock_session: restored timesync_implicit=Y

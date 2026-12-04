@@ -1,0 +1,150 @@
+{
+  "trials": [
+    {
+      "file": "docs\\qa\\phase2c\\evidence\\contact-corrected-trials\\drop-evidence-below_threshold\\metrics.json",
+      "sha256": "7253bf90c64242346b9426653b4108cfd1ae222ce37847a3ee73e4575b838669",
+      "scenario": "below_threshold",
+      "diagnostic_drop": true,
+      "launch_refused": true,
+      "policy_refusal_verified": false,
+      "flight_verdict": {
+        "executed": false,
+        "behavior_passed": false,
+        "safety_passed": false,
+        "passed": false,
+        "failures": [
+          "Execution incomplete",
+          "Observed post-release contact sensor event",
+          "Command acknowledgments/state transitions not verified",
+          "Terminal safety not verified",
+          "Unexpected scenario behavior"
+        ],
+        "reason": "Execution incomplete; Observed post-release contact sensor event; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+      },
+      "motion": {
+        "available": true,
+        "samples": 1373,
+        "maximum_world_tilt_rad": 0.0,
+        "z_range_m": [
+          0.5992887664382271,
+          1.022406399999995
+        ],
+        "maximum_observed_body_rate_rad_s": 1.4265758475891304e-15,
+        "maximum_joint_speed_rad_s": 3.3852220016825906e-26,
+        "largest_sampled_pose_change": {
+          "sim_start": 3.296,
+          "sim_end": 3.316,
+          "pose_delta_rad": 0.0,
+          "endpoint_rate_times_dt_rad": 4.1195812746535435e-19
+        },
+        "limit": "Endpoint angular rates do not reconstruct an unobserved interval; declared fixture pose step is separately confirmed in source"
+      },
+      "contact_messages": 6690,
+      "first_contact_after_release_sim_s": 0.48799999999999955,
+      "impulse": {
+        "partial_scalar_force_time_integral_N_s": 9.198944234661143,
+        "integrated_intervals": 634,
+        "uncovered_intervals": 0,
+        "complete": false,
+        "limitation": "Scalar norm-force trapezoids over observed intervals only; not solver impulse, net vector impulse or complete contact history"
+      },
+      "estimator_max_receipt_tilt_rad": 0.0011943021833607066
+    },
+    {
+      "file": "docs\\qa\\phase2c\\evidence\\contact-corrected-trials\\drop-evidence-unfavorable_orientation\\metrics.json",
+      "sha256": "6ff960828605211757629f7deda9a7686868b33a7f498d3285e793aae04751e9",
+      "scenario": "unfavorable_orientation",
+      "diagnostic_drop": true,
+      "launch_refused": true,
+      "policy_refusal_verified": false,
+      "flight_verdict": {
+        "executed": false,
+        "behavior_passed": false,
+        "safety_passed": false,
+        "passed": false,
+        "failures": [
+          "Execution incomplete",
+          "Ground contact during required airborne recovery (pose-height proxy)",
+          "Observed post-release contact sensor event",
+          "Command acknowledgments/state transitions not verified",
+          "Terminal safety not verified",
+          "Unexpected scenario behavior"
+        ],
+        "reason": "Execution incomplete; Ground contact during required airborne recovery (pose-height proxy); Observed post-release contact sensor event; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+      },
+      "motion": {
+        "available": true,
+        "samples": 1359,
+        "maximum_world_tilt_rad": 3.0917245852414372,
+        "z_range_m": [
+          0.011799332158433134,
+          3.988072000000031
+        ],
+        "maximum_observed_body_rate_rad_s": 72.93073204990566,
+        "maximum_joint_speed_rad_s": 2.0281505942191348e-13,
+        "largest_sampled_pose_change": {
+          "sim_start": 27.212,
+          "sim_end": 27.232,
+          "pose_delta_rad": 2.8,
+          "endpoint_rate_times_dt_rad": 5.172984944714041e-18
+        },
+        "limit": "Endpoint angular rates do not reconstruct an unobserved interval; declared fixture pose step is separately confirmed in source"
+      },
+      "contact_messages": 6353,
+      "first_contact_after_release_sim_s": 1.5519999999999996,
+      "impulse": {
+        "partial_scalar_force_time_integral_N_s": 7.652643397927328,
+        "integrated_intervals": 366,
+        "uncovered_intervals": 0,
+        "complete": false,
+        "limitation": "Scalar norm-force trapezoids over observed intervals only; not solver impulse, net vector impulse or complete contact history"
+      },
+      "estimator_max_receipt_tilt_rad": 0.2917901945743002
+    },
+    {
+      "file": "docs\\qa\\phase2c\\evidence\\contact-corrected-trials\\drop-evidence-valid\\metrics.json",
+      "sha256": "e122d595dc4814d45b8d51c7c570e9e80c9ff47e461a5302e3cbe011167c0d3c",
+      "scenario": "valid",
+      "diagnostic_drop": false,
+      "launch_refused": false,
+      "policy_refusal_verified": false,
+      "flight_verdict": {
+        "executed": true,
+        "behavior_passed": true,
+        "safety_passed": true,
+        "passed": true,
+        "failures": [],
+        "reason": "Accepted"
+      },
+      "motion": {
+        "available": true,
+        "samples": 1496,
+        "maximum_world_tilt_rad": 0.24672731384790425,
+        "z_range_m": [
+          1.1999999995589286,
+          6.5329782244478904
+        ],
+        "maximum_observed_body_rate_rad_s": 3.1302624040282763,
+        "maximum_joint_speed_rad_s": 93.19010376504396,
+        "largest_sampled_pose_change": {
+          "sim_start": 29.196,
+          "sim_end": 29.216,
+          "pose_delta_rad": 0.09433274335500494,
+          "endpoint_rate_times_dt_rad": 5.172984944714041e-18
+        },
+        "limit": "Endpoint angular rates do not reconstruct an unobserved interval; declared fixture pose step is separately confirmed in source"
+      },
+      "contact_messages": 6478,
+      "first_contact_after_release_sim_s": null,
+      "impulse": {
+        "partial_scalar_force_time_integral_N_s": null,
+        "integrated_intervals": 0,
+        "uncovered_intervals": 0,
+        "complete": false,
+        "limitation": "Scalar norm-force trapezoids over observed intervals only; not solver impulse, net vector impulse or complete contact history"
+      },
+      "estimator_max_receipt_tilt_rad": 0.1807156086251935
+    }
+  ],
+  "clock_limit": "Native/ROS/Gazebo domains remain separate; same-Gazebo release/contact intervals only."
+}

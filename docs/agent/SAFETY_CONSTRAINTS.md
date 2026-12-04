@@ -35,13 +35,18 @@ distinguishes implementation completion from flight acceptance.
   Process exit zero or a LAND label alone does not establish safe recovery.
 - Do not subtract timestamps across ROS receipt, Gazebo and PX4 native domains
   without alignment. Host clock qualification and DDS clock mapping are separate.
+- Native observer query wall time and native sample age remain separate checks;
+  unknown age fails closed. Do not convert native duration into a wall source
+  stamp without a validated clock-rate map.
 - Retain original logs/ULogs and hashes. Reuse evidence only for its unchanged,
   matching source/profile/environment; identify historical evidence explicitly.
 
 ## Remaining physical assumptions
 
 Wings are manually deployed/latched; there is no software actuator or verified
-latch sensor. The model's mass, inertia and propulsion remain provisional.
+latch sensor. Phase 2C START defaults to unknown readiness and requires explicit
+startup attestation. Its simulator plan admission does not prove a future manual
+throw or actual latch state. The model's mass, inertia and propulsion remain provisional.
 Vision detection/recording is not a validated tracking/precision-landing system;
 `visual_landing_permitted` remains false. Physical throw launch and flight remain
 blocked by the [release gates](../qa/phase8_5/RELEASE_GATES.md), regardless of a

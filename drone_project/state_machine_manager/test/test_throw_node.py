@@ -25,6 +25,7 @@ def generate_test_description():
                  '/drone/execute_command'] + ['/drone/mission/' + s for s in ['start','abort','reset']]
     return launch.LaunchDescription([
         launch_ros.actions.Node(package='state_machine_manager', executable='throw_launch_manager',
+                                parameters=[{'manual_wing_state':'deployed_latched'}],
                                 remappings=[(s, P+s) for s in endpoints], output='screen'),
         launch_testing.actions.ReadyToTest()])
 
@@ -81,8 +82,12 @@ class TestThrowNode(unittest.TestCase):
         timestamp = time.monotonic_ns()//1000
         if cls.native_enabled:
             n = N(); n.px4_timestamp = timestamp; n.armed = cls.drone.armed; n.lockdown = cls.lockdown
+            native_ns = time.time_ns()+cls.native_offset_ns
+            n.source_stamp.sec = native_ns//1000000000; n.source_stamp.nanosec = native_ns%1000000000
+            n.sample_age_us = cls.native_age_us; n.sample_age_valid = cls.native_age_valid
             cls.np.publish(n)
-        a = VehicleAttitude(); a.timestamp = timestamp; a.q = cls.quaternion
+        a = VehicleAttitude(); a.timestamp = (cls.attitude_frozen_us if cls.attitude_frozen_us is not None
+            else time.time_ns()//1000 + cls.attitude_offset_us); a.q = cls.quaternion
         if cls.attitude_enabled: cls.ap.publish(a)
 
     def spin(self, seconds=0.3):
@@ -115,6 +120,9 @@ class TestThrowNode(unittest.TestCase):
         cls.reject = False; cls.telemetry = True; cls.native_enabled = True; cls.attitude_enabled = True
         cls.lockdown = True; cls.quaternion = [1.,0.,0.,0.]
         cls.arm_pending_duration = 0.; cls.arm_pending_until = 0.
+        cls.attitude_offset_us = 0
+        cls.native_offset_ns = 0; cls.attitude_frozen_us = None
+        cls.native_age_us = 0; cls.native_age_valid = True
         d = DroneState()
         for name in ['status_fresh','local_position_fresh','land_detected_fresh','failsafe_flags_fresh',
                      'battery_fresh','position_valid','ready_to_arm','pre_flight_checks_pass','safety_off','landed']:
@@ -212,8 +220,8 @@ class TestThrowNode(unittest.TestCase):
         type(self).lockdown = False; type(self).drone.landed = False
         self.until(lambda: self.states[-1].current_state == M.STABILIZE)
         self.spin(1.2)
-        self.assertEqual(self.states[-1].current_state, M.STABILIZE)
-        self.target_reached(['ARMED_WAITING', 'STABILIZE', 'attitude_expired', 'no_stabilization'])
+        self.assertEqual(self.states[-1].current_state, M.RECOVERY)
+        self.target_reached(['ARMED_WAITING', 'STABILIZE', 'attitude_expired', 'no_stabilization', 'early_RECOVERY'])
 
     def test_12_arm_reply_precedes_pending_state_handoff(self):
         # Independent DDS streams may expose armed/native lockdown before the
@@ -226,6 +234,59 @@ class TestThrowNode(unittest.TestCase):
         self.assertNotIn(C.Request.DISARM, self.commands)
         self.target_reached(['armed_lockdown_with_pending_state', 'wait_for_command_handoff',
                              'ARMED_WAITING', 'no_recovery_or_disarm'])
+
+    def test_13_advancing_old_attitude_starts_recovery(self):
+        self.arm(); type(self).attitude_offset_us = -800000
+        type(self).lockdown = False; type(self).drone.landed = False
+        self.until(lambda: self.states[-1].current_state == M.RECOVERY, 3)
+        self.assertFalse(any(s.current_state == M.STANDBY and s.mission_result == M.RESULT_SUCCEEDED
+                             for s in self.states[self.state_start:]))
+        self.assertNotIn(C.Request.DISARM, self.commands)
+        self.target_reached(['advancing_old_attitude_rejected', 'RECOVERY', 'no_stabilization', 'no_disarm'])
+
+    def test_14_future_attitude_cannot_renew_stabilization(self):
+        self.arm(); type(self).attitude_offset_us = 1000000
+        type(self).lockdown = False; type(self).drone.landed = False
+        self.until(lambda: self.states[-1].current_state == M.RECOVERY, 3)
+        self.assertNotIn(C.Request.DISARM, self.commands)
+        self.target_reached(['future_attitude_rejected', 'RECOVERY', 'no_disarm'])
+
+    def test_15_advancing_old_native_status_cannot_confirm_launch(self):
+        self.arm(); type(self).native_offset_ns = -2000000000
+        self.until(lambda: self.states[-1].current_state == M.RECOVERY, 3)
+        self.assertNotIn(C.Request.DISARM, self.commands)
+        self.target_reached(['advancing_old_native_rejected', 'RECOVERY', 'no_disarm_without_fresh_native'])
+
+    def test_16_future_native_status_cannot_renew_lease(self):
+        self.arm(); type(self).native_offset_ns = 1000000000
+        self.until(lambda: self.states[-1].current_state == M.RECOVERY, 3)
+        self.assertNotIn(C.Request.DISARM, self.commands)
+        self.target_reached(['future_native_rejected', 'RECOVERY', 'no_disarm_without_fresh_native'])
+
+    def test_17_repeated_attitude_expires_after_unlock(self):
+        self.arm(); type(self).attitude_frozen_us = time.time_ns()//1000
+        type(self).lockdown = False; type(self).drone.landed = False
+        self.until(lambda: self.states[-1].current_state == M.RECOVERY, 3)
+        self.assertNotIn(C.Request.DISARM, self.commands)
+        self.target_reached(['repeated_attitude_does_not_renew_lease', 'RECOVERY', 'no_disarm'])
+
+    def test_18_inverted_held_attitude_refuses_start(self):
+        type(self).quaternion = [0.,1.,0.,0.]; self.spin(.2)
+        self.assertFalse(self.call('start').success)
+        self.spin(.2); self.assertEqual(self.commands,[])
+        self.target_reached(['unstable_held_attitude', 'start_denied', 'no_PX4_command'])
+
+    def test_19_old_native_sample_with_fresh_query_is_rejected(self):
+        self.arm(); type(self).native_age_us = 2000000
+        self.until(lambda: self.states[-1].current_state == M.RECOVERY,3)
+        self.assertNotIn(C.Request.DISARM,self.commands)
+        self.target_reached(['fresh_query_does_not_renew_old_native_sample','RECOVERY','no_disarm'])
+
+    def test_20_unknown_native_age_is_not_verified(self):
+        self.arm(); type(self).native_age_valid = False
+        self.until(lambda: self.states[-1].current_state == M.RECOVERY,3)
+        self.assertNotIn(C.Request.DISARM,self.commands)
+        self.target_reached(['unknown_native_age_rejected','RECOVERY','no_disarm'])
 
     @classmethod
     def tearDownClass(cls):

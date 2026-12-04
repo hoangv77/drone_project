@@ -1,0 +1,17 @@
+clock_session: timesync_implicit=Y -> Y; stopped guest NTP for this lab session
+clock_session: clocksource=tsc
+clock_session: running tests as hoang; suspend/resume is outside this session's validation
+{
+  "workspace": "/var/tmp/drone-phase2c-focus",
+  "source_revision": "c622991f47d8f961e2fca791304fc3126f933a6f",
+  "tests": {
+    "drone_project/state_machine_manager/test/test_throw_lost_response.py": 0,
+    "drone_project/state_machine_manager/test/test_throw_readiness.py": 0
+  },
+  "source_hashes": {
+    "drone_project/state_machine_manager/test/test_throw_lost_response.py": "02f5d1967fb9b7091252b38c2d61105572a345265e8c22b4246dfae7251a56f4",
+    "drone_project/state_machine_manager/test/test_throw_readiness.py": "7bb9bbb42dd763c0f81afa88ac37d5aaf0bf2c5fdbb0fe817ca832e44b1f9a46"
+  },
+  "clock_qualified": false
+}
+clock_session: restored timesync_implicit=Y

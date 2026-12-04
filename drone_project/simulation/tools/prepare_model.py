@@ -47,9 +47,10 @@ def inertia(link, mass, cg, tensor):
         tag(block, key, tensor[i][j])
 
 
-def generate(px4, output, scenario='valid'):
+def generate(px4, output, scenario='valid', case_override=None):
     config = json.loads((ROOT / 'config/drone.json').read_text())
-    case = json.loads((ROOT / 'config/scenarios.json').read_text())[scenario]
+    case = (json.loads((ROOT / 'config/scenarios.json').read_text())[scenario]
+            if case_override is None else case_override)
     a = config['assumptions']
     mass, cg, tensor = mass_properties(config)
     directory = output / 'models' / 'drone_phase6'
@@ -72,6 +73,13 @@ def generate(px4, output, scenario='valid'):
             tag(body, 'pose', [0,0,0.00925,0,0,0])
             tag(tag(tag(body, 'geometry'), 'box'), 'size', config['cad']['size_m'])
     visual = tag(base, 'visual', name='battery_assumed')
+    contact = tag(base, 'sensor', name='body_contact', type='contact')
+    tag(contact, 'always_on', 'true'); tag(contact, 'update_rate', 250)
+    contact_config = tag(contact, 'contact')
+    tag(contact_config, 'collision', 'cad_envelope_collision')
+    # Gazebo 8 Contact reads this legacy nested topic, not sensor/topic.
+    tag(contact_config, 'topic', '/phase2c/contacts')
+    tag(model, 'plugin', filename='libThrowDiagnostics.so', name='ThrowDiagnostics')
     tag(visual, 'pose', [*a['battery_position_m'],0,0,0])
     tag(tag(tag(visual, 'geometry'), 'box'), 'size', a['battery_size_m'])
     # Sensor schemas and names come from the installed, revision-pinned PX4
@@ -135,7 +143,7 @@ def generate(px4, output, scenario='valid'):
         tag(tag(tag(tag(support, kind, name=kind), 'geometry'), 'box'), 'size', [0.02,0.02,height])
     # Explicit physics and sensor systems allow server-only operation.
     for filename, name in [('physics','Physics'), ('user-commands','UserCommands'),
-                           ('scene-broadcaster','SceneBroadcaster'), ('imu','Imu'),
+                           ('scene-broadcaster','SceneBroadcaster'), ('contact','Contact'), ('imu','Imu'),
                            ('air-pressure','AirPressure'), ('navsat','NavSat'), ('magnetometer','Magnetometer')]:
         plugin = tag(w, 'plugin', filename=f'gz-sim-{filename}-system', name=f'gz::sim::systems::{name}')
         if name == 'Magnetometer':

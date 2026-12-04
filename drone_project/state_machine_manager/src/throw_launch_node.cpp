@@ -4,6 +4,7 @@
 #include <px4_interface_node/msg/command_context.hpp>
 #include <px4_msgs/msg/vehicle_attitude.hpp>
 #include <rclcpp/rclcpp.hpp>
+#include <rcl_interfaces/msg/parameter_descriptor.hpp>
 #include <std_srvs/srv/trigger.hpp>
 #include "input_lease.hpp"
 
@@ -11,6 +12,7 @@
 #include <cmath>
 #include <memory>
 #include <optional>
+#include <limits>
 
 namespace sm = state_machine_manager;
 using Command = px4_interface_node::srv::ExecuteCommand;
@@ -26,6 +28,13 @@ public:
   {
     if (!declare_parameter("sitl_only", true)) {
       throw std::invalid_argument("Physical throw launch is not implemented or approved");
+    }
+    rcl_interfaces::msg::ParameterDescriptor wing_descriptor;
+    wing_descriptor.read_only = true;
+    wing_descriptor.description = "Startup operator attestation for isolated SITL; not a latch sensor";
+    wing_state_ = declare_parameter<std::string>("manual_wing_state", "unknown", wing_descriptor);
+    if (wing_state_ != "unknown" && wing_state_ != "unlatched" && wing_state_ != "deployed_latched") {
+      throw std::invalid_argument("Unknown manual wing readiness value");
     }
     sm::Config config;
     config.enable_stage_feedback = true;
@@ -58,26 +67,44 @@ public:
         }
       });
     native_sub_ = create_subscription<Native>("/simulation/native_launch_status", 1,
-      [this](Native::SharedPtr n) {
+      [this](Native::SharedPtr n, const rclcpp::MessageInfo & info) {
+        if (!n->sample_age_valid || n->sample_age_us >= 1200000u) {return;}
         if (n->px4_timestamp <= native_.px4_timestamp) {return;}
-        native_ = *n; native_rx_ = sm::Clock::now();
+        const auto at = native_lease_.observe(*this, native_sub_->get_topic_name(), n->source_stamp,
+          info, sm::Milliseconds(1200));
+        if (!at) {return;}
+        native_ = *n; native_rx_ = *at;
         if (active_ && n->armed && n->lockdown) {saw_lockdown_ = true;}
       });
     attitude_sub_ = create_subscription<px4_msgs::msg::VehicleAttitude>(
       "/fmu/out/vehicle_attitude", rclcpp::SensorDataQoS(),
-      [this](px4_msgs::msg::VehicleAttitude::SharedPtr a) {
+      [this](px4_msgs::msg::VehicleAttitude::SharedPtr a, const rclcpp::MessageInfo & info) {
         if (a->timestamp <= attitude_timestamp_) {return;}
+        if (a->timestamp / 1000000 > static_cast<uint64_t>(std::numeric_limits<int32_t>::max())) {return;}
+        builtin_interfaces::msg::Time stamp;
+        stamp.sec = static_cast<int32_t>(a->timestamp / 1000000);
+        stamp.nanosec = static_cast<uint32_t>((a->timestamp % 1000000) * 1000);
+        const auto at = attitude_lease_.observe(*this, attitude_sub_->get_topic_name(), stamp,
+          info, sm::Milliseconds(300));
+        if (!at) {return;}
         attitude_timestamp_ = a->timestamp;
         double norm = 0;
         for (auto q : a->q) {norm += q * q;}
         if (!std::isfinite(norm) || std::abs(norm - 1.0) > 0.02) {tilt_ = INFINITY; return;}
         tilt_ = std::acos(std::clamp(1.0 - 2.0 * (a->q[1] * a->q[1] +
           a->q[2] * a->q[2]), -1.0, 1.0));
-        attitude_rx_ = sm::Clock::now();
+        attitude_rx_ = *at;
       });
     start_ = create_service<Trigger>("/drone/mission/start",
       [this](Trigger::Request::SharedPtr, Trigger::Response::SharedPtr r) {
         const auto t = sm::Clock::now();
+        if (wing_state_ != "deployed_latched" || !attitude_fresh(t) ||
+          !std::isfinite(tilt_) || tilt_ >= 0.17)
+        {
+          r->success = false;
+          r->message = "Requires explicit manual deployed/latched wings and fresh stable held attitude";
+          return;
+        }
         if (active_ || pending_ || awaiting_command_state_ || !native_fresh(t) || native_.armed || !native_.lockdown ||
           native_.kill || native_.termination || !client_->service_is_ready())
         {
@@ -122,6 +149,9 @@ private:
 
   bool native_fresh(sm::Time t) const
   {return native_.px4_timestamp != 0 && t >= native_rx_ && t - native_rx_ < sm::Milliseconds(1200);}
+
+  bool attitude_fresh(sm::Time t) const
+  {return attitude_timestamp_ != 0 && t >= attitude_rx_ && t - attitude_rx_ < sm::Milliseconds(300);}
 
   void feedback(uint8_t event, const std::string & detail, sm::Time t = sm::Clock::now())
   {
@@ -195,6 +225,9 @@ private:
     if (active_ && (!native_fresh(t) || native_.kill || native_.termination)) {
       fail("Native launch status lost or PX4 kill/termination active");
     }
+    if (active_ && unlocked_ && (state.current_state == sm::Mission::THROW_LAUNCH ||
+      state.current_state == sm::Mission::STABILIZE) && !attitude_fresh(t))
+    {fail("Attitude source expired after unlock; stabilization unverified");}
     // Native lockdown can arrive before the aggregate pending=false report.
     // Confirm only after the guarded service/state handoff has settled; the
     // core must retain its bounded pending-command wait until then.
@@ -223,7 +256,7 @@ private:
       const double speed = std::sqrt(drone_.vx * drone_.vx + drone_.vy * drone_.vy + drone_.vz * drone_.vz);
       const bool stable = t - drone_rx_ < sm::Milliseconds(500) && drone_.local_position_fresh &&
         drone_.position_valid && !drone_.landed && drone_.armed && drone_.flight_mode == "LOITER" &&
-        attitude_timestamp_ != 0 && t - attitude_rx_ < sm::Milliseconds(300) &&
+        attitude_fresh(t) &&
         std::isfinite(speed) && speed < 0.7 && std::isfinite(tilt_) && tilt_ < 0.17;
       if (!stable) {stable_since_.reset();}
       else if (!stable_since_) {stable_since_ = t;}
@@ -257,7 +290,8 @@ private:
   }
 
   std::unique_ptr<sm::MissionMachine> machine_;
-  sm::InputLease drone_lease_, safety_lease_;
+  sm::InputLease drone_lease_, safety_lease_, native_lease_, attitude_lease_;
+  std::string wing_state_;
   sm::Drone drone_;
   Native native_;
   sm::Time drone_rx_{}, native_rx_{}, attitude_rx_{}, command_started_{}, published_{}, recovery_last_{};

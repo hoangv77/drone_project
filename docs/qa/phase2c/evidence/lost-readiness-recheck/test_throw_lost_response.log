@@ -1,0 +1,28 @@
+[INFO] [launch]: All log files can be found below /home/hoang/.ros/log/2026-12-03-20-23-15-450677-DESKTOP-S8FK48P-510
+[INFO] [launch]: Default logging verbosity is set to INFO
+test_permanently_lost_arm_reply_faults_without_retry_or_reset (test_throw_lost_response.TestUncertainResponse) ... [INFO] [throw_launch_manager-1]: process started with pid [528]
+[throw_launch_manager-1] [INFO] [1796350996.026654864] [throw_launch_manager]: Mission PREFLIGHT: Operator started mission; awaiting verified external arming
+[throw_launch_manager-1] [INFO] [1796350996.126609992] [throw_launch_manager]: Command requested kind=3 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350996.127420386] [throw_launch_manager]: Command result request=1 kind=3 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350996.166592353] [throw_launch_manager]: Command requested kind=0 mode=LOITER recovery=false
+[throw_launch_manager-1] [INFO] [1796350996.167269679] [throw_launch_manager]: Command result request=2 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350996.206631985] [throw_launch_manager]: Command requested kind=1 mode= recovery=false
+[throw_launch_manager-1] [ERROR] [1796351005.225430373] [throw_launch_manager]: Command service response timeout; request outcome uncertain, no retry of arming
+[throw_launch_manager-1] [INFO] [1796351005.225538121] [throw_launch_manager]: Mission RECOVERY: Stage reported failure: Command service response timeout; request outcome uncertain, no retry of arming
+[throw_launch_manager-1] [INFO] [1796351035.245258563] [throw_launch_manager]: Mission FAULT: Recovery timed out; operator intervention required
+QA_TARGET {"test": "test_permanently_lost_arm_reply_faults_without_retry_or_reset", "assertions": ["ARM_reply_permanently_lost", "RECOVERY", "FAULT", "reset_denied", "no_ARM_retry", "no_new_command_while_uncertain"], "reached_states": ["FAULT", "PREFLIGHT", "RECOVERY", "STANDBY"], "requests": [[3, ""], [0, "LOITER"], [1, ""]]}
+[throw_launch_manager-1] [INFO] [1796351035.247612092] [throw_launch_manager]: Command result request=3 kind=1 result=0 success=true accepted=true ack=0 fresh=true armed=true mode=LOITER
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 39.749s
+
+OK
+[INFO] [throw_launch_manager-1]: sending signal 'SIGINT' to process[throw_launch_manager-1]
+[throw_launch_manager-1] [INFO] [1796351035.347709851] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [throw_launch_manager-1]: process has finished cleanly [pid 528]
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK

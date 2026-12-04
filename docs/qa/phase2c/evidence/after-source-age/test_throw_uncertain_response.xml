@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="test_throw_uncertain_response.test_throw_uncertain_response" tests="1" failures="0" errors="0" time="10.63"><testsuite name="test_throw_uncertain_response.test_throw_uncertain_response.launch_tests" tests="1" failures="0" errors="0" skipped="0" time="10.63"><testcase classname="test_throw_uncertain_response.TestUncertainResponse" name="test_delayed_arm_reply_stops_progress_and_never_retries_arm" time="10.63" /></testsuite></testsuites>

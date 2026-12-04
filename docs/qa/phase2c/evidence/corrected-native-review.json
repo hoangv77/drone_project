@@ -1,0 +1,337 @@
+{
+  "trials": [
+    {
+      "scenario": "below_threshold",
+      "diagnostic_drop": true,
+      "native": [
+        {
+          "file": "docs/qa/phase2c/evidence/contact-corrected-trials/drop-evidence-below_threshold/runtime-below_threshold-20261203-204507/runtime/fs/log/2026-12-04/02_45_24.ulg",
+          "sha256": "0513bc8fbba47928de2cdfcb6422f63d736d04e26a8648c645eadcdd7ca42bf0",
+          "firmware": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+          "vehicle_status": [
+            {
+              "native_s": 5.748,
+              "nav_state": 4.0,
+              "arming_state": 1.0,
+              "pre_flight_checks_pass": 0.0,
+              "failsafe": 0.0
+            },
+            {
+              "native_s": 8.22,
+              "nav_state": 4.0,
+              "arming_state": 1.0,
+              "pre_flight_checks_pass": 1.0,
+              "failsafe": 0.0
+            },
+            {
+              "native_s": 12.06,
+              "nav_state": 4.0,
+              "arming_state": 1.0,
+              "pre_flight_checks_pass": 0.0,
+              "failsafe": 0.0
+            },
+            {
+              "native_s": 17.136,
+              "nav_state": 4.0,
+              "arming_state": 1.0,
+              "pre_flight_checks_pass": 1.0,
+              "failsafe": 0.0
+            }
+          ],
+          "actuator_armed": [
+            {
+              "native_s": 5.748,
+              "armed": 0.0,
+              "lockdown": 1.0
+            }
+          ],
+          "land_detected": [
+            {
+              "native_s": 5.812,
+              "landed": 1.0,
+              "ground_contact": 1.0
+            }
+          ],
+          "ACKs": [
+            {
+              "native_s": 5.336,
+              "command": 211.0,
+              "result": 5.0,
+              "target_system": 91.0,
+              "target_component": 110.0,
+              "from_external": 0.0
+            },
+            {
+              "native_s": 6.336,
+              "command": 211.0,
+              "result": 0.0,
+              "target_system": 91.0,
+              "target_component": 110.0,
+              "from_external": 0.0
+            }
+          ],
+          "maximum_estimator_tilt_rad": 0.0011943021833607066,
+          "peak_motor_demand": 0.002102088648825884,
+          "peak_actuator_output": 0.0,
+          "maximum_DDS_mapping_error_ms": 93.872,
+          "events": [
+            {
+              "native_s": 12.06,
+              "message": "[health_and_arming_checks] Preflight Fail: height estimate not stable"
+            }
+          ]
+        }
+      ],
+      "model_hashes": {
+        "runtime-below_threshold-20261203-204507/model_report.json": "0dc058ef9f72d6d8bbfe560c03f0992658b50dbbaea1a4ef7214374b594ac1d2",
+        "runtime-below_threshold-20261203-204507/px4.env": "404f2422a3dcdb888a3404bf5e29b7e4707339129e179a830ee6f3765d7f574b",
+        "runtime-below_threshold-20261203-204507/models/drone_phase6/model.sdf": "5fbd54f12147821f9afed64e53744da3197da1601be6ec74df9a0e403befa189",
+        "runtime-below_threshold-20261203-204507/worlds/throw_world.sdf": "cea97b94bcf2c0be464f1875bdf6efb95413c30a3b5a42434c803e5888fbbe4d"
+      }
+    },
+    {
+      "scenario": "unfavorable_orientation",
+      "diagnostic_drop": true,
+      "native": [
+        {
+          "file": "docs/qa/phase2c/evidence/contact-corrected-trials/drop-evidence-unfavorable_orientation/runtime-unfavorable_orientation-20261203-204424/runtime/fs/log/2026-12-04/02_44_41.ulg",
+          "sha256": "192dfe563f452a0b98b2881a8a802a25c5b63a66581b7ad5943792bc11677dac",
+          "firmware": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+          "vehicle_status": [
+            {
+              "native_s": 5.524,
+              "nav_state": 4.0,
+              "arming_state": 1.0,
+              "pre_flight_checks_pass": 0.0,
+              "failsafe": 0.0
+            },
+            {
+              "native_s": 7.996,
+              "nav_state": 4.0,
+              "arming_state": 1.0,
+              "pre_flight_checks_pass": 1.0,
+              "failsafe": 0.0
+            },
+            {
+              "native_s": 11.836,
+              "nav_state": 4.0,
+              "arming_state": 1.0,
+              "pre_flight_checks_pass": 0.0,
+              "failsafe": 0.0
+            },
+            {
+              "native_s": 16.912,
+              "nav_state": 4.0,
+              "arming_state": 1.0,
+              "pre_flight_checks_pass": 1.0,
+              "failsafe": 0.0
+            },
+            {
+              "native_s": 27.496,
+              "nav_state": 4.0,
+              "arming_state": 1.0,
+              "pre_flight_checks_pass": 0.0,
+              "failsafe": 0.0
+            }
+          ],
+          "actuator_armed": [
+            {
+              "native_s": 5.524,
+              "armed": 0.0,
+              "lockdown": 1.0
+            }
+          ],
+          "land_detected": [
+            {
+              "native_s": 5.544,
+              "landed": 1.0,
+              "ground_contact": 1.0
+            }
+          ],
+          "ACKs": [
+            {
+              "native_s": 5.312,
+              "command": 211.0,
+              "result": 5.0,
+              "target_system": 91.0,
+              "target_component": 110.0,
+              "from_external": 0.0
+            },
+            {
+              "native_s": 6.312,
+              "command": 211.0,
+              "result": 0.0,
+              "target_system": 91.0,
+              "target_component": 110.0,
+              "from_external": 0.0
+            }
+          ],
+          "maximum_estimator_tilt_rad": 0.2918093653441839,
+          "peak_motor_demand": 0.00283717829734087,
+          "peak_actuator_output": 0.0,
+          "maximum_DDS_mapping_error_ms": 95.495,
+          "events": [
+            {
+              "native_s": 11.836,
+              "message": "[health_and_arming_checks] Preflight Fail: height estimate not stable"
+            }
+          ]
+        }
+      ],
+      "model_hashes": {
+        "runtime-unfavorable_orientation-20261203-204424/model_report.json": "29eb7b48ed2aa7b1b0ef145ee8ef712372acf11597cfc3d8944eb7a36e2abcdd",
+        "runtime-unfavorable_orientation-20261203-204424/px4.env": "404f2422a3dcdb888a3404bf5e29b7e4707339129e179a830ee6f3765d7f574b",
+        "runtime-unfavorable_orientation-20261203-204424/models/drone_phase6/model.sdf": "36cb8cbfe808a6b7752c3b4cabeafebef2bcbd6a877c134fab75904491cc9a0b",
+        "runtime-unfavorable_orientation-20261203-204424/worlds/throw_world.sdf": "2b92c0697ca988c1b0ab7e2c62ddddb0adb0604123ba772ee5ca0d187e40917f"
+      }
+    },
+    {
+      "scenario": "valid",
+      "diagnostic_drop": false,
+      "native": [
+        {
+          "file": "docs/qa/phase2c/evidence/contact-corrected-trials/drop-evidence-valid/runtime-valid-20261203-204311/runtime/fs/log/2026-12-04/02_43_55.ulg",
+          "sha256": "ff753453f4cb497d044fa5ebe086c67bc76758cc828e2cb33b2265385e0b670a",
+          "firmware": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+          "vehicle_status": [
+            {
+              "native_s": 5.6,
+              "nav_state": 4.0,
+              "arming_state": 1.0,
+              "pre_flight_checks_pass": 0.0,
+              "failsafe": 0.0
+            },
+            {
+              "native_s": 8.064,
+              "nav_state": 4.0,
+              "arming_state": 1.0,
+              "pre_flight_checks_pass": 1.0,
+              "failsafe": 0.0
+            },
+            {
+              "native_s": 11.892,
+              "nav_state": 4.0,
+              "arming_state": 1.0,
+              "pre_flight_checks_pass": 0.0,
+              "failsafe": 0.0
+            },
+            {
+              "native_s": 16.968,
+              "nav_state": 4.0,
+              "arming_state": 1.0,
+              "pre_flight_checks_pass": 1.0,
+              "failsafe": 0.0
+            },
+            {
+              "native_s": 28.428,
+              "nav_state": 4.0,
+              "arming_state": 2.0,
+              "pre_flight_checks_pass": 1.0,
+              "failsafe": 0.0
+            }
+          ],
+          "actuator_armed": [
+            {
+              "native_s": 5.6,
+              "armed": 0.0,
+              "lockdown": 1.0
+            },
+            {
+              "native_s": 28.428,
+              "armed": 1.0,
+              "lockdown": 1.0
+            },
+            {
+              "native_s": 30.072,
+              "armed": 1.0,
+              "lockdown": 0.0
+            }
+          ],
+          "land_detected": [
+            {
+              "native_s": 5.616,
+              "landed": 1.0,
+              "ground_contact": 1.0
+            },
+            {
+              "native_s": 29.24,
+              "landed": 0.0,
+              "ground_contact": 0.0
+            }
+          ],
+          "ACKs": [
+            {
+              "native_s": 5.184,
+              "command": 211.0,
+              "result": 5.0,
+              "target_system": 91.0,
+              "target_component": 110.0,
+              "from_external": 0.0
+            },
+            {
+              "native_s": 6.184,
+              "command": 211.0,
+              "result": 0.0,
+              "target_system": 91.0,
+              "target_component": 110.0,
+              "from_external": 0.0
+            },
+            {
+              "native_s": 27.228,
+              "command": 401.0,
+              "result": 0.0,
+              "target_system": 1.0,
+              "target_component": 191.0,
+              "from_external": 0.0
+            },
+            {
+              "native_s": 27.828,
+              "command": 176.0,
+              "result": 0.0,
+              "target_system": 1.0,
+              "target_component": 191.0,
+              "from_external": 0.0
+            },
+            {
+              "native_s": 28.428,
+              "command": 400.0,
+              "result": 0.0,
+              "target_system": 1.0,
+              "target_component": 191.0,
+              "from_external": 0.0
+            }
+          ],
+          "maximum_estimator_tilt_rad": 0.1807156086251935,
+          "peak_motor_demand": 1.0,
+          "peak_actuator_output": 1000.0,
+          "maximum_DDS_mapping_error_ms": 95.835,
+          "events": [
+            {
+              "native_s": 11.892,
+              "message": "[health_and_arming_checks] Preflight Fail: height estimate not stable"
+            },
+            {
+              "native_s": 28.428,
+              "message": "[commander] Armed by external command\t"
+            },
+            {
+              "native_s": 29.376,
+              "message": "[MulticopterThrowLaunch] Throw detected, motors will start once falling"
+            },
+            {
+              "native_s": 30.072,
+              "message": "[MulticopterThrowLaunch] Throw and fall detected, starting motors"
+            }
+          ]
+        }
+      ],
+      "model_hashes": {
+        "runtime-valid-20261203-204311/model_report.json": "882476cebabc1a9cfba21933fe7eba5d72ce557877aff47f40b0958f7a94231b",
+        "runtime-valid-20261203-204311/px4.env": "404f2422a3dcdb888a3404bf5e29b7e4707339129e179a830ee6f3765d7f574b",
+        "runtime-valid-20261203-204311/models/drone_phase6/model.sdf": "8cb43866e6baf4992d19169a8bcea471510d15d7f35157dea4cb1f3710f29015",
+        "runtime-valid-20261203-204311/worlds/throw_world.sdf": "2b92c0697ca988c1b0ab7e2c62ddddb0adb0604123ba772ee5ca0d187e40917f"
+      }
+    }
+  ],
+  "clock_domain": "Native seconds; no unaligned subtraction with ROS receipt or Gazebo event times"
+}

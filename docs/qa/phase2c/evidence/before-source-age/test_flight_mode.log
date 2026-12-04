@@ -1,0 +1,110 @@
+[INFO] [launch]: All log files can be found below /home/hoang/.ros/log/2026-12-03-20-08-38-132778-DESKTOP-S8FK48P-424
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [px4_interface_node-1]: process started with pid [436]
+[px4_interface_node-1] [INFO] [1796350118.334971672] [px4_interface_under_test]: PX4 interface profile=modern_px4; publishing /drone/state at 10 Hz; command services enabled.
+test_00_missing_status (test_flight_mode.TestFlightMode) ... ok
+test_01_success_requires_ack_and_actual_mode (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350118.711714470] [px4_interface_under_test]: Request 2 command 0: PX4 accepted and fresh telemetry confirmed requested state
+ok
+test_02_status_can_arrive_before_ack (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350119.052132636] [px4_interface_under_test]: Request 3 command 0: PX4 accepted and fresh telemetry confirmed requested state
+ok
+test_03_terminal_rejections (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350119.222222648] [px4_interface_under_test]: Request 4 command 0: PX4 rejected command (ACK result 1)
+[px4_interface_node-1] [INFO] [1796350119.322651299] [px4_interface_under_test]: Request 5 command 0: PX4 rejected command (ACK result 2)
+[px4_interface_node-1] [INFO] [1796350119.422994654] [px4_interface_under_test]: Request 6 command 0: PX4 rejected command (ACK result 3)
+[px4_interface_node-1] [INFO] [1796350119.522266888] [px4_interface_under_test]: Request 7 command 0: PX4 rejected command (ACK result 4)
+[px4_interface_node-1] [INFO] [1796350119.622784372] [px4_interface_under_test]: Request 8 command 0: PX4 rejected command (ACK result 6)
+[px4_interface_node-1] [INFO] [1796350119.723153760] [px4_interface_under_test]: Request 9 command 0: PX4 rejected command (ACK result 99)
+ok
+test_04_mode_without_ack_times_out (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350120.534216644] [px4_interface_under_test]: Request 10 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+ok
+test_05_accepted_without_mode_times_out (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350121.434212773] [px4_interface_under_test]: Request 11 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+ok
+test_06_in_progress_then_accepted (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350121.651797583] [px4_interface_under_test]: Request 12 command 0: PX4 accepted and fresh telemetry confirmed requested state
+ok
+test_07_progress_does_not_extend_ack_deadline (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350122.532377689] [px4_interface_under_test]: Request 13 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+ok
+test_08_concurrent_request_is_busy (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350122.731754381] [px4_interface_under_test]: Request 14 command 0: PX4 accepted and fresh telemetry confirmed requested state
+ok
+test_09_invalid_modes_do_not_publish (test_flight_mode.TestFlightMode) ... ok
+test_10_stale_status_blocks_commands (test_flight_mode.TestFlightMode) ... ok
+test_11_unrelated_or_stale_acks_are_ignored (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350125.551820630] [px4_interface_under_test]: Request 21 command 0: PX4 accepted and fresh telemetry confirmed requested state
+ok
+test_12_cached_matching_status_cannot_confirm_entry (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350126.434199774] [px4_interface_under_test]: Request 22 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+ok
+test_13_already_in_mode_still_needs_ack_and_new_status (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350126.661645476] [px4_interface_under_test]: Request 23 command 0: PX4 accepted and fresh telemetry confirmed requested state
+ok
+test_14_late_ack_from_previous_request_is_ignored (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350127.531656496] [px4_interface_under_test]: Request 24 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+[px4_interface_node-1] [INFO] [1796350127.741642349] [px4_interface_under_test]: Request 25 command 0: PX4 accepted and fresh telemetry confirmed requested state
+ok
+test_15_all_mode_mappings_and_command_fields (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350128.341648301] [px4_interface_under_test]: Request 30 command 0: PX4 accepted and fresh telemetry confirmed requested state
+ok
+test_16_latest_status_must_match (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350129.372187375] [px4_interface_under_test]: Request 37 command 0: PX4 accepted and fresh telemetry confirmed requested state
+ok
+test_17_wrong_vehicle_status_cannot_confirm_entry (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350129.631754417] [px4_interface_under_test]: Request 38 command 0: PX4 accepted and fresh telemetry confirmed requested state
+ok
+test_18_paused_ros_clock_does_not_stop_timeout (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350130.531821276] [px4_interface_under_test]: Request 39 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+ok
+test_19_gps_telemetry_validity (test_flight_mode.TestFlightMode) ... ok
+test_20_arm_preconditions_block_publication (test_flight_mode.TestFlightMode) ... ok
+test_21_arm_requires_ack_and_armed_telemetry (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350132.241621993] [px4_interface_under_test]: Request 46 command 1: PX4 accepted and fresh telemetry confirmed requested state
+ok
+test_22_disarm_requires_ack_and_disarmed_telemetry (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350132.541601187] [px4_interface_under_test]: Request 47 command 2: PX4 accepted and fresh telemetry confirmed requested state
+ok
+test_23_airborne_disarm_is_blocked (test_flight_mode.TestFlightMode) ... ok
+test_24_stale_land_detection_blocks_arm_and_disarm (test_flight_mode.TestFlightMode) ... ok
+test_25_armed_state_without_ack_is_not_success (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350136.034260349] [px4_interface_under_test]: Request 51 command 1: Timed out waiting for terminal acknowledgment or confirmed state transition
+ok
+test_26_disarm_ack_without_transition_times_out (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350136.831725915] [px4_interface_under_test]: Request 52 command 2: Timed out waiting for terminal acknowledgment or confirmed state transition
+ok
+test_27_services_share_one_pending_command (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350137.041651710] [px4_interface_under_test]: Request 53 command 0: PX4 accepted and fresh telemetry confirmed requested state
+ok
+test_28_arm_ignores_mode_ack_and_preserves_denial_details (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350137.322372056] [px4_interface_under_test]: Request 55 command 1: PX4 rejected command (ACK result 2)
+ok
+test_29_preflight_check_reports_actual_outcome (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350137.551706073] [px4_interface_under_test]: Request 56 command 3: PX4 accepted preflight check but reports failed checks
+ok
+[px4_interface_node-1] [INFO] [1796350137.731711824] [px4_interface_under_test]: Request 57 command 3: PX4 accepted preflight check and reports checks passed
+test_30_invalid_commands_are_not_published (test_flight_mode.TestFlightMode) ... ok
+test_31_failsafe_allows_only_recovery_modes (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350138.031642715] [px4_interface_under_test]: Request 63 command 0: PX4 accepted and fresh telemetry confirmed requested state
+ok
+test_32_status_loss_during_transition_is_reported (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350140.214192952] [px4_interface_under_test]: Request 64 command 0: VehicleStatus became stale during command
+ok
+test_33_command_relevant_state_is_exposed (test_flight_mode.TestFlightMode) ... ok
+test_34_late_arm_ack_cannot_complete_disarm (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350140.641753991] [px4_interface_under_test]: Request 65 command 1: PX4 accepted and fresh telemetry confirmed requested state
+[px4_interface_node-1] [INFO] [1796350140.941774246] [px4_interface_under_test]: Request 66 command 2: PX4 accepted and fresh telemetry confirmed requested state
+ok
+test_35_user_intention_does_not_confirm_active_mode (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350141.834211885] [px4_interface_under_test]: Request 67 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+ok
+test_36_boundary_rejects_blocked_and_stale_safety (test_flight_mode.TestFlightMode) ... ok
+test_37_repeated_and_future_samples_do_not_renew_status (test_flight_mode.TestFlightMode) ... ok
+test_38_prior_ack_and_status_above_old_watermark_cannot_confirm_retry (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350146.334200067] [px4_interface_under_test]: Request 70 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+[px4_interface_node-1] [INFO] [1796350146.512439285] [px4_interface_under_test]: Request 71 command 0: PX4 accepted and fresh telemetry confirmed requested state
+ok
+test_39_safety_restart_and_duplicate_writer_fail_closed (test_flight_mode.TestFlightMode) ... ok
+[px4_interface_node-1] [INFO] [1796350147.092239249] [px4_interface_under_test]: Request 74 command 1: PX4 rejected command (ACK result 2)
+test_40_airborne_land_rejection_and_lost_ack (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350147.222669963] [px4_interface_under_test]: Request 75 command 0: PX4 rejected command (ACK result 2)
+[px4_interface_node-1] [INFO] [1796350147.931836098] [px4_interface_under_test]: Request 76 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+QA_TARGET {"test": "test_40_airborne_land_rejection_and_lost_ack", "assertions": ["airborne_armed", "LAND_denied", "LAND_mode_without_ACK_fails", "no_automatic_retry", "no_disarm"]}
+ok
+test_41_delayed_land_requires_ack_and_later_active_mode (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350148.441628408] [px4_interface_under_test]: Request 77 command 0: PX4 accepted and fresh telemetry confirmed requested state
+QA_TARGET {"test": "test_41_delayed_land_requires_ack_and_later_active_mode", "assertions": ["airborne_armed", "delayed_ACK_pending", "ACK_without_mode_pending", "fresh_active_LAND_required", "still_armed"]}
+ok
+test_42_land_transition_timeout_and_late_ack_cannot_confirm_retry (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350149.334206471] [px4_interface_under_test]: Request 78 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+[px4_interface_node-1] [INFO] [1796350149.521731574] [px4_interface_under_test]: Request 79 command 0: PX4 accepted and fresh telemetry confirmed requested state
+QA_TARGET {"test": "test_42_land_transition_timeout_and_late_ack_cannot_confirm_retry", "assertions": ["accepted_without_active_LAND_times_out", "late_ACK_ignored", "new_ACK_required_for_explicit_retry", "still_armed"]}
+ok
+test_43_translated_clock_lag_cannot_confirm_land (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1796350150.434191469] [px4_interface_under_test]: Request 80 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+QA_TARGET {"test": "test_43_translated_clock_lag_cannot_confirm_land", "assertions": ["accepted_ACK_delivered_with_80ms_source_lag", "active_LAND_does_not_override_dispatch_watermark", "ACK_TIMEOUT", "still_armed"]}
+ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 32.185s
+
+OK
+[INFO] [px4_interface_node-1]: sending signal 'SIGINT' to process[px4_interface_node-1]
+[px4_interface_node-1] [INFO] [1796350150.450178448] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [px4_interface_node-1]: process has finished cleanly [pid 436]
+test_clean_exit (test_flight_mode.TestShutdown) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

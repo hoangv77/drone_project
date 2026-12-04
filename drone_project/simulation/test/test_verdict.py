@@ -20,6 +20,21 @@ class VerdictTests(unittest.TestCase):
                                      trajectory_verified=True, prohibited_impact=False,
                                      terminal_telemetry_fresh=True, **evidence()))['passed'])
 
+    def test_read_only_diagnostics_cannot_hide_contact_or_missing_coverage(self):
+        report=dict(scenario='valid',execution_ok=True,outcome='stabilized',
+                    release_sim_time_s=2.,native_detected=True,final_armed=True,
+                    final_landed=False,final_mode='LOITER',ground_truth_stable=True,
+                    trajectory_verified=True,prohibited_impact=False,
+                    terminal_telemetry_fresh=True,diagnostics_required=True,
+                    contact_sensor_observed=True,
+                    diagnostics_coverage=True,actual_contact_after_release=False,**evidence())
+        self.assertTrue(evaluate(report)['passed'])
+        for change in ({'diagnostics_coverage':False},{'actual_contact_after_release':True},
+                       {'contact_sensor_observed':False}):
+            self.assertFalse(evaluate(dict(report,**change))['passed'])
+        unsupported=dict(report,outcome='unsupported',launch_refused=True,policy_refusal_verified=True)
+        self.assertFalse(evaluate(unsupported)['passed'],'A policy refusal is not a successful flight')
+
     def test_recovery_and_rejection(self):
         for case, outcome, release in [('expected_rejection', 'rejected', None),
                                        ('below_threshold', 'aborted', 2.0),

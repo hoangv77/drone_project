@@ -1,0 +1,1255 @@
+{
+  "source_revision": "c622991 plus recorded working changes",
+  "source_hashes": {
+    "drone_project/simulation/tools/release_envelope.py": "02666bd614081977eee23d8d0b73635b09df81a3c1a784c73452c93424695f70",
+    "drone_project/simulation/config/release_envelope.json": "cfbd57b15c3a4cf455f7f7ec16b7669e3c8211bb168c1cc4cfe3a78589aa9d87",
+    "drone_project/simulation/config/scenarios.json": "a280d6a1111d618b06d729a32a9757e5ae5ea7e4858b9e7dc8da99bd878e5952"
+  },
+  "matrix": [
+    {
+      "scenario": "nominal",
+      "configuration": {
+        "height_m": 1.2,
+        "velocity_enu_m_s": [
+          0.4,
+          0.0,
+          6.5
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "admit",
+      "observed_policy": {
+        "supported": true,
+        "reasons": [],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "up_h0.6_v4.9",
+      "configuration": {
+        "height_m": 0.6,
+        "velocity_enu_m_s": [
+          0.0,
+          0.0,
+          4.9
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "release height outside measured nominal plan",
+          "velocity_enu_m_s outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "up_h0.6_v5.0",
+      "configuration": {
+        "height_m": 0.6,
+        "velocity_enu_m_s": [
+          0.0,
+          0.0,
+          5.0
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "release height outside measured nominal plan",
+          "velocity_enu_m_s outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "up_h0.6_v5.1",
+      "configuration": {
+        "height_m": 0.6,
+        "velocity_enu_m_s": [
+          0.0,
+          0.0,
+          5.1
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "release height outside measured nominal plan",
+          "velocity_enu_m_s outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "up_h0.6_v6.5",
+      "configuration": {
+        "height_m": 0.6,
+        "velocity_enu_m_s": [
+          0.0,
+          0.0,
+          6.5
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "release height outside measured nominal plan",
+          "velocity_enu_m_s outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "side_x_h0.6",
+      "configuration": {
+        "height_m": 0.6,
+        "velocity_enu_m_s": [
+          6.5,
+          0.0,
+          0.0
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "release height outside measured nominal plan",
+          "velocity_enu_m_s outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "side_y_h0.6",
+      "configuration": {
+        "height_m": 0.6,
+        "velocity_enu_m_s": [
+          0.0,
+          6.5,
+          0.0
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "release height outside measured nominal plan",
+          "velocity_enu_m_s outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "down_h0.6",
+      "configuration": {
+        "height_m": 0.6,
+        "velocity_enu_m_s": [
+          0.0,
+          0.0,
+          -6.5
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "release height outside measured nominal plan",
+          "velocity_enu_m_s outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "up_h1.2_v4.9",
+      "configuration": {
+        "height_m": 1.2,
+        "velocity_enu_m_s": [
+          0.0,
+          0.0,
+          4.9
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "velocity_enu_m_s outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "up_h1.2_v5.0",
+      "configuration": {
+        "height_m": 1.2,
+        "velocity_enu_m_s": [
+          0.0,
+          0.0,
+          5.0
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "velocity_enu_m_s outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "up_h1.2_v5.1",
+      "configuration": {
+        "height_m": 1.2,
+        "velocity_enu_m_s": [
+          0.0,
+          0.0,
+          5.1
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "velocity_enu_m_s outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "up_h1.2_v6.5",
+      "configuration": {
+        "height_m": 1.2,
+        "velocity_enu_m_s": [
+          0.0,
+          0.0,
+          6.5
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "velocity_enu_m_s outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "side_x_h1.2",
+      "configuration": {
+        "height_m": 1.2,
+        "velocity_enu_m_s": [
+          6.5,
+          0.0,
+          0.0
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "velocity_enu_m_s outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "side_y_h1.2",
+      "configuration": {
+        "height_m": 1.2,
+        "velocity_enu_m_s": [
+          0.0,
+          6.5,
+          0.0
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "velocity_enu_m_s outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "down_h1.2",
+      "configuration": {
+        "height_m": 1.2,
+        "velocity_enu_m_s": [
+          0.0,
+          0.0,
+          -6.5
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "velocity_enu_m_s outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "up_h2.0_v4.9",
+      "configuration": {
+        "height_m": 2.0,
+        "velocity_enu_m_s": [
+          0.0,
+          0.0,
+          4.9
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "release height outside measured nominal plan",
+          "velocity_enu_m_s outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "up_h2.0_v5.0",
+      "configuration": {
+        "height_m": 2.0,
+        "velocity_enu_m_s": [
+          0.0,
+          0.0,
+          5.0
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "release height outside measured nominal plan",
+          "velocity_enu_m_s outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "up_h2.0_v5.1",
+      "configuration": {
+        "height_m": 2.0,
+        "velocity_enu_m_s": [
+          0.0,
+          0.0,
+          5.1
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "release height outside measured nominal plan",
+          "velocity_enu_m_s outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "up_h2.0_v6.5",
+      "configuration": {
+        "height_m": 2.0,
+        "velocity_enu_m_s": [
+          0.0,
+          0.0,
+          6.5
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "release height outside measured nominal plan",
+          "velocity_enu_m_s outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "side_x_h2.0",
+      "configuration": {
+        "height_m": 2.0,
+        "velocity_enu_m_s": [
+          6.5,
+          0.0,
+          0.0
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "release height outside measured nominal plan",
+          "velocity_enu_m_s outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "side_y_h2.0",
+      "configuration": {
+        "height_m": 2.0,
+        "velocity_enu_m_s": [
+          0.0,
+          6.5,
+          0.0
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "release height outside measured nominal plan",
+          "velocity_enu_m_s outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "down_h2.0",
+      "configuration": {
+        "height_m": 2.0,
+        "velocity_enu_m_s": [
+          0.0,
+          0.0,
+          -6.5
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "release height outside measured nominal plan",
+          "velocity_enu_m_s outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "held_axis0_angle0.0",
+      "configuration": {
+        "height_m": 1.2,
+        "velocity_enu_m_s": [
+          0.4,
+          0.0,
+          6.5
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "held_before_alignment",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "unqualified orientation fixture",
+          "rpy_rad outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "held_axis0_angle0.3",
+      "configuration": {
+        "height_m": 1.2,
+        "velocity_enu_m_s": [
+          0.4,
+          0.0,
+          6.5
+        ],
+        "rpy_rad": [
+          0.3,
+          0.0,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "held_before_alignment",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "unqualified orientation fixture",
+          "rpy_rad outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "held_axis0_angle1.2",
+      "configuration": {
+        "height_m": 1.2,
+        "velocity_enu_m_s": [
+          0.4,
+          0.0,
+          6.5
+        ],
+        "rpy_rad": [
+          1.2,
+          0.0,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "held_before_alignment",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "unqualified orientation fixture",
+          "rpy_rad outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "held_axis0_angle2.8",
+      "configuration": {
+        "height_m": 1.2,
+        "velocity_enu_m_s": [
+          0.4,
+          0.0,
+          6.5
+        ],
+        "rpy_rad": [
+          2.8,
+          0.0,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "held_before_alignment",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "unqualified orientation fixture",
+          "rpy_rad outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "held_axis1_angle0.0",
+      "configuration": {
+        "height_m": 1.2,
+        "velocity_enu_m_s": [
+          0.4,
+          0.0,
+          6.5
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "held_before_alignment",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "unqualified orientation fixture",
+          "rpy_rad outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "held_axis1_angle0.3",
+      "configuration": {
+        "height_m": 1.2,
+        "velocity_enu_m_s": [
+          0.4,
+          0.0,
+          6.5
+        ],
+        "rpy_rad": [
+          0.0,
+          0.3,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "held_before_alignment",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "unqualified orientation fixture",
+          "rpy_rad outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "held_axis1_angle1.2",
+      "configuration": {
+        "height_m": 1.2,
+        "velocity_enu_m_s": [
+          0.4,
+          0.0,
+          6.5
+        ],
+        "rpy_rad": [
+          0.0,
+          1.2,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "held_before_alignment",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "unqualified orientation fixture",
+          "rpy_rad outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "held_axis1_angle2.8",
+      "configuration": {
+        "height_m": 1.2,
+        "velocity_enu_m_s": [
+          0.4,
+          0.0,
+          6.5
+        ],
+        "rpy_rad": [
+          0.0,
+          2.8,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "held_before_alignment",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "unqualified orientation fixture",
+          "rpy_rad outside measured nominal plan"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "angular_x_0.5",
+      "configuration": {
+        "height_m": 1.2,
+        "velocity_enu_m_s": [
+          0.4,
+          0.0,
+          6.5
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.5,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "angular input unknown or outside zero-impulse baseline"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "angular_x_2.0",
+      "configuration": {
+        "height_m": 1.2,
+        "velocity_enu_m_s": [
+          0.4,
+          0.0,
+          6.5
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          2.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "angular input unknown or outside zero-impulse baseline"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "angular_x_5.0",
+      "configuration": {
+        "height_m": 1.2,
+        "velocity_enu_m_s": [
+          0.4,
+          0.0,
+          6.5
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          5.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "deployed_latched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "angular input unknown or outside zero-impulse baseline"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "deployed_latched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "wings_unknown",
+      "configuration": {
+        "height_m": 1.2,
+        "velocity_enu_m_s": [
+          0.4,
+          0.0,
+          6.5
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "unknown"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "manual deployed-and-latched wing attestation missing or negative"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "unknown"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    },
+    {
+      "scenario": "wings_unlatched",
+      "configuration": {
+        "height_m": 1.2,
+        "velocity_enu_m_s": [
+          0.4,
+          0.0,
+          6.5
+        ],
+        "rpy_rad": [
+          0.08,
+          -0.05,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_mode": "legacy_pose_step",
+        "manual_wing_state": "unlatched"
+      },
+      "expected_policy": "refuse",
+      "observed_policy": {
+        "supported": false,
+        "reasons": [
+          "manual deployed-and-latched wing attestation missing or negative"
+        ],
+        "scope": "modern_sitl_planned_inputs_only",
+        "manual_wing_attestation": "unlatched"
+      },
+      "PX4_behavior": "not run: planned-input pure test",
+      "flight_acceptance": false,
+      "policy_test_passed": true
+    }
+  ]
+}

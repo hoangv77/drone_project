@@ -1,0 +1,158 @@
+{
+  "source": "docs\\qa\\phase2b\\evidence\\campaign2-review.json",
+  "source_sha256": "bf4225babba9286ea2e7f5043cc19d0b4b8c121318e4464bafdc8f11eeaaf4d4",
+  "source_kind": "historical measured Phase 2B evidence",
+  "mapping": [
+    {
+      "native_t": 28.156,
+      "remote_timestamp": 1796103644041658,
+      "observed_offset": -1796103615885658,
+      "estimated_offset": -1796103615885699,
+      "round_trip_time": 0,
+      "mapping_error_ms": -0.041
+    },
+    {
+      "native_t": 29.16,
+      "remote_timestamp": 1796103645045719,
+      "observed_offset": -1796103615885719,
+      "estimated_offset": -1796103615885699,
+      "round_trip_time": 0,
+      "mapping_error_ms": 0.02
+    },
+    {
+      "native_t": 30.164,
+      "remote_timestamp": 1796103646146358,
+      "observed_offset": -1796103615982358,
+      "estimated_offset": -1796103615885988,
+      "round_trip_time": 0,
+      "mapping_error_ms": 96.37
+    },
+    {
+      "native_t": 31.168,
+      "remote_timestamp": 1796103647150354,
+      "observed_offset": -1796103615982354,
+      "estimated_offset": -1796103615886278,
+      "round_trip_time": 0,
+      "mapping_error_ms": 96.076
+    },
+    {
+      "native_t": 32.172,
+      "remote_timestamp": 1796103648154372,
+      "observed_offset": -1796103615982372,
+      "estimated_offset": -1796103615886567,
+      "round_trip_time": 0,
+      "mapping_error_ms": 95.805
+    },
+    {
+      "native_t": 33.176,
+      "remote_timestamp": 1796103649158346,
+      "observed_offset": -1796103615982346,
+      "estimated_offset": -1796103615886857,
+      "round_trip_time": 0,
+      "mapping_error_ms": 95.489
+    },
+    {
+      "native_t": 34.18,
+      "remote_timestamp": 1796103650162426,
+      "observed_offset": -1796103615982426,
+      "estimated_offset": -1796103615887147,
+      "round_trip_time": 0,
+      "mapping_error_ms": 95.279
+    },
+    {
+      "native_t": 35.184,
+      "remote_timestamp": 1796103651166329,
+      "observed_offset": -1796103615982329,
+      "estimated_offset": -1796103615887436,
+      "round_trip_time": 0,
+      "mapping_error_ms": 94.893
+    },
+    {
+      "native_t": 36.188,
+      "remote_timestamp": 1796103652170423,
+      "observed_offset": -1796103615982423,
+      "estimated_offset": -1796103615887726,
+      "round_trip_time": 0,
+      "mapping_error_ms": 94.697
+    },
+    {
+      "native_t": 37.192,
+      "remote_timestamp": 1796103653174320,
+      "observed_offset": -1796103615982320,
+      "estimated_offset": -1796103615888015,
+      "round_trip_time": 0,
+      "mapping_error_ms": 94.305
+    },
+    {
+      "native_t": 38.196,
+      "remote_timestamp": 1796103654178398,
+      "observed_offset": -1796103615982398,
+      "estimated_offset": -1796103615888305,
+      "round_trip_time": 0,
+      "mapping_error_ms": 94.093
+    },
+    {
+      "native_t": 39.2,
+      "remote_timestamp": 1796103655182307,
+      "observed_offset": -1796103615982307,
+      "estimated_offset": -1796103615888594,
+      "round_trip_time": 0,
+      "mapping_error_ms": 93.713
+    },
+    {
+      "native_t": 40.204,
+      "remote_timestamp": 1796103656186313,
+      "observed_offset": -1796103615982313,
+      "estimated_offset": -1796103615888884,
+      "round_trip_time": 0,
+      "mapping_error_ms": 93.429
+    },
+    {
+      "native_t": 41.208,
+      "remote_timestamp": 1796103657190311,
+      "observed_offset": -1796103615982311,
+      "estimated_offset": -1796103615889173,
+      "round_trip_time": 0,
+      "mapping_error_ms": 93.138
+    },
+    {
+      "native_t": 42.212,
+      "remote_timestamp": 1796103658194389,
+      "observed_offset": -1796103615982389,
+      "estimated_offset": -1796103615889462,
+      "round_trip_time": 0,
+      "mapping_error_ms": 92.927
+    },
+    {
+      "native_t": 43.216,
+      "remote_timestamp": 1796103659198333,
+      "observed_offset": -1796103615982333,
+      "estimated_offset": -1796103615889752,
+      "round_trip_time": 0,
+      "mapping_error_ms": 92.581
+    },
+    {
+      "native_t": 44.22,
+      "remote_timestamp": 1796103660202327,
+      "observed_offset": -1796103615982327,
+      "estimated_offset": -1796103615890041,
+      "round_trip_time": 0,
+      "mapping_error_ms": 92.286
+    },
+    {
+      "native_t": 45.224,
+      "remote_timestamp": 1796103661206348,
+      "observed_offset": -1796103615982348,
+      "estimated_offset": -1796103615890330,
+      "round_trip_time": 0,
+      "mapping_error_ms": 92.018
+    }
+  ],
+  "recovery_ACK_source_minus_request_ms": [
+    -80.662,
+    -79.948,
+    -79.348
+  ],
+  "confirmed": "Delivered ACKs predate dispatch under smoothed virtual/native-to-Agent mapping; strict adapter must refuse",
+  "correction": "No dispatch watermark/freshness/replay relaxation justified; clock mapping remains a blocker"
+}

@@ -41,6 +41,10 @@ def evaluate(report):
                     and report.get('ground_truth_coverage') is True
                     and report.get('prohibited_impact') is False
                     and isinstance(commands, dict) and commands.get('complete') is True)
+        if report.get('diagnostics_required') is True:
+            evidence = (evidence and report.get('diagnostics_coverage') is True
+                        and report.get('contact_sensor_observed') is True
+                        and report.get('actual_contact_after_release') is False)
         if case == 'valid':
             safety = (evidence and report.get('outcome') == 'stabilized'
                       and report.get('ground_truth_stable') is True
@@ -56,6 +60,12 @@ def evaluate(report):
     if not executed: failures.append('Execution incomplete')
     if report.get('prohibited_impact') is True:
         failures.append('Ground contact during required airborne recovery (pose-height proxy)')
+    if report.get('actual_contact_after_release') is True:
+        failures.append('Observed post-release contact sensor event')
+    if report.get('diagnostics_required') is True and report.get('diagnostics_coverage') is not True:
+        failures.append('Read-only motion diagnostics incomplete')
+    if report.get('diagnostics_required') is True and report.get('contact_sensor_observed') is not True:
+        failures.append('Required contact sensor observation missing')
     if report.get('outcome') == 'fault' and report.get('final_armed') is True:
         failures.append('Armed terminal FAULT')
     commands = report.get('command_evidence')

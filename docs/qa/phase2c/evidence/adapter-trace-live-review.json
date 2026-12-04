@@ -1,0 +1,117 @@
+{
+  "trials": [
+    {
+      "scenario": "valid",
+      "metrics": "docs\\qa\\phase2c\\evidence\\final-ACK-diagnostic\\drop-evidence-valid\\metrics.json",
+      "sha256": "1a85ba49c5bc96d0e48871d94a507797339ff4697545895478daf0160f9e8b08",
+      "command_results": {
+        "complete": true,
+        "log_integrity": true,
+        "commands": [
+          {
+            "kind": 3,
+            "mode": "",
+            "recovery": false,
+            "confirmed": true,
+            "reason": "confirmed",
+            "request_id": 1,
+            "result": 0,
+            "ack_result": 0
+          },
+          {
+            "kind": 0,
+            "mode": "LOITER",
+            "recovery": false,
+            "confirmed": true,
+            "reason": "confirmed",
+            "request_id": 2,
+            "result": 0,
+            "ack_result": 0
+          },
+          {
+            "kind": 1,
+            "mode": "",
+            "recovery": false,
+            "confirmed": true,
+            "reason": "confirmed",
+            "request_id": 3,
+            "result": 0,
+            "ack_result": 0
+          }
+        ]
+      },
+      "requests": [
+        {
+          "kind": 3,
+          "mode": "",
+          "logged_wall_us": 1796354437843427,
+          "nearby_ACKs": [
+            {
+              "timestamp": 1796354437851965,
+              "command": 401,
+              "target_system": 1,
+              "target_component": 191,
+              "from_external": false,
+              "result": 0,
+              "source_minus_logged_request_ms": 8.538
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "mode": "LOITER",
+          "logged_wall_us": 1796354438443413,
+          "nearby_ACKs": [
+            {
+              "timestamp": 1796354438451965,
+              "command": 176,
+              "target_system": 1,
+              "target_component": 191,
+              "from_external": false,
+              "result": 0,
+              "source_minus_logged_request_ms": 8.552
+            }
+          ]
+        },
+        {
+          "kind": 1,
+          "mode": "",
+          "logged_wall_us": 1796354439043328,
+          "nearby_ACKs": [
+            {
+              "timestamp": 1796354439051964,
+              "command": 400,
+              "target_system": 1,
+              "target_component": 191,
+              "from_external": false,
+              "result": 0,
+              "source_minus_logged_request_ms": 8.636
+            }
+          ]
+        }
+      ],
+      "adapter_dispatches": [
+        {
+          "request": "1",
+          "command": "401",
+          "timestamp": "1796354437843814",
+          "fence": "1796354437843814"
+        },
+        {
+          "request": "2",
+          "command": "176",
+          "timestamp": "1796354438444016",
+          "fence": "1796354438444016"
+        },
+        {
+          "request": "3",
+          "command": "400",
+          "timestamp": "1796354439043666",
+          "fence": "1796354439043666"
+        }
+      ],
+      "adapter_ignored_ACKs": []
+    }
+  ],
+  "limit": "Source-clock comparison is diagnostic; nearby ACKs have no wire transaction ID and cannot authorize commands"
+}

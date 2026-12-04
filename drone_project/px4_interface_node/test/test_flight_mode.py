@@ -805,6 +805,24 @@ class TestFlightMode(unittest.TestCase):
                         'new_ACK_required_for_explicit_retry', 'still_armed'])), flush=True)
 
 
+    def test_43_translated_clock_lag_cannot_confirm_land(self):
+        # Reproduce Phase 2B: delivery is current, but the translated source
+        # stamp predates dispatch. Neither ACCEPTED nor active LAND can fix it.
+        type(self).status_armed = True
+        type(self).landed = False
+        self.prepare_status()
+        future = self.execute(Q.SET_MODE, 'LAND')
+        dispatch = self.commands[-1].timestamp
+        self.ack(timestamp=dispatch-80000)
+        type(self).status_mode = V.NAVIGATION_STATE_AUTO_LAND
+        self.response(future, E.ACK_TIMEOUT)
+        self.assertTrue(self.states[-1].armed)
+        print('QA_TARGET '+json.dumps(dict(test=self._testMethodName,
+            assertions=['accepted_ACK_delivered_with_80ms_source_lag',
+                        'active_LAND_does_not_override_dispatch_watermark',
+                        'ACK_TIMEOUT', 'still_armed'])), flush=True)
+
+
 @launch_testing.post_shutdown_test()
 class TestShutdown(unittest.TestCase):
     def test_clean_exit(self, proc_info):

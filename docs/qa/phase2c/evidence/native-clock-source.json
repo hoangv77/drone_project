@@ -1,0 +1,12 @@
+{
+  "firmware_revision": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+  "firmware_status": "",
+  "source_sha256": {
+    "src/modules/simulation/gz_bridge/GZBridge.cpp": "fd58f710171a55ab253fe1eedbd68401f09860a31deb8fd5a547746264d8dd78",
+    "src/modules/uxrce_dds_client/uxrce_dds_client.cpp": "827af18efbc6903d68cf6008ad0039513b0d3e2059dd22be8e1556a5666ba7f6",
+    "src/modules/uxrce_dds_client/Micro-XRCE-DDS-Client/src/c/util/time.c": "2462e00c4b8cd086ff9bdf609063ecbda55e91fbc92397846976788418c8aead",
+    "src/lib/timesync/Timesync.cpp": "b23e9a893abca013117242dc037d5c47977b3deae357bad2be60a2e7e244cf84",
+    "src/lib/timesync/Timesync.hpp": "3f4ca7941d101b0bdc7ce7ebb8f0d352cd974442cb648db83ac1aa346ecc6e6b",
+    "platforms/common/uORB/uORB.cpp": "493bb431c5701caa61d25bb5e39daadbe974a1d69e47a190a901679a4714638c"
+  }
+}

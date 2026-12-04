@@ -1,0 +1,36 @@
+{
+  "baseline": "c622991",
+  "unchanged_physical_scenario_inputs": 8,
+  "cases": [
+    {
+      "scenario": "valid",
+      "physical_structure_sha256": {
+        "models/drone_phase6/model.sdf": "8b3e15f79ec0dd9658596d6094cea61565dbd7e595328620f8471aba798a0dfd",
+        "worlds/throw_world.sdf": "e0db338e041c403f2d90c6f4d8c00fd28fdab901487230af253fb823548568bf"
+      },
+      "parameters_sha256": "404f2422a3dcdb888a3404bf5e29b7e4707339129e179a830ee6f3765d7f574b"
+    },
+    {
+      "scenario": "unfavorable_orientation",
+      "physical_structure_sha256": {
+        "models/drone_phase6/model.sdf": "a4a1fb5070bc6e21645fdc61579a6997344fe2067e6daa8102b8a2cc0fd53a04",
+        "worlds/throw_world.sdf": "e0db338e041c403f2d90c6f4d8c00fd28fdab901487230af253fb823548568bf"
+      },
+      "parameters_sha256": "404f2422a3dcdb888a3404bf5e29b7e4707339129e179a830ee6f3765d7f574b"
+    },
+    {
+      "scenario": "below_threshold",
+      "physical_structure_sha256": {
+        "models/drone_phase6/model.sdf": "e5976d35d330026f958a9a98cda2871b729749b0d83959c56d874e971a4af6b1",
+        "worlds/throw_world.sdf": "1cad4e413f454914c6ad6f6b459e5731575c91216f259ff7d966c28d247a3877"
+      },
+      "parameters_sha256": "404f2422a3dcdb888a3404bf5e29b7e4707339129e179a830ee6f3765d7f574b"
+    }
+  ],
+  "excluded_observation_additions": [
+    "body_contact sensor",
+    "ThrowDiagnostics plugin",
+    "Contact reporting system"
+  ],
+  "dynamics_tuning": false
+}

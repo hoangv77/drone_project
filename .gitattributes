@@ -2,6 +2,10 @@
 drone_project/simulation/tools/*.sh text eol=lf
 docs/qa/phase2b/*.sh text eol=lf
 docs/qa/phase2b/evidence/**/*.log text eol=lf -whitespace
+docs/qa/phase2c/**/*.log text eol=lf -whitespace
+# Keep captured patches opaque and preserve the verbatim prompt's line breaks.
+docs/qa/phase2c/evidence/**/*.patch -diff -whitespace
+docs/qa/phase2c/PROMPT.md -whitespace
 # Preserve captured output, including intentional trailing whitespace.
 docs/qa/phase1/evidence/*.log text eol=lf -whitespace
 docs/qa/phase2a/evidence/**/*.log text eol=lf -whitespace

@@ -1,0 +1,48 @@
+clock_session: timesync_implicit=Y -> Y; stopped guest NTP for this lab session
+clock_session: clocksource=tsc
+clock_session: running tests as hoang; suspend/resume is outside this session's validation
+{
+  "scope": "targeted simulator validation with separate per-case modes; not overall flight-safety acceptance",
+  "build_evidence": "/mnt/c/dev/drone_project/docs/qa/phase2c/evidence/qualified-campaign",
+  "workspace": "/var/tmp/drone-phase2a-bg5y3jz4",
+  "cases": [
+    {
+      "scenario": "launch_timeout",
+      "returncode": 0,
+      "metrics": "/mnt/c/dev/drone_project/docs/qa/phase2c/evidence/contact-corrected-controls/drop-evidence-launch_timeout/metrics.json",
+      "diagnostic_capture_complete": true,
+      "flight_safety_passed": true,
+      "mode": "no_release_control"
+    },
+    {
+      "scenario": "operator_abort",
+      "returncode": 0,
+      "metrics": "/mnt/c/dev/drone_project/docs/qa/phase2c/evidence/contact-corrected-controls/drop-evidence-operator_abort/metrics.json",
+      "diagnostic_capture_complete": true,
+      "flight_safety_passed": true,
+      "mode": "no_release_control"
+    }
+  ],
+  "flight_safety_passed": false,
+  "runtime_only_corrections": {
+    "drone_project/simulation/test/test_model.py": {
+      "build": "a9583bf4d97b02757d78b63cf52fc8a4a0daed07af6bef2f96fdd9698b84bc8a",
+      "current": "a09cee9efb66eacc22aea8cfff6487f94e3b8f79e9daa6d14fa67a2faa1399da"
+    },
+    "drone_project/simulation/test/test_verdict.py": {
+      "build": "1922e0f8699279eb75a8b6f0ccaffa5b28da5aace943f662f44e76a59a9da69c",
+      "current": "95f9e720a7eb7ccdf6c69710f8332485cf2217cc45feb9032cf0ad5416351ae5"
+    },
+    "drone_project/simulation/tools/prepare_model.py": {
+      "build": "dd96d52fc43331d529557ba06396d4be33a17fa1b1deee3a146ad9cb7f682aa9",
+      "current": "bdb499bf944f10251ec0ffe548c84eec200286264bffc8d60cc15b061f7c299f"
+    },
+    "drone_project/simulation/tools/verdict.py": {
+      "build": "2837f202ef2b27fc936e6f2b7a46077a4bca8354cb51a62c29a86c1063c4b66d",
+      "current": "f9b61e10b3a163e029bec0df4d88c1dff1607b72a1fb4d007694933ba688e38c"
+    }
+  },
+  "compiled_and_ROS_package_inputs_unchanged": true,
+  "clock_qualified": true
+}
+clock_session: restored timesync_implicit=Y

@@ -1,0 +1,185 @@
+{
+  "samples": [
+    {
+      "received_wall_ns": 1796353367696170310,
+      "query_started_wall_ns": 1796353367685741044,
+      "native_timestamp_us": 16332000,
+      "native_sample_age_us": 0,
+      "native_age_valid": true,
+      "armed": false,
+      "lockdown": true
+    },
+    {
+      "received_wall_ns": 1796353368290951914,
+      "query_started_wall_ns": 1796353368281265587,
+      "native_timestamp_us": 16872000,
+      "native_sample_age_us": 56000,
+      "native_age_valid": true,
+      "armed": false,
+      "lockdown": true
+    },
+    {
+      "received_wall_ns": 1796353368763262634,
+      "query_started_wall_ns": 1796353368754154822,
+      "native_timestamp_us": 17376000,
+      "native_sample_age_us": 24000,
+      "native_age_valid": true,
+      "armed": false,
+      "lockdown": true
+    },
+    {
+      "received_wall_ns": 1796353369359582687,
+      "query_started_wall_ns": 1796353369349169405,
+      "native_timestamp_us": 17880000,
+      "native_sample_age_us": 116000,
+      "native_age_valid": true,
+      "armed": false,
+      "lockdown": true
+    },
+    {
+      "received_wall_ns": 1796353369840617088,
+      "query_started_wall_ns": 1796353369829082720,
+      "native_timestamp_us": 18384000,
+      "native_sample_age_us": 92000,
+      "native_age_valid": true,
+      "armed": false,
+      "lockdown": true
+    },
+    {
+      "received_wall_ns": 1796353370311688700,
+      "query_started_wall_ns": 1796353370302250451,
+      "native_timestamp_us": 18888000,
+      "native_sample_age_us": 60000,
+      "native_age_valid": true,
+      "armed": false,
+      "lockdown": true
+    },
+    {
+      "received_wall_ns": 1796353370785842568,
+      "query_started_wall_ns": 1796353370776242718,
+      "native_timestamp_us": 19392000,
+      "native_sample_age_us": 28000,
+      "native_age_valid": true,
+      "armed": false,
+      "lockdown": true
+    },
+    {
+      "received_wall_ns": 1796353371264648991,
+      "query_started_wall_ns": 1796353371253987967,
+      "native_timestamp_us": 19896000,
+      "native_sample_age_us": 4000,
+      "native_age_valid": true,
+      "armed": false,
+      "lockdown": true
+    },
+    {
+      "received_wall_ns": 1796353371857018029,
+      "query_started_wall_ns": 1796353371846418390,
+      "native_timestamp_us": 20400000,
+      "native_sample_age_us": 92000,
+      "native_age_valid": true,
+      "armed": false,
+      "lockdown": true
+    },
+    {
+      "received_wall_ns": 1796353372329670432,
+      "query_started_wall_ns": 1796353372319039937,
+      "native_timestamp_us": 20904000,
+      "native_sample_age_us": 60000,
+      "native_age_valid": true,
+      "armed": false,
+      "lockdown": true
+    },
+    {
+      "received_wall_ns": 1796353372811882680,
+      "query_started_wall_ns": 1796353372797012089,
+      "native_timestamp_us": 21408000,
+      "native_sample_age_us": 40000,
+      "native_age_valid": true,
+      "armed": false,
+      "lockdown": true
+    },
+    {
+      "received_wall_ns": 1796353373286504370,
+      "query_started_wall_ns": 1796353373277176896,
+      "native_timestamp_us": 21912000,
+      "native_sample_age_us": 8000,
+      "native_age_valid": true,
+      "armed": false,
+      "lockdown": true
+    },
+    {
+      "received_wall_ns": 1796353373883119674,
+      "query_started_wall_ns": 1796353373873807407,
+      "native_timestamp_us": 22416000,
+      "native_sample_age_us": 104000,
+      "native_age_valid": true,
+      "armed": false,
+      "lockdown": true
+    },
+    {
+      "received_wall_ns": 1796353374358900325,
+      "query_started_wall_ns": 1796353374348876358,
+      "native_timestamp_us": 22920000,
+      "native_sample_age_us": 76000,
+      "native_age_valid": true,
+      "armed": false,
+      "lockdown": true
+    },
+    {
+      "received_wall_ns": 1796353374836488750,
+      "query_started_wall_ns": 1796353374826078141,
+      "native_timestamp_us": 23424000,
+      "native_sample_age_us": 48000,
+      "native_age_valid": true,
+      "armed": false,
+      "lockdown": true
+    },
+    {
+      "received_wall_ns": 1796353375310317315,
+      "query_started_wall_ns": 1796353375300046194,
+      "native_timestamp_us": 23928000,
+      "native_sample_age_us": 16000,
+      "native_age_valid": true,
+      "armed": false,
+      "lockdown": true
+    },
+    {
+      "received_wall_ns": 1796353375903907976,
+      "query_started_wall_ns": 1796353375893266680,
+      "native_timestamp_us": 24432000,
+      "native_sample_age_us": 108000,
+      "native_age_valid": true,
+      "armed": false,
+      "lockdown": true
+    },
+    {
+      "received_wall_ns": 1796353376383802344,
+      "query_started_wall_ns": 1796353376374288038,
+      "native_timestamp_us": 24936000,
+      "native_sample_age_us": 84000,
+      "native_age_valid": true,
+      "armed": false,
+      "lockdown": true
+    },
+    {
+      "received_wall_ns": 1796353376858348417,
+      "query_started_wall_ns": 1796353376848843842,
+      "native_timestamp_us": 25440000,
+      "native_sample_age_us": 52000,
+      "native_age_valid": true,
+      "armed": false,
+      "lockdown": true
+    },
+    {
+      "received_wall_ns": 1796353377332709509,
+      "query_started_wall_ns": 1796353377321869137,
+      "native_timestamp_us": 25944000,
+      "native_sample_age_us": 24000,
+      "native_age_valid": true,
+      "armed": false,
+      "lockdown": true
+    }
+  ],
+  "clock_contract": "query wall time and native-clock age are separate observations; no subtraction/translation between them"
+}

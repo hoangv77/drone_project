@@ -1,0 +1,413 @@
+[
+  {
+    "test": "test_03_command_rejection",
+    "assertions": [
+      "PREFLIGHT_command_rejected",
+      "ABORTED",
+      "no_ARM"
+    ],
+    "reached_states": [
+      "ABORTED",
+      "PREFLIGHT"
+    ],
+    "requests": [
+      [
+        3,
+        ""
+      ]
+    ]
+  },
+  {
+    "test": "test_10_rejected_airborne_land_faults_without_forced_disarm",
+    "assertions": [
+      "ARMED_WAITING",
+      "STABILIZE",
+      "three_LAND_rejections",
+      "armed_FAULT_failure",
+      "no_forced_disarm"
+    ],
+    "reached_states": [
+      "ARMED_WAITING",
+      "FAULT",
+      "PREFLIGHT",
+      "RECOVERY",
+      "STABILIZE",
+      "THROW_LAUNCH"
+    ],
+    "requests": [
+      [
+        3,
+        ""
+      ],
+      [
+        0,
+        "LOITER"
+      ],
+      [
+        1,
+        ""
+      ],
+      [
+        0,
+        "LAND"
+      ],
+      [
+        0,
+        "LAND"
+      ],
+      [
+        0,
+        "LAND"
+      ]
+    ]
+  },
+  {
+    "test": "test_11_expired_attitude_cannot_stabilize",
+    "assertions": [
+      "ARMED_WAITING",
+      "STABILIZE",
+      "attitude_expired",
+      "no_stabilization",
+      "early_RECOVERY"
+    ],
+    "reached_states": [
+      "ARMED_WAITING",
+      "PREFLIGHT",
+      "RECOVERY",
+      "STABILIZE",
+      "THROW_LAUNCH"
+    ],
+    "requests": [
+      [
+        3,
+        ""
+      ],
+      [
+        0,
+        "LOITER"
+      ],
+      [
+        1,
+        ""
+      ],
+      [
+        0,
+        "LAND"
+      ]
+    ]
+  },
+  {
+    "test": "test_12_arm_reply_precedes_pending_state_handoff",
+    "assertions": [
+      "armed_lockdown_with_pending_state",
+      "wait_for_command_handoff",
+      "ARMED_WAITING",
+      "no_recovery_or_disarm"
+    ],
+    "reached_states": [
+      "ARMED_WAITING",
+      "PREFLIGHT"
+    ],
+    "requests": [
+      [
+        3,
+        ""
+      ],
+      [
+        0,
+        "LOITER"
+      ],
+      [
+        1,
+        ""
+      ]
+    ]
+  },
+  {
+    "test": "test_13_advancing_old_attitude_starts_recovery",
+    "assertions": [
+      "advancing_old_attitude_rejected",
+      "RECOVERY",
+      "no_stabilization",
+      "no_disarm"
+    ],
+    "reached_states": [
+      "ARMED_WAITING",
+      "PREFLIGHT",
+      "RECOVERY",
+      "STABILIZE",
+      "THROW_LAUNCH"
+    ],
+    "requests": [
+      [
+        3,
+        ""
+      ],
+      [
+        0,
+        "LOITER"
+      ],
+      [
+        1,
+        ""
+      ]
+    ]
+  },
+  {
+    "test": "test_14_future_attitude_cannot_renew_stabilization",
+    "assertions": [
+      "future_attitude_rejected",
+      "RECOVERY",
+      "no_disarm"
+    ],
+    "reached_states": [
+      "ARMED_WAITING",
+      "PREFLIGHT",
+      "RECOVERY",
+      "STABILIZE",
+      "THROW_LAUNCH"
+    ],
+    "requests": [
+      [
+        3,
+        ""
+      ],
+      [
+        0,
+        "LOITER"
+      ],
+      [
+        1,
+        ""
+      ]
+    ]
+  },
+  {
+    "test": "test_15_advancing_old_native_status_cannot_confirm_launch",
+    "assertions": [
+      "advancing_old_native_rejected",
+      "RECOVERY",
+      "no_disarm_without_fresh_native"
+    ],
+    "reached_states": [
+      "ARMED_WAITING",
+      "PREFLIGHT",
+      "RECOVERY"
+    ],
+    "requests": [
+      [
+        3,
+        ""
+      ],
+      [
+        0,
+        "LOITER"
+      ],
+      [
+        1,
+        ""
+      ]
+    ]
+  },
+  {
+    "test": "test_16_future_native_status_cannot_renew_lease",
+    "assertions": [
+      "future_native_rejected",
+      "RECOVERY",
+      "no_disarm_without_fresh_native"
+    ],
+    "reached_states": [
+      "ARMED_WAITING",
+      "PREFLIGHT",
+      "RECOVERY"
+    ],
+    "requests": [
+      [
+        3,
+        ""
+      ],
+      [
+        0,
+        "LOITER"
+      ],
+      [
+        1,
+        ""
+      ]
+    ]
+  },
+  {
+    "test": "test_17_repeated_attitude_expires_after_unlock",
+    "assertions": [
+      "repeated_attitude_does_not_renew_lease",
+      "RECOVERY",
+      "no_disarm"
+    ],
+    "reached_states": [
+      "ARMED_WAITING",
+      "PREFLIGHT",
+      "RECOVERY",
+      "STABILIZE",
+      "THROW_LAUNCH"
+    ],
+    "requests": [
+      [
+        3,
+        ""
+      ],
+      [
+        0,
+        "LOITER"
+      ],
+      [
+        1,
+        ""
+      ]
+    ]
+  },
+  {
+    "test": "test_18_inverted_held_attitude_refuses_start",
+    "assertions": [
+      "unstable_held_attitude",
+      "start_denied",
+      "no_PX4_command"
+    ],
+    "reached_states": [
+      "STANDBY"
+    ],
+    "requests": []
+  },
+  {
+    "test": "test_19_old_native_sample_with_fresh_query_is_rejected",
+    "assertions": [
+      "fresh_query_does_not_renew_old_native_sample",
+      "RECOVERY",
+      "no_disarm"
+    ],
+    "reached_states": [
+      "ARMED_WAITING",
+      "PREFLIGHT",
+      "RECOVERY"
+    ],
+    "requests": [
+      [
+        3,
+        ""
+      ],
+      [
+        0,
+        "LOITER"
+      ],
+      [
+        1,
+        ""
+      ]
+    ]
+  },
+  {
+    "test": "test_20_unknown_native_age_is_not_verified",
+    "assertions": [
+      "unknown_native_age_rejected",
+      "RECOVERY",
+      "no_disarm"
+    ],
+    "reached_states": [
+      "ARMED_WAITING",
+      "PREFLIGHT",
+      "RECOVERY"
+    ],
+    "requests": [
+      [
+        3,
+        ""
+      ],
+      [
+        0,
+        "LOITER"
+      ],
+      [
+        1,
+        ""
+      ]
+    ]
+  },
+  {
+    "test": "test_delayed_arm_reply_stops_progress_and_never_retries_arm",
+    "prerequisites": [
+      "fresh_sources",
+      "operator_start",
+      "ARM_dispatched"
+    ],
+    "assertions": [
+      "uncertain_response_RECOVERY",
+      "reset_denied",
+      "no_ARM_retry",
+      "no_disarm_while_pending",
+      "late_reply_no_launch",
+      "safe_ground_ABORTED"
+    ],
+    "reached_states": [
+      "ABORTED",
+      "PREFLIGHT",
+      "RECOVERY",
+      "STANDBY"
+    ],
+    "requests": [
+      [
+        3,
+        ""
+      ],
+      [
+        0,
+        "LOITER"
+      ],
+      [
+        1,
+        ""
+      ],
+      [
+        2,
+        ""
+      ]
+    ]
+  },
+  {
+    "test": "test_permanently_lost_arm_reply_faults_without_retry_or_reset",
+    "assertions": [
+      "ARM_reply_permanently_lost",
+      "RECOVERY",
+      "FAULT",
+      "reset_denied",
+      "no_ARM_retry",
+      "no_new_command_while_uncertain"
+    ],
+    "reached_states": [
+      "FAULT",
+      "PREFLIGHT",
+      "RECOVERY",
+      "STANDBY"
+    ],
+    "requests": [
+      [
+        3,
+        ""
+      ],
+      [
+        0,
+        "LOITER"
+      ],
+      [
+        1,
+        ""
+      ]
+    ]
+  },
+  {
+    "test": "test_unknown_and_unlatched_refuse_without_commands",
+    "assertions": [
+      "unknown_wings_refused",
+      "unlatched_wings_refused",
+      "no_PX4_request"
+    ]
+  }
+]

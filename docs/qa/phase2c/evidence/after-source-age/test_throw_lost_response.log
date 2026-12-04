@@ -1,0 +1,13 @@
+[INFO] [launch]: All log files can be found below /home/hoang/.ros/log/2026-12-03-20-18-50-716010-DESKTOP-S8FK48P-2607
+[INFO] [launch]: Default logging verbosity is set to INFO
+test_permanently_lost_arm_reply_faults_without_retry_or_reset (test_throw_lost_response.TestUncertainResponse) ... [INFO] [throw_launch_manager-1]: process started with pid [2627]
+[throw_launch_manager-1] [INFO] [1796350730.893336799] [throw_launch_manager]: Mission PREFLIGHT: Operator started mission; awaiting verified external arming
+[throw_launch_manager-1] [INFO] [1796350730.993327389] [throw_launch_manager]: Command requested kind=3 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350730.994041001] [throw_launch_manager]: Command result request=1 kind=3 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350731.013362534] [throw_launch_manager]: Command requested kind=0 mode=LOITER recovery=false
+[throw_launch_manager-1] [INFO] [1796350731.014281213] [throw_launch_manager]: Command result request=2 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350731.053347992] [throw_launch_manager]: Command requested kind=1 mode= recovery=false
+[throw_launch_manager-1] [ERROR] [1796350740.073302402] [throw_launch_manager]: Command service response timeout; request outcome uncertain, no retry of arming
+[throw_launch_manager-1] [INFO] [1796350740.073394318] [throw_launch_manager]: Mission RECOVERY: Stage reported failure: Command service response timeout; request outcome uncertain, no retry of arming
+[throw_launch_manager-1] [INFO] [1796350770.073327729] [throw_launch_manager]: Mission FAULT: Recovery timed out; operator intervention required
+QA_TARGET {"test": "test_permanently_lost_arm_reply_faults_without_retry_or_reset", "assertions": ["ARM_reply_permanently_lost", "RECOVERY", "FAULT", "reset_denied", "no_ARM_retry", "no_new_command_while_uncertain"], "reached_states": ["FAULT", "PREFLIGHT", "RECOVERY", "STANDBY"], "requests": [[3, ""], [0, "LOITER"], [1, ""]]}

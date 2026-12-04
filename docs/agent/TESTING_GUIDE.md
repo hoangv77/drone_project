@@ -68,6 +68,9 @@ colcon test-result --verbose
 Use `test_safety_policy` for the safety gtest; adapter `test_flight_mode`, safety
 `test_safety_pipeline`, mission `test_mission_node`, `test_throw_node` or
 `test_throw_uncertain_response` select their registered CTest launch tests.
+Phase 2C adds `test_throw_lost_response` and `test_throw_readiness`. Its native
+message ABI includes separate query time/native age; rebuild the mission package
+before using the new observer or peers with an overlay. Do not mix old interfaces.
 Omit `-R` for a justified whole-package check. Existing result trees can contain
 older tests: report the current selected run rather than treating the aggregate
 result as fresh full coverage. For standalone launch tests, use the established
@@ -106,6 +109,9 @@ compatibility and freshness scope; the runner supports hash-verified build reuse
 where documented. Existing evidence cannot validate newly changed behavior.
 Never rerun a campaign just to refresh unchanged results or make a report longer.
 Keep unsafe outcomes as nonzero failures and preserve every failed attempt.
+For the latest source-age/admission work, use [Phase 2C results](../qa/phase2c/TEST_RESULTS.md).
+Its final runner rebuilds the changed package against hash-verified dependencies;
+refusal assertions and disarmed diagnostic completion are not flight passes.
 
 ## CI and documentation maintenance
 

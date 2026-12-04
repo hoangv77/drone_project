@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Start the full foreground SITL stack; Ctrl-C stops only its child groups."""
 import argparse
+import json
 import os
 from pathlib import Path
 import signal
@@ -12,10 +13,13 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--scenario', default='valid')
     parser.add_argument('--test', action='store_true', help='Explicit permission to request launch and run selected test')
+    parser.add_argument('--diagnostic-drop', action='store_true', help='Unsupported-input disarmed drop only; never flight acceptance')
     parser.add_argument('--metrics', type=Path, help='Report path for --test')
     parser.add_argument('--evidence-dir', type=Path, help='Retained logs and simulator runtime for this trial')
     args = parser.parse_args()
+    if args.diagnostic_drop and not args.test: parser.error('--diagnostic-drop requires --test')
     repo = Path(__file__).resolve().parents[3]
+    case = json.loads((repo/'drone_project/simulation/config/scenarios.json').read_text())[args.scenario]
     tools = Path(__file__).resolve().parent
     px4 = Path(os.environ.get('PX4_ROOT', str(Path.home()/'PX4-Autopilot'))).resolve()
     run = (args.evidence_dir or repo/'.phase6/sim').resolve()
@@ -46,13 +50,15 @@ def main():
         spawn('operator', ['python3',str(tools/'operator_link.py')])
         spawn('ros', ['ros2','launch','state_machine_manager','throw_sitl.launch.py',
                       'px4_bin:='+str(px4/'build/px4_sitl_default/bin'),
-                      'observer_script:='+str(tools/'native_observer.py')])
+                      'observer_script:='+str(tools/'native_observer.py'),
+                      'manual_wing_state:='+case.get('manual_wing_state','unknown')])
         if args.test:
             metrics = args.metrics or run/(trial+'-metrics.json')
             # Do not use Popen's context manager: __exit__ would wait for a
             # hung test before our finally block can terminate its group.
             test = subprocess.Popen(['python3', str(tools/'run_scenario.py'), '--scenario', args.scenario,
-                                     '--output', str(metrics), '--command-log', str(run/(trial+'-ros.log'))],
+                                     '--output', str(metrics), '--command-log', str(run/(trial+'-ros.log')),
+                                     *(['--diagnostic-drop'] if args.diagnostic_drop else [])],
                                     env=env, start_new_session=True)
             children.append(test)
             deadline = time.monotonic() + 210

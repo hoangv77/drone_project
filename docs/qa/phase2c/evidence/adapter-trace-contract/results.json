@@ -1,0 +1,11 @@
+{
+  "workspace": "/var/tmp/drone-phase2c-adapter-trace",
+  "source_revision": "c622991f47d8f961e2fca791304fc3126f933a6f",
+  "tests": {
+    "drone_project/px4_interface_node/test/test_flight_mode.py": 0
+  },
+  "source_hashes": {
+    "drone_project/px4_interface_node/test/test_flight_mode.py": "9506b06408e20c84af492ef9f389255ae86fcf37f8d39c2c14d34e0002e14f97"
+  },
+  "clock_qualified": true
+}

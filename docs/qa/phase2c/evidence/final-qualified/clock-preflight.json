@@ -1,0 +1,19 @@
+{
+  "duration_s": 60.0,
+  "observed_duration_s": 60.011060457,
+  "samples": [],
+  "maximum_absolute_step_s": 1.7552e-05,
+  "maximum_absolute_offset_change_s": 2.1623e-05,
+  "maximum_sampling_gap_s": 0.050556113,
+  "monotonic_regressions": 0,
+  "steps_above_adapter_50ms_limit": 0,
+  "passed": true,
+  "raw_evidence": {
+    "archive": "RAW_EVIDENCE.tar.gz",
+    "member": "final-qualified/clock-preflight.json",
+    "original_sha256": "f495a096ef4871531c8caff0b61820a9656e52153d586de775db61a9fdedd387",
+    "archived_array_counts": {
+      "$.samples": 1197
+    }
+  }
+}

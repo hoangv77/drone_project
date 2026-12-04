@@ -1,0 +1,254 @@
+[INFO] [launch]: All log files can be found below /home/hoang/.ros/log/2026-12-03-20-17-46-330023-DESKTOP-S8FK48P-552
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [throw_launch_manager-1]: process started with pid [598]
+test_01_no_automatic_arming (test_throw_node.TestThrowNode) ... ok
+test_02_safety_denial (test_throw_node.TestThrowNode) ... ok
+test_03_command_rejection (test_throw_node.TestThrowNode) ... [throw_launch_manager-1] [INFO] [1796350668.419508657] [throw_launch_manager]: Mission PREFLIGHT: Operator started mission; awaiting verified external arming
+[throw_launch_manager-1] [INFO] [1796350668.519514716] [throw_launch_manager]: Command requested kind=3 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350668.520299596] [throw_launch_manager]: Command result request=1 kind=3 result=4 success=false accepted=false ack=2 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [ERROR] [1796350668.520321747] [throw_launch_manager]: PX4 command failed: isolated peer response
+[throw_launch_manager-1] [INFO] [1796350668.539516847] [throw_launch_manager]: Mission RECOVERY: Stage reported failure: PX4 command failed: isolated peer response
+[throw_launch_manager-1] [INFO] [1796350668.559497271] [throw_launch_manager]: Mission ABORTED: External recovery confirmed disarmed and landed; reset required
+QA_TARGET {"test": "test_03_command_rejection", "assertions": ["PREFLIGHT_command_rejected", "ABORTED", "no_ARM"], "reached_states": ["ABORTED", "PREFLIGHT", "RECOVERY"], "requests": [[3, ""]]}
+ok
+test_04_abort_before_release (test_throw_node.TestThrowNode) ... [throw_launch_manager-1] [INFO] [1796350668.579522464] [throw_launch_manager]: Mission STANDBY: Operator reset after safe disarmed ground verification
+[throw_launch_manager-1] [INFO] [1796350668.979510347] [throw_launch_manager]: Mission PREFLIGHT: Operator started mission; awaiting verified external arming
+[throw_launch_manager-1] [INFO] [1796350669.079586955] [throw_launch_manager]: Command requested kind=3 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350669.080485224] [throw_launch_manager]: Command result request=1 kind=3 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350669.119521399] [throw_launch_manager]: Command requested kind=0 mode=LOITER recovery=false
+[throw_launch_manager-1] [INFO] [1796350669.120255003] [throw_launch_manager]: Command result request=2 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350669.159520878] [throw_launch_manager]: Command requested kind=1 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350669.160191830] [throw_launch_manager]: Command result request=3 kind=1 result=0 success=true accepted=true ack=0 fresh=true armed=true mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350669.199525290] [throw_launch_manager]: Mission ARMED_WAITING: PX4 telemetry verified external arming while landed
+[throw_launch_manager-1] [INFO] [1796350669.219507675] [throw_launch_manager]: Command requested kind=2 mode= recovery=true
+[throw_launch_manager-1] [INFO] [1796350669.219623965] [throw_launch_manager]: Mission RECOVERY: Operator aborted mission; no flight command sent
+[throw_launch_manager-1] [INFO] [1796350669.220223617] [throw_launch_manager]: Command result request=4 kind=2 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350669.220237314] [throw_launch_manager]: Recovery command confirmed=true: isolated peer response
+[throw_launch_manager-1] [INFO] [1796350669.239509734] [throw_launch_manager]: Mission ABORTED: External recovery confirmed disarmed and landed; reset required
+ok
+test_05_airborne_alone_does_not_prove_native_detection (test_throw_node.TestThrowNode) ... [throw_launch_manager-1] [INFO] [1796350669.259512888] [throw_launch_manager]: Mission STANDBY: Operator reset after safe disarmed ground verification
+[throw_launch_manager-1] [INFO] [1796350669.659507056] [throw_launch_manager]: Mission PREFLIGHT: Operator started mission; awaiting verified external arming
+[throw_launch_manager-1] [INFO] [1796350669.759553574] [throw_launch_manager]: Command requested kind=3 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350669.760342898] [throw_launch_manager]: Command result request=1 kind=3 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350669.799541903] [throw_launch_manager]: Command requested kind=0 mode=LOITER recovery=false
+[throw_launch_manager-1] [INFO] [1796350669.800221665] [throw_launch_manager]: Command result request=2 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350669.839506037] [throw_launch_manager]: Command requested kind=1 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350669.840283355] [throw_launch_manager]: Command result request=3 kind=1 result=0 success=true accepted=true ack=0 fresh=true armed=true mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350669.879515736] [throw_launch_manager]: Mission ARMED_WAITING: PX4 telemetry verified external arming while landed
+ok
+test_06_native_observer_loss (test_throw_node.TestThrowNode) ... [throw_launch_manager-1] [INFO] [1796350670.239513397] [throw_launch_manager]: Mission ABORTED: Safety permission, PX4 readiness, active mode, or pending-command guard failed
+[throw_launch_manager-1] [INFO] [1796350670.599548020] [throw_launch_manager]: Mission STANDBY: Operator reset after safe disarmed ground verification
+[throw_launch_manager-1] [INFO] [1796350670.619534595] [throw_launch_manager]: Mission PREFLIGHT: Operator started mission; awaiting verified external arming
+[throw_launch_manager-1] [INFO] [1796350670.719537895] [throw_launch_manager]: Command requested kind=3 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350670.720229644] [throw_launch_manager]: Command result request=1 kind=3 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350670.759549994] [throw_launch_manager]: Command requested kind=0 mode=LOITER recovery=false
+[throw_launch_manager-1] [INFO] [1796350670.760174658] [throw_launch_manager]: Command result request=2 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350670.799521926] [throw_launch_manager]: Command requested kind=1 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350670.800266675] [throw_launch_manager]: Command result request=3 kind=1 result=0 success=true accepted=true ack=0 fresh=true armed=true mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350670.839534170] [throw_launch_manager]: Mission ARMED_WAITING: PX4 telemetry verified external arming while landed
+[throw_launch_manager-1] [ERROR] [1796350672.039500573] [throw_launch_manager]: Native launch status lost or PX4 kill/termination active
+ok
+[throw_launch_manager-1] [INFO] [1796350672.039580564] [throw_launch_manager]: Command requested kind=0 mode=LAND recovery=true
+test_07_telemetry_loss (test_throw_node.TestThrowNode) ... [throw_launch_manager-1] [INFO] [1796350672.039662171] [throw_launch_manager]: Mission RECOVERY: Stage reported failure: Native launch status lost or PX4 kill/termination active
+[throw_launch_manager-1] [INFO] [1796350672.042846607] [throw_launch_manager]: Command result request=4 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=true mode=LAND
+[throw_launch_manager-1] [INFO] [1796350672.042878077] [throw_launch_manager]: Recovery command confirmed=true: isolated peer response
+[throw_launch_manager-1] [INFO] [1796350672.119498565] [throw_launch_manager]: Mission ABORTED: External recovery confirmed disarmed and landed; reset required
+[throw_launch_manager-1] [INFO] [1796350672.519498552] [throw_launch_manager]: Mission STANDBY: Operator reset after safe disarmed ground verification
+[throw_launch_manager-1] [INFO] [1796350672.539680345] [throw_launch_manager]: Mission PREFLIGHT: Operator started mission; awaiting verified external arming
+[throw_launch_manager-1] [INFO] [1796350672.639559387] [throw_launch_manager]: Command requested kind=3 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350672.640466833] [throw_launch_manager]: Command result request=1 kind=3 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350672.679536264] [throw_launch_manager]: Command requested kind=0 mode=LOITER recovery=false
+[throw_launch_manager-1] [INFO] [1796350672.680546600] [throw_launch_manager]: Command result request=2 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350672.719550320] [throw_launch_manager]: Command requested kind=1 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350672.720213335] [throw_launch_manager]: Command result request=3 kind=1 result=0 success=true accepted=true ack=0 fresh=true armed=true mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350672.759541018] [throw_launch_manager]: Mission ARMED_WAITING: PX4 telemetry verified external arming while landed
+[throw_launch_manager-1] [INFO] [1796350673.259516616] [throw_launch_manager]: Mission RECOVERY: Missing/stale drone telemetry or status/land source
+ok
+test_08_native_detection_and_stabilization (test_throw_node.TestThrowNode) ... [throw_launch_manager-1] [INFO] [1796350673.279724438] [throw_launch_manager]: Mission ABORTED: External recovery confirmed disarmed and landed; reset required
+[throw_launch_manager-1] [INFO] [1796350673.679508022] [throw_launch_manager]: Mission STANDBY: Operator reset after safe disarmed ground verification
+[throw_launch_manager-1] [INFO] [1796350673.699527707] [throw_launch_manager]: Mission PREFLIGHT: Operator started mission; awaiting verified external arming
+[throw_launch_manager-1] [INFO] [1796350673.799626452] [throw_launch_manager]: Command requested kind=3 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350673.800684719] [throw_launch_manager]: Command result request=1 kind=3 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350673.839526214] [throw_launch_manager]: Command requested kind=0 mode=LOITER recovery=false
+[throw_launch_manager-1] [INFO] [1796350673.840051171] [throw_launch_manager]: Command result request=2 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350673.879528845] [throw_launch_manager]: Command requested kind=1 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350673.880214795] [throw_launch_manager]: Command result request=3 kind=1 result=0 success=true accepted=true ack=0 fresh=true armed=true mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350673.919511025] [throw_launch_manager]: Mission ARMED_WAITING: PX4 telemetry verified external arming while landed
+[throw_launch_manager-1] [INFO] [1796350673.959547176] [throw_launch_manager]: Mission THROW_LAUNCH: Verified throw feedback and armed airborne PX4 state
+[throw_launch_manager-1] [INFO] [1796350673.979532378] [throw_launch_manager]: Mission STABILIZE: External launch stage verified completion
+[throw_launch_manager-1] [INFO] [1796350675.019532635] [throw_launch_manager]: Mission STANDBY: Throw stabilized; PX4 LOITER holds airborne vehicle; no next mission enabled
+ok
+test_09_unfavorable_attitude_cannot_complete (test_throw_node.TestThrowNode) ... [throw_launch_manager-1] [INFO] [1796350675.439512429] [throw_launch_manager]: Mission PREFLIGHT: Operator started mission; awaiting verified external arming
+[throw_launch_manager-1] [INFO] [1796350675.539539460] [throw_launch_manager]: Command requested kind=3 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350675.540403543] [throw_launch_manager]: Command result request=1 kind=3 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350675.559558140] [throw_launch_manager]: Command requested kind=0 mode=LOITER recovery=false
+[throw_launch_manager-1] [INFO] [1796350675.560629195] [throw_launch_manager]: Command result request=2 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350675.599583630] [throw_launch_manager]: Command requested kind=1 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350675.600464224] [throw_launch_manager]: Command result request=3 kind=1 result=0 success=true accepted=true ack=0 fresh=true armed=true mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350675.639506712] [throw_launch_manager]: Mission ARMED_WAITING: PX4 telemetry verified external arming while landed
+[throw_launch_manager-1] [INFO] [1796350675.679532704] [throw_launch_manager]: Mission THROW_LAUNCH: Verified throw feedback and armed airborne PX4 state
+[throw_launch_manager-1] [INFO] [1796350675.699532501] [throw_launch_manager]: Mission STABILIZE: External launch stage verified completion
+ok
+test_10_rejected_airborne_land_faults_without_forced_disarm (test_throw_node.TestThrowNode) ... [throw_launch_manager-1] [INFO] [1796350676.959548069] [throw_launch_manager]: Mission ABORTED: Safety permission, PX4 readiness, active mode, or pending-command guard failed
+[throw_launch_manager-1] [INFO] [1796350677.319513616] [throw_launch_manager]: Mission STANDBY: Operator reset after safe disarmed ground verification
+[throw_launch_manager-1] [INFO] [1796350677.339576727] [throw_launch_manager]: Mission PREFLIGHT: Operator started mission; awaiting verified external arming
+[throw_launch_manager-1] [INFO] [1796350677.439514685] [throw_launch_manager]: Command requested kind=3 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350677.440131816] [throw_launch_manager]: Command result request=1 kind=3 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350677.479680749] [throw_launch_manager]: Command requested kind=0 mode=LOITER recovery=false
+[throw_launch_manager-1] [INFO] [1796350677.480730480] [throw_launch_manager]: Command result request=2 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350677.519508160] [throw_launch_manager]: Command requested kind=1 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350677.520134183] [throw_launch_manager]: Command result request=3 kind=1 result=0 success=true accepted=true ack=0 fresh=true armed=true mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350677.559509748] [throw_launch_manager]: Mission ARMED_WAITING: PX4 telemetry verified external arming while landed
+[throw_launch_manager-1] [INFO] [1796350677.599531059] [throw_launch_manager]: Mission THROW_LAUNCH: Verified throw feedback and armed airborne PX4 state
+[throw_launch_manager-1] [INFO] [1796350677.619538006] [throw_launch_manager]: Mission STABILIZE: External launch stage verified completion
+[throw_launch_manager-1] [INFO] [1796350677.639510117] [throw_launch_manager]: Command requested kind=0 mode=LAND recovery=true
+[throw_launch_manager-1] [INFO] [1796350677.639626519] [throw_launch_manager]: Mission RECOVERY: Operator aborted mission; no flight command sent
+[throw_launch_manager-1] [INFO] [1796350677.640312454] [throw_launch_manager]: Command result request=4 kind=0 result=4 success=false accepted=false ack=2 fresh=true armed=true mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350677.640340845] [throw_launch_manager]: Recovery command confirmed=false: isolated peer response
+[throw_launch_manager-1] [INFO] [1796350678.639543667] [throw_launch_manager]: Command requested kind=0 mode=LAND recovery=true
+[throw_launch_manager-1] [INFO] [1796350678.640355927] [throw_launch_manager]: Command result request=5 kind=0 result=4 success=false accepted=false ack=2 fresh=true armed=true mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350678.640382192] [throw_launch_manager]: Recovery command confirmed=false: isolated peer response
+[throw_launch_manager-1] [INFO] [1796350679.639567465] [throw_launch_manager]: Command requested kind=0 mode=LAND recovery=true
+[throw_launch_manager-1] [INFO] [1796350679.640245011] [throw_launch_manager]: Command result request=6 kind=0 result=4 success=false accepted=false ack=2 fresh=true armed=true mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350679.640266562] [throw_launch_manager]: Recovery command confirmed=false: isolated peer response
+[throw_launch_manager-1] [INFO] [1796350707.639516115] [throw_launch_manager]: Mission FAULT: Recovery timed out; operator intervention required
+QA_TARGET {"test": "test_10_rejected_airborne_land_faults_without_forced_disarm", "assertions": ["ARMED_WAITING", "STABILIZE", "three_LAND_rejections", "armed_FAULT_failure", "no_forced_disarm"], "reached_states": ["ARMED_WAITING", "FAULT", "PREFLIGHT", "RECOVERY", "STABILIZE", "THROW_LAUNCH"], "requests": [[3, ""], [0, "LOITER"], [1, ""], [0, "LAND"], [0, "LAND"], [0, "LAND"]]}
+ok
+test_11_expired_attitude_cannot_stabilize (test_throw_node.TestThrowNode) ... [throw_launch_manager-1] [INFO] [1796350708.059487137] [throw_launch_manager]: Mission STANDBY: Operator reset after safe disarmed ground verification
+[throw_launch_manager-1] [INFO] [1796350708.079575099] [throw_launch_manager]: Mission PREFLIGHT: Operator started mission; awaiting verified external arming
+[throw_launch_manager-1] [INFO] [1796350708.179656373] [throw_launch_manager]: Command requested kind=3 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350708.180442295] [throw_launch_manager]: Command result request=1 kind=3 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350708.199533667] [throw_launch_manager]: Command requested kind=0 mode=LOITER recovery=false
+[throw_launch_manager-1] [INFO] [1796350708.200392869] [throw_launch_manager]: Command result request=2 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350708.239497901] [throw_launch_manager]: Command requested kind=1 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350708.240248095] [throw_launch_manager]: Command result request=3 kind=1 result=0 success=true accepted=true ack=0 fresh=true armed=true mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350708.279632864] [throw_launch_manager]: Mission ARMED_WAITING: PX4 telemetry verified external arming while landed
+[throw_launch_manager-1] [INFO] [1796350708.319501194] [throw_launch_manager]: Mission THROW_LAUNCH: Verified throw feedback and armed airborne PX4 state
+[throw_launch_manager-1] [INFO] [1796350708.339510962] [throw_launch_manager]: Mission STABILIZE: External launch stage verified completion
+[throw_launch_manager-1] [ERROR] [1796350708.579639413] [throw_launch_manager]: Attitude source expired after unlock; stabilization unverified
+[throw_launch_manager-1] [INFO] [1796350708.579738351] [throw_launch_manager]: Command requested kind=0 mode=LAND recovery=true
+[throw_launch_manager-1] [INFO] [1796350708.579812909] [throw_launch_manager]: Mission RECOVERY: Stage reported failure: Attitude source expired after unlock; stabilization unverified
+[throw_launch_manager-1] [INFO] [1796350708.580498495] [throw_launch_manager]: Command result request=4 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=true mode=LAND
+[throw_launch_manager-1] [INFO] [1796350708.580527461] [throw_launch_manager]: Recovery command confirmed=true: isolated peer response
+QA_TARGET {"test": "test_11_expired_attitude_cannot_stabilize", "assertions": ["ARMED_WAITING", "STABILIZE", "attitude_expired", "no_stabilization", "early_RECOVERY"], "reached_states": ["ARMED_WAITING", "PREFLIGHT", "RECOVERY", "STABILIZE", "THROW_LAUNCH"], "requests": [[3, ""], [0, "LOITER"], [1, ""], [0, "LAND"]]}
+ok
+test_12_arm_reply_precedes_pending_state_handoff (test_throw_node.TestThrowNode) ... [throw_launch_manager-1] [INFO] [1796350709.599509224] [throw_launch_manager]: Mission ABORTED: External recovery confirmed disarmed and landed; reset required
+[throw_launch_manager-1] [INFO] [1796350709.959501605] [throw_launch_manager]: Mission STANDBY: Operator reset after safe disarmed ground verification
+[throw_launch_manager-1] [INFO] [1796350709.979534004] [throw_launch_manager]: Mission PREFLIGHT: Operator started mission; awaiting verified external arming
+[throw_launch_manager-1] [INFO] [1796350710.079657203] [throw_launch_manager]: Command requested kind=3 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350710.080479731] [throw_launch_manager]: Command result request=1 kind=3 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350710.119515129] [throw_launch_manager]: Command requested kind=0 mode=LOITER recovery=false
+[throw_launch_manager-1] [INFO] [1796350710.120203040] [throw_launch_manager]: Command result request=2 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350710.159533033] [throw_launch_manager]: Command requested kind=1 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350710.160432669] [throw_launch_manager]: Command result request=3 kind=1 result=0 success=true accepted=true ack=0 fresh=true armed=true mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350710.439535659] [throw_launch_manager]: Mission ARMED_WAITING: PX4 telemetry verified external arming while landed
+QA_TARGET {"test": "test_12_arm_reply_precedes_pending_state_handoff", "assertions": ["armed_lockdown_with_pending_state", "wait_for_command_handoff", "ARMED_WAITING", "no_recovery_or_disarm"], "reached_states": ["ARMED_WAITING", "PREFLIGHT"], "requests": [[3, ""], [0, "LOITER"], [1, ""]]}
+ok
+test_13_advancing_old_attitude_starts_recovery (test_throw_node.TestThrowNode) ... [throw_launch_manager-1] [INFO] [1796350710.479681168] [throw_launch_manager]: Mission ABORTED: Safety permission, PX4 readiness, active mode, or pending-command guard failed
+[throw_launch_manager-1] [INFO] [1796350710.859503668] [throw_launch_manager]: Mission STANDBY: Operator reset after safe disarmed ground verification
+[throw_launch_manager-1] [INFO] [1796350710.879600787] [throw_launch_manager]: Mission PREFLIGHT: Operator started mission; awaiting verified external arming
+[throw_launch_manager-1] [INFO] [1796350710.979541557] [throw_launch_manager]: Command requested kind=3 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350710.980381421] [throw_launch_manager]: Command result request=1 kind=3 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350710.999529485] [throw_launch_manager]: Command requested kind=0 mode=LOITER recovery=false
+[throw_launch_manager-1] [INFO] [1796350711.000217422] [throw_launch_manager]: Command result request=2 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350711.039513265] [throw_launch_manager]: Command requested kind=1 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350711.040153840] [throw_launch_manager]: Command result request=3 kind=1 result=0 success=true accepted=true ack=0 fresh=true armed=true mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350711.079536449] [throw_launch_manager]: Mission ARMED_WAITING: PX4 telemetry verified external arming while landed
+[throw_launch_manager-1] [INFO] [1796350711.119527487] [throw_launch_manager]: Mission THROW_LAUNCH: Verified throw feedback and armed airborne PX4 state
+[throw_launch_manager-1] [INFO] [1796350711.139505667] [throw_launch_manager]: Mission STABILIZE: External launch stage verified completion
+[throw_launch_manager-1] [ERROR] [1796350711.379632963] [throw_launch_manager]: Attitude source expired after unlock; stabilization unverified
+QA_TARGET {"test": "test_13_advancing_old_attitude_starts_recovery", "assertions": ["advancing_old_attitude_rejected", "RECOVERY", "no_stabilization", "no_disarm"], "reached_states": ["ARMED_WAITING", "PREFLIGHT", "RECOVERY", "STABILIZE", "THROW_LAUNCH"], "requests": [[3, ""], [0, "LOITER"], [1, ""]]}
+ok
+[throw_launch_manager-1] [INFO] [1796350711.379744867] [throw_launch_manager]: Command requested kind=0 mode=LAND recovery=true
+test_14_future_attitude_cannot_renew_stabilization (test_throw_node.TestThrowNode) ... [throw_launch_manager-1] [INFO] [1796350711.379822925] [throw_launch_manager]: Mission RECOVERY: Stage reported failure: Attitude source expired after unlock; stabilization unverified
+[throw_launch_manager-1] [INFO] [1796350711.388810224] [throw_launch_manager]: Command result request=4 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=true mode=LAND
+[throw_launch_manager-1] [INFO] [1796350711.388841083] [throw_launch_manager]: Recovery command confirmed=true: isolated peer response
+[throw_launch_manager-1] [INFO] [1796350711.479513254] [throw_launch_manager]: Mission ABORTED: External recovery confirmed disarmed and landed; reset required
+[throw_launch_manager-1] [INFO] [1796350711.859509583] [throw_launch_manager]: Mission STANDBY: Operator reset after safe disarmed ground verification
+[throw_launch_manager-1] [INFO] [1796350711.879510409] [throw_launch_manager]: Mission PREFLIGHT: Operator started mission; awaiting verified external arming
+[throw_launch_manager-1] [INFO] [1796350711.979517013] [throw_launch_manager]: Command requested kind=3 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350711.980216857] [throw_launch_manager]: Command result request=1 kind=3 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350711.999502951] [throw_launch_manager]: Command requested kind=0 mode=LOITER recovery=false
+[throw_launch_manager-1] [INFO] [1796350712.000231811] [throw_launch_manager]: Command result request=2 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350712.039611189] [throw_launch_manager]: Command requested kind=1 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350712.040289548] [throw_launch_manager]: Command result request=3 kind=1 result=0 success=true accepted=true ack=0 fresh=true armed=true mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350712.079630280] [throw_launch_manager]: Mission ARMED_WAITING: PX4 telemetry verified external arming while landed
+[throw_launch_manager-1] [INFO] [1796350712.119529749] [throw_launch_manager]: Mission THROW_LAUNCH: Verified throw feedback and armed airborne PX4 state
+[throw_launch_manager-1] [INFO] [1796350712.139523912] [throw_launch_manager]: Mission STABILIZE: External launch stage verified completion
+[throw_launch_manager-1] [ERROR] [1796350712.379513800] [throw_launch_manager]: Attitude source expired after unlock; stabilization unverified
+QA_TARGET {"test": "test_14_future_attitude_cannot_renew_stabilization", "assertions": ["future_attitude_rejected", "RECOVERY", "no_disarm"], "reached_states": ["ARMED_WAITING", "PREFLIGHT", "RECOVERY", "STABILIZE", "THROW_LAUNCH"], "requests": [[3, ""], [0, "LOITER"], [1, ""]]}
+ok
+[throw_launch_manager-1] [INFO] [1796350712.379611300] [throw_launch_manager]: Command requested kind=0 mode=LAND recovery=true
+test_15_advancing_old_native_status_cannot_confirm_launch (test_throw_node.TestThrowNode) ... [throw_launch_manager-1] [INFO] [1796350712.379684412] [throw_launch_manager]: Mission RECOVERY: Stage reported failure: Attitude source expired after unlock; stabilization unverified
+[throw_launch_manager-1] [INFO] [1796350712.383630769] [throw_launch_manager]: Command result request=4 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=true mode=LAND
+[throw_launch_manager-1] [INFO] [1796350712.383661159] [throw_launch_manager]: Recovery command confirmed=true: isolated peer response
+[throw_launch_manager-1] [INFO] [1796350712.479541149] [throw_launch_manager]: Mission ABORTED: External recovery confirmed disarmed and landed; reset required
+[throw_launch_manager-1] [INFO] [1796350712.859500560] [throw_launch_manager]: Mission STANDBY: Operator reset after safe disarmed ground verification
+[throw_launch_manager-1] [INFO] [1796350712.879543247] [throw_launch_manager]: Mission PREFLIGHT: Operator started mission; awaiting verified external arming
+[throw_launch_manager-1] [INFO] [1796350712.979529216] [throw_launch_manager]: Command requested kind=3 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350712.980310995] [throw_launch_manager]: Command result request=1 kind=3 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350712.999507704] [throw_launch_manager]: Command requested kind=0 mode=LOITER recovery=false
+[throw_launch_manager-1] [INFO] [1796350713.000268442] [throw_launch_manager]: Command result request=2 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350713.039524081] [throw_launch_manager]: Command requested kind=1 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350713.040212768] [throw_launch_manager]: Command result request=3 kind=1 result=0 success=true accepted=true ack=0 fresh=true armed=true mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350713.079528472] [throw_launch_manager]: Mission ARMED_WAITING: PX4 telemetry verified external arming while landed
+[throw_launch_manager-1] [ERROR] [1796350714.279503778] [throw_launch_manager]: Native launch status lost or PX4 kill/termination active
+QA_TARGET {"test": "test_15_advancing_old_native_status_cannot_confirm_launch", "assertions": ["advancing_old_native_rejected", "RECOVERY", "no_disarm_without_fresh_native"], "reached_states": ["ARMED_WAITING", "PREFLIGHT", "RECOVERY"], "requests": [[3, ""], [0, "LOITER"], [1, ""]]}
+ok
+[throw_launch_manager-1] [INFO] [1796350714.279736122] [throw_launch_manager]: Command requested kind=0 mode=LAND recovery=true
+test_16_future_native_status_cannot_renew_lease (test_throw_node.TestThrowNode) ... [throw_launch_manager-1] [INFO] [1796350714.279816328] [throw_launch_manager]: Mission RECOVERY: Stage reported failure: Native launch status lost or PX4 kill/termination active
+[throw_launch_manager-1] [INFO] [1796350714.283673712] [throw_launch_manager]: Command result request=4 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=true mode=LAND
+[throw_launch_manager-1] [INFO] [1796350714.283703620] [throw_launch_manager]: Recovery command confirmed=true: isolated peer response
+[throw_launch_manager-1] [INFO] [1796350714.359508234] [throw_launch_manager]: Mission ABORTED: External recovery confirmed disarmed and landed; reset required
+[throw_launch_manager-1] [INFO] [1796350714.759585940] [throw_launch_manager]: Mission STANDBY: Operator reset after safe disarmed ground verification
+[throw_launch_manager-1] [INFO] [1796350714.779546819] [throw_launch_manager]: Mission PREFLIGHT: Operator started mission; awaiting verified external arming
+[throw_launch_manager-1] [INFO] [1796350714.879503068] [throw_launch_manager]: Command requested kind=3 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350714.880237556] [throw_launch_manager]: Command result request=1 kind=3 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350714.919525259] [throw_launch_manager]: Command requested kind=0 mode=LOITER recovery=false
+[throw_launch_manager-1] [INFO] [1796350714.920204519] [throw_launch_manager]: Command result request=2 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350714.959540880] [throw_launch_manager]: Command requested kind=1 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350714.960582799] [throw_launch_manager]: Command result request=3 kind=1 result=0 success=true accepted=true ack=0 fresh=true armed=true mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350714.999486377] [throw_launch_manager]: Mission ARMED_WAITING: PX4 telemetry verified external arming while landed
+[throw_launch_manager-1] [ERROR] [1796350716.199528920] [throw_launch_manager]: Native launch status lost or PX4 kill/termination active
+QA_TARGET {"test": "test_16_future_native_status_cannot_renew_lease", "assertions": ["future_native_rejected", "RECOVERY", "no_disarm_without_fresh_native"], "reached_states": ["ARMED_WAITING", "PREFLIGHT", "RECOVERY"], "requests": [[3, ""], [0, "LOITER"], [1, ""]]}
+ok
+[throw_launch_manager-1] [INFO] [1796350716.199614684] [throw_launch_manager]: Command requested kind=0 mode=LAND recovery=true
+test_17_repeated_attitude_expires_after_unlock (test_throw_node.TestThrowNode) ... [throw_launch_manager-1] [INFO] [1796350716.199687930] [throw_launch_manager]: Mission RECOVERY: Stage reported failure: Native launch status lost or PX4 kill/termination active
+[throw_launch_manager-1] [INFO] [1796350716.207707604] [throw_launch_manager]: Command result request=4 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=true mode=LAND
+[throw_launch_manager-1] [INFO] [1796350716.207738403] [throw_launch_manager]: Recovery command confirmed=true: isolated peer response
+[throw_launch_manager-1] [INFO] [1796350716.319491382] [throw_launch_manager]: Mission ABORTED: External recovery confirmed disarmed and landed; reset required
+[throw_launch_manager-1] [INFO] [1796350716.679500943] [throw_launch_manager]: Mission STANDBY: Operator reset after safe disarmed ground verification
+[throw_launch_manager-1] [INFO] [1796350716.699501305] [throw_launch_manager]: Mission PREFLIGHT: Operator started mission; awaiting verified external arming
+[throw_launch_manager-1] [INFO] [1796350716.799564722] [throw_launch_manager]: Command requested kind=3 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350716.800447446] [throw_launch_manager]: Command result request=1 kind=3 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350716.839497738] [throw_launch_manager]: Command requested kind=0 mode=LOITER recovery=false
+[throw_launch_manager-1] [INFO] [1796350716.840153222] [throw_launch_manager]: Command result request=2 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=false mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350716.879538189] [throw_launch_manager]: Command requested kind=1 mode= recovery=false
+[throw_launch_manager-1] [INFO] [1796350716.880230516] [throw_launch_manager]: Command result request=3 kind=1 result=0 success=true accepted=true ack=0 fresh=true armed=true mode=LOITER
+[throw_launch_manager-1] [INFO] [1796350716.919495857] [throw_launch_manager]: Mission ARMED_WAITING: PX4 telemetry verified external arming while landed
+[throw_launch_manager-1] [INFO] [1796350716.959510886] [throw_launch_manager]: Mission THROW_LAUNCH: Verified throw feedback and armed airborne PX4 state
+[throw_launch_manager-1] [INFO] [1796350716.979542235] [throw_launch_manager]: Mission STABILIZE: External launch stage verified completion
+[throw_launch_manager-1] [ERROR] [1796350717.239498841] [throw_launch_manager]: Attitude source expired after unlock; stabilization unverified
+QA_TARGET {"test": "test_17_repeated_attitude_expires_after_unlock", "assertions": ["repeated_attitude_does_not_renew_lease", "RECOVERY", "no_disarm"], "reached_states": ["ARMED_WAITING", "PREFLIGHT", "RECOVERY", "STABILIZE", "THROW_LAUNCH"], "requests": [[3, ""], [0, "LOITER"], [1, ""]]}
+ok
+[throw_launch_manager-1] [INFO] [1796350717.239605155] [throw_launch_manager]: Command requested kind=0 mode=LAND recovery=true
+test_18_inverted_held_attitude_refuses_start (test_throw_node.TestThrowNode) ... [throw_launch_manager-1] [INFO] [1796350717.239675681] [throw_launch_manager]: Mission RECOVERY: Stage reported failure: Attitude source expired after unlock; stabilization unverified
+[throw_launch_manager-1] [INFO] [1796350717.244968250] [throw_launch_manager]: Command result request=4 kind=0 result=0 success=true accepted=true ack=0 fresh=true armed=true mode=LAND
+[throw_launch_manager-1] [INFO] [1796350717.245012667] [throw_launch_manager]: Recovery command confirmed=true: isolated peer response
+[throw_launch_manager-1] [INFO] [1796350717.359522669] [throw_launch_manager]: Mission ABORTED: External recovery confirmed disarmed and landed; reset required
+[throw_launch_manager-1] [INFO] [1796350717.719467470] [throw_launch_manager]: Mission STANDBY: Operator reset after safe disarmed ground verification
+QA_TARGET {"test": "test_18_inverted_held_attitude_refuses_start", "assertions": ["unstable_held_attitude", "start_denied", "no_PX4_command"], "reached_states": ["STANDBY"], "requests": []}
+ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 51.694s
+
+OK
+[INFO] [throw_launch_manager-1]: sending signal 'SIGINT' to process[throw_launch_manager-1]
+[throw_launch_manager-1] [INFO] [1796350718.147205977] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [throw_launch_manager-1]: process has finished cleanly [pid 598]
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK

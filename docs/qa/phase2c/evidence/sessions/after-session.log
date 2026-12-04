@@ -1,0 +1,20 @@
+clock_session: timesync_implicit=Y -> Y; stopped guest NTP for this lab session
+clock_session: clocksource=tsc
+clock_session: running tests as hoang; suspend/resume is outside this session's validation
+Traceback (most recent call last):
+  File "/mnt/c/dev/drone_project/docs/qa/phase2c/run_contract_checks.py", line 62, in <module>
+    if __name__ == '__main__': raise SystemExit(main())
+  File "/mnt/c/dev/drone_project/docs/qa/phase2c/run_contract_checks.py", line 47, in main
+    result = subprocess.run(['bash','-c',command], env=env, cwd=ROOT,
+  File "/usr/lib/python3.10/subprocess.py", line 505, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "/usr/lib/python3.10/subprocess.py", line 1154, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+  File "/usr/lib/python3.10/subprocess.py", line 2047, in _communicate
+    self.wait(timeout=self._remaining_time(endtime))
+  File "/usr/lib/python3.10/subprocess.py", line 1209, in wait
+    return self._wait(timeout=timeout)
+  File "/usr/lib/python3.10/subprocess.py", line 1951, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['bash', '-c', 'source /opt/ros/humble/setup.bash; source /var/tmp/drone-phase2c-focus/install/setup.bash; exec launch_test /mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_throw_lost_response.py --junit-xml /mnt/c/dev/drone_project/docs/qa/phase2c/evidence/after-source-age/test_throw_lost_response.xml']' timed out after 149.99998664099996 seconds
+clock_session: restored timesync_implicit=Y

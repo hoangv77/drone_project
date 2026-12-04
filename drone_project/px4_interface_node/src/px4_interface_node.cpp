@@ -517,20 +517,37 @@ private:
         command.confirmation = 0;
         command.from_external = true;
         command_publisher_->publish(command);
+        RCLCPP_INFO(get_logger(),
+            "Command dispatch request=%llu command=%u timestamp=%llu fence=%llu",
+            static_cast<unsigned long long>(pending_command_->response.request_id), command.command,
+            static_cast<unsigned long long>(pending_command_->dispatch_timestamp),
+            static_cast<unsigned long long>(pending_command_->status_timestamp_at_request));
     }
 
     void command_ack_callback(CommandAck::SharedPtr msg)
     {
         check_command();
-        if (!pending_command_ || command_ack_subscription_->get_publisher_count() != 1 ||
+        if (!pending_command_) {return;}
+        const auto publishers = command_ack_subscription_->get_publisher_count();
+        const auto ack_received_wall = system_time_us();
+        if (publishers != 1 ||
             pending_command_->response.accepted ||
             msg->command != pending_command_->px4_command ||
             msg->target_system != source_system_ ||
             msg->target_component != source_component_ || msg->from_external ||
             msg->timestamp <= pending_command_->status_timestamp_at_request ||
             msg->timestamp <= last_ack_timestamp_ ||
-            msg->timestamp > system_time_us())
+            msg->timestamp > ack_received_wall)
         {
+            RCLCPP_WARN(get_logger(),
+                "ACK ignored request=%llu publishers=%zu command=%u expected=%u target=%u/%u expected_target=%u/%u external=%d accepted=%d stamp=%llu fence=%llu last_ack=%llu receipt=%llu",
+                static_cast<unsigned long long>(pending_command_->response.request_id), publishers,
+                msg->command, pending_command_->px4_command, msg->target_system, msg->target_component,
+                source_system_, source_component_, msg->from_external, pending_command_->response.accepted,
+                static_cast<unsigned long long>(msg->timestamp),
+                static_cast<unsigned long long>(pending_command_->status_timestamp_at_request),
+                static_cast<unsigned long long>(last_ack_timestamp_),
+                static_cast<unsigned long long>(ack_received_wall));
             return;
         }
         pending_command_->response.ack_result = msg->result;

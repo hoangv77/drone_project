@@ -1,0 +1,39 @@
+clock_session: timesync_implicit=Y -> Y; stopped guest NTP for this lab session
+clock_session: clocksource=tsc
+clock_session: running tests as hoang; suspend/resume is outside this session's validation
+PHASE clock-preflight
+PHASE schema-verify
+PHASE build-state
+PHASE ros-tests
+PHASE ros-results
+PHASE simulation-unit
+PHASE sitl-suite
+{
+  "workspace": "/var/tmp/drone-phase2c-final-2q6tafou",
+  "source_revision": "c622991f47d8f961e2fca791304fc3126f933a6f",
+  "dependency_evidence": "/mnt/c/dev/drone_project/docs/qa/phase2c/evidence/qualified-campaign",
+  "verified_dependency_inputs": 26,
+  "reused": [
+    "firmware-matched px4_msgs",
+    "unchanged adapter and safety binaries/tests",
+    "pinned Python runtime",
+    "DDS Agent"
+  ],
+  "phases": {
+    "clock-preflight": 0,
+    "schema-verify": 0,
+    "build-state": 0,
+    "ros-tests": 0,
+    "ros-results": 0,
+    "simulation-unit": 0,
+    "sitl-suite": 1
+  },
+  "flight_safety_passed": false,
+  "environment_validated": false,
+  "required_state_markers": 15,
+  "state_targets_executed": true,
+  "terminal_sources_fresh": false,
+  "nominal_passed": false,
+  "clock_qualified": true
+}
+clock_session: restored timesync_implicit=Y

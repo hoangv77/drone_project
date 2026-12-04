@@ -1,0 +1,19 @@
+{
+  "duration_s": 3600.0,
+  "observed_duration_s": 747.250624397,
+  "samples": [],
+  "maximum_absolute_step_s": 0.008309786,
+  "maximum_absolute_offset_change_s": 0.008314207,
+  "maximum_sampling_gap_s": 0.064937281,
+  "monotonic_regressions": 0,
+  "steps_above_adapter_50ms_limit": 0,
+  "passed": true,
+  "raw_evidence": {
+    "archive": "RAW_EVIDENCE.tar.gz",
+    "member": "qualified-campaign/clock-workload.json",
+    "original_sha256": "2c190fa44429423cf8629f43c7f58e612a63e6f23dd390dfaaaa2db3197170d4",
+    "archived_array_counts": {
+      "$.samples": 14896
+    }
+  }
+}

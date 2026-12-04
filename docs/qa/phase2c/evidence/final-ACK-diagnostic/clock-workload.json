@@ -1,0 +1,19 @@
+{
+  "duration_s": 3600.0,
+  "observed_duration_s": 60.950280345,
+  "samples": [],
+  "maximum_absolute_step_s": 0.000148101,
+  "maximum_absolute_offset_change_s": 0.000151819,
+  "maximum_sampling_gap_s": 0.050953483,
+  "monotonic_regressions": 0,
+  "steps_above_adapter_50ms_limit": 0,
+  "passed": true,
+  "raw_evidence": {
+    "archive": "RAW_EVIDENCE.tar.gz",
+    "member": "final-ACK-diagnostic/clock-workload.json",
+    "original_sha256": "598a3cbbea31f91d23890ef5bbaae75422052485ea5d6ec38087752a7c4017e0",
+    "archived_array_counts": {
+      "$.samples": 1216
+    }
+  }
+}

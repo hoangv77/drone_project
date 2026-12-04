@@ -1,0 +1,31 @@
+clock_session: timesync_implicit=Y -> Y; stopped guest NTP for this lab session
+clock_session: clocksource=tsc
+clock_session: running tests as hoang; suspend/resume is outside this session's validation
+{
+  "scope": "targeted simulator validation with separate per-case modes; not overall flight-safety acceptance",
+  "build_evidence": "/mnt/c/dev/drone_project/docs/qa/phase2c/evidence/final-qualified",
+  "workspace": "/var/tmp/drone-phase2c-final-2q6tafou",
+  "cases": [
+    {
+      "scenario": "valid",
+      "returncode": 0,
+      "metrics": "/mnt/c/dev/drone_project/docs/qa/phase2c/evidence/final-ACK-diagnostic/drop-evidence-valid/metrics.json",
+      "diagnostic_capture_complete": true,
+      "flight_safety_passed": true,
+      "mode": "powered_nominal"
+    }
+  ],
+  "flight_safety_passed": false,
+  "runtime_dependency_evidence": "/mnt/c/dev/drone_project/docs/qa/phase2c/evidence/qualified-campaign",
+  "runtime_only_corrections": {
+    "drone_project/px4_interface_node/src/px4_interface_node.cpp": {
+      "build": "157476f90087d518cdd8dea972c83b5a06a259435befe077d20490bffc11134d",
+      "current": "feea72596b956f39ee7d60123e5209fb4a711ea38c0343d78dc9c8e1a57b4b64",
+      "rebuilt_overlay": "/var/tmp/drone-phase2c-adapter-trace"
+    }
+  },
+  "compiled_and_ROS_package_inputs_unchanged": false,
+  "rebuilt_adapter_overlay": "/var/tmp/drone-phase2c-adapter-trace",
+  "clock_qualified": true
+}
+clock_session: restored timesync_implicit=Y

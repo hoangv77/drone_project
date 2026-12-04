@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="test_throw_readiness.test_throw_readiness" tests="1" failures="0" errors="0" time="0.376"><testsuite name="test_throw_readiness.test_throw_readiness.launch_tests" tests="1" failures="0" errors="0" skipped="0" time="0.376"><testcase classname="test_throw_readiness.ReadinessTests" name="test_unknown_and_unlatched_refuse_without_commands" time="0.376" /></testsuite></testsuites>
