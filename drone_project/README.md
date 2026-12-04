@@ -1,5 +1,10 @@
 # drone_project
 
+Coding agents: start with the repository [AGENTS.md](../AGENTS.md). The compact
+[context and file map](../docs/agent/FILE_MAP.md) and
+[testing decision guide](../docs/agent/TESTING_GUIDE.md) describe the current
+implementation and targeted workflow without scanning archived QA evidence.
+
 Phase 6 adds an opt-in [native throw-launch SITL integration](simulation/README.md)
 with a CAD-envelope-based provisional model, project-local PX4 parameters,
 physical release fixture and repeatable tests. Existing passive launches remain

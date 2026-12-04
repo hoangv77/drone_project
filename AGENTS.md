@@ -1,0 +1,81 @@
+# Drone project agent guide
+
+ROS 2 Humble companion software for PX4: telemetry, guarded command handling,
+safety permissions, mission coordination, optional vision/recording and CM5
+passive deployment. Gazebo throw-launch testing is a separate modern SITL path.
+
+## Start with the task
+
+1. Check `git status --short --branch` and recent relevant history. Preserve local
+   work; do not merge development branches or push without task authorization.
+2. Identify the subsystem using the table below. Read its context section and
+   only the linked source/contracts needed for the requested change.
+3. Plan substantial work briefly. For an investigation, state a hypothesis and
+   the minimum evidence that would confirm or reject it before collecting logs.
+4. Choose justified checks with [TESTING_GUIDE](docs/agent/TESTING_GUIDE.md).
+   Expand reads/tests only for unresolved dependencies, failures or safety risk.
+5. Report the change, checks executed, checks skipped and why, and remaining
+   blockers concisely. Update context only for material architecture/status changes.
+
+Do not read every linked document at startup. Use
+[PROJECT_STATUS](docs/agent/PROJECT_STATUS.md) for progress/blockers,
+[ARCHITECTURE](docs/agent/ARCHITECTURE.md) for component boundaries and
+[FILE_MAP](docs/agent/FILE_MAP.md) for source locations and paired edits.
+
+| Task | Start here |
+|---|---|
+| PX4 telemetry, commands, message compatibility | `drone_project/px4_interface_node/`; FILE_MAP and SAFETY_CONSTRAINTS |
+| Safety policy or permissions | `drone_project/safety_monitor/`; SAFETY_CONSTRAINTS and TESTING_GUIDE |
+| Passive mission FSM or throw coordinator | `drone_project/state_machine_manager/`; ARCHITECTURE and FILE_MAP |
+| Throw physics, readiness, verdicts or regression | `drone_project/simulation/`; PROJECT_STATUS and TESTING_GUIDE |
+| Camera, AprilTag input or recording | `drone_project/vision/` (ROS package `drone_vision`); ARCHITECTURE and FILE_MAP |
+| CM5 schema, activation, services or passive runtime | `deployment/cm5/`; compatibility guide and TESTING_GUIDE |
+
+## Safety and compatibility
+
+- Physical PX4 **1.14.3** uses `legacy_1_14_passive`: telemetry only. Do not
+  enable physical arming, motor commands or physical throw launch.
+- Modern SITL uses `modern_px4`, pinned to
+  `97a3c7f01793e2b0b9e5a30425b8e88e69741f27`; match generated `px4_msgs` and
+  build/runtime profile. Changing topic suffixes does not convert schemas.
+- Preserve failsafes, source freshness/identity, authorization, ACK correlation,
+  bounded command handling and ground-only disarm. Do not clear uncertain ARM.
+- Unsafe recovery, armed FAULT, stale/missing evidence, and ACK-only outcomes
+  cannot pass flight acceptance. Keep failed evidence and nonzero safety exits.
+- Read [SAFETY_CONSTRAINTS](docs/agent/SAFETY_CONSTRAINTS.md) before changing any
+  boundary above. Simulation success is not hardware flight approval.
+
+## Current verified baseline
+
+Phase 2B is complete as scoped; Phase 2C recovery work remains. The December 3,
+2026 repeat passed 142 ROS checks, 28 simulation tests and 272 schema checks.
+Nominal throw, launch timeout and operator abort passed; adverse orientation
+and below-threshold command confirmation failed. Full flight acceptance fails.
+Use PROJECT_STATUS and the linked phase reports instead of repeating resolved
+preflight/WSL investigations. Counts describe that revision and measured session.
+
+## Keep exploration and execution small
+
+- Prefer targeted filenames, then bounded content reads; reuse unchanged files
+  already read in this task. Do not dump whole directories into context.
+- `.rgignore` excludes generated/cache trees, logs, binaries and QA evidence from
+  routine ripgrep discovery. It changes searches only; it does not delete evidence
+  or change Git tracking. Open a specific excluded file explicitly when needed.
+- Start with summaries under `docs/qa/phase1/`, `phase2a/`, `phase2b/` or
+  `phase8_5/`; open raw logs/archives only for a concrete unresolved question.
+- Examples, from repository root:
+
+  ```text
+  rg --files drone_project/state_machine_manager
+  rg -n -m 12 'pending_|awaiting_command_state_' drone_project/state_machine_manager/src/throw_launch_node.cpp
+  ```
+
+- Documentation-only changes: validate paths, links, formatting and search
+  behavior; no ROS build or SITL. Small code changes: focused unit checks first.
+- ROS contracts: build affected packages and required consumers; add integration
+  coverage for cross-package changes. Safety/PX4 changes need relevant regressions
+  and qualified simulation when changed behavior or acceptance criteria require it.
+- Reuse existing evidence only for unchanged behavior with matching source,
+  profile/schema, dependencies and environment. Never call it a new execution.
+- Reuse valid builds; do not reinstall dependencies or run expensive campaigns
+  by default. Establish the need first. Never skip required safety coverage.

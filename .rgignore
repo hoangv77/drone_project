@@ -1,0 +1,24 @@
+# Search-only exclusions. Preserve Git tracking and all historical evidence.
+# Explicitly open the report-referenced file when an investigation needs it.
+/.phase6/
+/.cad-deps/
+/.cad-venv/
+**/build/
+**/install/
+**/log/
+**/Testing/
+**/__pycache__/
+**/.pytest_cache/
+**/.venv/
+/docs/qa/**/evidence/
+*.log
+*.ulg
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.db3
+*.mcap
+*.stl
+*.step
+*.stp
