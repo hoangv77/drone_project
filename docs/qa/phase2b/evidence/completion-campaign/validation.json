@@ -1,0 +1,37 @@
+{
+  "workspace": "/var/tmp/drone-phase2a-2jrlimek",
+  "source": "/mnt/c/dev/drone_project",
+  "px4_commit": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+  "phases": {
+    "clock-preflight": 0,
+    "python-venv": 0,
+    "python-dependencies": 0,
+    "python-runtime": 0,
+    "schema-prepare": 0,
+    "build": 0,
+    "schema-verify": 0,
+    "ros-tests": 0,
+    "ros-results": 0,
+    "simulation-unit": 0,
+    "sitl-suite": 1
+  },
+  "environment_validated": true,
+  "flight_safety_passed": false,
+  "agent_binary": "/var/tmp/drone-phase7-agent-final/build/MicroXRCEAgent",
+  "agent_sha256": "40168f047e431242c316f9f85a2beef82faef97afaa990c63ccc355fe10e0e46",
+  "runtime_requirements_sha256": "4d96355bfae1f949655ac5442675f3ee7075065dd9990d450f3368ecd124e271",
+  "orchestrator_sha256": "de29bd3a9c6428177550989ba3e301f2f936f404227c9e2072d8f70e076c85be",
+  "target_assertions_executed": true,
+  "qa_source_hashes": {
+    "test_clock.py": "581ab53772c4a4fe82d23a464a3fce248d848cd2307bfdf5309a099117830661",
+    "test_evidence.py": "4a2e214b77edcb786a12dc4766c023b69ab5821e86592c1a5604e63c6d41c8a5",
+    "test_lab_gate.py": "25d159b13b0a0269cd323dc6702305348378983011d9eea14531e9daa30b2a52",
+    "test_model.py": "6ac2afd321cb523fe85288a963c858b9b732725767ddc7503cd1e185c6e998bd",
+    "test_suite.py": "ad81f5557757c36c2ef3b8ac9b45df48463d9b3087fb15c9ed75d7927322d379",
+    "test_verdict.py": "256ffcebe55f446589c215649c451b28c8da52eae97ed18242748ce426aff776"
+  },
+  "sitl_terminal_sources_fresh": true,
+  "clock_monitor_covered_workload": true,
+  "workload_clock_passed": true,
+  "ros_environment_validated": true
+}

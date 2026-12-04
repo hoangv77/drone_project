@@ -1,0 +1,22 @@
+{
+  "checks": "Full nominal sequence, all five terminal observations, expected safety failures, fresh source manifest",
+  "source_files_matching_fresh_build": 146,
+  "required_target_markers": 8,
+  "nominal_passed": true,
+  "environment_validated": true,
+  "flight_safety_passed": false,
+  "passed_cases": [
+    "valid",
+    "launch_timeout",
+    "operator_abort"
+  ],
+  "failed_cases": [
+    "unfavorable_orientation",
+    "below_threshold"
+  ],
+  "clock_settings_restored": {
+    "timesync_implicit": "Y",
+    "systemd-timesyncd": "active"
+  },
+  "remaining_simulator_child_processes": 0
+}

@@ -1,0 +1,134 @@
+[
+  {
+    "test": "test_03_command_rejection",
+    "assertions": [
+      "PREFLIGHT_command_rejected",
+      "ABORTED",
+      "no_ARM"
+    ],
+    "reached_states": [
+      "ABORTED",
+      "PREFLIGHT",
+      "RECOVERY"
+    ],
+    "requests": [
+      [
+        3,
+        ""
+      ]
+    ]
+  },
+  {
+    "test": "test_10_rejected_airborne_land_faults_without_forced_disarm",
+    "assertions": [
+      "ARMED_WAITING",
+      "STABILIZE",
+      "three_LAND_rejections",
+      "armed_FAULT_failure",
+      "no_forced_disarm"
+    ],
+    "reached_states": [
+      "ARMED_WAITING",
+      "FAULT",
+      "PREFLIGHT",
+      "RECOVERY",
+      "STABILIZE",
+      "THROW_LAUNCH"
+    ],
+    "requests": [
+      [
+        3,
+        ""
+      ],
+      [
+        0,
+        "LOITER"
+      ],
+      [
+        1,
+        ""
+      ],
+      [
+        0,
+        "LAND"
+      ],
+      [
+        0,
+        "LAND"
+      ],
+      [
+        0,
+        "LAND"
+      ]
+    ]
+  },
+  {
+    "test": "test_11_expired_attitude_cannot_stabilize",
+    "assertions": [
+      "ARMED_WAITING",
+      "STABILIZE",
+      "attitude_expired",
+      "no_stabilization"
+    ],
+    "reached_states": [
+      "ARMED_WAITING",
+      "PREFLIGHT",
+      "STABILIZE",
+      "THROW_LAUNCH"
+    ],
+    "requests": [
+      [
+        3,
+        ""
+      ],
+      [
+        0,
+        "LOITER"
+      ],
+      [
+        1,
+        ""
+      ]
+    ]
+  },
+  {
+    "test": "test_delayed_arm_reply_stops_progress_and_never_retries_arm",
+    "prerequisites": [
+      "fresh_sources",
+      "operator_start",
+      "ARM_dispatched"
+    ],
+    "assertions": [
+      "uncertain_response_RECOVERY",
+      "reset_denied",
+      "no_ARM_retry",
+      "no_disarm_while_pending",
+      "late_reply_no_launch",
+      "safe_ground_ABORTED"
+    ],
+    "reached_states": [
+      "ABORTED",
+      "PREFLIGHT",
+      "RECOVERY",
+      "STANDBY"
+    ],
+    "requests": [
+      [
+        3,
+        ""
+      ],
+      [
+        0,
+        "LOITER"
+      ],
+      [
+        1,
+        ""
+      ],
+      [
+        2,
+        ""
+      ]
+    ]
+  }
+]

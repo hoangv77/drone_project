@@ -195,7 +195,12 @@ private:
     if (active_ && (!native_fresh(t) || native_.kill || native_.termination)) {
       fail("Native launch status lost or PX4 kill/termination active");
     }
-    if (active_ && command_step_ == 3 && saw_lockdown_ && native_fresh(t) &&
+    // Native lockdown can arrive before the aggregate pending=false report.
+    // Confirm only after the guarded service/state handoff has settled; the
+    // core must retain its bounded pending-command wait until then.
+    if (active_ && command_step_ == 3 && !pending_ && !awaiting_command_state_ &&
+      !drone_.command_pending && drone_.status_fresh &&
+      t - drone_rx_ < sm::Milliseconds(500) && saw_lockdown_ && native_fresh(t) &&
       native_.armed && native_.lockdown)
     {machine_->confirm_launch_arming();}
     if (active_ && state.current_state == sm::Mission::PREFLIGHT && !pending_ && !awaiting_command_state_) {

@@ -18,6 +18,10 @@ import xml.etree.ElementTree as ET
 PIN = '97a3c7f01793e2b0b9e5a30425b8e88e69741f27'
 PACKAGES = ('px4_interface_node', 'safety_monitor', 'state_machine_manager')
 TARGETS = {'test_03_command_rejection',
+           'test_12_arm_reply_precedes_pending_state_handoff',
+           'test_40_airborne_land_rejection_and_lost_ack',
+           'test_41_delayed_land_requires_ack_and_later_active_mode',
+           'test_42_land_transition_timeout_and_late_ack_cannot_confirm_retry',
            'test_10_rejected_airborne_land_faults_without_forced_disarm',
            'test_11_expired_attitude_cannot_stabilize',
            'test_delayed_arm_reply_stops_progress_and_never_retries_arm'}

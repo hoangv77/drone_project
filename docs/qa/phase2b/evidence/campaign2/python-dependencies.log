@@ -1,0 +1,8 @@
+Collecting pymavlink==2.4.50
+  Using cached pymavlink-2.4.50-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+Collecting fastcrc==0.5.0
+  Using cached fastcrc-0.5.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.0 MB)
+Collecting lxml==4.8.0
+  Using cached lxml-4.8.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_24_x86_64.whl (7.0 MB)
+Installing collected packages: pymavlink, lxml, fastcrc
+Successfully installed fastcrc-0.5.0 lxml-4.8.0 pymavlink-2.4.50

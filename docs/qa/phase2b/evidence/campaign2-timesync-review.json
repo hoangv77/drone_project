@@ -1,0 +1,232 @@
+[
+  {
+    "topic": "timesync_status",
+    "multi_id": 0,
+    "fields": [
+      "timestamp",
+      "remote_timestamp",
+      "observed_offset",
+      "estimated_offset",
+      "round_trip_time",
+      "source_protocol"
+    ],
+    "samples": [
+      {
+        "timestamp": 24140000.0,
+        "remote_timestamp": 1796103640025716.0,
+        "observed_offset": -1796103615885716.0,
+        "estimated_offset": -1796103615885701.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 25144000.0,
+        "remote_timestamp": 1796103641029679.0,
+        "observed_offset": -1796103615885679.0,
+        "estimated_offset": -1796103615885701.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 26148000.0,
+        "remote_timestamp": 1796103642033714.0,
+        "observed_offset": -1796103615885714.0,
+        "estimated_offset": -1796103615885700.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 27152000.0,
+        "remote_timestamp": 1796103643037618.0,
+        "observed_offset": -1796103615885618.0,
+        "estimated_offset": -1796103615885700.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 28156000.0,
+        "remote_timestamp": 1796103644041658.0,
+        "observed_offset": -1796103615885658.0,
+        "estimated_offset": -1796103615885699.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 29160000.0,
+        "remote_timestamp": 1796103645045719.0,
+        "observed_offset": -1796103615885719.0,
+        "estimated_offset": -1796103615885699.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 30164000.0,
+        "remote_timestamp": 1796103646146358.0,
+        "observed_offset": -1796103615982358.0,
+        "estimated_offset": -1796103615885988.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 31168000.0,
+        "remote_timestamp": 1796103647150354.0,
+        "observed_offset": -1796103615982354.0,
+        "estimated_offset": -1796103615886278.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 32172000.0,
+        "remote_timestamp": 1796103648154372.0,
+        "observed_offset": -1796103615982372.0,
+        "estimated_offset": -1796103615886567.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 33176000.0,
+        "remote_timestamp": 1796103649158346.0,
+        "observed_offset": -1796103615982346.0,
+        "estimated_offset": -1796103615886857.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 34180000.0,
+        "remote_timestamp": 1796103650162426.0,
+        "observed_offset": -1796103615982426.0,
+        "estimated_offset": -1796103615887147.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 35184000.0,
+        "remote_timestamp": 1796103651166329.0,
+        "observed_offset": -1796103615982329.0,
+        "estimated_offset": -1796103615887436.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 36188000.0,
+        "remote_timestamp": 1796103652170423.0,
+        "observed_offset": -1796103615982423.0,
+        "estimated_offset": -1796103615887726.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 37192000.0,
+        "remote_timestamp": 1796103653174320.0,
+        "observed_offset": -1796103615982320.0,
+        "estimated_offset": -1796103615888015.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 38196000.0,
+        "remote_timestamp": 1796103654178398.0,
+        "observed_offset": -1796103615982398.0,
+        "estimated_offset": -1796103615888305.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 39200000.0,
+        "remote_timestamp": 1796103655182307.0,
+        "observed_offset": -1796103615982307.0,
+        "estimated_offset": -1796103615888594.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 40204000.0,
+        "remote_timestamp": 1796103656186313.0,
+        "observed_offset": -1796103615982313.0,
+        "estimated_offset": -1796103615888884.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 41208000.0,
+        "remote_timestamp": 1796103657190311.0,
+        "observed_offset": -1796103615982311.0,
+        "estimated_offset": -1796103615889173.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 42212000.0,
+        "remote_timestamp": 1796103658194389.0,
+        "observed_offset": -1796103615982389.0,
+        "estimated_offset": -1796103615889462.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 43216000.0,
+        "remote_timestamp": 1796103659198333.0,
+        "observed_offset": -1796103615982333.0,
+        "estimated_offset": -1796103615889752.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 44220000.0,
+        "remote_timestamp": 1796103660202327.0,
+        "observed_offset": -1796103615982327.0,
+        "estimated_offset": -1796103615890041.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 45224000.0,
+        "remote_timestamp": 1796103661206348.0,
+        "observed_offset": -1796103615982348.0,
+        "estimated_offset": -1796103615890330.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 46228000.0,
+        "remote_timestamp": 1796103662210323.0,
+        "observed_offset": -1796103615982323.0,
+        "estimated_offset": -1796103615890619.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 47232000.0,
+        "remote_timestamp": 1796103663214430.0,
+        "observed_offset": -1796103615982430.0,
+        "estimated_offset": -1796103615890908.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 48236000.0,
+        "remote_timestamp": 1796103664218745.0,
+        "observed_offset": -1796103615982745.0,
+        "estimated_offset": -1796103615891199.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 49240000.0,
+        "remote_timestamp": 1796103665222321.0,
+        "observed_offset": -1796103615982321.0,
+        "estimated_offset": -1796103615891488.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      },
+      {
+        "timestamp": 50244000.0,
+        "remote_timestamp": 1796103666226312.0,
+        "observed_offset": -1796103615982312.0,
+        "estimated_offset": -1796103615891777.0,
+        "round_trip_time": 0.0,
+        "source_protocol": 2.0
+      }
+    ]
+  }
+]

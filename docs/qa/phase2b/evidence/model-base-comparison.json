@@ -1,0 +1,22 @@
+{
+  "drone_project/simulation/config/drone.json": {
+    "base_git_sha256": "6d47f580a29718fd88bd3b3b2b6bf79dda4b5405e5142a1753985669637d0fa5",
+    "current_sha256": "df2996a41bd99ffaa86a850239dfd893e752457321a8561a3b7a0110959deaa5",
+    "unchanged": true
+  },
+  "drone_project/simulation/config/scenarios.json": {
+    "base_git_sha256": "e23607275bf545b4a8c2f968cda157317dfcaf694784208be21d32d382ab2a6b",
+    "current_sha256": "9bd7cc944a149472fcef3e0d0a427e667a5707d21256bd8b27dcaaae5a0cc5d4",
+    "unchanged": true
+  },
+  "drone_project/simulation/tools/prepare_model.py": {
+    "base_git_sha256": "a9f7c0c2b17d2b7563662c7e4c5537a9f57ef29989438a793bc74669b1507937",
+    "current_sha256": "6ae011425218b4de1a45aae972eacc9c261da421b45573584da226f4308b1bcb",
+    "unchanged": true
+  },
+  "drone_project/simulation/gz/ThrowRelease.cpp": {
+    "base_git_sha256": "95d7d247b5c696639653f0b1fbaacca666f5b714b8483e72ac3628fbdaf8f589",
+    "current_sha256": "aa968270588132449613da7190abfafda577c832e9e14b23ad93f2df4d8b4484",
+    "unchanged": true
+  }
+}

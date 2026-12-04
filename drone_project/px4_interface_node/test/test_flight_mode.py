@@ -2,6 +2,7 @@
 
 import time
 import unittest
+import json
 
 import launch
 import launch_ros.actions
@@ -744,6 +745,64 @@ class TestFlightMode(unittest.TestCase):
         future = self.execute(Q.ARM)
         self.ack(A.VEHICLE_CMD_RESULT_DENIED, command=VehicleCommand.VEHICLE_CMD_COMPONENT_ARM_DISARM)
         self.response(future, E.REJECTED, ack_result=A.VEHICLE_CMD_RESULT_DENIED)
+
+
+    def test_40_airborne_land_rejection_and_lost_ack(self):
+        type(self).status_armed = True
+        type(self).landed = False
+        self.prepare_status()
+        future = self.execute(Q.SET_MODE, 'LAND')
+        self.ack(A.VEHICLE_CMD_RESULT_DENIED)
+        self.response(future, E.REJECTED, ack_result=A.VEHICLE_CMD_RESULT_DENIED)
+        count = len(self.commands)
+        future = self.execute(Q.SET_MODE, 'LAND')
+        type(self).status_mode = V.NAVIGATION_STATE_AUTO_LAND
+        self.response(future, E.ACK_TIMEOUT)
+        self.assertEqual(len(self.commands), count+1, 'Lost LAND ACK must not cause an automatic retry')
+        self.assertTrue(self.states[-1].armed)
+        print('QA_TARGET '+json.dumps(dict(test=self._testMethodName,
+            assertions=['airborne_armed', 'LAND_denied', 'LAND_mode_without_ACK_fails',
+                        'no_automatic_retry', 'no_disarm'])), flush=True)
+
+    def test_41_delayed_land_requires_ack_and_later_active_mode(self):
+        type(self).status_armed = True
+        type(self).landed = False
+        self.prepare_status()
+        future = self.execute(Q.SET_MODE, 'LAND')
+        self.spin_for(.15)
+        self.assertFalse(future.done())
+        self.ack()
+        self.spin_for(.15)
+        self.assertFalse(future.done(), 'A delayed ACCEPTED ACK alone cannot confirm LAND')
+        type(self).status_mode = V.NAVIGATION_STATE_AUTO_LAND
+        response = self.response(future, E.SUCCESS, True, A.VEHICLE_CMD_RESULT_ACCEPTED)
+        self.assertEqual(response.current_mode, 'LAND')
+        self.assertTrue(response.status_fresh and response.armed)
+        print('QA_TARGET '+json.dumps(dict(test=self._testMethodName,
+            assertions=['airborne_armed', 'delayed_ACK_pending', 'ACK_without_mode_pending',
+                        'fresh_active_LAND_required', 'still_armed'])), flush=True)
+
+
+    def test_42_land_transition_timeout_and_late_ack_cannot_confirm_retry(self):
+        type(self).status_armed = True
+        type(self).landed = False
+        self.prepare_status()
+        first = self.execute(Q.SET_MODE, 'LAND')
+        old_timestamp = self.px4_time()
+        self.ack(timestamp=old_timestamp)
+        self.response(first, E.TRANSITION_TIMEOUT, True, A.VEHICLE_CMD_RESULT_ACCEPTED)
+        current = self.execute(Q.SET_MODE, 'LAND')
+        self.ack(timestamp=old_timestamp)
+        type(self).status_mode = V.NAVIGATION_STATE_AUTO_LAND
+        self.spin_for(.15)
+        self.assertFalse(current.done(), 'A prior LAND ACK cannot confirm a new transaction')
+        self.ack()
+        response = self.response(current, E.SUCCESS, True, A.VEHICLE_CMD_RESULT_ACCEPTED)
+        self.assertEqual(response.current_mode, 'LAND')
+        self.assertTrue(response.armed)
+        print('QA_TARGET '+json.dumps(dict(test=self._testMethodName,
+            assertions=['accepted_without_active_LAND_times_out', 'late_ACK_ignored',
+                        'new_ACK_required_for_explicit_retry', 'still_armed'])), flush=True)
 
 
 @launch_testing.post_shutdown_test()

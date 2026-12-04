@@ -1,0 +1,5 @@
+1/5 valid: exit=0 outcome=stabilized
+2/5 unfavorable_orientation: exit=1 outcome=fault
+3/5 below_threshold: exit=1 outcome=aborted
+4/5 launch_timeout: exit=0 outcome=aborted
+5/5 operator_abort: exit=1 outcome=error

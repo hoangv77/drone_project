@@ -1,0 +1,150 @@
+{
+  "layout": "uint8,uint32,uint32,uint32,uint32 from pinned event metadata",
+  "trials": [
+    {
+      "ulog": "docs/qa/phase2a/evidence/campaign5/sitl-evidence-0xcc__nw/000/runtime-valid-20261130-225141/runtime/fs/log/2026-12-01/04_51_57.ulg",
+      "summaries": [
+        {
+          "t_us": 6408000,
+          "error": "0x1120000",
+          "warning": "0x0",
+          "can_arm": "0x8001bf03",
+          "loiter_can_arm": false,
+          "can_run": "0x8001bf03"
+        },
+        {
+          "t_us": 8460000,
+          "error": "0x100000",
+          "warning": "0x0",
+          "can_arm": "0x807fbff7",
+          "loiter_can_arm": true,
+          "can_run": "0x807fbff7"
+        },
+        {
+          "t_us": 11268000,
+          "error": "0x100000",
+          "warning": "0x0",
+          "can_arm": "0x807fbff7",
+          "loiter_can_arm": true,
+          "can_run": "0x807fbff7"
+        }
+      ]
+    },
+    {
+      "ulog": "docs/qa/phase2a/evidence/campaign5/sitl-evidence-0xcc__nw/001/runtime-unfavorable_orientation-20261130-225203/runtime/fs/log/2026-12-01/04_52_19.ulg",
+      "summaries": [
+        {
+          "t_us": 6492000,
+          "error": "0x1120000",
+          "warning": "0x0",
+          "can_arm": "0x8001bf03",
+          "loiter_can_arm": false,
+          "can_run": "0x8001bf03"
+        },
+        {
+          "t_us": 8544000,
+          "error": "0x100000",
+          "warning": "0x0",
+          "can_arm": "0x807fbff7",
+          "loiter_can_arm": true,
+          "can_run": "0x807fbff7"
+        },
+        {
+          "t_us": 11412000,
+          "error": "0x100000",
+          "warning": "0x0",
+          "can_arm": "0x807fbff7",
+          "loiter_can_arm": true,
+          "can_run": "0x807fbff7"
+        }
+      ]
+    },
+    {
+      "ulog": "docs/qa/phase2a/evidence/campaign5/sitl-evidence-0xcc__nw/002/runtime-below_threshold-20261130-225226/runtime/fs/log/2026-12-01/04_52_42.ulg",
+      "summaries": [
+        {
+          "t_us": 6512000,
+          "error": "0x1120000",
+          "warning": "0x0",
+          "can_arm": "0x8001bf03",
+          "loiter_can_arm": false,
+          "can_run": "0x8001bf03"
+        },
+        {
+          "t_us": 8564000,
+          "error": "0x100000",
+          "warning": "0x0",
+          "can_arm": "0x807fbff7",
+          "loiter_can_arm": true,
+          "can_run": "0x807fbff7"
+        },
+        {
+          "t_us": 11348000,
+          "error": "0x100000",
+          "warning": "0x0",
+          "can_arm": "0x807fbff7",
+          "loiter_can_arm": true,
+          "can_run": "0x807fbff7"
+        }
+      ]
+    },
+    {
+      "ulog": "docs/qa/phase2a/evidence/campaign5/sitl-evidence-0xcc__nw/003/runtime-launch_timeout-20261130-225249/runtime/fs/log/2026-12-01/04_53_05.ulg",
+      "summaries": [
+        {
+          "t_us": 6532000,
+          "error": "0x1120000",
+          "warning": "0x0",
+          "can_arm": "0x8001bf03",
+          "loiter_can_arm": false,
+          "can_run": "0x8001bf03"
+        },
+        {
+          "t_us": 8584000,
+          "error": "0x100000",
+          "warning": "0x0",
+          "can_arm": "0x807fbff7",
+          "loiter_can_arm": true,
+          "can_run": "0x807fbff7"
+        },
+        {
+          "t_us": 11368000,
+          "error": "0x100000",
+          "warning": "0x0",
+          "can_arm": "0x807fbff7",
+          "loiter_can_arm": true,
+          "can_run": "0x807fbff7"
+        }
+      ]
+    },
+    {
+      "ulog": "docs/qa/phase2a/evidence/campaign5/sitl-evidence-0xcc__nw/004/runtime-operator_abort-20261130-225311/runtime/fs/log/2026-12-01/04_53_27.ulg",
+      "summaries": [
+        {
+          "t_us": 6508000,
+          "error": "0x1120000",
+          "warning": "0x0",
+          "can_arm": "0x8001bf03",
+          "loiter_can_arm": false,
+          "can_run": "0x8001bf03"
+        },
+        {
+          "t_us": 8560000,
+          "error": "0x100000",
+          "warning": "0x0",
+          "can_arm": "0x807fbff7",
+          "loiter_can_arm": true,
+          "can_run": "0x807fbff7"
+        },
+        {
+          "t_us": 11392000,
+          "error": "0x100000",
+          "warning": "0x0",
+          "can_arm": "0x807fbff7",
+          "loiter_can_arm": true,
+          "can_run": "0x807fbff7"
+        }
+      ]
+    }
+  ]
+}
