@@ -3,10 +3,31 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from evidence import ReadinessDwell, SourceProgress, command_log_evidence, final_outcome, ground_evidence
+from evidence import ReadinessDwell, ReadinessTrace, SourceProgress, command_log_evidence, final_outcome, ground_evidence
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_trace_preserves_first_blockers_and_dwell_reset_causes(self):
+        trace = ReadinessTrace(10)
+        dwell = ReadinessDwell(0.5)
+        self.assertFalse(trace.observe('pre_mode', {'status': False}, 10))
+        self.assertFalse(trace.observe('pre_mode', {'status': False}, 10.1))
+        self.assertTrue(trace.observe('pre_mode', {'status': True}, 10.2))
+        self.assertFalse(trace.observe('dwell', {'status': True}, 10.3, dwell))
+        self.assertFalse(trace.observe('dwell', {'status': False, 'lease': False}, 10.4, dwell))
+        self.assertFalse(trace.observe('dwell', {'status': True}, 10.5, dwell))
+        self.assertFalse(trace.observe('dwell', {'status': True}, 11, dwell))
+        self.assertFalse(trace.observe('dwell', {'status': True}, 11.25, dwell))
+        self.assertTrue(trace.observe('dwell', {'status': True}, 11.5, dwell))
+        first, _, _, loss, _, gap, success = trace.events
+        self.assertEqual(first['blocked_by'], ('status',))
+        self.assertEqual(loss['blocked_by'], ('status', 'lease'))
+        self.assertTrue(loss['dwell_reset'])
+        self.assertFalse(loss['observation_gap'])
+        self.assertTrue(gap['dwell_reset'])
+        self.assertTrue(gap['observation_gap'])
+        self.assertTrue(success['qualified'])
+
     def test_native_calibration_transient_restarts_startup_dwell(self):
         dwell = ReadinessDwell()
         # Early readiness (8 s), calibration failure (11–16 s), convergence.

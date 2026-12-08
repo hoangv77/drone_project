@@ -1,5 +1,6 @@
 """Opt-in tests using the installed Humble package in an isolated domain."""
 from contextlib import contextmanager
+import json
 import os
 from pathlib import Path
 import signal
@@ -117,6 +118,146 @@ class IntegrationTest(unittest.TestCase):
                 broadcaster.sendTransform(transform)
                 self.until(lambda: bool(validated))
                 self.assertEqual({tag.id for tag in validated[-1].detections}, {0, 1})
+
+    def test_standalone_tracker_joins_detector_tf_and_expires(self):
+        from ament_index_python.packages import get_package_share_directory
+        from apriltag_msgs.msg import AprilTagDetectionArray
+        from diagnostic_msgs.msg import DiagnosticArray
+        from geometry_msgs.msg import TransformStamped
+        from tf2_msgs.msg import TFMessage
+        from tf2_ros import StaticTransformBroadcaster
+        import yaml
+
+        reports, detections, transforms = [], [], []
+        self.node.create_subscription(DiagnosticArray, '/vision/tag_track', reports.append, 10)
+        self.node.create_subscription(AprilTagDetectionArray, '/vision/validated_detections',
+                                      detections.append, 10)
+        self.node.create_subscription(TFMessage, '/vision/tag_tf', transforms.append, 100)
+        share = Path(get_package_share_directory('drone_vision'))
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'camera.yaml'
+            config = yaml.safe_load((share / 'config/camera.yaml').read_text())
+            config['camera_gate']['ros__parameters']['validated_tag_ids'] = [0, 1]
+            path.write_text(yaml.safe_dump(config))
+            broadcaster = StaticTransformBroadcaster(self.node)
+            transform = TransformStamped()
+            transform.header.frame_id = 'base_link'
+            transform.child_frame_id = 'camera_optical_frame'
+            transform.transform.rotation.w = 1.0
+            broadcaster.sendTransform(transform)
+            with process(['ros2', 'launch', 'drone_vision', 'vision.launch.py',
+                          f'camera_config:={path}', f'tag_config:={share / "config/apriltag.yaml"}',
+                          'detector_tf_topic:=/vision/tag_tf']), process([
+                              'ros2', 'run', 'drone_vision', 'tag_tracker', '--ros-args',
+                              '-p', 'tag_id:=0', '-p', 'tag_size_m:=0.1', '-p', 'max_range_m:=10.0']):
+                with process([self.camera, '--ros-args', '-p', 'scenario:=two_tags']):
+                    def tracked():
+                        return next((row for row in reports if row.status[0].message == 'tracked'), None)
+
+                    self.until(tracked)
+                    result = tracked()
+                    self.assertEqual(result.header.frame_id, 'camera_optical_frame')
+                    self.assertGreater(result.header.stamp.sec, 0)
+                    self.until(lambda: any(row.header.stamp == result.header.stamp for row in detections)
+                               and any(tf.header.stamp == result.header.stamp and tf.child_frame_id == 'tag36h11:0'
+                                       for row in transforms for tf in row.transforms))
+                    fields = {entry.key: entry.value for entry in result.status[0].values}
+                    self.assertEqual(fields['id'], '0')
+                    self.assertEqual(fields['child_frame'], 'tag36h11:0')
+                    self.assertGreater(float(fields['z_m']), 0.0)
+                    self.assertEqual(fields['uncertainty'], 'unmeasured')
+                    duplicate = self.node.create_publisher(TFMessage, '/vision/tag_tf', 10)
+                    try:
+                        self.until(lambda: reports[-1].status[0].message == 'source_unavailable')
+                    finally:
+                        self.node.destroy_publisher(duplicate)
+                    reports.clear()
+                    self.until(tracked)
+                self.until(lambda: bool(reports and reports[-1].status[0].message == 'expired'))
+                self.assertFalse(any(entry.key == 'z_m' for entry in reports[-1].status[0].values))
+
+    @unittest.skipUnless(os.environ.get('PHASE2D_APRILTAG_FIXTURES'),
+                         'requires recorded AprilTag fixtures')
+    def test_recorded_apriltag_frames(self):
+        import cv2
+        from cv_bridge import CvBridge
+        import numpy as np
+        from ament_index_python.packages import get_package_share_directory
+        from apriltag_msgs.msg import AprilTagDetectionArray
+        from sensor_msgs.msg import CameraInfo, Image
+
+        folder = Path(os.environ['PHASE2D_APRILTAG_FIXTURES'])
+        photos = sorted(folder.glob('*.jpg'))
+        self.assertTrue(photos, f'No recorded JPG fixtures in {folder}')
+        image_pub = self.node.create_publisher(Image, '/camera/image_raw', 2)
+        info_pub = self.node.create_publisher(CameraInfo, '/camera/camera_info', 2)
+        raw = []
+        self.node.create_subscription(AprilTagDetectionArray, '/vision/detections', raw.append, 10)
+        tag_config = Path(get_package_share_directory('drone_vision')) / 'config/apriltag.yaml'
+        bridge = CvBridge()
+        with process(['ros2', 'launch', 'drone_vision', 'vision.launch.py', f'tag_config:={tag_config}']):
+            for photo in photos:
+                with self.subTest(photo=photo.name):
+                    pixels = cv2.imread(str(photo), cv2.IMREAD_GRAYSCALE)
+                    self.assertIsNotNone(pixels, f'Unreadable fixture {photo}')
+                    references = []
+                    for line in photo.with_suffix('.txt').read_text().splitlines():
+                        tag, *corners = line.split(',')
+                        polygon = np.array([corner.strip().strip('()').split() for corner in corners],
+                                           dtype=np.float32)
+                        self.assertEqual(polygon.shape, (4, 2))
+                        references.append((int(tag), polygon))
+                    self.assertTrue(references)
+                    height, width = pixels.shape
+                    cx, cy = width / 2, height / 2
+                    frame = bridge.cv2_to_imgmsg(pixels, 'mono8')
+                    frame.header.frame_id = 'camera_optical_frame'
+                    # Surrogate intrinsics permit detection replay. They carry no metric pose claim.
+                    info = CameraInfo(width=width, height=height, distortion_model='plumb_bob',
+                                      d=[0.] * 5, k=[500., 0., cx, 0., 500., cy, 0., 0., 1.],
+                                      r=[1., 0., 0., 0., 1., 0., 0., 0., 1.],
+                                      p=[500., 0., cx, 0., 0., 500., cy, 0., 0., 0., 1., 0.])
+                    raw.clear()
+                    sent = set()
+
+                    def publish():
+                        stamp = self.node.get_clock().now().to_msg()
+                        frame.header.stamp = stamp
+                        info.header = frame.header
+                        sent.add((stamp.sec, stamp.nanosec))
+                        info_pub.publish(info)
+                        image_pub.publish(frame)
+
+                    def received_scene():
+                        return next((array for array in raw
+                                     if (array.header.stamp.sec, array.header.stamp.nanosec) in sent), None)
+
+                    timer = self.node.create_timer(0.1, publish)
+                    try:
+                        self.until(received_scene)
+                    finally:
+                        self.node.destroy_timer(timer)
+                    result = received_scene()
+                    self.assertEqual(result.header.frame_id, frame.header.frame_id)
+                    unmatched = references.copy()
+                    unexpected = []
+                    for detection in result.detections:
+                        self.assertEqual(detection.family.removeprefix('tag'), '36h11')
+                        self.assertEqual(detection.hamming, 0)
+                        center = (detection.centre.x, detection.centre.y)
+                        match = next((index for index, (tag, polygon) in enumerate(unmatched)
+                                      if tag == detection.id and cv2.pointPolygonTest(polygon, center, False) >= 0),
+                                     None)
+                        if match is None:
+                            unexpected.append({'id': detection.id, 'center': center})
+                        else:
+                            del unmatched[match]
+                    matched = len(references) - len(unmatched)
+                    print(json.dumps(dict(fixture=photo.name, reference=len(references),
+                                          matched=matched, missed=len(unmatched), unexpected=unexpected)),
+                          flush=True)
+                    self.assertGreater(matched, 0)
+                    self.assertFalse(unexpected)
 
     def test_bag_video_stop_and_playback(self):
         from ament_index_python.packages import get_package_share_directory

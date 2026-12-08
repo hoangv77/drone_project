@@ -1,4 +1,5 @@
 """Portable unit checks and Linux shell transaction tests using isolated fixtures."""
+import json
 import os
 from pathlib import Path
 import shutil
@@ -160,37 +161,67 @@ class LinuxShellTests(unittest.TestCase):
         self.assertEqual(destination.read_text(), 'operator edit\n')
 
     def test_failed_update_health_check_rolls_back_running_services(self):
+        self.exercise_failed_update('modern_px4', predecessor=True, running=True)
+
+    def test_phase7b_stale_transport_rolls_back_to_verified_predecessor(self):
+        self.exercise_failed_update('legacy_1_14_passive', predecessor=True, running=False)
+
+    def test_phase7b_initial_startup_failure_leaves_no_startable_release(self):
+        self.exercise_failed_update('legacy_1_14_passive', predecessor=False, running=False)
+
+    def exercise_failed_update(self, profile, *, predecessor, running):
         (self.etc / 'drone.env').write_text(
-            'PX4_COMPATIBILITY_PROFILE=modern_px4\nROS_DOMAIN_ID=42\n')
+            f'PX4_COMPATIBILITY_PROFILE={profile}\nROS_DOMAIN_ID=42\n')
         old = self.opt / 'releases/old'
-        old.mkdir()
         current = self.opt / 'state/current'
-        current.symlink_to(old, target_is_directory=True)
-        (old / 'verified').touch()
         recovery = self.opt / 'recovery'
         recovery.mkdir()
-        (recovery / 'activation.py').write_text(
-            (CM5 / 'activation.py').read_text().replace('/opt/drone', str(self.opt)))
-        import json
-        (self.opt / 'state/activation.json').write_text(json.dumps(
-            dict(phase='verified', previous=None, candidate=str(old))))
+        activation = recovery / 'activation.py'
+        activation.write_text((CM5 / 'activation.py').read_text().replace('/opt/drone', str(self.opt)))
+        journal = self.opt / 'state/activation.json'
+        if predecessor:
+            old.mkdir()
+            (old / 'verified').touch()
+            current.symlink_to(old, target_is_directory=True)
+            journal.write_text(json.dumps(dict(phase='verified', previous=None, candidate=str(old))))
 
         candidate = self.opt / 'releases/candidate'
         scripts = candidate / 'source/deployment/cm5'
         scripts.mkdir(parents=True)
         (candidate / 'verified').touch()
         (candidate / 'commit').write_text('candidate\n')
-        (scripts / 'verify.sh').write_text('[[ "$1" == build ]]\n')
-        self.stub('systemctl', 'echo "$* $(readlink "' + str(current) + '")" >> "$TEST_LOG"\n'
-                               'if [[ $* == *ExecStartPre* ]]; then echo "' + str(recovery / 'activation.py') +
-                               ' boot"; elif [[ $1 == show ]]; then echo active; fi')
+        (scripts / 'verify.sh').write_text(
+            'echo "verify $1 $3" >> "$TEST_LOG"\n'
+            'if [[ "$1" != build ]]; then echo "no advancing samples" >&2; exit 42; fi\n')
+        start_status = 0 if predecessor else 43
+        self.stub('systemctl',
+                  f'echo "$* $(readlink "{current}")" >> "$TEST_LOG"\n'
+                  f'if [[ $* == *ExecStartPre* ]]; then echo "{activation} boot"; '
+                  f'elif [[ $1 == show ]]; then echo {"active" if running else "inactive"}; '
+                  f'elif [[ $* == "start drone-stack" ]]; then exit {start_status}; fi')
         result = self.shell('update.sh', '--activate', str(candidate))
-        self.assertNotEqual(result.returncode, 0)
-        self.assertEqual(current.resolve(), old)
+        self.assertEqual(result.returncode, 42 if predecessor else 43, result.stderr)
         self.assertIn('rollback completed', result.stdout)
-        calls = (self.work / 'calls').read_text()
-        self.assertIn(f'start drone-stack {candidate}', calls)
-        self.assertIn(f'start drone-agent drone-stack {old}', calls)
+        self.assertEqual(json.loads(journal.read_text()), dict(
+            phase='rolled_back', candidate=str(candidate), previous=str(old) if predecessor else None))
+        calls = (self.work / 'calls').read_text().splitlines()
+        start_candidate = calls.index(f'start drone-stack {candidate}')
+        stop_candidate = calls.index(f'stop drone-stack drone-agent {candidate}')
+        self.assertLess(start_candidate, stop_candidate)
+        if predecessor:
+            self.assertEqual(current.resolve(), old)
+            self.assertIn('no advancing samples', result.stderr)
+            self.assertLess(start_candidate, calls.index(f'verify passive {profile}'))
+        else:
+            self.assertFalse(current.is_symlink())
+            self.assertNotIn(f'verify passive {profile}', calls)
+            boot = self.shell('-c', f'python3 -I "{activation}" boot')
+            self.assertNotEqual(boot.returncode, 0)
+            self.assertIn('No runtime-verified release', boot.stderr)
+        if running:
+            self.assertIn(f'start drone-agent drone-stack {old}', calls)
+        else:
+            self.assertFalse(any(call.startswith('start ') for call in calls[stop_candidate + 1:]))
 
 
 if __name__ == '__main__':

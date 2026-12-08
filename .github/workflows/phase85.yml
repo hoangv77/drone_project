@@ -21,6 +21,7 @@ jobs:
           python3 -m compileall -q deployment/cm5 drone_project
           for file in deployment/cm5/*.sh drone_project/simulation/tools/*.sh; do bash -n "$file"; done
           python3 -m unittest discover -s drone_project/simulation/test -v
+          python3 -m unittest discover -s docs/qa/phase2d -v
           python3 -m unittest discover -s deployment/cm5/tests -v
           PYTHONPATH=drone_project/vision python3 -m unittest discover -s drone_project/vision/test -v
 

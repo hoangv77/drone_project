@@ -50,7 +50,8 @@ def start(context):
         Node(package='apriltag_ros', executable='apriltag_node', name='apriltag',
              parameters=[arg('tag_config'), {'use_sim_time': LaunchConfiguration('use_sim_time')}],
              remappings=[('image_rect', '/vision/image_rect'), ('camera_info', '/vision/camera_info'),
-                         ('detections', '/vision/detections')], output='screen'),
+                         ('detections', '/vision/detections'),
+                         ('/tf', arg('detector_tf_topic'))], output='screen'),
     ]
 
 
@@ -59,6 +60,7 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('camera_config', default_value=str(config / 'camera.yaml')),
         DeclareLaunchArgument('tag_config', description='AprilTag YAML with explicitly selected tag sizes'),
+        DeclareLaunchArgument('detector_tf_topic', default_value='/tf'),
         DeclareLaunchArgument('driver_launch', default_value=''),
         DeclareLaunchArgument('mount', default_value=''),
         DeclareLaunchArgument('use_sim_time', default_value='false'),

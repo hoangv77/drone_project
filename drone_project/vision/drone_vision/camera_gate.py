@@ -1,6 +1,7 @@
 """Gate AprilTag input on synchronized camera calibration and fresh image time."""
-from copy import deepcopy
 from collections import deque
+from copy import deepcopy
+import math
 import time
 
 from apriltag_msgs.msg import AprilTagDetectionArray
@@ -16,7 +17,7 @@ from rclpy.time import Time
 from sensor_msgs.msg import CameraInfo, Image
 from tf2_ros import Buffer, TransformListener
 
-from .calibration import calibration_error, stamp_seconds
+from .calibration import calibration_error, stamp_nanoseconds
 from .detection_contract import valid_observation, valid_targets
 
 
@@ -25,12 +26,14 @@ class CameraGate(Node):
         super().__init__('camera_gate')
         self.optical = self.declare_parameter('optical_frame', 'camera_optical_frame').value
         self.body = self.declare_parameter('body_frame', 'base_link').value
-        self.max_age = self.declare_parameter('max_image_age_s', 0.5).value
+        max_age = self.declare_parameter('max_image_age_s', 0.5).value
         self.timeout = self.declare_parameter('disconnect_timeout_s', 2.0).value
         self.validated_ids = set(self.declare_parameter('validated_tag_ids', [-1]).value) - {-1}
         self.validated_family = self.declare_parameter('validated_tag_family', '36h11').value
-        if not self.optical or not self.body or self.optical == self.body or min(self.max_age, self.timeout) <= 0:
-            raise ValueError('Expected distinct frame names and positive timeouts')
+        if (not self.optical or not self.body or self.optical == self.body
+                or not all(math.isfinite(value) and value > 0 for value in (max_age, self.timeout))):
+            raise ValueError('Expected distinct frame names and positive finite timeouts')
+        self.max_age_ns = round(max_age * 1_000_000_000)
         image_topic = self.declare_parameter('image_topic', '/camera/image_raw').value
         info_topic = self.declare_parameter('info_topic', '/camera/camera_info').value
         self.bridge = CvBridge()
@@ -66,10 +69,10 @@ class CameraGate(Node):
         self.resolution = f'{image.width}x{image.height}'
 
     def paired(self, image, info):
-        stamp = stamp_seconds(image.header.stamp)
-        age = self.get_clock().now().nanoseconds * 1e-9 - stamp
+        stamp = stamp_nanoseconds(image.header.stamp)
+        age = self.get_clock().now().nanoseconds - stamp
         self.error = calibration_error(image, info, self.optical)
-        if not self.error and (stamp <= 0 or not -0.05 <= age <= self.max_age):
+        if not self.error and (stamp <= 0 or not -50_000_000 <= age <= self.max_age_ns):
             self.error = 'Stale or future-dated image stamp'
         if self.error:
             return
@@ -102,18 +105,18 @@ class CameraGate(Node):
         self.calibrated_stamps.append(stamp)
 
     def detected(self, array):
-        stamp = stamp_seconds(array.header.stamp)
-        now = self.get_clock().now().nanoseconds * 1e-9
+        stamp = stamp_nanoseconds(array.header.stamp)
+        now = self.get_clock().now().nanoseconds
         publishers = [(endpoint.node_namespace, endpoint.node_name)
                       for endpoint in self.get_publishers_info_by_topic('/vision/detections')]
-        if self.error or not valid_observation(stamp, now, self.max_age, array.header.frame_id,
+        if self.error or not valid_observation(stamp, now, self.max_age_ns, array.header.frame_id,
                                                self.optical, self.calibrated_stamps,
                                                self.last_detection_stamp, publishers):
             return
         self.last_detection_stamp = stamp
         self.last_detection = time.monotonic()
         self.detection_count = len(array.detections)
-        self.latency = now - stamp
+        self.latency = (now - stamp) * 1e-9
         if (self.validated_ids and valid_targets(array.detections, self.validated_ids, self.validated_family)
                 and self.buffer.can_transform(self.body, self.optical, Time.from_msg(array.header.stamp))):
             self.validated.publish(array)

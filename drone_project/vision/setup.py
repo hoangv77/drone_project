@@ -18,6 +18,7 @@ setup(
     description='Calibrated AprilTag perception and standalone flight recording',
     license='Apache-2.0',
     entry_points={'console_scripts': [
+        'tag_tracker = drone_vision.tag_tracker:main',
         'camera_gate = drone_vision.camera_gate:main',
         'test_camera = drone_vision.test_camera:main',
         'recorder = drone_vision.recorder:main',

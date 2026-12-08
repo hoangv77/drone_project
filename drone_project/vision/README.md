@@ -101,3 +101,39 @@ PYTHONNOUSERSITE=1 PHASE8_TEST_ROS=1 python3 -m unittest discover -s drone_proje
 ```
 
 Synthetic AprilTags check detection IDs and optical timestamps. They do not establish metric pose accuracy. Validate the physical camera, exact calibration, mounting and TF, serial/USB coexistence, compressed-video performance and disk margins on ARM64 before onboard use.
+
+## Standalone exact-stamp tracker
+
+On an isolated graph, configure the camera gate's validated tag allowlist,
+calibrated optical frame and measured camera mount. Launch vision with
+`detector_tf_topic:=/vision/tag_tf` to give AprilTag's dynamic TF a dedicated
+topic, then run the opt-in observer with the same family, measured tag edge
+size and frame settings as the detector. Set a range and an image-quality
+threshold appropriate to the fixture.
+
+```bash
+ros2 run drone_vision tag_tracker --ros-args \
+  -p tag_id:=0 -p tag_size_m:=0.10 -p max_range_m:=2.0 -p min_decision_margin:=10.0
+```
+
+The values are examples for bench data. Configure `tag_frame` explicitly
+when the detector overrides its default `tag<family>:<id>` child. The reported
+size is operator configuration, which must match the detector's effective
+size. The tracker uses one root camera gate and one root detector publisher on
+their respective dedicated topics and monitors their graph identities.
+This is a trusted-graph check. Humble's Python subscription path here does
+not expose per-sample identity.
+
+`/vision/tag_track` emits a `DiagnosticArray` on changes. The header carries
+the acquisition stamp and optical frame. `tracked` carries the optical pose
+and decision margin. All other states omit pose. Samples join only on
+identical integer nanoseconds from the validated detection and its direct
+detector transform. The tracker does not call TF interpolation or a
+latest-transform lookup. It accepts a unit rotation, finite coordinates,
+positive optical depth, configured range and zero corrected bits.
+Dropouts expire using monotonic receipt time and source age. On clock reset
+or backward seek restart the camera gate and tracker before collecting a new
+run. A consumer must also expire its own copy if the tracker stops publishing.
+The output is diagnostic, with unmeasured pose uncertainty and no flight or
+mission endpoint. The synthetic and recorded replays cover software behavior.
+Metric accuracy against a calibrated pose target remains open.

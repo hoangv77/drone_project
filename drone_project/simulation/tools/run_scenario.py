@@ -19,7 +19,9 @@ from safety_monitor.msg import SafetyStatus
 from state_machine_manager.msg import MissionState as M, NativeLaunchStatus
 from std_srvs.srv import Trigger
 from verdict import evaluate
-from evidence import ReadinessDwell, SourceProgress, command_log_evidence, final_outcome, ground_evidence
+from evidence import (
+    ReadinessDwell, ReadinessTrace, SourceProgress, command_log_evidence, final_outcome, ground_evidence,
+)
 from release_envelope import assess_plan
 from diagnostics import motion_record, motion_coverage, contact_record
 
@@ -47,6 +49,7 @@ def main():
     truth_records = []
     drone_progress = SourceProgress(); mission_progress = SourceProgress(); safety_progress = SourceProgress()
     startup_qualified_at = None
+    readiness_trace = ReadinessTrace(started)
     acknowledgments = []; statuses = []; mission_records = []
     drone_records = []; safety_records = []; native_records = []
     trajectory_verified = False
@@ -157,9 +160,15 @@ def main():
     execution_ok = False
     try:
         command=node.create_client(ExecuteCommand,'/drone/execute_command')
-        until(lambda: 'drone' in data and data['drone'].status_fresh
-              and data['drone'].pre_flight_checks_pass and 'safety' in data
-              and data['safety'].telemetry_healthy and 'mission' in data, 90)
+        def preflight_ready():
+            drone, safety = data.get('drone'), data.get('safety')
+            return readiness_trace.observe('pre_mode', {
+                'status_fresh': drone is not None and drone.status_fresh,
+                'preflight_passed': drone is not None and drone.pre_flight_checks_pass,
+                'safety_telemetry_healthy': safety is not None and safety.telemetry_healthy,
+                'mission_observed': 'mission' in data,
+            }, time.monotonic())
+        until(preflight_ready, 90)
         if data['drone'].flight_mode != 'LOITER':
             request=ExecuteCommand.Request(); request.command=request.SET_MODE; request.mode='LOITER'
             result=call(command,request)
@@ -171,15 +180,21 @@ def main():
         readiness = ReadinessDwell()
         def startup_ready():
             now = time.monotonic()
-            ready = (bool(truth_records) and 0 <= now-started-truth_records[-1]['t'] < 0.3
-                     and drone_sequence >= after_mode+2
-                     and drone_progress.fresh(now) and data['drone'].status_fresh
-                     and data['drone'].pre_flight_checks_pass and data['drone'].ready_to_arm
-                     and data['drone'].flight_mode == 'LOITER'
-                     and not data['drone'].command_pending and 'safety' in data and safety_progress.fresh(now)
-                     and data['safety'].telemetry_healthy and data['safety'].launch_permitted
-                     and 'native' in data)
-            return readiness.observe(ready, now)
+            drone, safety = data['drone'], data['safety']
+            return readiness_trace.observe('post_mode_dwell', {
+                'gazebo_pose_fresh': bool(truth_records) and 0 <= now-started-truth_records[-1]['t'] < 0.3,
+                'post_mode_drone_samples': drone_sequence >= after_mode + 2,
+                'drone_source_lease': drone_progress.fresh(now),
+                'status_fresh': drone.status_fresh,
+                'preflight_passed': drone.pre_flight_checks_pass,
+                'ready_to_arm': drone.ready_to_arm,
+                'loiter_active': drone.flight_mode == 'LOITER',
+                'command_idle': not drone.command_pending,
+                'safety_source_lease': safety_progress.fresh(now),
+                'safety_telemetry_healthy': safety.telemetry_healthy,
+                'launch_permitted': safety.launch_permitted,
+                'native_observed': 'native' in data,
+            }, now, readiness)
         until(startup_ready,90)
         startup_qualified_at = time.monotonic()-started
         if args.diagnostic_drop and admission['supported']:
@@ -258,6 +273,7 @@ def main():
             'diagnostic_records':list(diagnostic_records),'contact_records':list(contact_records),
             'startup_readiness_dwell_s':10.0,
             'startup_qualified_at_s':startup_qualified_at,
+            'startup_readiness_trace':readiness_trace.events,
             'execution_ok':execution_ok,
             'terminal_telemetry_fresh':bool(drone_progress.fresh(time.monotonic())
                 and data['drone'].status_fresh and data['drone'].land_detected_fresh),

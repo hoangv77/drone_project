@@ -112,9 +112,11 @@ class ReadinessDwell:
         self.seconds = seconds
         self.since = None
         self.last = None
+        self.observation_gap = False
 
     def observe(self, ready, now):
-        if (self.last is not None and not 0 <= now - self.last < 0.5) or not ready:
+        self.observation_gap = self.last is not None and not 0 <= now - self.last < 0.5
+        if self.observation_gap or not ready:
             self.since = None
         self.last = now
         if not ready:
@@ -122,3 +124,28 @@ class ReadinessDwell:
         if self.since is None:
             self.since = now
         return now - self.since >= self.seconds
+
+
+class ReadinessTrace:
+    """Record gate transitions on the harness steady clock without changing dwell."""
+
+    def __init__(self, started):
+        self.started = started
+        self.events = []
+        self.previous = None
+
+    def observe(self, phase, checks, now, dwell=None):
+        blockers = tuple(name for name, passed in checks.items() if not passed)
+        ready = not blockers
+        since = dwell.since if dwell is not None else None
+        qualified = dwell.observe(ready, now) if dwell is not None else ready
+        after = dwell.since if dwell is not None else None
+        reset = since is not None and since != after
+        current = (phase, blockers, qualified)
+        gap = dwell is not None and dwell.observation_gap
+        if current != self.previous or reset or gap:
+            self.events.append(dict(
+                elapsed_s=now - self.started, phase=phase, blocked_by=blockers,
+                dwell_reset=reset, observation_gap=gap, qualified=qualified))
+        self.previous = current
+        return qualified
