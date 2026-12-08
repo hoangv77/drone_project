@@ -155,3 +155,131 @@ before treating the pipeline as restored.
 
 No runtime configurations were edited, services restarted or activated,
 firmware or PX4 parameters changed, or flight commands executed.
+
+
+## December 8 follow-up
+
+**Phase 7 sample delivery remains FAIL.** The controller console confirmed PX4
+v1.14.3 at `4a0e65f2331b23b9c8352656e9ccb6edeaea5d6c`,
+`UXRCE_DDS_DOM_ID=0`, a connected serial XRCE client, TX rates of 48,128
+and 48,290 B/s, and RX of 0 B/s.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| PX4 firmware, domain, and XRCE session | PASS | Confirmed on the controller console. |
+| Agent process | PASS | PID 485 was running Agent v2.4.2 with `serial -D /dev/px4 -b 921600`. |
+| Serial payload reaching the Agent | BLOCKED | The diagnostic shell could not see the device or read the Agent's descriptors and I/O counters. |
+| DDS endpoint matching | PASS | The status writer and both readers advertised best-effort, transient-local QoS. A separate typed reader queried the Humble RCL API and reported one matched writer (return code 0). |
+| DDS locators and transport | BLOCKED | The live shell observed loopback, an active Ethernet interface, and wildcard domain-0 UDP sockets. Agent socket ownership, effective participant settings, advertised locators, and user-data transport remain unverified. |
+| Sample delivery | FAIL | The live domain-0 `rclpy` probe received zero raw and zero typed callbacks over 12 seconds with one discovered status writer. This reproduces the earlier echo failures. |
+| Legacy GPS writer | FAIL | The live domain-0 query again reported an unknown topic. Live uORB updates and writer creation remain unverified. |
+
+The deployment's domain-42 and loopback settings explain why the initial ROS
+probe could not discover the endpoints. Domain 0 with default transports
+restored discovery, and samples were still absent. PX4's TX counter increments
+after serialization and a stream flush. It cannot establish that the Agent
+read and decoded the payload or wrote a DDS sample. RX is an inbound
+application-payload count, so zero RX does not diagnose outbound telemetry or
+XRCE control traffic. The remaining fault could be at serial ingress, XRCE
+decode or DDS write, DDS matching or transport, or message deserialization.
+
+The pinned source maps `/fmu/out/vehicle_gps_position` to `SensorGps`.
+Writer creation is lazy and starts when the uORB subscription returns an
+update. If the live source publishes fresh updates, inspect the PX4 console
+for writer-creation status and check DDS discovery for the exact topic. [Pinned topic map](https://github.com/Minderring/PX4-Autopilot/blob/4a0e65f2331b23b9c8352656e9ccb6edeaea5d6c/src/modules/uxrce_dds_client/dds_topics.yaml) · [Pinned writer template](https://github.com/Minderring/PX4-Autopilot/blob/4a0e65f2331b23b9c8352656e9ccb6edeaea5d6c/src/modules/uxrce_dds_client/dds_topics.h.em)
+
+### Read-only operator checks
+
+Run in the existing Agent's runtime namespace. Obtain operator approval before
+any privileged inspection or packet capture. Do not open the serial device
+as a second reader.
+
+```bash
+p=$(ps -C MicroXRCEAgent -o pid= | xargs)
+ps -p "$p" -o pid,user,stat,args
+readlink /proc/self/ns/net "/proc/$p/ns/net"
+ls -l "/proc/$p/fd"
+for n in 1 2 3; do
+  date -Is
+  cat "/proc/$p/io"
+  sleep 2
+done
+ip -br addr
+ip route
+ss -uanp
+tr '\0' '\n' <"/proc/$p/environ" |
+  grep -E '^(ROS_|RMW_|FASTRTPS_|FASTDDS_|SKIP_DEFAULT_XML=|XRCE_DOMAIN_ID_OVERRIDE=)'
+journalctl "_PID=$p" -n 80 --no-pager
+```
+
+A serial descriptor and increasing `rchar` and `syscr` support active
+ingress. These are process-wide counters. If the descriptor attribution
+remains ambiguous, request operator approval for a bounded, non-stopping
+per-descriptor read trace.
+
+```bash
+source /opt/ros/humble/setup.bash
+source /opt/drone/releases/a3a0ca8d5c89db4a47b08f0bfc1ab1adf0173945.JN8Thk7g/install/local_setup.bash
+export ROS_DOMAIN_ID=0 ROS_LOCALHOST_ONLY=0 RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+export SKIP_DEFAULT_XML=1 ROS_LOG_DIR=/tmp
+unset FASTRTPS_DEFAULT_PROFILES_FILE FASTDDS_DEFAULT_PROFILES_FILE
+
+timeout 18 python3 - <<'PY' &
+import time
+import rclpy
+from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy
+from px4_msgs.msg import VehicleStatus
+
+rclpy.init()
+node = rclpy.create_node('cm5_phase7_probe', enable_rosout=False,
+                         start_parameter_services=False)
+topic = '/fmu/out/vehicle_status'
+qos = QoSProfile(depth=10, reliability=ReliabilityPolicy.BEST_EFFORT,
+                 durability=DurabilityPolicy.TRANSIENT_LOCAL)
+counts = {'typed': 0, 'raw': 0}
+
+def receive(kind):
+    def callback(_):
+        counts[kind] += 1
+    return callback
+
+typed = node.create_subscription(VehicleStatus, topic, receive('typed'), qos)
+raw = node.create_subscription(VehicleStatus, topic, receive('raw'), qos, raw=True)
+deadline = time.monotonic() + 12
+while time.monotonic() < deadline:
+    rclpy.spin_once(node, timeout_sec=0.2)
+print('discovered writers:', node.count_publishers(topic), 'samples:', counts)
+node.destroy_node()
+rclpy.shutdown()
+PY
+probe_pid=$!
+sleep 1
+ros2 topic info -v /fmu/out/vehicle_status --no-daemon --spin-time 3
+ros2 topic info -v /fmu/out/vehicle_gps_position --no-daemon --spin-time 3
+wait "$probe_pid"
+```
+
+Endpoint listings show discovery and advertised QoS. Callbacks establish
+delivery. If raw callbacks arrive and typed callbacks fail, check
+serialization and the installed schema. If both counts stay zero, use a
+passive UDP capture during the probe after operator approval. Adjust the
+filter to match the observed sockets. Correlate SPDP/SEDP locators and
+writer/reader GUIDs with user-data RTPS packets. UDP capture cannot assess
+shared-memory delivery.
+
+```bash
+capture="/tmp/cm5-phase7-rtps-$(date +%s).pcap"
+sudo timeout 20 tcpdump -p -ni any -s 0 -c 2000 -w "$capture" \
+  'udp and portrange 7400-7500'
+# Decode the capture on a workstation with tshark installed.
+tshark -r "$capture" -Y rtps -V
+```
+
+In the existing PX4 console, check for fresh uORB updates and success or
+failure messages for GPS writer creation.
+
+```text
+listener vehicle_gps_position 3
+uxrce_dds_client status
+dmesg
+```
