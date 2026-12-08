@@ -14,11 +14,17 @@ The Phase 7B deployment implementation remains on its audit branch. The
 integration work used an isolated checkout to preserve the existing local
 changes. The release policy is the existing [release gate document](phase8_5/RELEASE_GATES.md).
 
+The NxtPX4v2 follow-up starts at `f2454404898f8439cf17742b0137bd1f28ffe388`
+and reviewed all three branch inputs above plus the integration branch itself
+and `codex/phase7b-cm5-dds-transport` at
+`bacee141c4859fc510e360e357de509b64a833cf`. Phase 7B remains the verified
+physical release. The follow-up changes documentation only.
+
 ## Findings and acceptance gaps
 
 | Area | Software evidence | Acceptance gap |
 | --- | --- | --- |
-| HKUST firmware | Exact vendor and modern Git objects inspected. The vendor source has 184 legacy message definitions and the documented DDS map. Its standard H743-AIO target uses GPS1 on `/dev/ttyS2`; the reported HKUST architecture and GPS probe use the target naming and `/dev/ttyS0` mapping seen in the modern HKUST definition. | Board revision, installed binary digest and its vendor target/config/submodule/overlay manifest remain missing. GNSS produced no native data in the historical snapshot. [Firmware audit](cm5_firmware_audit/REPORT.md) · [Interface mapping](cm5_firmware_audit/COMPATIBILITY_GAPS.md) |
+| HKUST firmware | NxtPX4v2 identified. The official `hkust_nxt-dual` target matches the console identity and historical GPS TTY. The vendor added Nxt-Dual in the immediate child of the reported 1.14.3 hash. The Nxt target and legacy DDS contract are independently supported by source. | Exact installed image and build manifest remain open. Dedicated GPS wiring precedes live diagnostics. Keep Phase 7B passive and evaluate v1.18.0 in a separate offline profile. [Build verification](cm5_firmware_audit/NXTPX4V2_BUILD_VERIFICATION.md) · [Roadmap](cm5_firmware_audit/NEXT_STEPS.md) |
 | SITL ACK, readiness and recovery | Verified archive and all five indexed members. The archived adapter test produced 44 dispatches and 11 ignored ACK rows; request 80 had a source stamp 80,000 μs before its actual dispatch fence. The separate command 401 run had a nearby ACCEPTED wire ACK at +7.314 ms against its coordinator log and zero adapter dispatch rows. Re-evaluated retained readiness, armed FAULT and unconfirmed below-threshold cases as failures. Added trace of first blockers, dwell resets and gaps for future runs. | The trigger for historical clock divergence, the exact later command 401 rejection path and the first cause of repeated readiness loss remain unestablished. No fresh qualified flight or measured recovery envelope. [Clock and readiness](phase2d/CLOCK_INVESTIGATION.md) · [Recovery](phase2d/RECOVERY_EVIDENCE_REVIEW.md) |
 | Phase 7B recovery | Linux fixtures simulate a stale passive sample gate and a first-activation startup failure. They assert the failed exit survives rollback, an inactive predecessor stays stopped, and a failed first activation leaves no startable release. Existing interruption/corrupt-journal fixtures remain in use. | On-target cold boot, UART reconnect, power-cut recovery, verified rollback predecessor, soak and full freshness remain open. [Phase 7B acceptance](cm5_firmware_audit/PHASE7B_ACCEPTANCE.md) |
 | AprilTag | Integer stamp identity and a dedicated detector transform feed support an opt-in optical observation with explicit invalidity and steady expiry. The recorded photo suite matched 29 of 47 annotated tags with no unexpected detections, using surrogate camera intrinsics. | Calibrated metric pose, field range, transform calibration and uncertainty remain unverified. The tracker uses an isolated trusted ROS graph. [Replay fixtures](vision_navigation_audit/APRILTAG_TEST_RESULTS.md) · [Tracker](../../drone_project/vision/README.md#standalone-exact-stamp-tracker) |
@@ -49,8 +55,8 @@ Controller, serial and service lifecycle acceptance remains open.
 
 ## Handoffs
 
-- Firmware owner and hardware student obtain the build manifest and board
-  revision and identify the dedicated GNSS hardware. The hardware student owns
+- Firmware owner and hardware student obtain the build manifest and PCB
+  subrevision. The dedicated GPS module awaits wiring. The hardware student owns
   ESC wiring, motor tests and powered actuation. Live GPS testing follows
   physical wiring and the approved hardware procedure.
 - CM5 operator records the current state and a verified predecessor in the

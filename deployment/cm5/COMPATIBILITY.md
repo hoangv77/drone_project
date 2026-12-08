@@ -1,5 +1,13 @@
 # PX4 compatibility profiles
 
+The verified physical NxtPX4v2 deployment uses `legacy_1_14_passive` at
+`bacee141c4859fc510e360e357de509b64a833cf`. Its `HKUST_NXT_DUAL` identity
+matches the vendor target added immediately after the reported 1.14.3 hash.
+The legacy schema pin remains valid for the verified passive streams. Any
+maintained Nxt-Dual firmware candidate needs its own generated interface
+contract and separately qualified passive profile.
+[Build verification](../../docs/qa/cm5_firmware_audit/NXTPX4V2_BUILD_VERIFICATION.md)
+
 ## Existing flow (before this update)
 
 `build.sh` required a clean application checkout and a full firmware commit.
