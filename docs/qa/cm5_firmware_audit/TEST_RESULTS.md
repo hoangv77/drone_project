@@ -24,3 +24,30 @@ Current live ROS and telemetry checks were blocked by inactive units. Cold boot,
 | Physical checks not run in this follow-up | Current live state, cold boot, UART reconnect, power-cut recovery, on-target rollback, long-duration monitoring, full hardware freshness, power and motor validation, and flight. No full ROS build, SITL flight campaign or live systemd namespace test was run. |
 
 [Phase 7B acceptance](PHASE7B_ACCEPTANCE.md) · [Sanitized session evidence](evidence/2026-12-08.md)
+
+## NxtPX4v2 audit and resumed verification
+
+The SSH interruption removed the scratch checkout and partial build from
+`/tmp`. The original checkout and its untracked operator notes survived.
+The resumed feature branch and validation output use ignored persistent
+workspace directories. No physical services, serial devices or flight
+hardware were used.
+
+| Check | Result |
+| --- | --- |
+| Vendor history, board definitions, sensor/timer tables, DDS and Navigator | Six automated source checks passed, covering the reported vendor pin, its immediate Nxt-Dual child and the checked upstream releases. |
+| v1.18.0 package and candidate interfaces | Release image metadata and digest passed. Compared six named message contracts against the legacy source and the modern SITL pin. [Candidate evidence](NXTPX4V2_BUILD_VERIFICATION.md#v1180-release-and-interface-evidence) |
+| Integration-base CM5 fixtures, before SSH interruption | 37 passed, zero failed, two skipped. Schema verification passed for 184 legacy and 272 modern definitions. The disconnected ROS launch and user-manager fixture were skipped by discovery. Counts recovered from the earlier console output. |
+| Disconnected Humble legacy overlay | Four packages built and 184 installed schemas verified. Colcon reported 103 passed, zero errors, failures or skips. The standalone disconnected passive launch/interlock test also passed. |
+| Disconnected Humble modern overlay | Four packages built and 272 installed message/service schemas verified. Colcon reported 155 passed, zero errors, failures or skips. The standalone disconnected passive launch/interlock test also passed. This overlay used the modern SITL pin. |
+| Exact Phase 7B deployment commit fixtures, resumed | 41 passed, one failed, three skipped. The legacy rollback fixture stopped at its namespace check. A child process in the sandbox could not read the mocked service PID's namespace under `/proc`. A focused rerun with the single namespace lookup stubbed passed and reached rollback. This rerun exercises rollback logic with mocked systemd and temporary paths. |
+| Deterministic simulation and Phase 2D evidence | Simulation discovery passed 37, skipped one. Retried just the skipped model-allocation fixture with the two pinned Gazebo model files and it passed. All six Phase 2D diagnostics and retained evidence checks passed. |
+| Vision discovery | 15 passed, zero failed, six skipped because the installed Humble vision overlay was unavailable. |
+| Static checks | 13 CM5 shell files, nine Python files and changed Markdown targets and whitespace passed. |
+
+The sandbox could not connect to the systemd user bus. The opt-in root
+systemd fixture and physical acceptance were outside the session scope. No clock-qualified SITL campaign ran. Gazebo and a qualified
+SITL runtime were unavailable. No controller firmware rebuild ran because the
+installed build inputs and ARM cross-toolchain were unavailable. The isolated
+Humble companion checks ran on ARM64 Ubuntu 22.04 and used the repository's
+legacy and modern SITL pins.

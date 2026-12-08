@@ -70,6 +70,30 @@ The table uses `default.px4board`, `bootloader.px4board`,
 `init/rc.board_sensors` and NuttX `board.h`, DMA maps and defconfigs.
 [Vendor AIO](https://github.com/Minderring/PX4-Autopilot/tree/4a0e65f2331b23b9c8352656e9ccb6edeaea5d6c/boards/micoair/h743-aio) · [Vendor Nxt](https://github.com/Minderring/PX4-Autopilot/tree/33bdd21f40d044e2524ea4c522fbf3c2418ea64a/boards/hkust/nxt-dual) · [Upstream introduction](https://github.com/PX4/PX4-Autopilot/pull/22961) · [v1.16.2](https://github.com/PX4/PX4-Autopilot/tree/v1.16.2/boards/hkust/nxt-dual) · [v1.17.0](https://github.com/PX4/PX4-Autopilot/tree/v1.17.0/boards/hkust/nxt-dual) · [v1.18.0](https://github.com/PX4/PX4-Autopilot/tree/935addf1d6bec6e955b155494a52e7eb4b750eb3/boards/hkust/nxt-dual) · [Vendor silkscreen erratum](https://micoair.com/zh/docs/flight-controller/nxtpx4/nxtpx4v2-flight-controller-manual)
 
+## v1.18.0 release and interface evidence
+
+The upstream release publishes `hkust_nxt-dual_default.px4`, a bootloader
+asset and a board SBOM. Offline package inspection verified board ID 1013,
+package revision 0, Git identity `v1.18.0` and Git hash
+`935addf1d6bec6e955b155494a52e7eb4b750eb3`. The inspected package's SHA-256 is
+`b7a834878b467a36051222517ef166ff884f6e34960c44de74c01540f4cb4423`.
+The package still carries the generic MatekH743-mini summary. The asset name,
+compiled target sources, digest and revision together give a traceable
+candidate. [Release assets](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.18.0)
+
+The candidate exports `vehicle_gps_position` as `SensorGps` with floating-point
+coordinates in degrees. The legacy profile uses integer-scaled `SensorGps`.
+The existing modern SITL pin exports `vehicle_gnss` as `VehicleGnss`.
+Across six inspected candidate schemas, all six differ from the legacy
+schemas. Compared with the modern SITL pin, normalized declarations match for
+local position, landed state and ACK. BatteryStatus v1 and VehicleStatus v4
+retain their version constants but change named enums, and the GPS type and
+topic differ. Generate and verify an exact candidate overlay and update GPS
+type, units and enum normalization. The candidate contains a separate XRCE
+client v3 build option whose default is off. Confirm the selected client and
+Agent combination during candidate qualification.
+[v1.18.0 DDS map](https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/uxrce_dds_client/dds_topics.yaml) · [v1.18.0 client Kconfig](https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/src/modules/uxrce_dds_client/Kconfig) · [Modern SITL DDS map](https://github.com/PX4/PX4-Autopilot/blob/97a3c7f01793e2b0b9e5a30425b8e88e69741f27/src/modules/uxrce_dds_client/dds_topics.yaml)
+
 ## Options and roadmap
 
 | Option | Hardware and mission | ROS and effort | Provenance and qualification |

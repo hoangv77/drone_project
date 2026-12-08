@@ -14,7 +14,7 @@ report summaries before revisiting an investigation.
 |---|---|---|
 | PX4 interface, safety, passive mission core | Implemented; guarded commands are available only under appropriate modern configuration | [Interface](../../drone_project/README.md), [safety](../../drone_project/safety_monitor/README.md), [mission](../../drone_project/state_machine_manager/README.md) |
 | Phase 6 modern throw SITL | Implemented with provisional model; not hardware qualification | [Simulation guide](../../drone_project/simulation/README.md) |
-| Phase 7 CM5 passive deployment | Implementation exists; ARM64/onboard acceptance remains unverified | [Compatibility](../../deployment/cm5/COMPATIBILITY.md), [release gates](../qa/phase8_5/RELEASE_GATES.md) |
+| Phase 7 CM5 passive deployment | Phase 7B typed passive transport and controlled restart verified on ARM64. Sustained and recovery gates remain open | [Compatibility](../../deployment/cm5/COMPATIBILITY.md), [release gates](../qa/phase8_5/RELEASE_GATES.md) |
 | Phase 8 vision/recording and Phase 8.5 remediation | Implemented pipeline/storage and scoped hardening; tracker/precision landing and hardware validation remain gated | [Vision](../../drone_project/vision/README.md), [remediation](../qa/phase8_5/REMEDIATION_SUMMARY.md) |
 | QA Phase 1 | Unsafe exit-zero verdicts hardened; adverse recovery and clock problems identified | [Report](../qa/phase1/REPORT.md), [results](../qa/phase1/TEST_RESULTS.md) |
 | QA Phase 2A | Qualified WSL sessions, fixture and runtime issues addressed; then blocked at native preflight | [Report](../qa/phase2a/REPORT.md), [setup](../qa/phase2a/SETUP.md) |
@@ -62,9 +62,11 @@ Phase 2C tests permanent reply loss through FAULT without retry/reset, and adds
 contact/rotor observations; it does not establish a general powered recovery
 envelope. The 35-row planned-input matrix records software refusals, not 35 flights.
 
-Physical PX4 1.14.3 remains passive. Hardware telemetry, ARM64 deployment,
-identity/transport, operator reconciliation and independent failsafe/flight
-validation remain subject to [release gates](../qa/phase8_5/RELEASE_GATES.md).
+Physical PX4 1.14.3 remains passive. NxtPX4v2 and its reported
+`HKUST_NXT_DUAL` identity align with the public vendor target added in the
+immediate child of the reported hash. Exact image provenance, sustained
+monitoring, lifecycle recovery and independent failsafe/flight validation
+remain open. [Build verification](../qa/cm5_firmware_audit/NXTPX4V2_BUILD_VERIFICATION.md) · [Release gates](../qa/phase8_5/RELEASE_GATES.md)
 Do not infer current hardware message delivery or flight readiness from simulator
 results or unsaved conversational claims. Tracker/precision-landing integration
 has no newly verified completion here.
