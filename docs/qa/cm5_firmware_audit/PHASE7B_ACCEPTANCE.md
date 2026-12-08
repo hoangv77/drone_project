@@ -1,17 +1,18 @@
 # Phase 7B acceptance
 
-**Historical bench integration recorded. Current runtime acceptance blocked. Cold boot pending operator approval.** The activation journal records selection of `bacee141c4859fc510e360e357de509b64a833cf` at 03:14:08 UTC on December 8. The journal marks the selection verified and has no previous release. Activation success indicates its transport gate passed at that time. The supplied milestone history records a supervised Agent/stack restart and passive verification. Raw post-restart samples and restart counts were unavailable to this audit.
+**Recorded operator session passed activation and controlled-restart transport verification.** Release `bacee141c4859fc510e360e357de509b64a833cf` was installed at `/opt/drone/releases/bacee141c4859fc510e360e357de509b64a833cf.l6FQyifm`. Results below apply to that session on the physical CM5. [Operator evidence](evidence/2026-12-08.md)
 
-| Check | Current result |
+| Check | Recorded operator result |
 | --- | --- |
-| Release provenance and installed applications | PASS. Current symlink, activation journal and build verifier agree. ARM64 Ubuntu 22.04, Humble, installed executables/interfaces and 184 firmware-matched schemas verified. |
-| Profile, domain and transport settings | PASS configuration. `legacy_1_14_passive`, domain 0, legacy UDPv4 profile and `ROS_LOCALHOST_ONLY=0`. Source config puts ROS and the serial Agent in the isolated loopback namespace. The expected Agent is v2.4.2 on TELEM1 at 921600 baud with built-in UDPv4. No live participant was inspected. |
-| Systemd startup and dependencies | PASS configuration. Recovery helper dispatches Agent and stack from the selected release. Both bind to, follow and join the namespace anchor. Stack wants and follows Agent. Stack temporary runtime directory mode is 0700. |
-| Runtime device access | PASS metadata. Outside the restricted shell, `/dev/px4` is a mode-0660 character device owned by root:dialout, and the runtime account is in dialout. Actual open and ownership by a running Agent remain unverified. |
-| Fresh PX4 and ROS application topics | BLOCKED currently. Agent, stack and anchor are inactive with PID 0. Historical typed telemetry and the activation gate cover the earlier session. Required app streams are `/drone/state`, `/drone/safety_status` and `/drone/mission_state`. |
-| Passive restrictions | Configured. Historical gate required read-only and monitor-only parameters, disarmed fresh status, standby mission, blocked permissions and zero FMU input publishers. Current live proof is blocked. |
-| Health and unexpected restarts | Units inactive. Agent and stack disabled, anchor static. Each shows `NRestarts=0` in the sampled service manager. Zero with inactive units establishes no period of runtime stability. Privileged journal access was unavailable. |
-| Activation and rollback | Prior candidate `48e0d1e895e2b7f818ddd437277fa7b8c02c15a2` rolled back after the launch temp-file error. Current journal has `previous=null`, so there is no recorded runtime-verified rollback release for that transaction. No activation or rollback attempted during this audit. |
-| Full hardware and cold boot | Open. GPS freshness is an independent full hardware gate. Current disabled units require an operator decision about intended boot enablement. |
+| Build and activation | All 184 pinned PX4 schemas verified. Activation exited 0 and the journal recorded `phase=verified`. |
+| Systemd and restart | Agent and stack started successfully, remained active with `NRestarts=0` during verification, and completed a controlled restart. Post-restart transport verification exited 0. |
+| Typed PX4 telemetry | Fresh, advancing `vehicle_status`, `vehicle_attitude`, `vehicle_local_position` and `sensor_combined`. |
+| Application outputs | `/drone/state`, `/drone/safety_status` and `/drone/mission_state` streamed. |
+| Passive restrictions | `px4_interface_node.read_only=true`, `state_machine_manager.monitor_only=true`, zero observed `/fmu/in/` publishers, PX4 disarmed and mission in STANDBY. |
+| DDS isolation | Agent, stack and namespace anchor joined `net:[4026532585]`. It contained only loopback and a multicast route via loopback. Processes inside discovered the drone topics. The normal LXD graph in `net:[4026532688]` could not discover them. Namespace IDs are session-specific. |
+| Temporary files | `RuntimeDirectory=drone-stack-tmp`, `RuntimeDirectoryMode=0700` and `Environment=TMPDIR=/run/drone-stack-tmp`. Live launch used `/run/drone-stack-tmp/launch_params_*`. |
+| Activation history | Candidate `48e0d1e895e2b7f818ddd437277fa7b8c02c15a2` rolled back after a temp-file error. The successful transaction records `previous=null`, so it supplies no runtime-verified rollback predecessor. |
 
-[Phase 7B deployment reference](../../../deployment/cm5/PHASE7B.md) · [Sanitized evidence](evidence/2026-12-08.md)
+**Later read-only snapshot.** The selected release remained verified on disk and passed build/config checks. Agent and stack were inactive and disabled. The namespace anchor was inactive and static. All three showed PID 0. Zero restarts in that snapshot gives no current runtime evidence. Device metadata showed `/dev/px4` as root:dialout mode 0660 and the runtime account in dialout. Live serial ownership and the reason for inactivity were unavailable in that snapshot.
+
+**Open gates.** Automatic cold boot, physical UART disconnect/reconnect, power-cut recovery, on-target recovery with a verified predecessor and sustained monitoring remain unproven. Full hardware freshness remains open, including GPS, odometry and failsafe flags. Historical transport success covers four PX4 streams and passive application behavior. [Cold-boot and recovery checklist](COLD_BOOT_CHECKLIST.md) · [Phase 7B runbook](../../../deployment/cm5/PHASE7B.md)

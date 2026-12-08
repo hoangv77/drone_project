@@ -239,7 +239,7 @@ has no route to GitHub. Run fetches and builds from the ordinary container shell
 After activation, review the stack journal for successful node startup
 and compare service restart counts across the transport check. Any new
 temporary-file error or restart requires investigation before proceeding.
-The activation transaction checks the candidate config, then requires the actual typed streams, streaming onboard state/safety/mission topics, read-only and monitor-only parameters, disarmed status, blocked legacy permissions, and zero observed `/fmu/in/` publishers. Full hardware verification additionally requires profile freshness, including GPS, odometry, and failsafe flags. Capture both results. With GPS absent, full hardware verification is expected to fail. Validity flags, battery/landing availability and preflight blockers must reflect the real sources. A failed gate blocks production activation. Repeat the transport and hardware checks after approved reconnect, restart, and reboot, and verify that default domain 0 participants outside the namespace cannot see the candidate graph. Keep enabled service state unchanged until separately approved.
+The activation transaction checks the candidate config, then requires the actual typed streams, streaming onboard state/safety/mission topics, read-only and monitor-only parameters, disarmed status, blocked legacy permissions, and zero observed `/fmu/in/` publishers. Full hardware verification additionally requires profile freshness, including GPS, odometry, and failsafe flags. Capture both results. With no native GPS samples, full hardware verification is expected to fail. Dedicated GNSS installation remains unconfirmed. Validity flags, battery/landing availability and preflight blockers must reflect the real sources. A failed gate blocks production activation. Repeat the transport and hardware checks after approved reconnect, restart, and reboot, and verify that default domain 0 participants outside the namespace cannot see the candidate graph. Keep enabled service state unchanged until separately approved.
 
 ## Rollback
 
@@ -282,9 +282,9 @@ Use the previous updater command only when a previous runtime-verified release e
 - The temporary-directory follow-up passed the real namespace regression on
   ARM64 Jammy with systemd 249 in an offline container. It also passed
   effective unit configuration verification with the repository drop-ins
-  loaded. Repeat the regression and activation on the CM5 LXD target.
-- Shell and unit syntax checks passed. Hardware acceptance remains pending.
+  loaded. The later physical operator session verified activation and live launch parameter files in the stack runtime directory.
+- Shell and unit syntax checks passed. Physical managed transport and a controlled restart passed in the recorded operator session. [Acceptance record](../../docs/qa/cm5_firmware_audit/PHASE7B_ACCEPTANCE.md)
 
 ## Remaining release gates
 
-The CM5 must still confirm systemd namespace creation and joining in its actual LXD policy, single Agent ownership, device/library provenance, recurring typed delivery, and survival after boot, restart and unplug/replug. Validate rollback and power-loss recovery on the target. GPS, position, heading, preflight and unavailable battery/landing evidence remain independent release limits. Physical flight and throw launch remain outside this phase. [Release gates](../../docs/qa/phase8_5/RELEASE_GATES.md)
+Automatic cold boot, physical UART disconnect/reconnect, power-cut recovery and sustained monitoring remain pending. Capture single Agent serial ownership, device/library provenance and on-target recovery evidence under the approved operator procedure. Full hardware freshness remains open, including GNSS and navigation prerequisites. Legacy battery and landing evidence remains unavailable over DDS. Physical flight and Throw Launch remain outside this phase. [Release gates](../../docs/qa/phase8_5/RELEASE_GATES.md)
