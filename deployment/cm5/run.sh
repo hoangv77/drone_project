@@ -3,7 +3,8 @@ set -eo pipefail
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
 . "$here/lib.sh"
-load_runtime_config
+load_runtime_config "${1:-}"
+require_legacy_network
 source_ros
 
 case ${1:-} in
@@ -12,11 +13,10 @@ case ${1:-} in
         [[ -x $agent ]] || die "Agent missing at $agent. Run install.sh."
         case ${PX4_TRANSPORT:-} in
             serial|usb)
-                device=${PX4_SERIAL_DEVICE:-}
-                [[ $device == /dev/* && -c $device ]] || die "Serial device missing: $device"
-                [[ -r $device && -w $device ]] || die "Serial access denied: $device"
-                [[ ${PX4_BAUD_RATE:-} =~ ^[1-9][0-9]{2,6}$ ]] || die "Invalid PX4_BAUD_RATE."
-                exec "$agent" serial -D "$device" -b "$PX4_BAUD_RATE"
+                require_serial_config
+                [[ -r $PX4_SERIAL_DEVICE && -w $PX4_SERIAL_DEVICE ]] ||
+                    die "Serial access denied: $PX4_SERIAL_DEVICE"
+                exec "$agent" serial -D "$PX4_SERIAL_DEVICE" -b "$PX4_BAUD_RATE"
                 ;;
             udp)
                 port=${PX4_AGENT_UDP_PORT:-}

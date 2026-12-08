@@ -35,7 +35,8 @@ source_overlay() {
 }
 load_runtime_config() {
     # The operator-owned file uses assignments compatible with both bash and systemd.
-    local file=/etc/drone/drone.env
+    local file=/etc/drone/drone.env profile_xml
+    unset PX4_COMPATIBILITY_PROFILE PX4_TRANSPORT ROS_DOMAIN_ID
     [[ -r $file ]] || die "Missing $file. Run install.sh and configure the transport."
     set -a
     . "$file"
@@ -44,9 +45,81 @@ load_runtime_config() {
         *) die "Set explicit PX4_COMPATIBILITY_PROFILE=modern_px4 or legacy_1_14_passive in $file." ;;
     esac
     [[ ${ROS_DOMAIN_ID:-} =~ ^(0|[1-9][0-9]?)$ ]] || die "ROS_DOMAIN_ID must be 0–99."
-    [[ -r /etc/drone/fastdds.xml ]] || die "Missing the Fast DDS loopback profile."
-    export ROS_LOCALHOST_ONLY=1 RMW_IMPLEMENTATION=rmw_fastrtps_cpp
-    export FASTRTPS_DEFAULT_PROFILES_FILE=/etc/drone/fastdds.xml
+    export ROS_DOMAIN_ID RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+    if [[ $PX4_COMPATIBILITY_PROFILE == legacy_1_14_passive ]]; then
+        [[ $ROS_DOMAIN_ID == 0 ]] || die "The legacy PX4 participant requires explicit ROS_DOMAIN_ID=0."
+        [[ ${PX4_TRANSPORT:-} == serial || ${PX4_TRANSPORT:-} == usb ]] ||
+            die "The legacy CM5 runtime requires a serial or USB XRCE link."
+        profile_xml=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/config/fastdds-legacy.xml
+        [[ -r $profile_xml ]] || die "Missing release DDS profile: $profile_xml"
+        export ROS_LOCALHOST_ONLY=0 SKIP_DEFAULT_XML=1 FASTDDS_BUILTIN_TRANSPORTS=UDPv4
+        unset FASTDDS_DEFAULT_PROFILES_FILE FASTDDS_ENVIRONMENT_FILE ROS_DISCOVERY_SERVER
+        unset ROS_SUPER_CLIENT XRCE_DOMAIN_ID_OVERRIDE RMW_FASTRTPS_USE_QOS_FROM_XML
+        if [[ ${1:-} == agent ]]; then
+            # PX4's XRCE participant creation supplies its own RTPS attributes.
+            unset FASTRTPS_DEFAULT_PROFILES_FILE
+        else
+            export FASTRTPS_DEFAULT_PROFILES_FILE=$profile_xml
+        fi
+    else
+        [[ $ROS_DOMAIN_ID != 0 ]] || die "Use a nonzero DDS domain for modern_px4."
+        [[ -r /etc/drone/fastdds.xml ]] || die "Missing the Fast DDS loopback profile."
+        export ROS_LOCALHOST_ONLY=1 FASTRTPS_DEFAULT_PROFILES_FILE=/etc/drone/fastdds.xml
+    fi
+}
+require_serial_config() {
+    [[ ${PX4_SERIAL_DEVICE:-} == /dev/* && -c $PX4_SERIAL_DEVICE ]] ||
+        die "Serial device missing: ${PX4_SERIAL_DEVICE:-}"
+    [[ ${PX4_BAUD_RATE:-} =~ ^[1-9][0-9]{2,6}$ ]] || die "Invalid PX4_BAUD_RATE."
+}
+require_legacy_network() {
+    [[ $PX4_COMPATIBILITY_PROFILE == legacy_1_14_passive ]] || return 0
+    ip -o link show | awk '
+        NR == 1 && $2 == "lo:" {
+            count = split($3, flags, /[<,>]/)
+            for (i = 1; i <= count; i++) present[flags[i]] = 1
+        }
+        END { exit !(NR == 1 && present["LOOPBACK"] && present["UP"] && present["MULTICAST"]) }
+    ' || die "Legacy DDS requires only loopback, up with multicast enabled."
+    ip -4 -o addr show dev lo | awk '$4 == "127.0.0.1/8" { found=1 } END { exit !found }' ||
+        die "Legacy DDS requires 127.0.0.1/8 on loopback."
+}
+legacy_unit_pid() {
+    local pid
+    pid=$(systemctl show -p MainPID --value "$1") || return 1
+    [[ $pid =~ ^[1-9][0-9]*$ ]] || return 1
+    printf '%s\n' "$pid"
+}
+check_runtime_units() {
+    local unit network
+    if [[ $PX4_COMPATIBILITY_PROFILE == legacy_1_14_passive ]]; then
+        [[ $(systemctl show -p PrivateNetwork --value drone-dds-net) == yes ]] ||
+            die "Install and load the Phase 7B private network anchor."
+    fi
+    for unit in drone-agent drone-stack; do
+        network=" $(systemctl show -p JoinsNamespaceOf --value "$unit") "
+        if [[ $PX4_COMPATIBILITY_PROFILE == legacy_1_14_passive ]]; then
+            [[ $(systemctl show -p PrivateNetwork --value "$unit") == yes &&
+               $network == ' drone-dds-net.service ' &&
+               " $(systemctl show -p BindsTo --value "$unit") " == *' drone-dds-net.service '* &&
+               " $(systemctl show -p After --value "$unit") " == *' drone-dds-net.service '* ]] ||
+                die "Install the Phase 7B legacy DDS drop-in for $unit and reload systemd."
+        else
+            [[ $network != *' drone-dds-net.service '* ]] ||
+                die "Remove the Phase 7B legacy DDS drop-in before modern_px4 deployment."
+        fi
+    done
+}
+require_legacy_namespace() {
+    require_legacy_network
+    [[ $PX4_COMPATIBILITY_PROFILE == legacy_1_14_passive ]] || return 0
+    local current pid unit
+    current=$(readlink /proc/self/ns/net)
+    for unit in "$@"; do
+        pid=$(legacy_unit_pid "$unit") || die "No running process for $unit."
+        [[ $current == "$(sudo readlink "/proc/$pid/ns/net")" ]] ||
+            die "$unit is outside the verifier's network namespace."
+    done
 }
 # Preserve existing operator configuration. Unit files also require comparison.
 install_default() {

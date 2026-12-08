@@ -10,7 +10,8 @@ import unittest
 
 CM5 = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(CM5))
-from health import telemetry_advancing
+from health import (delivered_samples, legacy_unavailable_unknown, telemetry_advancing,
+                    verify_transport_xml)
 from schema import prepare, validate_topics
 
 
@@ -25,6 +26,41 @@ class DataTests(unittest.TestCase):
         self.assertTrue(telemetry_advancing([first, last]))
         last.failsafe_flags_fresh = False
         self.assertFalse(telemetry_advancing([first, last]))
+
+    def test_discovery_alone_or_replayed_timestamps_cannot_pass(self):
+        for writers, samples in ((1, []), (1, [5]), (1, [5, 5]), (1, [6, 5]),
+                                  (1, [0, 5]), (0, [5, 6]), (2, [5, 6])):
+            with self.subTest(writers=writers, samples=samples):
+                self.assertFalse(delivered_samples(writers, samples))
+        self.assertTrue(delivered_samples(1, [5, 6]))
+
+    def test_legacy_unknown_telemetry_never_passes_as_valid(self):
+        fields = dict(battery_fresh=False, battery_remaining=float('nan'),
+                      land_detected_fresh=False, landed=False, ready_to_arm=False, command_pending=False,
+                      gps_fresh=False, gps_valid=False,
+                      local_position_fresh=False, position_valid=False)
+        self.assertTrue(legacy_unavailable_unknown([SimpleNamespace(**fields)]))
+        for name, value in (('battery_fresh', True), ('battery_remaining', 1.0),
+                            ('land_detected_fresh', True), ('landed', True),
+                            ('ready_to_arm', True), ('command_pending', True), ('gps_valid', True),
+                            ('position_valid', True)):
+            with self.subTest(field=name):
+                self.assertFalse(legacy_unavailable_unknown(
+                    [SimpleNamespace(**dict(fields, **{name: value}))]))
+
+    def test_legacy_xml_references_only_udp_and_rejects_misconfiguration(self):
+        original = CM5 / 'config/fastdds-legacy.xml'
+        verify_transport_xml(original)
+        with tempfile.TemporaryDirectory() as work:
+            profile = Path(work) / 'fastdds.xml'
+            with self.assertRaises(FileNotFoundError):
+                verify_transport_xml(profile)
+            for source, replacement in (('UDPv4', 'SHM'), ('false', 'true'),
+                                        ('<transport_id>legacy_udp</transport_id></userTransports>',
+                                         '<transport_id>other</transport_id></userTransports>')):
+                profile.write_text(original.read_text().replace(source, replacement))
+                with self.subTest(value=replacement), self.assertRaises(ValueError):
+                    verify_transport_xml(profile)
 
     def test_wrong_firmware_pin(self):
         try:
@@ -56,6 +92,13 @@ class DataTests(unittest.TestCase):
             self.assertIn('RestartSec=5s\n', unit)
             self.assertIn('User=drone-runtime\n', unit)
         self.assertIn('After=drone-agent.service\n', unit)
+        dropin = (CM5 / 'systemd/legacy/phase7b-network.conf').read_text()
+        for setting in ('BindsTo', 'After', 'JoinsNamespaceOf'):
+            self.assertIn(f'{setting}=drone-dds-net.service\n', dropin)
+        self.assertIn('PrivateNetwork=yes\n', dropin)
+        anchor = (CM5 / 'systemd/legacy/drone-dds-net.service').read_text()
+        self.assertIn('PrivateNetwork=yes\n', anchor)
+        self.assertIn('dev lo up multicast on\n', anchor)
 
 
 @unittest.skipUnless(sys.platform.startswith('linux'), 'Linux shell fixtures required')
@@ -80,6 +123,7 @@ class LinuxShellTests(unittest.TestCase):
             (self.work / name).write_text(fixture)
         (self.etc / 'os-release').write_text('ID=ubuntu\nVERSION_ID=22.04\n')
         (self.etc / 'fastdds.xml').touch()
+        shutil.copytree(CM5 / 'config', self.work / 'config')
         self.stub('uname', 'echo aarch64')
         self.stub('dpkg', 'echo arm64')
         self.stub('sudo', 'exec "$@"')
@@ -114,16 +158,68 @@ class LinuxShellTests(unittest.TestCase):
         self.assertIn('Missing absent-drone-command', result.stderr)
 
     def test_runtime_profile_requires_explicit_supported_selection(self):
-        for profile in [None, 'auto', 'modern_px4', 'legacy_1_14_passive']:
-            with self.subTest(profile=profile):
+        for profile, domain, accepted in ((None, '42', False), ('auto', '42', False),
+                                          ('modern_px4', '42', True), ('modern_px4', '0', False),
+                                          ('legacy_1_14_passive', '42', False),
+                                          ('legacy_1_14_passive', '0', True),
+                                          ('legacy_1_14_passive', '', False)):
+            with self.subTest(profile=profile, domain=domain):
                 setting = f'PX4_COMPATIBILITY_PROFILE={profile}\n' if profile else ''
-                (self.etc / 'drone.env').write_text('ROS_DOMAIN_ID=42\n' + setting)
+                (self.etc / 'drone.env').write_text(
+                    f'ROS_DOMAIN_ID={domain}\nPX4_TRANSPORT=serial\n' + setting)
                 result = self.shell('-c', '. ./lib.sh; load_runtime_config')
-                if profile in ('modern_px4', 'legacy_1_14_passive'):
-                    self.assertEqual(result.returncode, 0, result.stderr)
-                else:
-                    self.assertNotEqual(result.returncode, 0)
-                    self.assertIn('Set explicit PX4_COMPATIBILITY_PROFILE', result.stderr)
+                self.assertEqual(result.returncode == 0, accepted, result.stderr)
+
+    def test_legacy_roles_share_domain_and_udp_but_only_ros_loads_xml(self):
+        (self.etc / 'drone.env').write_text(
+            'PX4_COMPATIBILITY_PROFILE=legacy_1_14_passive\nROS_DOMAIN_ID=0\nPX4_TRANSPORT=serial\n')
+        for role in ('agent', 'stack'):
+            result = self.shell('-c', '. ./lib.sh; load_runtime_config "$1"; env', '_', role)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            env = dict(line.split('=', 1) for line in result.stdout.splitlines() if '=' in line)
+            for key, value in dict(ROS_DOMAIN_ID='0', ROS_LOCALHOST_ONLY='0', SKIP_DEFAULT_XML='1',
+                                   FASTDDS_BUILTIN_TRANSPORTS='UDPv4',
+                                   RMW_IMPLEMENTATION='rmw_fastrtps_cpp').items():
+                self.assertEqual(env[key], value)
+            if role == 'agent':
+                self.assertNotIn('FASTRTPS_DEFAULT_PROFILES_FILE', env)
+            else:
+                self.assertEqual(env['FASTRTPS_DEFAULT_PROFILES_FILE'],
+                                 str(self.work / 'config/fastdds-legacy.xml'))
+        (self.work / 'config/fastdds-legacy.xml').unlink()
+        self.assertIn('Missing release DDS profile',
+                      self.shell('-c', '. ./lib.sh; load_runtime_config stack').stderr)
+
+    def test_legacy_network_rejects_any_extra_interface(self):
+        self.stub('ip', """
+if [[ $1 == -4 ]]; then
+    echo '1: lo inet 127.0.0.1/8 scope host lo'
+else
+    echo '1: lo: <LOOPBACK,UP,LOWER_UP,MULTICAST> mtu 65536'
+fi
+""")
+        check = '. ./lib.sh; PX4_COMPATIBILITY_PROFILE=legacy_1_14_passive; require_legacy_network'
+        self.assertEqual(self.shell('-c', check).returncode, 0)
+        self.stub('ip', """
+echo '1: lo: <LOOPBACK,UP,LOWER_UP,MULTICAST> mtu 65536'
+echo '2: eth0: <BROADCAST,MULTICAST,UP> mtu 1500'
+""")
+        self.assertIn('requires only loopback', self.shell('-c', check).stderr)
+
+    def test_legacy_units_require_private_anchor_and_unambiguous_join(self):
+        check = '. ./lib.sh; PX4_COMPATIBILITY_PROFILE="$1"; check_runtime_units'
+        self.stub('systemctl', """
+case "$3" in
+    PrivateNetwork) echo yes ;;
+    JoinsNamespaceOf|BindsTo|After) echo drone-dds-net.service ;;
+esac
+""")
+        self.assertEqual(self.shell('-c', check, '_', 'legacy_1_14_passive').returncode, 0)
+        self.assertIn('Remove the Phase 7B',
+                      self.shell('-c', check, '_', 'modern_px4').stderr)
+        self.stub('systemctl', 'exit 1')
+        self.assertIn('private network anchor',
+                      self.shell('-c', check, '_', 'legacy_1_14_passive').stderr)
 
     def agent(self, transport, body):
         (self.work / 'ros').mkdir()
@@ -160,8 +256,16 @@ class LinuxShellTests(unittest.TestCase):
         self.assertEqual(destination.read_text(), 'operator edit\n')
 
     def test_failed_update_health_check_rolls_back_running_services(self):
+        self.exercise_failed_update('modern_px4', 'passive')
+
+    def test_failed_legacy_sample_gate_rolls_back_running_services(self):
+        self.exercise_failed_update('legacy_1_14_passive', 'transport')
+
+    def exercise_failed_update(self, profile, mode):
+        domain = 0 if profile == 'legacy_1_14_passive' else 42
         (self.etc / 'drone.env').write_text(
-            'PX4_COMPATIBILITY_PROFILE=modern_px4\nROS_DOMAIN_ID=42\n')
+            f'PX4_COMPATIBILITY_PROFILE={profile}\nROS_DOMAIN_ID={domain}\n'
+            'PX4_TRANSPORT=serial\nPX4_SERIAL_DEVICE=/dev/null\nPX4_BAUD_RATE=921600\n')
         old = self.opt / 'releases/old'
         old.mkdir()
         current = self.opt / 'state/current'
@@ -180,15 +284,27 @@ class LinuxShellTests(unittest.TestCase):
         scripts.mkdir(parents=True)
         (candidate / 'verified').touch()
         (candidate / 'commit').write_text('candidate\n')
-        (scripts / 'verify.sh').write_text('[[ "$1" == build ]]\n')
+        shutil.copytree(CM5 / 'config', scripts / 'config')
+        (scripts / 'verify.sh').write_text(
+            'echo "verify $1" >> "$TEST_LOG"\n[[ "$1" == build || "$1" == config ]]\n')
+        self.stub('ip', """
+if [[ $1 == -4 ]]; then
+    echo '1: lo inet 127.0.0.1/8 scope host lo'
+else
+    echo '1: lo: <LOOPBACK,UP,MULTICAST> mtu 65536'
+fi
+""")
+        self.stub('fuser', 'exit 1')
         self.stub('systemctl', 'echo "$* $(readlink "' + str(current) + '")" >> "$TEST_LOG"\n'
                                'if [[ $* == *ExecStartPre* ]]; then echo "' + str(recovery / 'activation.py') +
-                               ' boot"; elif [[ $1 == show ]]; then echo active; fi')
+                               f' boot"; elif [[ $* == *MainPID* ]]; then echo {os.getpid()}; '
+                               'elif [[ $1 == show ]]; then echo active; fi')
         result = self.shell('update.sh', '--activate', str(candidate))
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(current.resolve(), old)
         self.assertIn('rollback completed', result.stdout)
         calls = (self.work / 'calls').read_text()
+        self.assertIn(f'verify {mode}', calls)
         self.assertIn(f'start drone-stack {candidate}', calls)
         self.assertIn(f'start drone-agent drone-stack {old}', calls)
 

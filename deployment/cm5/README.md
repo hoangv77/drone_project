@@ -4,11 +4,14 @@ PX4 firmware contracts are explicit: `modern_px4` preserves the modern SITL ABI;
 `legacy_1_14_passive` pins vendor PX4 1.14.3 and forces telemetry-only operation.
 See [compatibility profiles and validation](COMPATIBILITY.md) before building.
 The profile is selected at build time and must match runtime configuration.
+For the physical CM5, follow the [Phase 7B validation and rollback runbook](PHASE7B.md).
+It covers the controller's explicit domain 0, UDPv4-only DDS, the private
+network namespace, and the sample delivery checks required during activation.
 
 See the [optional Phase 8 vision and recording setup](../../drone_project/vision/README.md)
 for the camera, AprilTag, ROS bag and compressed video components.
 
-The CM5 runs a Micro XRCE-DDS Agent and a separate ROS 2 Humble launch under systemd as `drone-runtime`. The Agent bridges one PX4 controller. The ROS stack publishes state, safety and mission telemetry. The command API stays available for compatibility and rejects requests in read-only mode. The passive manager starts in STANDBY and rejects operator control requests. It consumes telemetry with stage feedback disabled. The launch checks the local DDS graph for competing mission managers and PX4 command publishers before starting and while running. Use one dedicated domain for this stack. Graph checks depend on discovery and supervise only this launch. Restrict access to the DDS network and the host. [Repository audit](AUDIT.md)
+The CM5 runs a Micro XRCE-DDS Agent and a separate ROS 2 Humble launch under systemd as `drone-runtime`. The Agent bridges one PX4 controller. The ROS stack publishes state, safety and mission telemetry. The command API stays available for compatibility and rejects requests in read-only mode. The passive manager starts in STANDBY and rejects operator control requests. It consumes telemetry with stage feedback disabled. The launch checks the local DDS graph for competing mission managers and PX4 command publishers before starting and while running. Run one DDS graph per isolated deployment. Graph checks depend on discovery and supervise only this launch. Restrict access to the DDS network and the host. [Repository audit](AUDIT.md)
 
 ## Select and flash the OS
 
@@ -80,7 +83,8 @@ git -C "$PX4_SOURCE" fetch origin "$PX4_COMMIT"
 bash deployment/cm5/build.sh "$PX4_SOURCE" "$PX4_COMMIT" "$PROFILE"
 # Set RELEASE to the full "Verified release" path printed by build.sh.
 bash deployment/cm5/verify.sh build "$RELEASE" "$PROFILE" "$PX4_COMMIT"
-bash deployment/cm5/update.sh --activate "$RELEASE"
+# For legacy hardware, activate from the private namespace per PHASE7B.md.
+# For modern SITL, run: bash deployment/cm5/update.sh --activate "$RELEASE"
 ```
 
 The build uses a clean Git snapshot and a new directory under `/opt/drone/releases`. The schema tool extracts the exact firmware Git objects, stages `px4_msgs` using the Phase 6 tool, and validates the selected contract, required fields/constants, and nested message dependencies. `schema.json` records the profile, firmware SHA, DDS configuration digest, message versions (null for absent declarations), all input/schema hashes, and required/unavailable publications. The legacy inputs also match the checked-in exact firmware digests. Installed schemas, staged inputs, and the compiled interface profile are checked during verification. This establishes source/overlay consistency. Match the connected device to the firmware artifact separately. The build uses sequential colcon and single-job compilation. The installer leaves services disabled on a fresh installation.
@@ -89,14 +93,21 @@ The build uses a clean Git snapshot and a new directory under `/opt/drone/releas
 
 Use a propeller-free bench setup for all initial physical tests. For UART, use the carrier and flight controller manuals to confirm pinout, electrical levels, common reference and compatible signalling. Cross TX/RX for a compatible TTL UART. Verify power wiring separately and disable any conflicting console or getty on that port. Prefer a stable `/dev/serial/by-id/` or board-specific udev link where available. For USB, confirm the selected PX4 firmware actually exposes an XRCE-capable CDC serial interface. The USB connector may instead expose MAVLink or a bootloader. On Linux, use `ls -l /dev/serial/by-id`, `ls -l /dev/ttyUSB* /dev/ttyACM*` and `udevadm info --name="$DEVICE"` to identify and inspect the device.
 
-Use QGroundControl/PX4 console and the exact firmware's parameter docs to set `UXRCE_DDS_CFG` to the selected port, enable the XRCE client and match the port's baud rate, such as `SER_TEL2_BAUD` for a supported TELEM2 port. Reassign any existing service that owns that same port. Set `UXRCE_DDS_DOM_ID` to the configured ROS domain and `UXRCE_DDS_PTCFG` to localhost-only (value 1 on the Phase 6 PX4 line). Use unprefixed topics and reboot PX4 as required. Check `uxrce_dds_client status`. For UDP SITL, set the client target to the Agent's IP/port and use an isolated network or loopback. For a container, run SITL inside the container for loopback, or route UDP explicitly over a dedicated test network. XRCE UDP listens on the configured port and needs network isolation. [PX4 client configuration](https://docs.px4.io/main/en/middleware/uxrce_dds#starting-the-client)
+For the pinned controller, confirm the existing serial link, domain 0, and
+`uxrce_dds_client status` from the console. Follow [Phase 7B](PHASE7B.md) for
+configuration, the one-Agent ownership check, startup, and restart validation.
+For isolated UDP SITL, set the client target to the simulator Agent's IP/port
+and use a dedicated nonzero domain on an isolated network or loopback.
+[PX4 client configuration](https://docs.px4.io/main/en/middleware/uxrce_dds#starting-the-client)
 
+The following start commands assume the selected release has passed its
+activation check. For Phase 7B, complete the approved bench steps first.
 ```bash
 sudoedit /etc/drone/drone.env
 # Set PX4_COMPATIBILITY_PROFILE to the profile selected at build time.
 # Set PX4_TRANSPORT=serial (UART), usb (USB serial), or udp (SITL).
 # Set PX4_SERIAL_DEVICE and PX4_BAUD_RATE for serial/USB.
-# Set PX4_AGENT_UDP_PORT for UDP, and match ROS_DOMAIN_ID on PX4.
+# Set PX4_AGENT_UDP_PORT for modern UDP SITL. For legacy, use ROS_DOMAIN_ID=0.
 sudo systemctl start drone-agent
 sudo systemctl start drone-stack
 sudo systemctl status drone-agent drone-stack
@@ -122,7 +133,13 @@ The stack can monitor a disconnected controller. An unavailable serial device or
 
 ## Verification and diagnostics
 
+Use the [Phase 7B namespace wrapper](PHASE7B.md#approved-bench-validation-and-activation)
+around legacy live verification. `transport` adds the four typed DDS sample
+checks to the passive interlocks. `hardware` also requires the full profile's
+freshness, including GPS.
+
 ```bash
+bash deployment/cm5/verify.sh config "$RELEASE" "$PROFILE"    # operator settings and unit dependencies
 bash deployment/cm5/verify.sh passive "$RELEASE" "$PROFILE"   # disconnected launch and interlocks
 bash deployment/cm5/verify.sh sitl "$RELEASE" "$PROFILE"      # isolated UDP SITL
 bash deployment/cm5/verify.sh hardware "$RELEASE" "$PROFILE"  # propeller-free serial or USB bench
@@ -131,7 +148,8 @@ sudo journalctl -u drone-stack -u drone-agent -b --no-pager
 
 Live checks require a dedicated domain and verify the state, safety and mission streams. SITL/bench modes also require a running Agent and fresh PX4 data on the profile's required streams. Modern checks require landed/disarmed confirmation. Legacy checks require disarmed status and explicitly report landing state as unknown; missing battery/landing telemetry must remain unavailable. This does not establish vehicle readiness. A fresh safety report can legitimately say BLOCKED. Review the safety reasons before any later flight work.
 
-For ROS CLI diagnostics in the same machine or system container:
+The CLI example below is for modern SITL. For legacy hardware, use the
+[namespace and subscriber tools in the runbook](PHASE7B.md).
 
 ```bash
 source /opt/ros/humble/setup.bash
@@ -150,7 +168,8 @@ If PX4 topics are absent, check the device, service-account access, baud, port o
 
 ## Remote updates and rollback
 
-SSH to the CM5 and enter Jammy if using LXD. Use the same operator account and an unchanged repository checkout. Select an explicit reviewed commit or tag on GitHub and the verified firmware revision. The updater builds from a detached worktree, verifies the candidate before stopping services, then switches the release symlink. It restores the prior release if activation or the passive startup check fails. It preserves service enablement and uses `/opt/drone/state/deployments.log` for timestamped commit history. Unit and configuration changes need a separately reviewed install step. Previous builds are retained for rollback and disk use should be monitored.
+For legacy hardware, use the [Phase 7B activation and rollback steps](PHASE7B.md).
+The commands below apply to the modern profile. SSH to the CM5 and enter Jammy if using LXD. Use the same operator account and an unchanged repository checkout. Select an explicit reviewed commit or tag on GitHub and the verified firmware revision. The updater builds from a detached worktree, verifies the candidate before stopping services, then switches the release symlink. It restores the prior release if activation or the passive startup check fails. It preserves service enablement and uses `/opt/drone/state/deployments.log` for timestamped commit history. Unit and configuration changes need a separately reviewed install step. Previous builds are retained for rollback and disk use should be monitored.
 
 ```bash
 ssh OPERATOR@CM5_ADDRESS

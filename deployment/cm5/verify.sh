@@ -7,8 +7,22 @@ here=$(cd "$(dirname "$0")" && pwd)
 mode=$1
 release=$2
 profile=$3
-case $mode in build|passive|sitl|hardware) ;; *) die "Unknown verification mode: $mode";; esac
+case $mode in build|config|passive|transport|sitl|hardware) ;; *) die "Unknown verification mode: $mode";; esac
 case $profile in modern_px4|legacy_1_14_passive) ;; *) die "Unknown compatibility profile: $profile";; esac
+
+if [[ $mode == config ]]; then
+    load_runtime_config
+    [[ $PX4_COMPATIBILITY_PROFILE == "$profile" ]] || die "FAIL runtime profile differs from verified release."
+    if [[ $profile == legacy_1_14_passive ]]; then
+        require_serial_config
+        cmp -s "$FASTRTPS_DEFAULT_PROFILES_FILE" "$release/source/deployment/cm5/config/fastdds-legacy.xml" ||
+            die "FAIL legacy DDS profile missing or differs from candidate release."
+        python3 "$here/health.py" config "$FASTRTPS_DEFAULT_PROFILES_FILE"
+    fi
+    check_runtime_units
+    echo "PASS DDS runtime config and systemd unit settings"
+    exit 0
+fi
 
 trap 'printf "FAIL verification aborted at line %s\n" "$LINENO" >&2' ERR
 # Run in a subshell so die() contributes a check result.
@@ -43,12 +57,26 @@ if (( $# == 4 )); then pin=(--firmware-commit "$4"); fi
 python3 "$here/schema.py" verify "$release" "$(ros2 pkg prefix px4_msgs)" --profile "$profile" "${pin[@]}"
 echo 'PASS installed schemas match the selected source revision'
 if [[ $mode == build ]]; then
+    if [[ $profile == legacy_1_14_passive ]]; then
+        python3 "$here/health.py" config "$release/source/deployment/cm5/config/fastdds-legacy.xml"
+    fi
     echo 'SKIP live DDS, telemetry, mission and command interlock checks (build only)'
     exit 0
 fi
 load_runtime_config
 [[ $PX4_COMPATIBILITY_PROFILE == "$profile" ]] || die "FAIL runtime profile differs from verified release."
-if [[ $mode == hardware ]]; then
+if [[ $mode == transport && $profile != legacy_1_14_passive ]]; then
+    die "FAIL transport mode expects legacy_1_14_passive."
+fi
+if [[ $profile == legacy_1_14_passive ]]; then
+    check_runtime_units
+    units=(drone-dds-net drone-stack)
+    if [[ $mode != passive ]] || systemctl is-active --quiet drone-agent; then
+        units+=(drone-agent)
+    fi
+    require_legacy_namespace "${units[@]}"
+fi
+if [[ $mode == hardware || $mode == transport ]]; then
     [[ $PX4_TRANSPORT == serial || $PX4_TRANSPORT == usb ]] ||
         die "FAIL hardware verification expects a dedicated serial or USB connection."
 fi

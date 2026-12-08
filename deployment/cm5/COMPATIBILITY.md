@@ -126,6 +126,12 @@ their explicit freshness flags. A backward timestamp epoch or host-clock reset
 can invalidate the stored watermarks; restart the interface after clocks are
 synchronized if fresh source timestamps cannot advance beyond them.
 
+Phase 7B legacy deployment requires serial or USB XRCE, explicit
+`ROS_DOMAIN_ID=0`, and a loopback-only service network namespace inside LXD.
+The ROS stack uses the release-owned UDPv4 participant XML. The Agent uses
+Fast DDS 2.6.12's builtin UDPv4 selector. Modern SITL retains its nonzero
+localhost DDS domain. See the [transport runbook](PHASE7B.md).
+
 Live verification checks the runtime profile and absence of all `/fmu/in/`
 publishers. Legacy live telemetry requires only the five supported streams and
 checks that unavailable values remain unknown. It explicitly skips landing

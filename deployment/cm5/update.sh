@@ -16,6 +16,8 @@ log() {
 if [[ $# == 2 && $1 == --activate ]]; then
     candidate=$(realpath -e "$2")
 elif [[ $# == 4 ]]; then
+    [[ $4 != legacy_1_14_passive ]] ||
+        die "Build the legacy candidate separately and use --activate from the DDS namespace."
     ref=$1
     [[ $ref != -* && -n $ref ]] || die "Supply an explicit commit or approved tag."
     repo=$(git -C "$here" rev-parse --show-toplevel)
@@ -55,6 +57,18 @@ flock -n 9 || die "Another install, build or update is running."
 scripts=$candidate/source/deployment/cm5
 load_runtime_config
 bash "$scripts/verify.sh" build "$candidate" "$PX4_COMPATIBILITY_PROFILE"
+verification=passive
+if [[ $PX4_COMPATIBILITY_PROFILE == legacy_1_14_passive ]]; then
+    [[ -f $scripts/config/fastdds-legacy.xml ]] ||
+        die "For a pre-Phase 7B release, restore its operator config and use its updater."
+    bash "$scripts/verify.sh" config "$candidate" "$PX4_COMPATIBILITY_PROFILE"
+    require_legacy_namespace drone-dds-net
+    verification=transport
+    need fuser
+    require_serial_config
+else
+    check_runtime_units
+fi
 commit=$(cat "$candidate/commit")
 activation=/opt/drone/recovery/activation.py
 [[ -f $activation ]] || die "Install the Phase 8.5 recovery helper and service units first."
@@ -76,8 +90,14 @@ manage() {
 journal() {
     python3 -I "$activation" "$@" 8>&- 9>&-
 }
+serial_available() {
+    # Run fuser as root so a manually started Agent under another UID is visible.
+    # Test fuser's status inside sudo so an authorization failure cannot look like a free port.
+    sudo /bin/bash -c 'fuser -s "$1"; [[ $? == 1 ]]' _ "$PX4_SERIAL_DEVICE" 8>&- 9>&-
+}
 restore_running() {
     if (( ${#running[@]} )); then
+        [[ $verification != transport ]] || serial_available || return 1
         manage start "${running[@]}"
     fi
 }
@@ -102,9 +122,12 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 log "activating commit=$commit release=$candidate"
 manage stop drone-stack drone-agent
+if [[ $verification == transport ]]; then
+    serial_available || die "Cannot confirm exclusive access to $PX4_SERIAL_DEVICE. Check for a manual Agent."
+fi
 journal switch
 manage start drone-stack
-bash "$scripts/verify.sh" passive "$candidate" "$PX4_COMPATIBILITY_PROFILE" 8>&- 9>&-
+bash "$scripts/verify.sh" "$verification" "$candidate" "$PX4_COMPATIBILITY_PROFILE" 8>&- 9>&-
 for unit in drone-stack drone-agent; do
     systemctl is-active --quiet "$unit" 8>&- 9>&-
 done

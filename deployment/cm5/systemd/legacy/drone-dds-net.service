@@ -1,0 +1,13 @@
+[Unit]
+Description=Loopback-only DDS namespace for the passive CM5 stack
+
+[Service]
+Type=exec
+PrivateNetwork=yes
+ExecStartPre=/bin/sh -ec 'all=$$(/usr/sbin/ip -o link show); lo=$$(/usr/sbin/ip -o link show dev lo); test -n "$$lo" && test "$$all" = "$$lo"'
+ExecStartPre=/usr/sbin/ip link set dev lo up multicast on
+ExecStartPre=/usr/sbin/ip route replace 224.0.0.0/4 dev lo
+ExecStart=/usr/bin/sleep infinity
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true

@@ -21,7 +21,7 @@ if ! dpkg-query -W -f='${db:Status-Status}' ros2-apt-source 2>/dev/null | grep -
 fi
 sudo apt-get update
 sudo apt-get install -y git build-essential cmake python3-colcon-common-extensions \
-    python3-rosdep python3-yaml libspdlog-dev libssl-dev libtinyxml2-dev ros-humble-ros-base \
+    iproute2 psmisc python3-rosdep python3-yaml libspdlog-dev libssl-dev libtinyxml2-dev ros-humble-ros-base \
     ros-humble-fastrtps ros-humble-fastcdr ros-humble-rmw-fastrtps-cpp
 if [[ ${DRONE_WITH_VISION:-0} == 1 ]]; then
     sudo apt-get install -y ffmpeg ros-humble-camera-calibration
@@ -41,9 +41,26 @@ sudo test -d /opt/drone/releases ||
 sudo test -d /opt/drone/state ||
     sudo install -d -m 0755 -o "$(id -un)" /opt/drone/state
 sudo install -d -m 0755 /opt/drone/recovery
-sudo install -m 0644 "$here/activation.py" /opt/drone/recovery/activation.py
 install_default "$here/config/drone.env.example" /etc/drone/drone.env
 install_default "$here/config/fastdds.xml" /etc/drone/fastdds.xml
+load_runtime_config
+if [[ $PX4_COMPATIBILITY_PROFILE == legacy_1_14_passive ]]; then
+    python3 "$here/health.py" config "$FASTRTPS_DEFAULT_PROFILES_FILE"
+    source_unit=$here/systemd/legacy/drone-dds-net.service
+    destination=/etc/systemd/system/drone-dds-net.service
+    install_default "$source_unit" "$destination"
+    cmp -s "$source_unit" "$destination" ||
+        die "Existing $destination differs. Review and install it manually."
+    for unit in drone-agent.service drone-stack.service; do
+        directory=/etc/systemd/system/$unit.d
+        sudo install -d -m 0755 "$directory"
+        source_unit=$here/systemd/legacy/phase7b-network.conf
+        destination=$directory/phase7b-network.conf
+        install_default "$source_unit" "$destination"
+        cmp -s "$source_unit" "$destination" ||
+            die "Existing $destination differs. Review and install it manually."
+    done
+fi
 for unit in drone-agent.service drone-stack.service; do
     destination=/etc/systemd/system/$unit
     install_default "$here/systemd/$unit" "$destination"
@@ -51,6 +68,8 @@ for unit in drone-agent.service drone-stack.service; do
         die "Existing $destination differs. Review and install it manually."
 done
 sudo systemctl daemon-reload
+check_runtime_units
+sudo install -m 0644 "$here/activation.py" /opt/drone/recovery/activation.py
 
 agent_commit=57d086216d01ec43121845d385894a25987f8a2c
 agent=/opt/drone/agent-v2.4.2
