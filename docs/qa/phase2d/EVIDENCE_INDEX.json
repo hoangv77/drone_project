@@ -1,0 +1,134 @@
+{
+  "baseline": "2d56304",
+  "phase2c_raw_archive_sha256": "7c9f5ac4d670434f27b7de8fa50965ee056ea9447467a57002390dbc740f8a83",
+  "phase2c_verified_members": [
+    {
+      "path": "adapter-trace-contract/test_flight_mode.log",
+      "bytes": 23447,
+      "sha256": "1de966d2d129b783a7aa8956d88bb1c96b490b28aeb96263ac1e40e917f56eb9"
+    },
+    {
+      "path": "final-ACK-diagnostic/drop-evidence-valid/metrics.json",
+      "bytes": 8198612,
+      "sha256": "1a85ba49c5bc96d0e48871d94a507797339ff4697545895478daf0160f9e8b08"
+    },
+    {
+      "path": "final-ACK-diagnostic/drop-evidence-valid/valid-20261203-211959-ros.log",
+      "bytes": 15825,
+      "sha256": "73d36a504ba566c393b971e299f8e38fe8a5d5af03e883c2890490d28325d227"
+    },
+    {
+      "path": "final-nominal-recheck/drop-evidence-valid/metrics.json",
+      "bytes": 7938006,
+      "sha256": "e95ce57b986361a344c85591f37cf3fe9fcca2b34fd88948b1135d39c31b6fc7"
+    },
+    {
+      "path": "final-nominal-recheck/drop-evidence-valid/valid-20261203-210755-ros.log",
+      "bytes": 14254,
+      "sha256": "ffd914ae7453ce3997ee4ea8e3dd66a45245c1ea5ce10de63a466f786309fbf8"
+    }
+  ],
+  "clock_replay": {
+    "source_sha256": "a4d57b3fceea6996697d93bf97137046110be23e4ccc935d3cbe32863624c478",
+    "recovery_ack_source_minus_coordinator_request_ms": [
+      -80.662,
+      -79.948,
+      -79.348
+    ],
+    "largest_observed_mapping_error_ms_in_window": 96.37
+  },
+  "adapter_trace": {
+    "dispatches": 44,
+    "ignored": 11,
+    "predicate_counts": {
+      "command_mismatch": 2,
+      "target_mismatch": 2,
+      "external_ack": 1,
+      "at_or_before_request_fence": 6,
+      "at_or_before_last_ack": 2
+    },
+    "request_80": {
+      "request": "80",
+      "publishers": "1",
+      "command": "176",
+      "expected": "176",
+      "target": "42/190",
+      "expected_target": "42/190",
+      "external": "0",
+      "accepted": "0",
+      "stamp": "1796354264518781",
+      "fence": "1796354264598781",
+      "last_ack": "1796354264368039",
+      "receipt": "1796354264599522",
+      "line": 148,
+      "matched_predicates": [
+        "at_or_before_request_fence"
+      ]
+    }
+  },
+  "recorded_live_comparators": [
+    {
+      "attempt": "final-ACK-diagnostic",
+      "command_evidence_complete": true,
+      "adapter_dispatches": 3,
+      "adapter_ignored_ACKs": 0
+    },
+    {
+      "attempt": "final-nominal-recheck",
+      "command_evidence_complete": false,
+      "adapter_dispatches": 0,
+      "adapter_ignored_ACKs": 0
+    }
+  ],
+  "pinned_dds_map_sha256": {
+    "legacy": "80d9694d11a3ea1961e112b7ec1540d24dab07c0473a8a56c398d5fd12437e96",
+    "modern": "b7ddfa48df6125fae8090f28c816aec55e6972960d7dbea0ecfa15c5ea08eecc"
+  },
+  "recorded_vision": {
+    "upstream_revision": "b7c0ebe9aa20f82ec7a828579004f9e706bfecd9",
+    "fixture_sha256": {
+      "33369213973_9d9bb4cc96_c.jpg": "6f2888334e65440576a6424928a230b82461b1a0a42d87d3b8835d6385901481",
+      "33369213973_9d9bb4cc96_c.txt": "0237b369c1873bd1e603d185573266030e59945cbe7f55ddf958337eaaefd002",
+      "34085369442_304b6bafd9_c.jpg": "386c70bbd4d98dc0954d053240e73824fa8e07bdf8dc7f99ea50cac872b9b065",
+      "34085369442_304b6bafd9_c.txt": "521300049f229c66f98ac35b9354b1a638ed8dd5724d20a96f17e21625905eb6",
+      "34139872896_defdb2f8d9_c.jpg": "435a619d642e2d50fb32224dc8e12992b08c2a596b02deee3fba497d3bff672a",
+      "34139872896_defdb2f8d9_c.txt": "2361b3340286253eb67e8cfa467a6e9bb02e49b11d1ee8ee117aae9614bbf9bb"
+    },
+    "recorded_image_results": [
+      {
+        "fixture": "33369213973_9d9bb4cc96_c.jpg",
+        "reference": 12,
+        "matched": 9,
+        "missed": 3,
+        "unexpected": []
+      },
+      {
+        "fixture": "34085369442_304b6bafd9_c.jpg",
+        "reference": 25,
+        "matched": 13,
+        "missed": 12,
+        "unexpected": []
+      },
+      {
+        "fixture": "34139872896_defdb2f8d9_c.jpg",
+        "reference": 10,
+        "matched": 7,
+        "missed": 3,
+        "unexpected": []
+      }
+    ],
+    "initial_fixture_failure": {
+      "affected_images": 3,
+      "stage": "CameraInfo construction before publication",
+      "error": "AssertionError: The 'p' field must be a set or sequence with length 12",
+      "cause": "Surrogate projection in the first test draft contained 13 elements",
+      "log_sha256": "0ae2888c95744676e6b883491a90114c425caeb03cd6337c8fee1206e0b6b924"
+    },
+    "successful_execution": {
+      "tests": 13,
+      "failures": 0,
+      "skipped": 0,
+      "log_sha256": "d44db0b62159f19455d66f7a3a3d163a7206a7b1fb91605bf3d648fa08000c46"
+    }
+  }
+}

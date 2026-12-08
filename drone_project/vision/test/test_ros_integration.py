@@ -1,5 +1,6 @@
 """Opt-in tests using the installed Humble package in an isolated domain."""
 from contextlib import contextmanager
+import json
 import os
 from pathlib import Path
 import signal
@@ -117,6 +118,89 @@ class IntegrationTest(unittest.TestCase):
                 broadcaster.sendTransform(transform)
                 self.until(lambda: bool(validated))
                 self.assertEqual({tag.id for tag in validated[-1].detections}, {0, 1})
+
+    @unittest.skipUnless(os.environ.get('PHASE2D_APRILTAG_FIXTURES'),
+                         'requires recorded AprilTag fixtures')
+    def test_recorded_apriltag_frames(self):
+        import cv2
+        from cv_bridge import CvBridge
+        import numpy as np
+        from ament_index_python.packages import get_package_share_directory
+        from apriltag_msgs.msg import AprilTagDetectionArray
+        from sensor_msgs.msg import CameraInfo, Image
+
+        folder = Path(os.environ['PHASE2D_APRILTAG_FIXTURES'])
+        photos = sorted(folder.glob('*.jpg'))
+        self.assertTrue(photos, f'No recorded JPG fixtures in {folder}')
+        image_pub = self.node.create_publisher(Image, '/camera/image_raw', 2)
+        info_pub = self.node.create_publisher(CameraInfo, '/camera/camera_info', 2)
+        raw = []
+        self.node.create_subscription(AprilTagDetectionArray, '/vision/detections', raw.append, 10)
+        tag_config = Path(get_package_share_directory('drone_vision')) / 'config/apriltag.yaml'
+        bridge = CvBridge()
+        with process(['ros2', 'launch', 'drone_vision', 'vision.launch.py', f'tag_config:={tag_config}']):
+            for photo in photos:
+                with self.subTest(photo=photo.name):
+                    pixels = cv2.imread(str(photo), cv2.IMREAD_GRAYSCALE)
+                    self.assertIsNotNone(pixels, f'Unreadable fixture {photo}')
+                    references = []
+                    for line in photo.with_suffix('.txt').read_text().splitlines():
+                        tag, *corners = line.split(',')
+                        polygon = np.array([corner.strip().strip('()').split() for corner in corners],
+                                           dtype=np.float32)
+                        self.assertEqual(polygon.shape, (4, 2))
+                        references.append((int(tag), polygon))
+                    self.assertTrue(references)
+                    height, width = pixels.shape
+                    cx, cy = width / 2, height / 2
+                    frame = bridge.cv2_to_imgmsg(pixels, 'mono8')
+                    frame.header.frame_id = 'camera_optical_frame'
+                    # Surrogate intrinsics permit detection replay. They carry no metric pose claim.
+                    info = CameraInfo(width=width, height=height, distortion_model='plumb_bob',
+                                      d=[0.] * 5, k=[500., 0., cx, 0., 500., cy, 0., 0., 1.],
+                                      r=[1., 0., 0., 0., 1., 0., 0., 0., 1.],
+                                      p=[500., 0., cx, 0., 0., 500., cy, 0., 0., 0., 1., 0.])
+                    raw.clear()
+                    sent = set()
+
+                    def publish():
+                        stamp = self.node.get_clock().now().to_msg()
+                        frame.header.stamp = stamp
+                        info.header = frame.header
+                        sent.add((stamp.sec, stamp.nanosec))
+                        info_pub.publish(info)
+                        image_pub.publish(frame)
+
+                    def received_scene():
+                        return next((array for array in raw
+                                     if (array.header.stamp.sec, array.header.stamp.nanosec) in sent), None)
+
+                    timer = self.node.create_timer(0.1, publish)
+                    try:
+                        self.until(received_scene)
+                    finally:
+                        self.node.destroy_timer(timer)
+                    result = received_scene()
+                    self.assertEqual(result.header.frame_id, frame.header.frame_id)
+                    unmatched = references.copy()
+                    unexpected = []
+                    for detection in result.detections:
+                        self.assertEqual(detection.family.removeprefix('tag'), '36h11')
+                        self.assertEqual(detection.hamming, 0)
+                        center = (detection.centre.x, detection.centre.y)
+                        match = next((index for index, (tag, polygon) in enumerate(unmatched)
+                                      if tag == detection.id and cv2.pointPolygonTest(polygon, center, False) >= 0),
+                                     None)
+                        if match is None:
+                            unexpected.append({'id': detection.id, 'center': center})
+                        else:
+                            del unmatched[match]
+                    matched = len(references) - len(unmatched)
+                    print(json.dumps(dict(fixture=photo.name, reference=len(references),
+                                          matched=matched, missed=len(unmatched), unexpected=unexpected)),
+                          flush=True)
+                    self.assertGreater(matched, 0)
+                    self.assertFalse(unexpected)
 
     def test_bag_video_stop_and_playback(self):
         from ament_index_python.packages import get_package_share_directory
