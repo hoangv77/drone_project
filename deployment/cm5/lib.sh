@@ -91,7 +91,7 @@ legacy_unit_pid() {
     printf '%s\n' "$pid"
 }
 check_runtime_units() {
-    local unit network
+    local unit network temporary
     if [[ $PX4_COMPATIBILITY_PROFILE == legacy_1_14_passive ]]; then
         [[ $(systemctl show -p PrivateNetwork --value drone-dds-net) == yes ]] ||
             die "Install and load the Phase 7B private network anchor."
@@ -104,6 +104,17 @@ check_runtime_units() {
                " $(systemctl show -p BindsTo --value "$unit") " == *' drone-dds-net.service '* &&
                " $(systemctl show -p After --value "$unit") " == *' drone-dds-net.service '* ]] ||
                 die "Install the Phase 7B legacy DDS drop-in for $unit and reload systemd."
+            if [[ $unit == drone-stack ]]; then
+                [[ $(systemctl show -p PrivateTmp --value "$unit") == yes &&
+                   $(systemctl show -p ProtectSystem --value "$unit") == strict &&
+                   $(systemctl show -p ProtectHome --value "$unit") == yes ]] ||
+                    die "Keep PrivateTmp=yes, ProtectSystem=strict and ProtectHome=yes for drone-stack."
+                temporary=" $(systemctl show -p Environment --value "$unit") "
+                [[ $(systemctl show -p RuntimeDirectory --value "$unit") == drone-stack-tmp &&
+                   $(systemctl show -p RuntimeDirectoryMode --value "$unit") == 0700 &&
+                   $temporary == *' TMPDIR=/run/drone-stack-tmp '* ]] ||
+                    die "Install the Phase 7B stack temporary-directory drop-in and reload systemd."
+            fi
         else
             [[ $network != *' drone-dds-net.service '* ]] ||
                 die "Remove the Phase 7B legacy DDS drop-in before modern_px4 deployment."

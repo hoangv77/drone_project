@@ -44,28 +44,24 @@ sudo install -d -m 0755 /opt/drone/recovery
 install_default "$here/config/drone.env.example" /etc/drone/drone.env
 install_default "$here/config/fastdds.xml" /etc/drone/fastdds.xml
 load_runtime_config
+install_unit() {
+    install_default "$1" "$2"
+    cmp -s "$1" "$2" || die "Existing $2 differs. Review and install it manually."
+}
 if [[ $PX4_COMPATIBILITY_PROFILE == legacy_1_14_passive ]]; then
     python3 "$here/health.py" config "$FASTRTPS_DEFAULT_PROFILES_FILE"
-    source_unit=$here/systemd/legacy/drone-dds-net.service
-    destination=/etc/systemd/system/drone-dds-net.service
-    install_default "$source_unit" "$destination"
-    cmp -s "$source_unit" "$destination" ||
-        die "Existing $destination differs. Review and install it manually."
+    legacy_units=$here/systemd/legacy
+    install_unit "$legacy_units/drone-dds-net.service" /etc/systemd/system/drone-dds-net.service
     for unit in drone-agent.service drone-stack.service; do
         directory=/etc/systemd/system/$unit.d
         sudo install -d -m 0755 "$directory"
-        source_unit=$here/systemd/legacy/phase7b-network.conf
-        destination=$directory/phase7b-network.conf
-        install_default "$source_unit" "$destination"
-        cmp -s "$source_unit" "$destination" ||
-            die "Existing $destination differs. Review and install it manually."
+        install_unit "$legacy_units/phase7b-network.conf" "$directory/phase7b-network.conf"
     done
+    install_unit "$legacy_units/phase7b-stack-tmp.conf" \
+        /etc/systemd/system/drone-stack.service.d/phase7b-stack-tmp.conf
 fi
 for unit in drone-agent.service drone-stack.service; do
-    destination=/etc/systemd/system/$unit
-    install_default "$here/systemd/$unit" "$destination"
-    cmp -s "$here/systemd/$unit" "$destination" ||
-        die "Existing $destination differs. Review and install it manually."
+    install_unit "$here/systemd/$unit" "/etc/systemd/system/$unit"
 done
 sudo systemctl daemon-reload
 check_runtime_units

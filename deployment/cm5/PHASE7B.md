@@ -20,6 +20,34 @@ The two legacy services join a dedicated, loopback-only systemd network namespac
 
 A controlled follow-up can keep the same Agent, PX4, QoS, schema, domain, and namespace while comparing three reader processes sequentially: default builtins, built-in UDPv4 only, then custom UDPv4 with and without a whitelist. Keep `ROS_LOCALHOST_ONLY=0` during that comparison and record discovery, matched publishers, typed counts and source timestamps. Test `ROS_LOCALHOST_ONLY=1` separately. For locator differences the comparison needs a multi-interface **isolated lab** namespace. Use an approved bounded packet capture to confirm SPDP/SEDP locators and RTPS user data if the simpler comparisons disagree. Agent builtins can be compared in a separate bench window with one Agent and fixed subscriber settings. Preserve failures and variances across repeats.
 
+## CM5 service startup and temporary files
+
+Activation of `48e0d1e895e2b7f818ddd437277fa7b8c02c15a2` reached the
+supervised ROS 2 launch, which failed while creating temporary parameter
+files with `OSError: No usable temporary directory found in ['/tmp',
+'/var/tmp', '/usr/tmp', '/']`. The activation rollback succeeded. Disk
+capacity, inodes, and normal `/tmp` permissions were healthy.
+
+On the CM5, a transient service could write temporary files with
+`PrivateTmp=yes`, `ProtectSystem=strict`, and `ProtectHome=yes`. Adding
+`PrivateNetwork=yes`, `JoinsNamespaceOf=drone-dds-net.service`, and
+`ReadWritePaths=/opt/drone/state` reproduced a read-only mount error
+(`EROFS`). Adding `/tmp` and `/var/tmp` to `ReadWritePaths` made both
+writable. The experiment isolates the failure to the combined systemd
+sandbox on this target. The individual setting or mount operation that
+produces the read-only view has not been isolated.
+
+A stack-only `ReadWritePaths=/tmp` probe under Jammy systemd 249 exposed
+the system manager's `/tmp` inside the joined service despite
+`PrivateTmp=yes`. The revised legacy stack drop-in uses a narrower
+write location. Systemd creates `/run/drone-stack-tmp` for
+`drone-runtime` with mode `0700`, makes it writable under
+`ProtectSystem=strict`, and removes it when the service stops.
+`TMPDIR` sends Python's launch parameter files there. Keep `TMPDIR`
+under the stack unit's control. An assignment in
+`/etc/drone/drone.env` takes precedence over the unit's environment.
+[systemd.exec options](https://www.freedesktop.org/software/systemd/man/249/systemd.exec.html)
+
 ## Prepare on the CM5
 
 The fetch, source verification, package inspection, and build preparation below leave the running Agent and service selection alone. Use a provisioned build environment. A build may ask rosdep to install missing packages. Review any package changes first if the container is serving an existing deployment.
@@ -33,7 +61,7 @@ BRANCH=codex/phase7b-cm5-dds-transport
 git fetch --no-tags origin "refs/heads/$BRANCH"
 CANDIDATE_COMMIT=$(git rev-parse 'FETCH_HEAD^{commit}')
 git show -s --format='%H %s' "$CANDIDATE_COMMIT"
-WORKTREE="$HOME/drone-phase7b-validation"
+WORKTREE="$HOME/drone-phase7b-validation-${CANDIDATE_COMMIT:0:12}"
 git worktree add --detach "$WORKTREE" "$CANDIDATE_COMMIT"
 cd "$WORKTREE"
 
@@ -69,6 +97,54 @@ Record the controller's firmware identity, domain, and XRCE status from the exis
 
 These steps require an operator-approved maintenance window. Keep the controller disarmed and propellers removed. Record the prior release and service enablement/running states. If an existing manual Agent owns `/dev/px4`, coordinate with its owner to stop that process before starting the candidate Agent. Never probe by opening the serial node from a second process. If the device can also be opened from the LXD host, check the corresponding host device there too.
 
+First run the isolated startup regression from the revised worktree after
+the runtime account and state directory are provisioned. It starts a
+disposable namespace anchor and probe under the system manager. The
+probe joins that namespace as `drone-runtime`, writes and reads a
+temporary YAML file in its mode-`0700` runtime directory, and checks that
+the manager's `/tmp` and system filesystem remain protected. It does not open the serial device
+or start the deployed Agent or stack.
+
+```bash
+cd "$WORKTREE"
+sudo env CM5_TEST_SYSTEMD_TMP=1 PYTHONDONTWRITEBYTECODE=1 \
+  /usr/bin/python3 -m unittest discover -s deployment/cm5/tests -p test_systemd.py -v
+```
+
+If the initial Phase 7B network units are already installed, keep those
+units and the current environment. During the approved window, review
+and add the single new drop-in, reload systemd, and check the effective
+settings. Existing custom versions of the drop-in require review before
+replacement.
+
+```bash
+TMP_DROPIN=/etc/systemd/system/drone-stack.service.d/phase7b-stack-tmp.conf
+if sudo test -e "$TMP_DROPIN"; then
+  sudo diff -u "$TMP_DROPIN" "$SCRIPTS/systemd/legacy/phase7b-stack-tmp.conf"
+else
+  sudo install -m 0644 "$SCRIPTS/systemd/legacy/phase7b-stack-tmp.conf" "$TMP_DROPIN"
+fi
+# Continue only if the file matches the candidate.
+sudo systemctl daemon-reload
+systemctl show drone-stack -p PrivateTmp -p ProtectSystem -p ProtectHome \
+  -p RuntimeDirectory -p RuntimeDirectoryMode -p ReadWritePaths
+bash "$SCRIPTS/verify.sh" config "$RELEASE" "$PROFILE"
+```
+
+Before continuing the upgrade, record the previous release and service
+states. Coordinate the stop with the operator as described above.
+
+```bash
+PREVIOUS_RELEASE=$(readlink -e /opt/drone/state/current || true)
+systemctl show drone-agent drone-stack -p ActiveState -p UnitFileState
+sudo systemctl stop drone-stack drone-agent
+sudo fuser -v /dev/px4   # Confirm the device is free.
+```
+
+Resume at `sudo systemctl start drone-dds-net` in the block below. A
+release-only rollback can keep the compatible stack drop-in. Remove it along with the network drop-ins only when undoing
+the full Phase 7B systemd migration.
+
 The migration commands assume the original Phase 8.5 units/helper already exist and the Phase 7B paths are new. Review any existing Phase 7B files separately and preserve operator drop-ins. Use the full `install.sh` only for a separately reviewed fresh install, or if its dependencies and existing units require that procedure.
 
 ```bash
@@ -88,15 +164,18 @@ sudoedit /etc/drone/drone.env
 # ROS_DOMAIN_ID=0
 
 for unit_file in /etc/systemd/system/drone-dds-net.service \
-  /etc/systemd/system/{drone-agent,drone-stack}.service.d/phase7b-network.conf; do
+  /etc/systemd/system/{drone-agent,drone-stack}.service.d/phase7b-network.conf \
+  /etc/systemd/system/drone-stack.service.d/phase7b-stack-tmp.conf; do
   sudo test ! -e "$unit_file" || { printf 'Review existing %s\n' "$unit_file"; break; }
 done
-# Continue only if all three paths were absent.
+# Continue only if all four paths were absent.
 sudo install -m 0644 "$SCRIPTS/systemd/legacy/drone-dds-net.service" /etc/systemd/system/
 for unit in drone-agent drone-stack; do
   sudo install -d -m 0755 "/etc/systemd/system/$unit.service.d"
   sudo install -m 0644 "$SCRIPTS/systemd/legacy/phase7b-network.conf" "/etc/systemd/system/$unit.service.d/"
 done
+sudo install -m 0644 "$SCRIPTS/systemd/legacy/phase7b-stack-tmp.conf" \
+  /etc/systemd/system/drone-stack.service.d/
 sudo systemctl daemon-reload
 bash "$SCRIPTS/verify.sh" config "$RELEASE" "$PROFILE"
 sudo systemctl start drone-dds-net
@@ -147,13 +226,19 @@ dds bash "$SCRIPTS/update.sh" --activate "$RELEASE"
 # The updater retains the original running states. Start the bench stack if it was stopped.
 sudo systemctl start drone-stack
 sudo systemctl restart drone-agent drone-stack
+sudo stat -c '%U %a %n' /run/drone-stack-tmp    # Expect drone-runtime 700.
+systemctl show drone-agent drone-stack -p ActiveState -p NRestarts
 dds bash "$SCRIPTS/verify.sh" transport "$RELEASE" "$PROFILE"
+systemctl show drone-agent drone-stack -p ActiveState -p NRestarts
 dds bash "$SCRIPTS/verify.sh" hardware "$RELEASE" "$PROFILE" "$PX4_COMMIT"
 sudo journalctl -b --no-pager -u drone-dds-net -u drone-agent -u drone-stack -n 100
 ```
 
 Legacy uses a separate build and `--activate` because the private DDS namespace
 has no route to GitHub. Run fetches and builds from the ordinary container shell.
+After activation, review the stack journal for successful node startup
+and compare service restart counts across the transport check. Any new
+temporary-file error or restart requires investigation before proceeding.
 The activation transaction checks the candidate config, then requires the actual typed streams, streaming onboard state/safety/mission topics, read-only and monitor-only parameters, disarmed status, blocked legacy permissions, and zero observed `/fmu/in/` publishers. Full hardware verification additionally requires profile freshness, including GPS, odometry, and failsafe flags. Capture both results. With GPS absent, full hardware verification is expected to fail. Validity flags, battery/landing availability and preflight blockers must reflect the real sources. A failed gate blocks production activation. Repeat the transport and hardware checks after approved reconnect, restart, and reboot, and verify that default domain 0 participants outside the namespace cannot see the candidate graph. Keep enabled service state unchanged until separately approved.
 
 ## Rollback
@@ -166,13 +251,14 @@ dds bash "$PREVIOUS_SCRIPTS/update.sh" --activate "$PREVIOUS_RELEASE"
 dds bash "$PREVIOUS_SCRIPTS/verify.sh" transport "$PREVIOUS_RELEASE" "$PROFILE"
 ```
 
-For the first migration, restore the backed-up environment and remove the three **new** unit files. Do this with both services stopped. This also handles an automatic rollback that already restored the old symlink but left the migration files in place.
+For the first migration, restore the backed-up environment and remove the four **new** unit files. Do this with both services stopped. This also handles an automatic rollback that already restored the old symlink but left the migration files in place.
 
 ```bash
 sudo systemctl stop drone-stack drone-agent drone-dds-net
 sudo cp -a "$BACKUP/drone.env" /etc/drone/drone.env
 sudo rm /etc/systemd/system/drone-dds-net.service \
-  /etc/systemd/system/{drone-agent,drone-stack}.service.d/phase7b-network.conf
+  /etc/systemd/system/{drone-agent,drone-stack}.service.d/phase7b-network.conf \
+  /etc/systemd/system/drone-stack.service.d/phase7b-stack-tmp.conf
 sudo systemctl daemon-reload
 readlink -e /opt/drone/state/current
 # With a recorded previous verified release, restore it if the journal still selects the candidate.
@@ -193,7 +279,11 @@ Use the previous updater command only when a previous runtime-verified release e
 
 - Mac deployment tests reported 9 passes and 22 skips. The isolated ARM64 Jammy container on the Mac reported 27 passes and 4 skips, including passing activation and rollback fixtures. The remaining skips need firmware repositories, a matching ROS overlay, or a running systemd user manager.
 - Independent ROS 2 Humble processes exchanged three ordered typed samples with the candidate profile in a loopback-only Linux container using Fast DDS 2.6.12 and Fast CDR 1.0.29. A second reader also received three samples with builtins disabled via the environment, which confirms the explicit custom transport loaded. The test used a synthetic ROS topic and no XRCE Agent or serial device.
-- XML and shell syntax checks and systemd unit syntax verification passed. Target systemd/LXD namespace behavior and hardware acceptance are still pending.
+- The temporary-directory follow-up passed the real namespace regression on
+  ARM64 Jammy with systemd 249 in an offline container. It also passed
+  effective unit configuration verification with the repository drop-ins
+  loaded. Repeat the regression and activation on the CM5 LXD target.
+- Shell and unit syntax checks passed. Hardware acceptance remains pending.
 
 ## Remaining release gates
 

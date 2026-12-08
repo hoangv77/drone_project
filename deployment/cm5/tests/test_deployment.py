@@ -99,6 +99,11 @@ class DataTests(unittest.TestCase):
         anchor = (CM5 / 'systemd/legacy/drone-dds-net.service').read_text()
         self.assertIn('PrivateNetwork=yes\n', anchor)
         self.assertIn('dev lo up multicast on\n', anchor)
+        tmp = (CM5 / 'systemd/legacy/phase7b-stack-tmp.conf').read_text()
+        self.assertNotIn('ReadWritePaths=', tmp)
+        self.assertIn('RuntimeDirectory=drone-stack-tmp\n', tmp)
+        self.assertIn('RuntimeDirectoryMode=0700\n', tmp)
+        self.assertIn('Environment=TMPDIR=/run/drone-stack-tmp\n', tmp)
 
 
 @unittest.skipUnless(sys.platform.startswith('linux'), 'Linux shell fixtures required')
@@ -206,17 +211,32 @@ echo '2: eth0: <BROADCAST,MULTICAST,UP> mtu 1500'
 """)
         self.assertIn('requires only loopback', self.shell('-c', check).stderr)
 
-    def test_legacy_units_require_private_anchor_and_unambiguous_join(self):
+    def test_legacy_units_require_private_anchor_and_stack_tmp(self):
         check = '. ./lib.sh; PX4_COMPATIBILITY_PROFILE="$1"; check_runtime_units'
         self.stub('systemctl', """
 case "$3" in
-    PrivateNetwork) echo yes ;;
+    PrivateNetwork|ProtectHome) echo yes ;;
+    PrivateTmp) echo "${TEST_PRIVATE_TMP:-yes}" ;;
+    ProtectSystem) echo strict ;;
+    RuntimeDirectory) echo "${TEST_RUNTIME_DIR-drone-stack-tmp}" ;;
+    RuntimeDirectoryMode) echo "${TEST_RUNTIME_MODE-0700}" ;;
+    Environment) echo "ROS_LOG_DIR=/var/lib/drone-runtime/log ${TEST_TMP_ENV-TMPDIR=/run/drone-stack-tmp}" ;;
     JoinsNamespaceOf|BindsTo|After) echo drone-dds-net.service ;;
 esac
 """)
         self.assertEqual(self.shell('-c', check, '_', 'legacy_1_14_passive').returncode, 0)
         self.assertIn('Remove the Phase 7B',
                       self.shell('-c', check, '_', 'modern_px4').stderr)
+        for override in ('TEST_RUNTIME_DIR=', 'TEST_RUNTIME_MODE=0755', 'TEST_TMP_ENV=TMPDIR=/tmp'):
+            with self.subTest(override=override):
+                result = self.shell('-c', 'export "$2"; ' + check,
+                                    '_', 'legacy_1_14_passive', override)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('stack temporary-directory drop-in', result.stderr)
+        result = self.shell('-c', 'export TEST_PRIVATE_TMP=no; ' + check,
+                            '_', 'legacy_1_14_passive')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Keep PrivateTmp=yes', result.stderr)
         self.stub('systemctl', 'exit 1')
         self.assertIn('private network anchor',
                       self.shell('-c', check, '_', 'legacy_1_14_passive').stderr)
