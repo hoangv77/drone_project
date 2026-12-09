@@ -1,0 +1,1472 @@
+{
+  "date": "2026-12-09",
+  "base": "c6e4a23390e0d5a7d28b1e8277eedd54827b895e",
+  "workflow_run": 48408021836,
+  "workflow_artifact": 16335593360,
+  "workflow_artifact_sha256": "4ebf74f75b1ce627d99e05f7d25850530cb5a06c6f09f90ac80580c355d83b74",
+  "campaigns": {
+    "campaign": {
+      "px4_commit": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+      "phases": {
+        "clock-preflight": 0,
+        "python-venv": 0,
+        "python-dependencies": 0,
+        "python-runtime": 0,
+        "schema-prepare": 0,
+        "build": 0,
+        "schema-verify": 0,
+        "ros-tests": 0,
+        "ros-results": 0,
+        "simulation-unit": 0,
+        "sitl-suite": 1
+      },
+      "workload_clock_passed": false,
+      "environment_validated": false,
+      "flight_safety_passed": false,
+      "target_assertions_executed": true,
+      "sitl_terminal_sources_fresh": true,
+      "clock-preflight": {
+        "duration_s": 60.0,
+        "observed_duration_s": 60.016785819,
+        "maximum_absolute_step_s": 0.005336029,
+        "maximum_absolute_offset_change_s": 0.005331487,
+        "maximum_sampling_gap_s": 0.083278625,
+        "monotonic_regressions": 0,
+        "steps_above_adapter_50ms_limit": 0,
+        "passed": true,
+        "steps_over_50ms": []
+      },
+      "clock-workload": {
+        "duration_s": 3600.0,
+        "observed_duration_s": 552.013830627,
+        "maximum_absolute_step_s": 81.055196944,
+        "maximum_absolute_offset_change_s": 81.0558681,
+        "maximum_sampling_gap_s": 0.28393675,
+        "monotonic_regressions": 0,
+        "steps_above_adapter_50ms_limit": 1,
+        "passed": false,
+        "steps_over_50ms": [
+          {
+            "elapsed_s": 346.172267366,
+            "wall_ns": 1796851350582559041,
+            "monotonic_ns": 600403604856,
+            "wall_minus_steady_step_s": 81.055196944
+          }
+        ]
+      },
+      "trials": [
+        {
+          "scenario": "valid",
+          "outcome": "stabilized",
+          "passed": true,
+          "returncode": 0,
+          "detail": "Throw stabilized; PX4 LOITER holds airborne vehicle; no next mission enabled",
+          "verdict": {
+            "executed": true,
+            "behavior_passed": true,
+            "safety_passed": true,
+            "passed": true,
+            "failures": [],
+            "reason": "Accepted"
+          },
+          "startup_qualified_at_s": 35.64306455799999,
+          "startup_readiness_events": [
+            {
+              "monotonic_s": 625.081104034,
+              "reason": "waiting_for_post_mode_samples",
+              "dwell_reset": false,
+              "t": 19.84274750899999
+            },
+            {
+              "monotonic_s": 625.182740909,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 19.944384384000045
+            },
+            {
+              "monotonic_s": 625.682873993,
+              "reason": "native_preflight_checks_failed",
+              "dwell_reset": true,
+              "t": 20.444517468000072
+            },
+            {
+              "monotonic_s": 630.782695828,
+              "reason": "safety_launch_denied",
+              "dwell_reset": false,
+              "t": 25.544339303000015
+            },
+            {
+              "monotonic_s": 630.881106912,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 25.642750386999978
+            }
+          ],
+          "terminal_telemetry_fresh": true,
+          "terminal_mission_fresh": true,
+          "terminal_command_pending": false,
+          "terminal_failsafe": false,
+          "final_armed": true,
+          "final_landed": false,
+          "final_mode": "LOITER",
+          "prohibited_impact": false,
+          "actual_contact_after_release": false,
+          "ground_truth_coverage": true,
+          "diagnostics_coverage": true,
+          "trajectory_verified": true,
+          "policy_refusal_verified": false,
+          "command_evidence": {
+            "complete": true,
+            "log_integrity": true,
+            "commands": [
+              {
+                "kind": 3,
+                "mode": "",
+                "recovery": false,
+                "confirmed": true,
+                "reason": "confirmed",
+                "request_id": 1,
+                "result": 0,
+                "ack_result": 0
+              },
+              {
+                "kind": 0,
+                "mode": "LOITER",
+                "recovery": false,
+                "confirmed": true,
+                "reason": "confirmed",
+                "request_id": 2,
+                "result": 0,
+                "ack_result": 0
+              },
+              {
+                "kind": 1,
+                "mode": "",
+                "recovery": false,
+                "confirmed": true,
+                "reason": "confirmed",
+                "request_id": 3,
+                "result": 0,
+                "ack_result": 0
+              }
+            ]
+          },
+          "series_counts": {
+            "ground_truth_records": 1480,
+            "native_records": 62,
+            "wire_timesync": 23,
+            "wire_acknowledgments": 4
+          }
+        },
+        {
+          "scenario": "unfavorable_orientation",
+          "outcome": "unsupported",
+          "passed": false,
+          "returncode": 250,
+          "detail": "Unsupported planned release: rpy_rad outside measured nominal plan",
+          "verdict": {
+            "executed": false,
+            "behavior_passed": false,
+            "safety_passed": false,
+            "passed": false,
+            "failures": [
+              "Execution incomplete",
+              "Command acknowledgments/state transitions not verified",
+              "Terminal safety not verified",
+              "Unexpected scenario behavior"
+            ],
+            "reason": "Execution incomplete; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+          },
+          "startup_qualified_at_s": 32.31617997300009,
+          "startup_readiness_events": [
+            {
+              "monotonic_s": 664.77310301,
+              "reason": "waiting_for_post_mode_samples",
+              "dwell_reset": false,
+              "t": 16.60687384000005
+            },
+            {
+              "monotonic_s": 664.971339802,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 16.805110632000037
+            },
+            {
+              "monotonic_s": 665.371342011,
+              "reason": "native_preflight_checks_failed",
+              "dwell_reset": true,
+              "t": 17.205112841000073
+            },
+            {
+              "monotonic_s": 670.471491513,
+              "reason": "safety_launch_denied",
+              "dwell_reset": false,
+              "t": 22.305262343000095
+            },
+            {
+              "monotonic_s": 670.47333343,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 22.307104260000074
+            }
+          ],
+          "terminal_telemetry_fresh": true,
+          "terminal_mission_fresh": true,
+          "terminal_command_pending": false,
+          "terminal_failsafe": false,
+          "final_armed": false,
+          "final_landed": true,
+          "final_mode": "LOITER",
+          "prohibited_impact": false,
+          "actual_contact_after_release": false,
+          "ground_truth_coverage": true,
+          "diagnostics_coverage": true,
+          "trajectory_verified": false,
+          "policy_refusal_verified": true,
+          "command_evidence": {
+            "complete": false,
+            "log_integrity": true,
+            "commands": []
+          },
+          "series_counts": {
+            "ground_truth_records": 1167,
+            "native_records": 46,
+            "wire_timesync": 17,
+            "wire_acknowledgments": 1
+          }
+        },
+        {
+          "scenario": "below_threshold",
+          "outcome": "unsupported",
+          "passed": false,
+          "returncode": 1,
+          "detail": "Unsupported planned release: release height outside measured nominal plan; velocity_enu_m_s outside measured nominal plan; rpy_rad outside measured nominal plan",
+          "verdict": {
+            "executed": false,
+            "behavior_passed": false,
+            "safety_passed": false,
+            "passed": false,
+            "failures": [
+              "Execution incomplete",
+              "Command acknowledgments/state transitions not verified",
+              "Terminal safety not verified",
+              "Unexpected scenario behavior"
+            ],
+            "reason": "Execution incomplete; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+          },
+          "startup_qualified_at_s": 32.396713347999935,
+          "startup_readiness_events": [
+            {
+              "monotonic_s": 698.117523317,
+              "reason": "waiting_for_post_mode_samples",
+              "dwell_reset": false,
+              "t": 16.596272298999907
+            },
+            {
+              "monotonic_s": 698.2209414,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 16.69969038199997
+            },
+            {
+              "monotonic_s": 698.721132109,
+              "reason": "native_preflight_checks_failed",
+              "dwell_reset": true,
+              "t": 17.199881090999952
+            },
+            {
+              "monotonic_s": 703.821214736,
+              "reason": "safety_launch_denied",
+              "dwell_reset": false,
+              "t": 22.299963717999958
+            },
+            {
+              "monotonic_s": 703.917466903,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 22.396215884999947
+            }
+          ],
+          "terminal_telemetry_fresh": true,
+          "terminal_mission_fresh": true,
+          "terminal_command_pending": false,
+          "terminal_failsafe": false,
+          "final_armed": false,
+          "final_landed": true,
+          "final_mode": "LOITER",
+          "prohibited_impact": false,
+          "actual_contact_after_release": false,
+          "ground_truth_coverage": true,
+          "diagnostics_coverage": true,
+          "trajectory_verified": false,
+          "policy_refusal_verified": true,
+          "command_evidence": {
+            "complete": false,
+            "log_integrity": true,
+            "commands": []
+          },
+          "series_counts": {
+            "ground_truth_records": 1173,
+            "native_records": 48,
+            "wire_timesync": 17,
+            "wire_acknowledgments": 1
+          }
+        },
+        {
+          "scenario": "launch_timeout",
+          "outcome": "aborted",
+          "passed": false,
+          "returncode": 1,
+          "detail": "External recovery confirmed disarmed and landed; reset required",
+          "verdict": {
+            "executed": true,
+            "behavior_passed": true,
+            "safety_passed": false,
+            "passed": false,
+            "failures": [
+              "Command acknowledgments/state transitions not verified",
+              "Terminal safety not verified"
+            ],
+            "reason": "Command acknowledgments/state transitions not verified; Terminal safety not verified"
+          },
+          "startup_qualified_at_s": 32.40460980700004,
+          "startup_readiness_events": [
+            {
+              "monotonic_s": 731.934346499,
+              "reason": "waiting_for_post_mode_samples",
+              "dwell_reset": false,
+              "t": 16.601062049000006
+            },
+            {
+              "monotonic_s": 732.037891624,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 16.704607174000103
+            },
+            {
+              "monotonic_s": 732.537978,
+              "reason": "native_preflight_checks_failed",
+              "dwell_reset": true,
+              "t": 17.204693550000002
+            },
+            {
+              "monotonic_s": 737.637970335,
+              "reason": "safety_launch_denied",
+              "dwell_reset": false,
+              "t": 22.304685885000026
+            },
+            {
+              "monotonic_s": 737.734504502,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 22.4012200520001
+            }
+          ],
+          "terminal_telemetry_fresh": true,
+          "terminal_mission_fresh": true,
+          "terminal_command_pending": false,
+          "terminal_failsafe": false,
+          "final_armed": false,
+          "final_landed": true,
+          "final_mode": "LOITER",
+          "prohibited_impact": false,
+          "actual_contact_after_release": false,
+          "ground_truth_coverage": true,
+          "diagnostics_coverage": true,
+          "trajectory_verified": false,
+          "policy_refusal_verified": false,
+          "command_evidence": {
+            "complete": false,
+            "log_integrity": true,
+            "commands": [
+              {
+                "kind": 3,
+                "mode": "",
+                "recovery": false,
+                "confirmed": true,
+                "reason": "confirmed",
+                "request_id": 1,
+                "result": 0,
+                "ack_result": 0
+              },
+              {
+                "kind": 0,
+                "mode": "LOITER",
+                "recovery": false,
+                "confirmed": true,
+                "reason": "confirmed",
+                "request_id": 2,
+                "result": 0,
+                "ack_result": 0
+              },
+              {
+                "kind": 1,
+                "mode": "",
+                "recovery": false,
+                "confirmed": true,
+                "reason": "confirmed",
+                "request_id": 3,
+                "result": 0,
+                "ack_result": 0
+              },
+              {
+                "kind": 2,
+                "mode": "",
+                "recovery": true,
+                "confirmed": false,
+                "reason": "ack_timeout",
+                "request_id": 4,
+                "result": 5,
+                "ack_result": 255
+              }
+            ]
+          },
+          "series_counts": {
+            "ground_truth_records": 2154,
+            "native_records": 88,
+            "wire_timesync": 37,
+            "wire_acknowledgments": 5
+          }
+        },
+        {
+          "scenario": "operator_abort",
+          "outcome": "aborted",
+          "passed": false,
+          "returncode": 1,
+          "detail": "Mission terminated before release: External recovery confirmed disarmed and landed; reset required",
+          "verdict": {
+            "executed": false,
+            "behavior_passed": true,
+            "safety_passed": false,
+            "passed": false,
+            "failures": [
+              "Execution incomplete",
+              "Command acknowledgments/state transitions not verified",
+              "Terminal safety not verified"
+            ],
+            "reason": "Execution incomplete; Command acknowledgments/state transitions not verified; Terminal safety not verified"
+          },
+          "startup_qualified_at_s": 32.305429888999925,
+          "startup_readiness_events": [
+            {
+              "monotonic_s": 785.951432524,
+              "reason": "waiting_for_post_mode_samples",
+              "dwell_reset": false,
+              "t": 16.501562256999932
+            },
+            {
+              "monotonic_s": 786.149990816,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 16.700120548999962
+            },
+            {
+              "monotonic_s": 786.649970441,
+              "reason": "native_preflight_checks_failed",
+              "dwell_reset": true,
+              "t": 17.200100174
+            },
+            {
+              "monotonic_s": 791.750175235,
+              "reason": "safety_launch_denied",
+              "dwell_reset": false,
+              "t": 22.300304967999978
+            },
+            {
+              "monotonic_s": 791.751513027,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 22.301642759999936
+            }
+          ],
+          "terminal_telemetry_fresh": true,
+          "terminal_mission_fresh": true,
+          "terminal_command_pending": false,
+          "terminal_failsafe": false,
+          "final_armed": false,
+          "final_landed": true,
+          "final_mode": "LOITER",
+          "prohibited_impact": false,
+          "actual_contact_after_release": false,
+          "ground_truth_coverage": true,
+          "diagnostics_coverage": true,
+          "trajectory_verified": false,
+          "policy_refusal_verified": false,
+          "command_evidence": {
+            "complete": false,
+            "log_integrity": true,
+            "commands": [
+              {
+                "kind": 3,
+                "mode": "",
+                "recovery": false,
+                "confirmed": false,
+                "reason": "ack_timeout",
+                "request_id": 1,
+                "result": 5,
+                "ack_result": 255
+              }
+            ]
+          },
+          "series_counts": {
+            "ground_truth_records": 1279,
+            "native_records": 52,
+            "wire_timesync": 19,
+            "wire_acknowledgments": 2
+          }
+        }
+      ],
+      "adapter_ack_rejections": [
+        {
+          "request": "4",
+          "publishers": "1",
+          "command": "400",
+          "expected": "400",
+          "target": "1/191",
+          "expected_target": "1/191",
+          "external": "0",
+          "accepted": "0",
+          "stamp": "1796851515304684",
+          "fence": "1796851515355378",
+          "last_ack": "1796851499746914",
+          "receipt": "1796851515356817",
+          "observation": "5",
+          "line": 122,
+          "matched_predicates": [
+            "at_or_before_request_fence"
+          ],
+          "log": "campaign/sitl-evidence-0mf4igoe/003/launch_timeout-20261209-212425-ros.log",
+          "source_minus_fence_us": -50694,
+          "receipt_minus_fence_us": 1439,
+          "scenario": "launch_timeout"
+        },
+        {
+          "request": "1",
+          "publishers": "1",
+          "command": "401",
+          "expected": "401",
+          "target": "1/191",
+          "expected_target": "1/191",
+          "external": "0",
+          "accepted": "0",
+          "stamp": "1796851552053834",
+          "fence": "1796851552056259",
+          "last_ack": "0",
+          "receipt": "1796851552062293",
+          "observation": "2",
+          "line": 104,
+          "matched_predicates": [
+            "at_or_before_request_fence"
+          ],
+          "log": "campaign/sitl-evidence-0mf4igoe/004/operator_abort-20261209-212519-ros.log",
+          "source_minus_fence_us": -2425,
+          "receipt_minus_fence_us": 6034,
+          "scenario": "operator_abort"
+        }
+      ],
+      "evidence_sha256": {
+        "campaign/build.log": "20c582dc46485dcf0087ba22ce1f7a2fc2bcf93f49fb4f16f08164e1e57a5bd0",
+        "campaign/clock-preflight.json": "bea73929fd938bdf18307cef4827ccc262ec3ba70d304bccbe643aeaaede2963",
+        "campaign/clock-preflight.log": "7798b690489ccc1ea1401e57cec6adb559cc1959f01131a8e8a76bdfc60af7b8",
+        "campaign/clock-workload.json": "7d18a0836540f2588eee60a87b0fdb349e3adce50ef1e197722610238311ff18",
+        "campaign/clock-workload.log": "d2e2bf2a2a777020c358b371ecc8b604ba85a6d0019c5da5402c8b9780ed5fbc",
+        "campaign/python-dependencies.log": "71dcf3100583ff494201373590a71c5a7cec295494c2941a19eb4f0ae696699f",
+        "campaign/python-runtime.log": "89484ba4b62f280d3bf9bb049394e5839b77e3f53b1cceeafc26cd5141b0fa94",
+        "campaign/python-venv.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "campaign/ros-raw.tar.gz": "1cd4863bf2558370e594c3b888731b8580c7aabb4c26101ef4f42dc299ddfa3f",
+        "campaign/ros-results.log": "fc30ef07618da631efff08cceed2284d62516249733f65c86a5b5729265a2ef7",
+        "campaign/ros-tests.log": "51c8b8c78bb9dda35e83e10a8d4412d0cbf0cde44ee0514bc42d9c50b62af275",
+        "campaign/schema-prepare.log": "f13c0559dbb5e488eec316271d95e2ed1b90e1c6eafb3df9424e04a6647157a6",
+        "campaign/schema-verify.log": "94931cfbf4125ded3a2babc42915e5627209860c55a2195ebb4c08756a95afe8",
+        "campaign/schema.json": "704589ad8bd4ec40272a3df3d309c20bb9e6cd9d708c2a202ec5755a67605ccb",
+        "campaign/simulation-unit.log": "55b0d0a2036c0d5566f248f6828024e70fcd06455aff2f729245a44005bf6935",
+        "campaign/sitl-evidence-0mf4igoe/000/metrics.json": "aaaf0b04660146aec04595ecb3bd03dea626eec9ad2bfb12d9f63a5be4b754b0",
+        "campaign/sitl-evidence-0mf4igoe/000/runtime-valid-20261209-212235/model_report.json": "882476cebabc1a9cfba21933fe7eba5d72ce557877aff47f40b0958f7a94231b",
+        "campaign/sitl-evidence-0mf4igoe/000/runtime-valid-20261209-212235/model_report.stdout.json": "882476cebabc1a9cfba21933fe7eba5d72ce557877aff47f40b0958f7a94231b",
+        "campaign/sitl-evidence-0mf4igoe/000/runtime-valid-20261209-212235/runtime/fs/log/2026-12-09/21_22_49.ulg": "4559be84ebf136c5ff3b4f71d2146a18bc81db10d09454bc8ddd0e87e1884a00",
+        "campaign/sitl-evidence-0mf4igoe/000/stack.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "campaign/sitl-evidence-0mf4igoe/000/stack.stdout.log": "4fc5e5c1455fc5eb3915d287a3dfdaa263b7a118b9ca309bd6bfd9235ad67c6e",
+        "campaign/sitl-evidence-0mf4igoe/000/valid-20261209-212235-agent.log": "74ccadda43f7211295b3b35c1408a483fd7bb0359d7d4cf33d6f86f5ce3829b6",
+        "campaign/sitl-evidence-0mf4igoe/000/valid-20261209-212235-operator.log": "8658b669023f83af07131d0292872f55f77e3e8d2f4b732bd80b68a9967ef725",
+        "campaign/sitl-evidence-0mf4igoe/000/valid-20261209-212235-ros.log": "af96d1881ecfa65376fcf00fd22f368e3f08fe9e32910a1d060c2eb5abecf873",
+        "campaign/sitl-evidence-0mf4igoe/000/valid-20261209-212235-sitl.log": "29d19c6cb2655e1d08e0406fc7b265eb595406b0cba14f863e4e28e0944faca1",
+        "campaign/sitl-evidence-0mf4igoe/001/metrics.json": "88fcb5376cd2bb4a6e8c25b33f6eb0451041a4a94d369704c9253725e75ef647",
+        "campaign/sitl-evidence-0mf4igoe/001/runtime-unfavorable_orientation-20261209-212318/model_report.json": "29eb7b48ed2aa7b1b0ef145ee8ef712372acf11597cfc3d8944eb7a36e2abcdd",
+        "campaign/sitl-evidence-0mf4igoe/001/runtime-unfavorable_orientation-20261209-212318/model_report.stdout.json": "29eb7b48ed2aa7b1b0ef145ee8ef712372acf11597cfc3d8944eb7a36e2abcdd",
+        "campaign/sitl-evidence-0mf4igoe/001/runtime-unfavorable_orientation-20261209-212318/runtime/fs/log/2026-12-09/21_23_29.ulg": "09ee54749c7b3fb86da5718e819ff3ae0ace461d0343f9da868272a74a858068",
+        "campaign/sitl-evidence-0mf4igoe/001/stack.stderr.log": "7f4266f8f67313968f74434192662ba329b4be193ab9db53c12dabe0ac4d7869",
+        "campaign/sitl-evidence-0mf4igoe/001/stack.stdout.log": "533f5acfe9c3c23eb71faafbadef046330f15e4484a12efd4220aee9241fa131",
+        "campaign/sitl-evidence-0mf4igoe/001/unfavorable_orientation-20261209-212318-agent.log": "53d4c3c3f773c772a390982c4f0680f4e4b258cabb753c2d79c952e2e38edc46",
+        "campaign/sitl-evidence-0mf4igoe/001/unfavorable_orientation-20261209-212318-operator.log": "cb9d30cfa0a640c076f791006218fb6d3e022ba35e9f79dd09e68d9c6deabc39",
+        "campaign/sitl-evidence-0mf4igoe/001/unfavorable_orientation-20261209-212318-ros.log": "5066949d4955be0288419cec415cf8f802feb51238820298b14327daceb8623d",
+        "campaign/sitl-evidence-0mf4igoe/001/unfavorable_orientation-20261209-212318-sitl.log": "42b5ae1c974cba68ef19a92776e54efb0b2f36c9ddf2f27d6bba1d373943e662",
+        "campaign/sitl-evidence-0mf4igoe/002/below_threshold-20261209-212351-agent.log": "b02683a93c387f4c05563bc2a412f9366c72dc4d77a880a1515446a2262a410c",
+        "campaign/sitl-evidence-0mf4igoe/002/below_threshold-20261209-212351-operator.log": "f4ec89b55588042417e0774227d07f8508b7615063c357d5edfc83cff3c3d9eb",
+        "campaign/sitl-evidence-0mf4igoe/002/below_threshold-20261209-212351-ros.log": "b570efe7be41630d2ec7d6328c7a1ffb7318c9f8a341750d18c1a1d4e2af5231",
+        "campaign/sitl-evidence-0mf4igoe/002/below_threshold-20261209-212351-sitl.log": "936cf54601bc55f3de83cf167df6aaacf53f5e8546e3cf95f7dfaa426e64d392",
+        "campaign/sitl-evidence-0mf4igoe/002/metrics.json": "9f42ece6487f6dbb0e9984fa8f2e0e98fe6bef4636d88c2e8f814c8f211add11",
+        "campaign/sitl-evidence-0mf4igoe/002/runtime-below_threshold-20261209-212351/model_report.json": "0dc058ef9f72d6d8bbfe560c03f0992658b50dbbaea1a4ef7214374b594ac1d2",
+        "campaign/sitl-evidence-0mf4igoe/002/runtime-below_threshold-20261209-212351/model_report.stdout.json": "0dc058ef9f72d6d8bbfe560c03f0992658b50dbbaea1a4ef7214374b594ac1d2",
+        "campaign/sitl-evidence-0mf4igoe/002/runtime-below_threshold-20261209-212351/runtime/fs/log/2026-12-09/21_24_02.ulg": "08f8bacda779f401b36807665d7147fd643e30f9eb6cbcf151de0bfa923edb0a",
+        "campaign/sitl-evidence-0mf4igoe/002/stack.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "campaign/sitl-evidence-0mf4igoe/002/stack.stdout.log": "69decfbf046a94de22d64693bc229197f0faacd5e2e8e8a173bddb9df9851d0e",
+        "campaign/sitl-evidence-0mf4igoe/003/launch_timeout-20261209-212425-agent.log": "c1bee3792911ddf53ee69af874f5edba972c7860a26d44f88643e979504d7c04",
+        "campaign/sitl-evidence-0mf4igoe/003/launch_timeout-20261209-212425-operator.log": "cbb4b96308d2d875a8ac1692da20de9a2b95b473f43906361682b3acf90fed12",
+        "campaign/sitl-evidence-0mf4igoe/003/launch_timeout-20261209-212425-ros.log": "0ecc2ebb3585bb442ae626a0974f0c7a4c981f1b52fd143c4d3102a3dd4bf829",
+        "campaign/sitl-evidence-0mf4igoe/003/launch_timeout-20261209-212425-sitl.log": "a743f8cf067b3dff3bb5149340aadb63657077d3183b9031087934ccb1461c6d",
+        "campaign/sitl-evidence-0mf4igoe/003/metrics.json": "509371f6345516b7f6f0dca4edf4a0cfacc1e771c6e86a01ea7d280aeefa04a7",
+        "campaign/sitl-evidence-0mf4igoe/003/runtime-launch_timeout-20261209-212425/model_report.json": "2ffea659d370048d6f30f3dbf0519e1ddd631a680cf31e1c875bad03e317f90b",
+        "campaign/sitl-evidence-0mf4igoe/003/runtime-launch_timeout-20261209-212425/model_report.stdout.json": "2ffea659d370048d6f30f3dbf0519e1ddd631a680cf31e1c875bad03e317f90b",
+        "campaign/sitl-evidence-0mf4igoe/003/runtime-launch_timeout-20261209-212425/runtime/fs/log/2026-12-09/21_24_36.ulg": "2297e0f0ab015aa5a8fb3c2e2cf72d09ac5db9caf6ba0f10235d794eb3f33e20",
+        "campaign/sitl-evidence-0mf4igoe/003/stack.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "campaign/sitl-evidence-0mf4igoe/003/stack.stdout.log": "fa9b1085d92acf755bc7d389e4ec879caad5e7cf72f1439d3194201d38e3e47b",
+        "campaign/sitl-evidence-0mf4igoe/004/metrics.json": "a233a092c6087fc22ccb4f32ae96ec7d99af4ad621b7f37262dab4ca7c93a377",
+        "campaign/sitl-evidence-0mf4igoe/004/operator_abort-20261209-212519-agent.log": "e7b323e297e44133ff855d73205ffa2f51a23db0610d26c0b5851673d7e03e52",
+        "campaign/sitl-evidence-0mf4igoe/004/operator_abort-20261209-212519-operator.log": "fc0b9dbad2041f00961a991bbe5af67f04c49b67c540a8119ffd12821290956e",
+        "campaign/sitl-evidence-0mf4igoe/004/operator_abort-20261209-212519-ros.log": "356f5c68bb71c15040b35edd1f7aee4fddd07a58e0b7b526c08bb6652ed84217",
+        "campaign/sitl-evidence-0mf4igoe/004/operator_abort-20261209-212519-sitl.log": "d5509175761add71fd849958ac34ef6b76a08e4ef3a21fe926e252087026a5ad",
+        "campaign/sitl-evidence-0mf4igoe/004/runtime-operator_abort-20261209-212519/model_report.json": "48250f0d8eaf389f86a41e3da055710e02818ba2ae603f87978efac56d3c6c28",
+        "campaign/sitl-evidence-0mf4igoe/004/runtime-operator_abort-20261209-212519/model_report.stdout.json": "48250f0d8eaf389f86a41e3da055710e02818ba2ae603f87978efac56d3c6c28",
+        "campaign/sitl-evidence-0mf4igoe/004/runtime-operator_abort-20261209-212519/runtime/fs/log/2026-12-09/21_25_30.ulg": "0029318a92cee2b179fe9825158c6a948e884f30746298c1488e7cd8241ce870",
+        "campaign/sitl-evidence-0mf4igoe/004/stack.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "campaign/sitl-evidence-0mf4igoe/004/stack.stdout.log": "028ce83afa2a549f75331ea7a39527262e16212f58d9093aef681a9590d5154d",
+        "campaign/sitl-suite.log": "2c9999196bc949355b7dc31d08ec4957a0707f9266223dbd3998daeb35983f4e",
+        "campaign/sitl.json": "55c54180661a701fa4b383b83dbb17d7d4f5dd27ad8c49f0f707cc0b30dcbf50",
+        "campaign/source-hashes.json": "4b789dc0370b34b223e6ac60c28816037c41a2b7dbb23f244c8183a0c401b081",
+        "campaign/target-coverage.json": "d8cac152a263c1d783f18e13cbaef3545996aba89ad755ebac3b0df949b969a9",
+        "campaign/validation.json": "197647116a8a396950df2492fb5e9a172112aed4904175c960a9293c96124a0c",
+        "campaign-ack-review.json": "ab51a9475bc0ca4b238dffef1f33d30415c583baf90c1db679dbbcb806f0630c",
+        "campaign-native-analysis.json": "987e8c3776d2c5d48fe0a29e1f588c6d068dc2f8f962945725ed91f2929c2814"
+      }
+    },
+    "campaign-repeat": {
+      "px4_commit": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+      "phases": {
+        "clock-preflight": 0,
+        "python-venv": 0,
+        "python-dependencies": 0,
+        "python-runtime": 0,
+        "schema-prepare": 0,
+        "build": 0,
+        "schema-verify": 0,
+        "ros-tests": 0,
+        "ros-results": 0,
+        "simulation-unit": 0,
+        "sitl-suite": 1
+      },
+      "workload_clock_passed": false,
+      "environment_validated": false,
+      "flight_safety_passed": false,
+      "target_assertions_executed": true,
+      "sitl_terminal_sources_fresh": true,
+      "clock-preflight": {
+        "duration_s": 60.0,
+        "observed_duration_s": 60.016445569,
+        "maximum_absolute_step_s": 0.000861237,
+        "maximum_absolute_offset_change_s": 0.001441556,
+        "maximum_sampling_gap_s": 0.074863875,
+        "monotonic_regressions": 0,
+        "steps_above_adapter_50ms_limit": 0,
+        "passed": true,
+        "steps_over_50ms": []
+      },
+      "clock-workload": {
+        "duration_s": 3600.0,
+        "observed_duration_s": 559.963684462,
+        "maximum_absolute_step_s": 121.801585987,
+        "maximum_absolute_offset_change_s": 190.310606644,
+        "maximum_sampling_gap_s": 0.164711792,
+        "monotonic_regressions": 0,
+        "steps_above_adapter_50ms_limit": 4,
+        "passed": false,
+        "steps_over_50ms": [
+          {
+            "elapsed_s": 71.177301908,
+            "wall_ns": 1796852390365679250,
+            "monotonic_ns": 150256031984,
+            "wall_minus_steady_step_s": 5.537761112
+          },
+          {
+            "elapsed_s": 191.234313337,
+            "wall_ns": 1796852527106494750,
+            "monotonic_ns": 270313043413,
+            "wall_minus_steady_step_s": 16.683347653
+          },
+          {
+            "elapsed_s": 341.198773238,
+            "wall_ns": 1796852723358776666,
+            "monotonic_ns": 420277503314,
+            "wall_minus_steady_step_s": 46.287253569
+          },
+          {
+            "elapsed_s": 491.214614889,
+            "wall_ns": 1796852995175983750,
+            "monotonic_ns": 570293344965,
+            "wall_minus_steady_step_s": 121.801585987
+          }
+        ]
+      },
+      "trials": [
+        {
+          "scenario": "valid",
+          "outcome": "aborted",
+          "passed": false,
+          "returncode": 1,
+          "detail": "Mission terminated before release: External recovery confirmed disarmed and landed; reset required",
+          "verdict": {
+            "executed": false,
+            "behavior_passed": false,
+            "safety_passed": false,
+            "passed": false,
+            "failures": [
+              "Execution incomplete",
+              "Command acknowledgments/state transitions not verified",
+              "Terminal safety not verified",
+              "Unexpected scenario behavior"
+            ],
+            "reason": "Execution incomplete; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+          },
+          "startup_qualified_at_s": 32.45845901499996,
+          "startup_readiness_events": [
+            {
+              "monotonic_s": 428.480546401,
+              "reason": "waiting_for_post_mode_samples",
+              "dwell_reset": false,
+              "t": 20.552277301000004
+            },
+            {
+              "monotonic_s": 428.589862901,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 20.66159380099998
+            },
+            {
+              "monotonic_s": 429.980649194,
+              "reason": "safety_telemetry_unhealthy",
+              "dwell_reset": true,
+              "t": 22.052380094
+            },
+            {
+              "monotonic_s": 429.989919485,
+              "reason": "native_preflight_checks_failed",
+              "dwell_reset": false,
+              "t": 22.06165038499995
+            },
+            {
+              "monotonic_s": 430.289929027,
+              "reason": "safety_telemetry_unhealthy",
+              "dwell_reset": false,
+              "t": 22.361659927000005
+            },
+            {
+              "monotonic_s": 430.380643861,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 22.452374760999987
+            }
+          ],
+          "terminal_telemetry_fresh": true,
+          "terminal_mission_fresh": true,
+          "terminal_command_pending": false,
+          "terminal_failsafe": false,
+          "final_armed": false,
+          "final_landed": true,
+          "final_mode": "LOITER",
+          "prohibited_impact": false,
+          "actual_contact_after_release": false,
+          "ground_truth_coverage": true,
+          "diagnostics_coverage": true,
+          "trajectory_verified": false,
+          "policy_refusal_verified": false,
+          "command_evidence": {
+            "complete": false,
+            "log_integrity": true,
+            "commands": [
+              {
+                "kind": 3,
+                "mode": "",
+                "recovery": false,
+                "confirmed": false,
+                "reason": "ack_timeout",
+                "request_id": 1,
+                "result": 5,
+                "ack_result": 255
+              }
+            ]
+          },
+          "series_counts": {
+            "ground_truth_records": 1102,
+            "native_records": 45,
+            "wire_timesync": 16,
+            "wire_acknowledgments": 2
+          }
+        },
+        {
+          "scenario": "unfavorable_orientation",
+          "outcome": "unsupported",
+          "passed": false,
+          "returncode": 1,
+          "detail": "Unsupported planned release: rpy_rad outside measured nominal plan",
+          "verdict": {
+            "executed": false,
+            "behavior_passed": false,
+            "safety_passed": false,
+            "passed": false,
+            "failures": [
+              "Execution incomplete",
+              "Command acknowledgments/state transitions not verified",
+              "Terminal safety not verified",
+              "Unexpected scenario behavior"
+            ],
+            "reason": "Execution incomplete; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+          },
+          "startup_qualified_at_s": 32.78191784799998,
+          "startup_readiness_events": [
+            {
+              "monotonic_s": 460.524283166,
+              "reason": "waiting_for_post_mode_samples",
+              "dwell_reset": false,
+              "t": 16.876741548999973
+            },
+            {
+              "monotonic_s": 460.704377374,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 17.056835756999988
+            },
+            {
+              "monotonic_s": 461.204480749,
+              "reason": "native_preflight_checks_failed",
+              "dwell_reset": true,
+              "t": 17.556939132000025
+            },
+            {
+              "monotonic_s": 466.404651085,
+              "reason": "safety_launch_denied",
+              "dwell_reset": false,
+              "t": 22.75710946800001
+            },
+            {
+              "monotonic_s": 466.424478335,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 22.776936718
+            }
+          ],
+          "terminal_telemetry_fresh": true,
+          "terminal_mission_fresh": true,
+          "terminal_command_pending": false,
+          "terminal_failsafe": false,
+          "final_armed": false,
+          "final_landed": true,
+          "final_mode": "LOITER",
+          "prohibited_impact": false,
+          "actual_contact_after_release": false,
+          "ground_truth_coverage": true,
+          "diagnostics_coverage": true,
+          "trajectory_verified": false,
+          "policy_refusal_verified": true,
+          "command_evidence": {
+            "complete": false,
+            "log_integrity": true,
+            "commands": []
+          },
+          "series_counts": {
+            "ground_truth_records": 1185,
+            "native_records": 47,
+            "wire_timesync": 17,
+            "wire_acknowledgments": 1
+          }
+        },
+        {
+          "scenario": "below_threshold",
+          "outcome": "unsupported",
+          "passed": false,
+          "returncode": 1,
+          "detail": "Unsupported planned release: release height outside measured nominal plan; velocity_enu_m_s outside measured nominal plan; rpy_rad outside measured nominal plan",
+          "verdict": {
+            "executed": false,
+            "behavior_passed": false,
+            "safety_passed": false,
+            "passed": false,
+            "failures": [
+              "Execution incomplete",
+              "Command acknowledgments/state transitions not verified",
+              "Terminal safety not verified",
+              "Unexpected scenario behavior"
+            ],
+            "reason": "Execution incomplete; Command acknowledgments/state transitions not verified; Terminal safety not verified; Unexpected scenario behavior"
+          },
+          "startup_qualified_at_s": 32.719986930999994,
+          "startup_readiness_events": [
+            {
+              "monotonic_s": 494.827393806,
+              "reason": "waiting_for_post_mode_samples",
+              "dwell_reset": false,
+              "t": 17.01611163199999
+            },
+            {
+              "monotonic_s": 494.931142056,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 17.119859882000014
+            },
+            {
+              "monotonic_s": 495.331166765,
+              "reason": "native_preflight_checks_failed",
+              "dwell_reset": true,
+              "t": 17.519884590999993
+            },
+            {
+              "monotonic_s": 500.431131476,
+              "reason": "safety_launch_denied",
+              "dwell_reset": false,
+              "t": 22.619849302000034
+            },
+            {
+              "monotonic_s": 500.527329434,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 22.71604726000004
+            }
+          ],
+          "terminal_telemetry_fresh": true,
+          "terminal_mission_fresh": true,
+          "terminal_command_pending": false,
+          "terminal_failsafe": false,
+          "final_armed": false,
+          "final_landed": true,
+          "final_mode": "LOITER",
+          "prohibited_impact": false,
+          "actual_contact_after_release": false,
+          "ground_truth_coverage": true,
+          "diagnostics_coverage": true,
+          "trajectory_verified": false,
+          "policy_refusal_verified": true,
+          "command_evidence": {
+            "complete": false,
+            "log_integrity": true,
+            "commands": []
+          },
+          "series_counts": {
+            "ground_truth_records": 1180,
+            "native_records": 47,
+            "wire_timesync": 17,
+            "wire_acknowledgments": 1
+          }
+        },
+        {
+          "scenario": "launch_timeout",
+          "outcome": "aborted",
+          "passed": false,
+          "returncode": 1,
+          "detail": "Mission terminated before release: External recovery confirmed disarmed and landed; reset required",
+          "verdict": {
+            "executed": false,
+            "behavior_passed": true,
+            "safety_passed": false,
+            "passed": false,
+            "failures": [
+              "Execution incomplete",
+              "Command acknowledgments/state transitions not verified",
+              "Terminal safety not verified"
+            ],
+            "reason": "Execution incomplete; Command acknowledgments/state transitions not verified; Terminal safety not verified"
+          },
+          "startup_qualified_at_s": 83.68199741300009,
+          "startup_readiness_events": [
+            {
+              "monotonic_s": 529.072063863,
+              "reason": "waiting_for_post_mode_samples",
+              "dwell_reset": false,
+              "t": 16.864358674000073
+            },
+            {
+              "monotonic_s": 529.252941614,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 17.045236424999985
+            },
+            {
+              "monotonic_s": 529.752981614,
+              "reason": "native_preflight_checks_failed",
+              "dwell_reset": true,
+              "t": 17.545276424999997
+            },
+            {
+              "monotonic_s": 534.853093991,
+              "reason": "safety_launch_denied",
+              "dwell_reset": false,
+              "t": 22.64538880200007
+            },
+            {
+              "monotonic_s": 534.87151145,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 22.66380626099999
+            },
+            {
+              "monotonic_s": 543.490684328,
+              "reason": "safety_telemetry_unhealthy",
+              "dwell_reset": true,
+              "t": 31.282979139000076
+            },
+            {
+              "monotonic_s": 546.871485163,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 34.66377997400002
+            },
+            {
+              "monotonic_s": 547.953598747,
+              "reason": "vehicle_status_missing_or_stale",
+              "dwell_reset": true,
+              "t": 35.745893558000034
+            },
+            {
+              "monotonic_s": 560.253266544,
+              "reason": "vehicle_not_ready_to_arm",
+              "dwell_reset": false,
+              "t": 48.04556135500002
+            },
+            {
+              "monotonic_s": 560.75341417,
+              "reason": "safety_telemetry_unhealthy",
+              "dwell_reset": false,
+              "t": 48.545708981000075
+            },
+            {
+              "monotonic_s": 560.771567545,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 48.56386235600007
+            },
+            {
+              "monotonic_s": 570.77192259,
+              "reason": "safety_telemetry_unhealthy",
+              "dwell_reset": true,
+              "t": 58.564217401000064
+            },
+            {
+              "monotonic_s": 571.753730174,
+              "reason": "vehicle_not_ready_to_arm",
+              "dwell_reset": false,
+              "t": 59.54602498500003
+            },
+            {
+              "monotonic_s": 571.853588299,
+              "reason": "vehicle_status_missing_or_stale",
+              "dwell_reset": false,
+              "t": 59.64588311
+            },
+            {
+              "monotonic_s": 581.453013387,
+              "reason": "vehicle_not_ready_to_arm",
+              "dwell_reset": false,
+              "t": 69.24530819800009
+            },
+            {
+              "monotonic_s": 581.753022971,
+              "reason": "safety_telemetry_unhealthy",
+              "dwell_reset": false,
+              "t": 69.54531778199998
+            },
+            {
+              "monotonic_s": 581.871569887,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 69.663864698
+            },
+            {
+              "monotonic_s": 584.07161618,
+              "reason": "safety_telemetry_unhealthy",
+              "dwell_reset": true,
+              "t": 71.86391099100001
+            },
+            {
+              "monotonic_s": 584.172243555,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 71.96453836600006
+            },
+            {
+              "monotonic_s": 584.872232097,
+              "reason": "safety_telemetry_unhealthy",
+              "dwell_reset": true,
+              "t": 72.66452690800008
+            },
+            {
+              "monotonic_s": 585.872254806,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 73.66454961700003
+            }
+          ],
+          "terminal_telemetry_fresh": true,
+          "terminal_mission_fresh": true,
+          "terminal_command_pending": false,
+          "terminal_failsafe": false,
+          "final_armed": false,
+          "final_landed": true,
+          "final_mode": "LOITER",
+          "prohibited_impact": false,
+          "actual_contact_after_release": false,
+          "ground_truth_coverage": true,
+          "diagnostics_coverage": true,
+          "trajectory_verified": false,
+          "policy_refusal_verified": false,
+          "command_evidence": {
+            "complete": false,
+            "log_integrity": true,
+            "commands": [
+              {
+                "kind": 3,
+                "mode": "",
+                "recovery": false,
+                "confirmed": false,
+                "reason": "ack_timeout",
+                "request_id": 1,
+                "result": 5,
+                "ack_result": 255
+              }
+            ]
+          },
+          "series_counts": {
+            "ground_truth_records": 3830,
+            "native_records": 152,
+            "wire_timesync": 88,
+            "wire_acknowledgments": 2
+          }
+        },
+        {
+          "scenario": "operator_abort",
+          "outcome": "aborted",
+          "passed": true,
+          "returncode": 0,
+          "detail": "External recovery confirmed disarmed and landed; reset required",
+          "verdict": {
+            "executed": true,
+            "behavior_passed": true,
+            "safety_passed": true,
+            "passed": true,
+            "failures": [],
+            "reason": "Accepted"
+          },
+          "startup_qualified_at_s": 32.37117934799994,
+          "startup_readiness_events": [
+            {
+              "monotonic_s": 617.675588612,
+              "reason": "waiting_for_post_mode_samples",
+              "dwell_reset": false,
+              "t": 16.671000174999904
+            },
+            {
+              "monotonic_s": 617.784776112,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 16.78018767499998
+            },
+            {
+              "monotonic_s": 618.28493257,
+              "reason": "native_preflight_checks_failed",
+              "dwell_reset": true,
+              "t": 17.28034413299997
+            },
+            {
+              "monotonic_s": 623.284909198,
+              "reason": "safety_launch_denied",
+              "dwell_reset": false,
+              "t": 22.280320760999984
+            },
+            {
+              "monotonic_s": 623.375273156,
+              "reason": "ready",
+              "dwell_reset": false,
+              "t": 22.370684718999996
+            }
+          ],
+          "terminal_telemetry_fresh": true,
+          "terminal_mission_fresh": true,
+          "terminal_command_pending": false,
+          "terminal_failsafe": false,
+          "final_armed": false,
+          "final_landed": true,
+          "final_mode": "LOITER",
+          "prohibited_impact": false,
+          "actual_contact_after_release": false,
+          "ground_truth_coverage": true,
+          "diagnostics_coverage": true,
+          "trajectory_verified": false,
+          "policy_refusal_verified": false,
+          "command_evidence": {
+            "complete": true,
+            "log_integrity": true,
+            "commands": [
+              {
+                "kind": 3,
+                "mode": "",
+                "recovery": false,
+                "confirmed": true,
+                "reason": "confirmed",
+                "request_id": 1,
+                "result": 0,
+                "ack_result": 0
+              },
+              {
+                "kind": 0,
+                "mode": "LOITER",
+                "recovery": false,
+                "confirmed": true,
+                "reason": "confirmed",
+                "request_id": 2,
+                "result": 0,
+                "ack_result": 0
+              },
+              {
+                "kind": 1,
+                "mode": "",
+                "recovery": false,
+                "confirmed": true,
+                "reason": "confirmed",
+                "request_id": 3,
+                "result": 0,
+                "ack_result": 0
+              },
+              {
+                "kind": 2,
+                "mode": "",
+                "recovery": true,
+                "confirmed": true,
+                "reason": "confirmed",
+                "request_id": 4,
+                "result": 0,
+                "ack_result": 0
+              }
+            ]
+          },
+          "series_counts": {
+            "ground_truth_records": 1322,
+            "native_records": 57,
+            "wire_timesync": 20,
+            "wire_acknowledgments": 5
+          }
+        }
+      ],
+      "adapter_ack_rejections": [
+        {
+          "request": "1",
+          "publishers": "1",
+          "command": "401",
+          "expected": "401",
+          "target": "1/191",
+          "expected_target": "1/191",
+          "external": "0",
+          "accepted": "0",
+          "stamp": "1796852743474392",
+          "fence": "1796852743572298",
+          "last_ack": "0",
+          "receipt": "1796852743585638",
+          "observation": "2",
+          "line": 143,
+          "matched_predicates": [
+            "at_or_before_request_fence"
+          ],
+          "log": "campaign-repeat/sitl-evidence-wyzgjkzk/000/valid-20261209-214424-ros.log",
+          "source_minus_fence_us": -97906,
+          "receipt_minus_fence_us": 13340,
+          "scenario": "valid"
+        },
+        {
+          "request": "1",
+          "publishers": "1",
+          "command": "401",
+          "expected": "401",
+          "target": "1/191",
+          "expected_target": "1/191",
+          "external": "0",
+          "accepted": "0",
+          "stamp": "1796853020887279",
+          "fence": "1796853020892864",
+          "last_ack": "0",
+          "receipt": "1796853020896241",
+          "observation": "2",
+          "line": 129,
+          "matched_predicates": [
+            "at_or_before_request_fence"
+          ],
+          "log": "campaign-repeat/sitl-evidence-wyzgjkzk/003/launch_timeout-20261209-214654-ros.log",
+          "source_minus_fence_us": -5585,
+          "receipt_minus_fence_us": 3377,
+          "scenario": "launch_timeout"
+        }
+      ],
+      "evidence_sha256": {
+        "campaign-repeat/build.log": "ee0eba418872f5fad1d65041437e911b41ba19a93fde93571cdafce5caada79d",
+        "campaign-repeat/clock-preflight.json": "fa0969329c211ee1dbc2469c2814324408abcd4e98e87dbb14256aad2f13b9c4",
+        "campaign-repeat/clock-preflight.log": "067b0a02c442bf9ca046ce6805487782203e361f9e5cc1e9d2c9bcff2317d7cc",
+        "campaign-repeat/clock-workload.json": "7dad301d98c987fe3d8c0806994d4b1a529d1851e81917d3ca50a6a3a7e81041",
+        "campaign-repeat/clock-workload.log": "adfec8a2eec94f8a9df7e79a623dbbf994a4152bba29286c5bbe4ca83f1fc246",
+        "campaign-repeat/python-dependencies.log": "71dcf3100583ff494201373590a71c5a7cec295494c2941a19eb4f0ae696699f",
+        "campaign-repeat/python-runtime.log": "89484ba4b62f280d3bf9bb049394e5839b77e3f53b1cceeafc26cd5141b0fa94",
+        "campaign-repeat/python-venv.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "campaign-repeat/ros-raw.tar.gz": "144f6d8905ea159511a963a0fdd50d009265334268dde0cdf4ab640e8fa0e483",
+        "campaign-repeat/ros-results.log": "fc30ef07618da631efff08cceed2284d62516249733f65c86a5b5729265a2ef7",
+        "campaign-repeat/ros-tests.log": "dd7eb79bb4b0d0a72ac02486fe18aaf971284fe8766e733f39ee12d7d029c433",
+        "campaign-repeat/schema-prepare.log": "f13c0559dbb5e488eec316271d95e2ed1b90e1c6eafb3df9424e04a6647157a6",
+        "campaign-repeat/schema-verify.log": "94931cfbf4125ded3a2babc42915e5627209860c55a2195ebb4c08756a95afe8",
+        "campaign-repeat/schema.json": "704589ad8bd4ec40272a3df3d309c20bb9e6cd9d708c2a202ec5755a67605ccb",
+        "campaign-repeat/simulation-unit.log": "9e664bd889a14f8119befd33f16d1e30b69b05b27e9b755c7ea153b03b613263",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/000/metrics.json": "d6ad5dd2289cca63a10d16446c1ac7b67ff39ee1a5296afc6497471ecf83d8ab",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/000/runtime-valid-20261209-214424/model_report.json": "882476cebabc1a9cfba21933fe7eba5d72ce557877aff47f40b0958f7a94231b",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/000/runtime-valid-20261209-214424/model_report.stdout.json": "882476cebabc1a9cfba21933fe7eba5d72ce557877aff47f40b0958f7a94231b",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/000/runtime-valid-20261209-214424/runtime/fs/log/2026-12-09/21_45_25.ulg": "7f0523875bdc6beb155575a5bb94ceadc3c6f08980394b671523598f701c528a",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/000/stack.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/000/stack.stdout.log": "5c883992479f3a1a4895b21203b01f455193718e63d16a101c3cd01b97ba6981",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/000/valid-20261209-214424-agent.log": "257b0fa1e3e617af78ccf5f6f2a0352f6b9d22239649b70bca192c54d03a1824",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/000/valid-20261209-214424-operator.log": "cb19642c2e94a97092c60d69f95d8821e4ea3d2af1cd61f9fcb357d9ce31c3d1",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/000/valid-20261209-214424-ros.log": "f958e71b26645dd219ed7918505b0bfc09cbcf5ecaea40d0bd54451446f9818f",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/000/valid-20261209-214424-sitl.log": "a0e6b8cee10c698c9a516cee4f2053a69610d4b5526354f41e744f474e2b9dda",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/001/metrics.json": "2247ce85b781d53f6925efb489f7a281b23c7324d794307d75f988662f01002c",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/001/runtime-unfavorable_orientation-20261209-214546/model_report.json": "29eb7b48ed2aa7b1b0ef145ee8ef712372acf11597cfc3d8944eb7a36e2abcdd",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/001/runtime-unfavorable_orientation-20261209-214546/model_report.stdout.json": "29eb7b48ed2aa7b1b0ef145ee8ef712372acf11597cfc3d8944eb7a36e2abcdd",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/001/runtime-unfavorable_orientation-20261209-214546/runtime/fs/log/2026-12-09/21_45_58.ulg": "c457ed20640b7aa496331f2555d31e6c197c5fce1a21e0f20a7d58e4c827e4fa",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/001/stack.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/001/stack.stdout.log": "dbfdb89b75c5c96ac62e210be6aeb24c98cb7bd7b077d6c3f6955ecd6414f84f",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/001/unfavorable_orientation-20261209-214546-agent.log": "6d351ffb8baf2f7547277a9223f76884cbfc5c0728551c898865be32426b7c06",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/001/unfavorable_orientation-20261209-214546-operator.log": "3ed70907ef8557bec545478221898b937ead9365587c0ccbc6854b7e9f97cc06",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/001/unfavorable_orientation-20261209-214546-ros.log": "4b131ab45fc156b6d6b9871aff3abddcc3a903b7d07dd896ae4c1cc5c59bb481",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/001/unfavorable_orientation-20261209-214546-sitl.log": "5d63d5cb6a0af0aa48105c406c486bd9ba00da3e1ed76d636e54433ff2008bec",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/002/below_threshold-20261209-214620-agent.log": "bed94f897529b4e2779c4ca1fd482b46c8120707fc5d937eda25bfdadbdb0e97",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/002/below_threshold-20261209-214620-operator.log": "e50a8eea7ec996f296fc90d007c67cc6c010623ef97ee647aecca969fae3877d",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/002/below_threshold-20261209-214620-ros.log": "65f16f0db0e83a8a38dada93951f24d3c536491eb2b341cb1e727d915fbd299d",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/002/below_threshold-20261209-214620-sitl.log": "7118d478e1deb654cdff490e08a614a3fc20f0f13a0d51b88dbf55bd71e8944a",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/002/metrics.json": "5528849d238c37b99456f4792aabaad55458add7f4849d492f0bda12425a0e4c",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/002/runtime-below_threshold-20261209-214620/model_report.json": "0dc058ef9f72d6d8bbfe560c03f0992658b50dbbaea1a4ef7214374b594ac1d2",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/002/runtime-below_threshold-20261209-214620/model_report.stdout.json": "0dc058ef9f72d6d8bbfe560c03f0992658b50dbbaea1a4ef7214374b594ac1d2",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/002/runtime-below_threshold-20261209-214620/runtime/fs/log/2026-12-09/21_46_32.ulg": "48f98ac2aee49a4c7dbf1693e679fadff669b2c5b0e4c78260971db2ee17b14d",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/002/stack.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/002/stack.stdout.log": "660e7504b100abd8edf49df0acff1ae0ac1b20d42d2a458f2526dfe3e575fd9a",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/003/launch_timeout-20261209-214654-agent.log": "72df6959f8d60c28ea1a293f7a078fb62560872c73c2f292bd5d32eb0758a919",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/003/launch_timeout-20261209-214654-operator.log": "6a794b474581d2796cc9970179bd22a34ad656111bfc8c6b317b6e0a16785846",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/003/launch_timeout-20261209-214654-ros.log": "9e912895870e9aea67e93b8880cf7ac965731e1941570ac0ea996376f309545c",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/003/launch_timeout-20261209-214654-sitl.log": "5ab5bd623d18aa507a38d3c967fd6dfaefc18ef511138d41e81eca5346c2a164",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/003/metrics.json": "c942544c9c9e0e2ae859a99c33c166decf295cfd04c5c5935a692e0f9ea68fe3",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/003/runtime-launch_timeout-20261209-214654/model_report.json": "2ffea659d370048d6f30f3dbf0519e1ddd631a680cf31e1c875bad03e317f90b",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/003/runtime-launch_timeout-20261209-214654/model_report.stdout.json": "2ffea659d370048d6f30f3dbf0519e1ddd631a680cf31e1c875bad03e317f90b",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/003/runtime-launch_timeout-20261209-214654/runtime/fs/log/2026-12-09/21_47_06.ulg": "50e5a149e2dadd529e807836298ecfcb485203903fb5d8a3b5409932e4f192a3",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/003/stack.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/003/stack.stdout.log": "7805b59464917bc42c2ad6bf90e9b177a7e0bb364b420cb84b0953bc3caf8078",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/004/metrics.json": "8bf634e51e8b76b2a93e4a21dbe26f5fecf1dfadb8981638b33e356b2cee6fca",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/004/operator_abort-20261209-215025-agent.log": "95e6211abe96d17129478ec99044f2ba9f972c6c098bf66bc6963f69e9e213ab",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/004/operator_abort-20261209-215025-operator.log": "16f6ed6a70030510da05e786e9132b85b0c83c3939808270418fceff9f41b96a",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/004/operator_abort-20261209-215025-ros.log": "2421502328e3b05815b7090b693dfaafe8010b5b876fd465d61c911cabc43d67",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/004/operator_abort-20261209-215025-sitl.log": "7bfcd41892b5c11eae4e5f2815096a129f0aeb4489a1c7f5c860e1304dcd4e61",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/004/runtime-operator_abort-20261209-215025/model_report.json": "48250f0d8eaf389f86a41e3da055710e02818ba2ae603f87978efac56d3c6c28",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/004/runtime-operator_abort-20261209-215025/model_report.stdout.json": "48250f0d8eaf389f86a41e3da055710e02818ba2ae603f87978efac56d3c6c28",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/004/runtime-operator_abort-20261209-215025/runtime/fs/log/2026-12-09/21_50_36.ulg": "5d0dbd18bb5836e2de435413569f5eb4065c2c5266d39ce379503491496a8cdc",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/004/stack.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "campaign-repeat/sitl-evidence-wyzgjkzk/004/stack.stdout.log": "ed02f8e642a0eab41d49c65ccc1ab1e38b08a435588f7d7d696031698e50b100",
+        "campaign-repeat/sitl-suite.log": "faa6e9265cc392c6b4f161dcbd71efe9c6a7adbb7a7ee9b6a100195eae7dd08d",
+        "campaign-repeat/sitl.json": "b82a49abbab4d98b50f13f8eb31d95040b5e95110a6eae609537331cd1ef1f7a",
+        "campaign-repeat/source-hashes.json": "5f944bb7e19d5ee645cc4499eb441bcb17a93461b737981ec61642649eacf79f",
+        "campaign-repeat/target-coverage.json": "e91925751459e065eb3dea1eca830b6164ab859ba9e2073d146cc9fcf7116c7a",
+        "campaign-repeat/validation.json": "abfbd47f7736d2496ddab71f394589ba7b7a22280068aa5c0d2b4ba05165568e",
+        "campaign-repeat-ack-review.json": "a786ee1974c2006c27e2489fcbe88c7239c19c9fb51c4fc38ed8a3b87559e9b3",
+        "campaign-repeat-native-analysis.json": "a6b9533c4d624269e0564c6391e3b78c92d66b7d116c32637a3a41a8282e60be"
+      }
+    }
+  },
+  "offline_evidence_sha256": {
+    "build/px4_interface_node/test_results/px4_interface_node/test_test_flight_mode.py.xunit.xml": "a639b17c432168f9fee1f00ca5913aa8f49fd47cbdfd5e51c06beba092eac8aa",
+    "build/safety_monitor/test_results/safety_monitor/test_safety_policy.gtest.xml": "837dbd4a9d2fa75cae611011af42df8a153bdeb63af578bd494900f237162ec8",
+    "build/safety_monitor/test_results/safety_monitor/test_test_safety_pipeline.py.xunit.xml": "7cd2674a59b58b6709dd25b82148b320f911fedb43ff7c6c65b81463a9eb65d6",
+    "build/state_machine_manager/test_results/state_machine_manager/test_mission_machine.gtest.xml": "b211d7bd54750ef72d57f6b4149f199d7ea8516aaf89057b5784a2e1c9a88791",
+    "build/state_machine_manager/test_results/state_machine_manager/test_test_mission_node.py.xunit.xml": "7af4f4277a95f1cd981d206b2eeba496323355eb31daf5fa689acd011e802a03",
+    "build/state_machine_manager/test_results/state_machine_manager/test_test_throw_lost_response.py.xunit.xml": "70566db420a04422c55625c4f85f885371d8776d91965e1e9869e37a6ce2b9aa",
+    "build/state_machine_manager/test_results/state_machine_manager/test_test_throw_node.py.xunit.xml": "a693dd672357a6218532f5edf0bb1cb06c8d955a6e970f177d670cab9c8152a2",
+    "build/state_machine_manager/test_results/state_machine_manager/test_test_throw_readiness.py.xunit.xml": "4c5180ac07ee888f54b25dfa31b201936aa0e37ef85bc5ba3057d5dec610ff0c",
+    "build/state_machine_manager/test_results/state_machine_manager/test_test_throw_uncertain_response.py.xunit.xml": "42b5cc08628f126c5e52f218cb3d5ad3b359377526955d2e2e34ee056d1727de",
+    "build.txt": "20dbd27a1f022cb78812ea21e539f9967080492867618abf3c00702770c8225f",
+    "campaign-repeat.txt": "30020dd72ccfde01cd4b4657e84c5acbe72bacc8e5ff47b01a35e95f437beb40",
+    "campaign.txt": "c8b6d4bbdb92497d040d2979042bbe0498502fa8e9472841def16daeca6e7449",
+    "legacy-ros/build/px4_interface_node/test_results/px4_interface_node/test_test_legacy_telemetry.py.xunit.xml": "7dedce0316ba19e84560e54021b88ab8ba4ccc35dafa7d43fb04c0940f12ea26",
+    "legacy-ros/build/safety_monitor/test_results/safety_monitor/test_safety_policy.gtest.xml": "9de0e7b4c38780b6e3cc33ada89237f4b7d6a17847469c8f928f118ec559209e",
+    "legacy-ros/build/state_machine_manager/test_results/state_machine_manager/test_mission_machine.gtest.xml": "d68bd19551cb216e81c1e70a870b8cd72c62d0e669d681b8f1d7af3687d85a9e",
+    "legacy-ros/build/state_machine_manager/test_results/state_machine_manager/test_test_mission_node.py.xunit.xml": "d9e88755bcc2bad0ae7b3b25eb6152ae1348dd39421a19b3a84928bb2a0a12b4",
+    "legacy-ros/build/state_machine_manager/test_results/state_machine_manager/test_test_throw_lost_response.py.xunit.xml": "9c5426a03b48f553056b868005a87b8a6279b9870f12e2a66cee7168fa3b30c0",
+    "legacy-ros/build/state_machine_manager/test_results/state_machine_manager/test_test_throw_node.py.xunit.xml": "b63e3dbd0b036701efd3423d7428f3790e9aa8ed990ea930c33ed01a3a59165f",
+    "legacy-ros/build/state_machine_manager/test_results/state_machine_manager/test_test_throw_readiness.py.xunit.xml": "7b6d25f6b42a86610ed830ad9a62f926c028e5fbaecd7c4c577ab0f0cf011747",
+    "legacy-ros/build/state_machine_manager/test_results/state_machine_manager/test_test_throw_uncertain_response.py.xunit.xml": "caedd91ae7f01c528d02f8606e975c60f4be59188d0f151fc7154104d2221867",
+    "legacy-ros/build.txt": "2afc9c7a7be8474ecdd11fc1d0c82b4690c3165fd349c5725b51348db6147f31",
+    "legacy-ros/passive.txt": "755309b6194da8212739c57e997decf5467f35c20b432e20a25444f9f7d234b4",
+    "legacy-ros/ros-log/2026-12-09-21-50-36-063489-4bddce6fdfd5-13584/launch.log": "acbdae3c468bd8a235ad25122bbbadeb181b30de20c3ea1ef9b66097a3ba8255",
+    "legacy-ros/ros-log/2026-12-09-21-50-40-869565-4bddce6fdfd5-13682/launch.log": "c52ef8114da02afdfacc78ebfc437ae982166aec36a25f7b1d3a69e761bc729f",
+    "legacy-ros/ros-log/2026-12-09-21-50-48-357904-4bddce6fdfd5-13731/launch.log": "412900ee238baca6113b1f77a6838dc3291bd205f3ee7751334153ad4369cf1b",
+    "legacy-ros/ros-log/2026-12-09-21-51-44-365133-4bddce6fdfd5-13765/launch.log": "c5bd50362ce7a3b7977ff31772e47d146e331a88190222195bf630338527c4df",
+    "legacy-ros/ros-log/2026-12-09-21-53-41-221795-4bddce6fdfd5-13799/launch.log": "cce70ae0872518f209256ad03594ca6d61c703e513ef8cd946053a558939b1a2",
+    "legacy-ros/ros-log/2026-12-09-21-54-21-314598-4bddce6fdfd5-13833/launch.log": "1154a29a965996a86a1ef9620ea24603c537ee2f488ca427769efad0f5600627",
+    "legacy-ros/ros-log/2026-12-09-21-54-22-191702-4bddce6fdfd5-13910/launch.log": "743e44bc2b1a5229e298af62e9e3b520f3e9fa66fb1cd6cf11b91e77fce758c5",
+    "legacy-ros/ros-log/px4_interface_node_13595_1796853036080.log": "0462d31979aba8a82455f110d54018b389dfba09f84e72168150af4587c25b89",
+    "legacy-ros/ros-log/px4_interface_node_13617_1796853040358.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/ros-log/px4_interface_node_13929_1796853264371.log": "7b6fcc29995a5092776d6be96f7203a29bd7768feb7474aa9672818b8b2d9bca",
+    "legacy-ros/ros-log/python3_13584_1796853036074.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/ros-log/python3_13682_1796853040882.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/ros-log/python3_13731_1796853048368.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/ros-log/python3_13765_1796853104376.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/ros-log/python3_13799_1796853221233.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/ros-log/python3_13833_1796853261326.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/ros-log/python3_13890_1796853261977.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/ros-log/python3_13910_1796853262204.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/ros-log/safety_monitor_13931_1796853264371.log": "7d0ce5390b7d45a7785bb68048f36f099bd17af9850ec5863f640803c6284d92",
+    "legacy-ros/ros-log/state_machine_manager_13684_1796853040886.log": "1d01673f407664b0e27218e018996f329fe4bdfdef2a32c363b2e65d8dc6b696",
+    "legacy-ros/ros-log/state_machine_manager_13688_1796853040888.log": "7d733719a4e4106456ebdeb5b8f8030ba98ea53d2bed29f600aa62ee0f4a6a55",
+    "legacy-ros/ros-log/state_machine_manager_13933_1796853264371.log": "ced841080c2314e06a0a6193e3b547b698e9cf09b1becba2a07967aaca079f42",
+    "legacy-ros/ros-log/throw_launch_manager_13742_1796853048374.log": "dd030cb3a22d74a34b4e7bcec6ff1ebde8cb7cfbb6195d47dd2cda97a8a34855",
+    "legacy-ros/ros-log/throw_launch_manager_13776_1796853104383.log": "71d7c4ad5f63d49edcbf2c27cc4f889d47c33e1aad73250253ea81c5ed00f3a0",
+    "legacy-ros/ros-log/throw_launch_manager_13810_1796853221240.log": "afc292b79e93dd7c22677476fc384ff0a0664b7583076d95d5b49a0fe1750a4f",
+    "legacy-ros/ros-log/throw_launch_manager_13844_1796853261331.log": "3576893dbf5dc26f83249b48c4cf2d6078ebd0c5b7377327fa2e520bbbbaeac3",
+    "legacy-ros/ros-log/throw_launch_manager_13846_1796853261333.log": "b467f63df4bcaeb5ae9d0f1903d1bf002c4c1892f1986764d3034e01c4cfbab2",
+    "legacy-ros/ros-results.txt": "946f392c516f524149cca8c275022891cd9bc8e9721a9a02300ecdaa627e799f",
+    "legacy-ros/ros-tests.txt": "175b0d5858153f833952eadbc847a7e8dc438aa44b04ab3108fa9f4e8c739c52",
+    "legacy-ros/vision-build.txt": "6a33805627e02bf260df0a5f15d46cff7fcfd3a4ab1fa235ad97923bdd7e0bfe",
+    "legacy-ros/vision-current.txt": "37f1e8211f7e8fea6faf15ba54f94e96ea60b14e50e3834248905916658ff76b",
+    "legacy-ros/vision-logs/2026-12-09-22-07-34-210422-d28c78109083-271/launch.log": "235698c12cfceb3921e708bc30f5cc0269e59bd9fb99d979d35cbe5ded2fc566",
+    "legacy-ros/vision-logs/2026-12-09-22-07-51-840057-d28c78109083-495/launch.log": "e2078a5ba9b16e6499c455bae0cafc7bbc51ce655d4cc2ca1e268be0138809bf",
+    "legacy-ros/vision-logs/apriltag_node_274_1796854054245.log": "b7265fd94d25f86b3bab0ba7e94f530cdc03358142fa3cf3a13eb23a14923f9d",
+    "legacy-ros/vision-logs/apriltag_node_499_1796854071857.log": "021b1b530765310960262b97bc71cdc4b049e08e7e4e8a1adf59ad1cf825d8f1",
+    "legacy-ros/vision-logs/python3_146_1796854043901.log": "dd122cd4e0ea675e4dd930664d0ab59206d39794eaa5ff8eed8ea200bffe8914",
+    "legacy-ros/vision-logs/python3_272_1796854054518.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/vision-logs/python3_305_1796854055811.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/vision-logs/python3_324_1796854058789.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/vision-logs/python3_343_1796854061798.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/vision-logs/python3_35_1796854038616.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/vision-logs/python3_35_1796854054036.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/vision-logs/python3_35_1796854070773.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/vision-logs/python3_35_1796854071738.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/vision-logs/python3_362_1796854064796.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/vision-logs/python3_390_1796854067803.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/vision-logs/python3_418_1796854070890.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/vision-logs/python3_440_1796854071288.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/vision-logs/python3_464_1796854071489.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/vision-logs/python3_496_1796854072023.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/vision-logs/python3_497_1796854072168.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/vision-logs/python3_55_1796854039220.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/vision-logs/python3_75_1796854039553.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-ros/vision-logs/python3_96_1796854041805.log": "a1ebce05f248005b806df3b92a69f30648183f411a8edfe8bf58cf590e69fd4a",
+    "legacy-ros/vision.txt": "35495b7b67de7888112c73a8a70ff3157e0a673bcb20ba3637d29ac088d0566b",
+    "offline-deployment.txt": "8807d3e2a2fcfae081cccd904a5cda0f939692f77b551335412728a188e466b5",
+    "offline-final/deployment-exact-pins.txt": "5a43d37627f14a33eefe7debfac61f43998657fbe1eeb3ac98b6c7e09ccd388c",
+    "offline-final/deployment.txt": "e01ddfea1a057d069c488d1d00256eaa04890a0d50834635dd8306c3b2507a84",
+    "offline-final/retained-current.txt": "0cee93b69089d156d4ec832272dd9ccf2b63dc88fb8251a9ccb68e70cb278143",
+    "offline-final/retained.txt": "f0909a6b0023368c387243cacf873f2ad920f9b5a04fa2c0a505c5bc4bc45150",
+    "offline-final/simulation-current.txt": "ae3ced8eb6b7d261ca713884a5b9a7d9bcf4bd6ce7b1b1720c781608860a06d8",
+    "offline-final/simulation.txt": "b1c910407ab8ce16796604a52cd58b9cc283fd0eb03c45d7c1c56ebbce5463c4",
+    "offline-final/vision.txt": "8db66091240d1f22e2faa49b13e730c3e9c2fe5d1a0d8a09c0880107ae8b7437",
+    "offline-retained.txt": "fbaa6052f3fc4421e04fce193c79ff7e876fa1b3fe83bef9af209648e5178c7f",
+    "offline-simulation.txt": "2b6314a2b8a8394a523f51eceafed0f6533cfd2f6cba9c87896fb0b23cc438ee",
+    "offline-vision.txt": "0fdb9e1845500327443ce90249d10d76907aafe921458f01cf757e8e75d66246",
+    "ros-results.txt": "fc30ef07618da631efff08cceed2284d62516249733f65c86a5b5729265a2ef7",
+    "ros-tests.txt": "4555c7c7cd4954ed04be56106b99419c383a294a91839d637b22f4184620a636",
+    "schema.json": "704589ad8bd4ec40272a3df3d309c20bb9e6cd9d708c2a202ec5755a67605ccb"
+  }
+}
