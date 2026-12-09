@@ -13,6 +13,7 @@ setup(
         ('share/drone_vision/launch', glob('launch/*.launch.py')),
     ],
     install_requires=['setuptools'],
+    tests_require=['pytest'],
     maintainer='drone_project contributors',
     maintainer_email='noreply@github.com',
     description='Calibrated AprilTag perception and standalone flight recording',

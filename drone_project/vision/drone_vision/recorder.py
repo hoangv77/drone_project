@@ -141,6 +141,37 @@ def stop_process(process):
         process.wait(timeout=3)
 
 
+def wait_for_bag_topics(node, topics, spin, interrupted):
+    # A running participant can take more than one discovery announcement
+    # to become visible to a new recorder, especially on a busy host.
+    deadline = time.monotonic() + 5
+    found = []
+    while not interrupted():
+        found = [topic for topic in topics if node.count_publishers(topic)]
+        remaining = deadline - time.monotonic()
+        if len(found) == len(topics) or remaining <= 0:
+            break
+        spin(node, timeout_sec=min(0.1, remaining))
+    return found
+
+
+def bag_shutdown_error(directory):
+    path = directory / 'metadata.yaml'
+    if not path.is_file():
+        return 'Bag shutdown did not produce metadata.yaml'
+    try:
+        metadata = yaml.safe_load(path.read_text())
+    except yaml.YAMLError:
+        return 'Bag shutdown produced invalid metadata.yaml'
+    info = metadata.get('rosbag2_bagfile_information') if isinstance(metadata, dict) else None
+    count = info.get('message_count') if isinstance(info, dict) else None
+    if type(count) is not int or count < 0:
+        return 'Bag shutdown produced invalid message count'
+    if count == 0:
+        return 'Bag shutdown produced no messages'
+    return ''
+
+
 def start(root, config, commit):
     import rclpy
     from rclpy.qos import qos_profile_sensor_data
@@ -181,15 +212,13 @@ def start(root, config, commit):
         node = rclpy.create_node('drone_recording_supervisor')
         with (session / 'logs/rosbag.log').open('w') as bag_log, \
                 (session / 'logs/video.log').open('w') as video_log:
-            until = time.monotonic() + 2
-            while config['bag'] and not ending and time.monotonic() < until:
-                rclpy.spin_once(node, timeout_sec=0.1)
-            if config['bag'] and not ending:
+            if config['bag']:
                 requested = list(dict.fromkeys(config['topics']))
-                metadata['topics'] = [topic for topic in requested if node.count_publishers(topic)]
+                metadata['topics'] = wait_for_bag_topics(
+                    node, requested, rclpy.spin_once, lambda: ending)
                 metadata['unavailable_topics'] = [topic for topic in requested
                                                   if topic not in metadata['topics']]
-                if metadata['topics']:
+                if metadata['topics'] and not ending:
                     try:
                         bag = spawn_media([
                             'ros2', 'bag', 'record', '--storage', 'sqlite3',
@@ -198,7 +227,7 @@ def start(root, config, commit):
                         ], stdout=bag_log, stderr=bag_log)
                     except OSError as exc:
                         metadata['errors'].append(f'Bag startup failed: {exc}')
-                else:
+                elif not ending:
                     metadata['errors'].append('No configured bag topics had publishers')
             if config['video'] and not ending:
                 try:
@@ -253,8 +282,9 @@ def start(root, config, commit):
                     close(resource)
                     if resource is video and video.process.returncode:
                         metadata['errors'].append(f'Encoder shutdown code {video.process.returncode}')
-                    if resource is bag and not (session / 'rosbag/metadata.yaml').is_file():
-                        metadata['errors'].append('Bag shutdown did not produce metadata.yaml')
+                    if resource is bag:
+                        if error := bag_shutdown_error(session / 'rosbag'):
+                            metadata['errors'].append(error)
                 except (OSError, subprocess.SubprocessError) as exc:
                     metadata['errors'].append(f'Media shutdown failed: {exc}')
         if node:

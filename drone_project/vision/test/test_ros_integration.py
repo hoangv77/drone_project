@@ -139,8 +139,19 @@ class IntegrationTest(unittest.TestCase):
                     frames = lambda: list(root.glob('sessions/*/video/frames.csv'))
                     self.until(lambda: bool(frames() and len(frames()[0].read_text().splitlines()) > 12),
                                timeout=20)
+                    # Video frames do not prove rosbag has discovered CameraInfo.
+                    received_while_recording = []
+                    probe = self.node.create_subscription(
+                        CameraInfo, '/camera/camera_info', received_while_recording.append, 10)
+                    try:
+                        self.until(lambda: self.node.count_subscribers('/camera/camera_info') >= 2)
+                        received_while_recording.clear()
+                        self.until(lambda: len(received_while_recording) >= 6)
+                    finally:
+                        self.node.destroy_subscription(probe)
                     subprocess.run([*recorder, 'stop'], check=True, timeout=10)
-                    self.assertEqual(session_process.wait(timeout=20), 0)
+                    code = session_process.wait(timeout=20)
+                    self.assertEqual(code, 0, read_metadata(frames()[0].parents[1])['errors'])
             session, = (root / 'sessions').glob('*/metadata.json')
             session = session.parent
             metadata = read_metadata(session)
