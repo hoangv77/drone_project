@@ -84,6 +84,7 @@ class TestSafetyPipeline(unittest.TestCase):
         cls.skipped = set()
         cls.messages = {}
         cls.direct_message = None
+        cls.refresh_direct_stamp = True
         cls.timer = cls.node.create_timer(
             0.04, cls.tick, clock=Clock(clock_type=ClockType.STEADY_TIME))
         deadline = time.monotonic() + 10
@@ -105,6 +106,8 @@ class TestSafetyPipeline(unittest.TestCase):
                     message.timestamp = time.time_ns() // 1000
                     cls.publishers[topic].publish(message)
         if cls.direct_message is not None:
+            if cls.refresh_direct_stamp:
+                cls.direct_message.last_update_time = Clock(clock_type=ClockType.SYSTEM_TIME).now().to_msg()
             cls.direct_pub.publish(cls.direct_message)
 
     def until(self, predicate, timeout=4.0):
@@ -246,28 +249,36 @@ class TestSafetyPipeline(unittest.TestCase):
         cls.direct_message = copy.deepcopy(self.states[-1])
         self.until(lambda: self.direct_statuses[-1].autonomous_flight_permitted)
         self.assertEqual(self.direct_statuses[-1].timestamp.sec, 0)
-        cls.direct_message = None
+        cls.refresh_direct_stamp = False
+        self.addCleanup(setattr, cls, 'refresh_direct_stamp', True)
+        self.addCleanup(setattr, cls, 'direct_message', None)
+        # Repeating the same healthy airborne snapshot must still expire.
         self.until(lambda: not self.direct_statuses[-1].telemetry_healthy)
         self.assertEqual(self.direct_statuses[-1].level, S.EMERGENCY)
-        # Stale 'disarmed' data cannot clear the last armed/airborne state.
-        cls.direct_message = copy.deepcopy(self.states[-1])
-        cls.direct_message.armed = False
-        cls.direct_message.landed = True
-        cls.direct_message.status_fresh = False
-        count = len(self.direct_statuses)
-        self.until(lambda: len(self.direct_statuses) > count and
-                   self.direct_statuses[-1].level == S.EMERGENCY)
-        cls.direct_message = None
-        self.until(lambda: not self.direct_statuses[-1].telemetry_healthy)
-        self.assertEqual(self.direct_statuses[-1].level, S.EMERGENCY)
+        fixed_stamp = copy.deepcopy(cls.direct_message.last_update_time)
+        # A duplicate, an older stamp, and a future stamp must not clear the latch.
+        for offset in (0, -1, 60):
+            msg = copy.deepcopy(cls.direct_message)
+            msg.armed = False
+            msg.landed = True
+            msg.last_update_time = copy.deepcopy(fixed_stamp)
+            msg.last_update_time.sec += offset
+            cls.direct_message = msg
+            count = len(self.direct_statuses)
+            self.until(lambda: len(self.direct_statuses) >= count + 2)
+            self.assertEqual(self.direct_statuses[-1].level, S.EMERGENCY)
+            self.assertFalse(self.direct_statuses[-1].launch_permitted)
         # Only fresh disarmed + landed confirmation clears the flight latch.
+        cls.refresh_direct_stamp = True
         cls.direct_message = copy.deepcopy(self.states[-1])
         cls.direct_message.armed = False
         cls.direct_message.landed = True
         self.until(lambda: self.direct_statuses[-1].launch_permitted)
+        self.node.destroy_publisher(cls.direct_pub)
         cls.direct_message = None
         self.until(lambda: not self.direct_statuses[-1].telemetry_healthy)
         self.assertEqual(self.direct_statuses[-1].level, S.BLOCKED)
+        self.assertEqual(self.node.count_publishers('/drone/command_safety'), 0)
 
 
 @launch_testing.post_shutdown_test()
