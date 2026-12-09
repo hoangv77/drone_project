@@ -7,7 +7,7 @@ from pathlib import Path
 
 # The pinned PX4 uses custom AUTO mode with these submode values.
 AUTO = 4
-AUTO_MODES = {4: 'MISSION', 5: 'RTL', 6: 'LAND'}
+AUTO_MODES = {3: 'HOLD', 4: 'MISSION', 5: 'RTL', 6: 'LAND'}
 MISSION_STATES = {2: 'not_started', 3: 'active', 4: 'paused', 5: 'complete'}
 
 
@@ -75,6 +75,7 @@ class MissionObserver:
         plan = getattr(frame, 'mission_id', 0)
         total = getattr(frame, 'total', 0)
         state = getattr(frame, 'mission_state', 0)
+        mission_mode = getattr(frame, 'mission_mode', 0)
         if not (plan and 0 < total < 65535 and 0 <= frame.seq <= total and state in MISSION_STATES):
             self._current = None
             self._completed = None
@@ -100,13 +101,14 @@ class MissionObserver:
                 self._completed = received_s
         else:
             self._completed = None
-        self._current = (received_s, total, frame.seq, state, progression)
+        self._current = (received_s, total, frame.seq, state, progression, mission_mode)
 
     def _observe_heartbeat(self, frame, received_s):
         # MAV_AUTOPILOT_PX4=12, MAV_MODE_FLAG_CUSTOM_MODE_ENABLED=1, SAFETY_ARMED=128.
         mode = None
-        if frame.autopilot == 12 and frame.base_mode & 1 and (frame.custom_mode >> 16) & 255 == AUTO:
-            mode = AUTO_MODES.get(frame.custom_mode >> 24)
+        if frame.autopilot == 12 and frame.base_mode & 1:
+            mode = (AUTO_MODES.get(frame.custom_mode >> 24, 'OTHER')
+                    if (frame.custom_mode >> 16) & 255 == AUTO else 'OTHER')
         if mode in ('RTL', 'LAND'):
             if not self._fresh(self._heartbeat) or self._heartbeat[1] != mode or self._handoff is None:
                 self._handoff = received_s
@@ -127,10 +129,11 @@ class MissionObserver:
         plan = total = seq = progression = None
         status = 'unknown' if self._plan is None or self._current is None else 'observation_lost'
         if self._fresh(self._current):
-            _, total, seq, state, progression = self._current
+            _, total, seq, state, progression, mission_mode = self._current
             plan = self._plan
             status = MISSION_STATES[state]
-            if status in ('active', 'paused') and mode != 'MISSION':
+            if ((status == 'active' and (mode != 'MISSION' or mission_mode != 1))
+                    or (status == 'paused' and (mode not in ('HOLD', 'RTL', 'OTHER') or mission_mode != 2))):
                 status = 'mode_unconfirmed'
         if timed_out:
             status = 'timed_out'

@@ -21,6 +21,7 @@ class AckDiagnosticsTest(unittest.TestCase):
             ({'stamp': '121', 'target': '43/190'}, ['target_mismatch', 'future_at_adapter_receipt']),
             ({'publishers': '2', 'accepted': '1', 'external': '1', 'command': '400'},
              ['publisher_count', 'already_accepted', 'command_mismatch', 'external_ack']),
+            ({'target': '42/256'}, ['target_mismatch']),
             ({'stamp': '120'}, []),
         ]
         for changes, expected in cases:

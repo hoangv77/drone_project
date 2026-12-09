@@ -30,9 +30,9 @@ class MissionObserverTests(unittest.TestCase):
         return self.observer.observe(frame, session=session, index=index,
                                      received_s=at if received is None else received, now=at)
 
-    def current(self, at, seq=0, mission_id=9, total=3, state=3):
+    def current(self, at, seq=0, mission_id=9, total=3, state=3, mission_mode=1):
         return self.send('MISSION_CURRENT', at, seq=seq, mission_id=mission_id,
-                         total=total, mission_state=state)
+                         total=total, mission_state=state, mission_mode=mission_mode)
 
     def mode(self, at, mode, armed=True):
         return self.send('HEARTBEAT', at, autopilot=12, base_mode=129 if armed else 1,
@@ -59,6 +59,16 @@ class MissionObserverTests(unittest.TestCase):
         self.current(2)
         self.assertEqual(self.observer.snapshot(2)['mission_status'], 'mode_unconfirmed')
         self.assertEqual(self.observer.snapshot(4)['mission_status'], 'observation_lost')
+
+    def test_pause_and_resume_require_coherent_vehicle_and_mission_mode(self):
+        self.mode(0, 4)
+        self.current(.1, state=4, mission_mode=2)
+        self.assertEqual(self.observer.snapshot(.1)['mission_status'], 'mode_unconfirmed')
+        self.mode(.2, 3)
+        self.assertEqual(self.observer.snapshot(.2)['mission_status'], 'paused')
+        self.mode(.3, 4)
+        self.current(.4, 1, state=3)
+        self.assertEqual(self.observer.snapshot(.4)['mission_status'], 'active')
 
     def test_timeout_cannot_be_rescued_by_late_completion(self):
         self.current(0)

@@ -20,8 +20,8 @@ def ignored_ack_predicates(fields):
     except (KeyError, ValueError):
         return None
     if (any(value < 0 for value in values.values())
-            or any(len(target) != 2 or any(not 0 <= part <= 255 for part in target)
-                   for target in targets)
+            or any(len(target) != 2 or not 0 <= target[0] <= 255 or not 0 <= target[1] <= component_max
+                   for target, component_max in zip(targets, (65535, 255)))
             or any(values[key] not in (0, 1) for key in ('external', 'accepted'))):
         return None
     checks = (
