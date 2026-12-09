@@ -1,0 +1,39 @@
+diff --git a/.github/workflows/phase85.yml b/.github/workflows/phase85.yml
+index cf49fba..07e9e44 100644
+--- a/.github/workflows/phase85.yml
++++ b/.github/workflows/phase85.yml
+@@ -19,0 +20,2 @@ jobs:
++          set -o pipefail
++          mkdir -p "$RUNNER_TEMP/software-results"
+@@ -23,3 +25,28 @@ jobs:
+-          python3 -m unittest discover -s drone_project/simulation/test -v
+-          python3 -m unittest discover -s deployment/cm5/tests -v
+-          PYTHONPATH=drone_project/vision python3 -m unittest discover -s drone_project/vision/test -v
++      - name: Offline simulation and retained failure replay
++        if: success() || failure()
++        run: |
++          set -o pipefail
++          mkdir -p "$RUNNER_TEMP/software-results"
++          result=0
++          python3 -m unittest discover -s drone_project/simulation/test -v 2>&1 |
++            tee "$RUNNER_TEMP/software-results/simulation.txt" || result=1
++          python3 -m unittest discover -s docs/qa/phase2d -v 2>&1 |
++            tee "$RUNNER_TEMP/software-results/retained-sitl.txt" || result=1
++          exit "$result"
++      - name: Offline deployment and vision contracts
++        if: success() || failure()
++        run: |
++          set -o pipefail
++          mkdir -p "$RUNNER_TEMP/software-results"
++          unset CM5_TEST_ROS CM5_TEST_SYSTEMD PHASE8_TEST_ROS
++          result=0
++          python3 -m unittest discover -s deployment/cm5/tests -v 2>&1 |
++            tee "$RUNNER_TEMP/software-results/deployment.txt" || result=1
++          PYTHONPATH=drone_project/vision python3 -m unittest discover -s drone_project/vision/test -v 2>&1 |
++            tee "$RUNNER_TEMP/software-results/vision.txt" || result=1
++          exit "$result"
++      - uses: actions/upload-artifact@v4
++        if: always()
++        with:
++          name: software-contract-results-${{ runner.arch }}
++          path: ${{ runner.temp }}/software-results/

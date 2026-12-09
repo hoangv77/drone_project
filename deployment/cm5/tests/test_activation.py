@@ -1,3 +1,4 @@
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -5,7 +6,7 @@ import sys
 import tempfile
 import time
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from activation import Activation
@@ -80,6 +81,52 @@ class ActivationTest(unittest.TestCase):
                 t.run('prepare', self.new)
         self.assertEqual(t.read()['phase'], 'verified')
         self.assertEqual(os.readlink(t.current), self.old)
+
+    def test_permission_error_during_switch_preserves_previous_release(self):
+        self.activate_old()
+        t = self.transaction
+        t.run('prepare', self.new)
+        with patch('activation.os.replace', side_effect=PermissionError(13, 'Permission denied')):
+            with self.assertRaises(PermissionError):
+                t.run('switch', None)
+        self.assertEqual(os.readlink(t.current), self.old)
+        self.assertEqual(t.read()['phase'], 'prepared')
+        t.boot()
+        self.assertEqual(t.read()['phase'], 'rolled_back')
+        self.assertEqual(os.readlink(t.current), self.old)
+
+    def test_crashed_child_preserves_verified_release_across_restarts(self):
+        self.activate_old()
+        t = self.transaction
+        scripts = Path(self.old) / 'source/deployment/cm5'
+        scripts.mkdir(parents=True)
+        (scripts / 'run.sh').write_text('printf "%s\\n" "$1" >> "${0%/*}/calls"\nexit 19\n')
+        for _ in range(3):
+            t.boot()
+            self.assertEqual(t.launch('stack'), 19)
+            self.assertEqual(t.read()['phase'], 'verified')
+        self.assertEqual((scripts / 'calls').read_text().splitlines(), ['stack'] * 3)
+
+    def test_invalid_journal_during_startup_terminates_owned_child(self):
+        self.activate_old()
+        t = self.transaction
+        child = MagicMock()
+        child.poll.return_value = None
+
+        def corrupt_then_stop(timeout):
+            if timeout == 0.25:
+                t.journal.write_text('{"phase":')
+                raise subprocess.TimeoutExpired('synthetic child', timeout)
+            return 0
+
+        child.wait.side_effect = corrupt_then_stop
+        with patch('activation.subprocess.Popen') as spawn:
+            spawn.return_value.__enter__.return_value = child
+            with self.assertRaises(json.JSONDecodeError):
+                t.launch('stack')
+        child.terminate.assert_called_once()
+        child.wait.assert_called_with(timeout=5)
+        child.kill.assert_not_called()
 
     def test_killed_updater_releases_lock_and_boot_rolls_back(self):
         self.activate_old()
