@@ -122,3 +122,21 @@ class ReadinessDwell:
         if self.since is None:
             self.since = now
         return now - self.since >= self.seconds
+
+
+class StartupReadiness:
+    """Record the first blocked prerequisite and gaps in the readiness dwell."""
+    def __init__(self, seconds=10.0):
+        self.dwell = ReadinessDwell(seconds)
+        self.events = []
+        self.reason = None
+
+    def observe(self, now, checks):
+        reason = next((name for name, passed in checks if not passed), 'ready')
+        previous_start = self.dwell.since
+        qualified = self.dwell.observe(reason == 'ready', now)
+        reset = previous_start is not None and previous_start != self.dwell.since
+        if reason != self.reason or reset:
+            self.events.append(dict(monotonic_s=now, reason=reason, dwell_reset=reset))
+            self.reason = reason
+        return qualified

@@ -3,7 +3,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from evidence import ReadinessDwell, SourceProgress, command_log_evidence, final_outcome, ground_evidence
+from evidence import ReadinessDwell, StartupReadiness, SourceProgress, command_log_evidence, final_outcome, ground_evidence
 
 
 class EvidenceTests(unittest.TestCase):
@@ -27,6 +27,20 @@ class EvidenceTests(unittest.TestCase):
                 self.assertFalse(dwell.observe(True, 1.0))
             else:
                 self.assertFalse(dwell.observe(True, .7))
+
+    def test_readiness_reports_first_prerequisite_and_resets_after_success(self):
+        readiness = StartupReadiness(seconds=0.5)
+        self.assertFalse(readiness.observe(0, [('pose', False), ('status', False)]))
+        self.assertFalse(readiness.observe(.1, [('pose', True), ('status', False)]))
+        self.assertFalse(readiness.observe(.2, [('pose', True), ('status', True)]))
+        self.assertFalse(readiness.observe(.5, [('pose', True), ('status', True)]))
+        self.assertTrue(readiness.observe(.8, [('pose', True), ('status', True)]))
+        self.assertFalse(readiness.observe(.9, [('pose', True), ('status', False)]))
+        self.assertFalse(readiness.observe(1.0, [('pose', True), ('status', True)]))
+        self.assertFalse(readiness.observe(1.6, [('pose', True), ('status', True)]))
+        self.assertEqual([(e['reason'], e['dwell_reset']) for e in readiness.events],
+                         [('pose', False), ('status', False), ('ready', False),
+                          ('status', True), ('ready', False), ('ready', True)])
 
     def test_latched_stabilization_cannot_hide_later_failure(self):
         self.assertEqual(final_outcome('FAULT', False, 'stabilized'), 'fault')

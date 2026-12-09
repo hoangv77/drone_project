@@ -30,7 +30,8 @@ class VerdictTests(unittest.TestCase):
                     diagnostics_coverage=True,actual_contact_after_release=False,**evidence())
         self.assertTrue(evaluate(report)['passed'])
         for change in ({'diagnostics_coverage':False},{'actual_contact_after_release':True},
-                       {'contact_sensor_observed':False}):
+                       {'contact_sensor_observed':False},
+                       {'diagnostics_required':False,'actual_contact_after_release':True}):
             self.assertFalse(evaluate(dict(report,**change))['passed'])
         unsupported=dict(report,outcome='unsupported',launch_refused=True,policy_refusal_verified=True)
         self.assertFalse(evaluate(unsupported)['passed'],'A policy refusal is not a successful flight')

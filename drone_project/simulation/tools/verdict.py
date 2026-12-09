@@ -40,6 +40,7 @@ def evaluate(report):
                     and report.get('terminal_failsafe') is False
                     and report.get('ground_truth_coverage') is True
                     and report.get('prohibited_impact') is False
+                    and report.get('actual_contact_after_release') is not True
                     and isinstance(commands, dict) and commands.get('complete') is True)
         if report.get('diagnostics_required') is True:
             evidence = (evidence and report.get('diagnostics_coverage') is True

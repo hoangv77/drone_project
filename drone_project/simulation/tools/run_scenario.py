@@ -14,12 +14,12 @@ from gz.msgs10.double_v_pb2 import Double_V
 from gz.msgs10.contacts_pb2 import Contacts
 from px4_interface_node.msg import DroneState
 from px4_interface_node.srv import ExecuteCommand
-from px4_msgs.msg import VehicleAttitude, VehicleCommandAck, VehicleStatus
+from px4_msgs.msg import TimesyncStatus, VehicleAttitude, VehicleCommandAck, VehicleStatus
 from safety_monitor.msg import SafetyStatus
 from state_machine_manager.msg import MissionState as M, NativeLaunchStatus
 from std_srvs.srv import Trigger
 from verdict import evaluate
-from evidence import ReadinessDwell, SourceProgress, command_log_evidence, final_outcome, ground_evidence
+from evidence import StartupReadiness, SourceProgress, command_log_evidence, final_outcome, ground_evidence
 from release_envelope import assess_plan
 from diagnostics import motion_record, motion_coverage, contact_record
 
@@ -47,7 +47,8 @@ def main():
     truth_records = []
     drone_progress = SourceProgress(); mission_progress = SourceProgress(); safety_progress = SourceProgress()
     startup_qualified_at = None
-    acknowledgments = []; statuses = []; mission_records = []
+    acknowledgments = []; statuses = []; mission_records = []; timesync_records = []
+    readiness = StartupReadiness()
     drone_records = []; safety_records = []; native_records = []
     trajectory_verified = False
     diagnostic_records = []; contact_records = []; launch_refused = False
@@ -108,7 +109,9 @@ def main():
                 ('level','phase','telemetry_healthy','launch_permitted','autonomous_flight_permitted',
                  'reason','launch_block_reason','autonomous_flight_block_reason')}))
         if key == 'native':
-            native_records.append(dict(t=t-started, **{k:getattr(message,k) for k in
+            native_records.append(dict(t=t-started, query_wall_ns=message.source_stamp.sec * 10**9
+                + message.source_stamp.nanosec, sample_age_us=message.sample_age_us,
+                sample_age_valid=message.sample_age_valid, **{k:getattr(message,k) for k in
                 ('px4_timestamp','armed','lockdown','kill','termination')}))
         if key == 'native' and release_at is not None and message.armed and not message.lockdown and native_detection is None:
             native_detection = t
@@ -128,8 +131,14 @@ def main():
         qos = rclpy.qos.qos_profile_sensor_data if key == 'attitude' else 10
         subscriptions.append(node.create_subscription(kind, topic, lambda m,k=key: record(k,m), qos))
     def wire_ack(m):
-        acknowledgments.append({k:getattr(m,k) for k in ('timestamp','command','target_system',
-                                                       'target_component','from_external','result')})
+        acknowledgments.append(dict(observation=len(acknowledgments) + 1,
+            receipt_wall_ns=time.time_ns(), receipt_monotonic_ns=time.monotonic_ns(),
+            **{k:getattr(m,k) for k in ('timestamp','command','target_system',
+               'target_component','from_external','result','result_param1','result_param2')}))
+    def wire_timesync(m):
+        timesync_records.append(dict(receipt_wall_ns=time.time_ns(), receipt_monotonic_ns=time.monotonic_ns(),
+            **{k:getattr(m,k) for k in ('timestamp','source_protocol','remote_timestamp',
+               'observed_offset','estimated_offset','round_trip_time')}))
     def wire_status(m):
         statuses.append(dict(timestamp=m.timestamp, system_id=m.system_id, component_id=m.component_id,
                              armed=m.arming_state == VehicleStatus.ARMING_STATE_ARMED,
@@ -137,7 +146,8 @@ def main():
     # Do not add a subscriber to vehicle_command: the adapter requires exactly
     # one command consumer. Read its guarded service results from the trial log.
     for kind, topic, callback in [(VehicleCommandAck,'/fmu/out/vehicle_command_ack_v1',wire_ack),
-                                  (VehicleStatus,'/fmu/out/vehicle_status_v4',wire_status)]:
+                                  (VehicleStatus,'/fmu/out/vehicle_status_v4',wire_status),
+                                  (TimesyncStatus,'/fmu/out/timesync_status',wire_timesync)]:
         subscriptions.append(node.create_subscription(kind, topic, callback, rclpy.qos.qos_profile_sensor_data))
     def until(predicate, timeout):
         deadline=time.monotonic()+timeout
@@ -168,18 +178,22 @@ def main():
         # First-ready can precede native GNSS/barometer calibration. Qualify
         # continuous readiness through that transient before requesting start.
         # The coordinator still performs its own guarded preflight transaction.
-        readiness = ReadinessDwell()
         def startup_ready():
             now = time.monotonic()
-            ready = (bool(truth_records) and 0 <= now-started-truth_records[-1]['t'] < 0.3
-                     and drone_sequence >= after_mode+2
-                     and drone_progress.fresh(now) and data['drone'].status_fresh
-                     and data['drone'].pre_flight_checks_pass and data['drone'].ready_to_arm
-                     and data['drone'].flight_mode == 'LOITER'
-                     and not data['drone'].command_pending and 'safety' in data and safety_progress.fresh(now)
-                     and data['safety'].telemetry_healthy and data['safety'].launch_permitted
-                     and 'native' in data)
-            return readiness.observe(ready, now)
+            drone, safety = data.get('drone'), data.get('safety')
+            return readiness.observe(now, (
+                ('gazebo_pose_missing_or_stale', truth_records and 0 <= now-started-truth_records[-1]['t'] < 0.3),
+                ('waiting_for_post_mode_samples', drone_sequence >= after_mode+2),
+                ('vehicle_status_missing_or_stale', drone_progress.fresh(now) and drone.status_fresh),
+                ('native_preflight_checks_failed', drone and drone.pre_flight_checks_pass),
+                ('vehicle_not_ready_to_arm', drone and drone.ready_to_arm),
+                ('loiter_not_observed', drone and drone.flight_mode == 'LOITER'),
+                ('command_pending', drone and not drone.command_pending),
+                ('safety_status_missing_or_stale', safety_progress.fresh(now)),
+                ('safety_telemetry_unhealthy', safety and safety.telemetry_healthy),
+                ('safety_launch_denied', safety and safety.launch_permitted),
+                ('native_observation_missing', 'native' in data),
+            ))
         until(startup_ready,90)
         startup_qualified_at = time.monotonic()-started
         if args.diagnostic_drop and admission['supported']:
@@ -258,6 +272,8 @@ def main():
             'diagnostic_records':list(diagnostic_records),'contact_records':list(contact_records),
             'startup_readiness_dwell_s':10.0,
             'startup_qualified_at_s':startup_qualified_at,
+            'startup_readiness_events':[dict(event, t=event['monotonic_s']-started)
+                                        for event in readiness.events],
             'execution_ok':execution_ok,
             'terminal_telemetry_fresh':bool(drone_progress.fresh(time.monotonic())
                 and data['drone'].status_fresh and data['drone'].land_detected_fresh),
@@ -281,7 +297,7 @@ def main():
             'estimator_altitude_loss_m':None if not heights or initial is None else max(0,initial-min(heights)),
             'maximum_tilt_rad':max([s['tilt_rad'] for s in truth_after],default=None),
             'records':records,'ground_truth_records':list(truth_records),
-            'wire_acknowledgments':acknowledgments,
+            'wire_acknowledgments':acknowledgments,'wire_timesync':timesync_records,
             'wire_statuses':statuses,'mission_records':mission_records,
             'drone_records':drone_records,'safety_records':safety_records,'native_records':native_records,
             'wing_readiness_assumption':'Manually deployed and latched before launch; no software actuator or readiness sensor',
@@ -294,7 +310,7 @@ def main():
         args.output.parent.mkdir(parents=True,exist_ok=True)
         args.output.write_text(json.dumps(report,indent=2)+'\n')
         print(json.dumps({k:v for k,v in report.items() if k not in
-            ['records','ground_truth_records','drone_records','safety_records','native_records','diagnostic_records','contact_records']},indent=2))
+            ['records','ground_truth_records','drone_records','safety_records','native_records','diagnostic_records','contact_records','wire_timesync','wire_acknowledgments']},indent=2))
         gz_node.unsubscribe('/world/throw_world/pose/info')
         gz_node.unsubscribe('/phase6/released')
         gz_node.unsubscribe('/phase2c/diagnostics')

@@ -437,6 +437,12 @@ private:
     void finish_command(uint8_t result, const std::string & message)
     {
         auto completed = std::move(pending_command_);
+        RCLCPP_INFO(get_logger(),
+            "Command terminal request=%llu command=%u result=%u accepted=%d ack_result=%u ack_stamp=%llu status_stamp=%llu",
+            static_cast<unsigned long long>(completed->response.request_id), completed->px4_command,
+            result, completed->response.accepted, completed->response.ack_result,
+            static_cast<unsigned long long>(completed->ack_timestamp),
+            static_cast<unsigned long long>(last_status_timestamp_));
         RCLCPP_INFO(get_logger(), "Request %llu command %u: %s",
             static_cast<unsigned long long>(completed->response.request_id),
             completed->response.command, message.c_str());
@@ -505,9 +511,9 @@ private:
         pending_command_->mode = mode;
         pending_command_->px4_command = command.command;
         pending_command_->deadline = steady_now + ack_timeout_;
+        pending_command_->dispatched = std::chrono::steady_clock::now();
         command.timestamp = system_time_us();
         pending_command_->dispatch_timestamp = command.timestamp;
-        pending_command_->dispatched = steady_now;
         pending_command_->status_timestamp_at_request =
             std::max({last_status_timestamp_, last_ack_timestamp_, command.timestamp});
         command.target_system = target_system_;
@@ -526,10 +532,23 @@ private:
 
     void command_ack_callback(CommandAck::SharedPtr msg)
     {
-        check_command();
-        if (!pending_command_) {return;}
-        const auto publishers = command_ack_subscription_->get_publisher_count();
+        const auto observation = ++ack_observation_sequence_;
         const auto ack_received_wall = system_time_us();
+        const auto ack_received_steady = std::chrono::steady_clock::now().time_since_epoch();
+        const auto publishers = command_ack_subscription_->get_publisher_count();
+        check_command();
+        // The observation number is local to this adapter process. Neither it nor
+        // the pending request number is a transaction ID echoed by PX4.
+        RCLCPP_INFO(get_logger(),
+            "ACK observed observation=%llu pending_request=%llu command=%u target=%u/%u "
+            "external=%d result=%u stamp=%llu receipt=%llu receipt_steady_us=%lld publishers=%zu",
+            static_cast<unsigned long long>(observation),
+            static_cast<unsigned long long>(pending_command_ ? pending_command_->response.request_id : 0),
+            msg->command, msg->target_system, msg->target_component, msg->from_external, msg->result,
+            static_cast<unsigned long long>(msg->timestamp), static_cast<unsigned long long>(ack_received_wall),
+            static_cast<long long>(std::chrono::duration_cast<std::chrono::microseconds>(ack_received_steady).count()),
+            publishers);
+        if (!pending_command_) {return;}
         if (publishers != 1 ||
             pending_command_->response.accepted ||
             msg->command != pending_command_->px4_command ||
@@ -540,14 +559,15 @@ private:
             msg->timestamp > ack_received_wall)
         {
             RCLCPP_WARN(get_logger(),
-                "ACK ignored request=%llu publishers=%zu command=%u expected=%u target=%u/%u expected_target=%u/%u external=%d accepted=%d stamp=%llu fence=%llu last_ack=%llu receipt=%llu",
+                "ACK ignored request=%llu publishers=%zu command=%u expected=%u target=%u/%u expected_target=%u/%u external=%d accepted=%d stamp=%llu fence=%llu last_ack=%llu receipt=%llu observation=%llu",
                 static_cast<unsigned long long>(pending_command_->response.request_id), publishers,
                 msg->command, pending_command_->px4_command, msg->target_system, msg->target_component,
                 source_system_, source_component_, msg->from_external, pending_command_->response.accepted,
                 static_cast<unsigned long long>(msg->timestamp),
                 static_cast<unsigned long long>(pending_command_->status_timestamp_at_request),
                 static_cast<unsigned long long>(last_ack_timestamp_),
-                static_cast<unsigned long long>(ack_received_wall));
+                static_cast<unsigned long long>(ack_received_wall),
+                static_cast<unsigned long long>(observation));
             return;
         }
         pending_command_->response.ack_result = msg->result;
@@ -876,6 +896,7 @@ private:
     uint64_t last_land_timestamp_{0};
     uint64_t last_flags_timestamp_{0};
     uint64_t last_ack_timestamp_{0};
+    uint64_t ack_observation_sequence_{0};
 
     // Cached normalized values. NaN means no valid measurement is known yet.
     bool armed_{false};
