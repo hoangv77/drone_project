@@ -3,7 +3,7 @@ name: Phase 8.5 regression
 on:
   pull_request:
   push:
-    branches: [main, codex/development-preflight-sitl]
+    branches: [main, codex/development-preflight-sitl, codex/development-sitl-safety-qualification]
   workflow_dispatch:
 
 permissions:
