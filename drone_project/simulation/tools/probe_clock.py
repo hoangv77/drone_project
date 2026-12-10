@@ -2,6 +2,7 @@
 """Record wall/steady clock discontinuities without changing clock settings."""
 import argparse
 import json
+import os
 from pathlib import Path
 import time
 
@@ -23,10 +24,19 @@ def summarize(samples, start_mono, start_wall, requested):
                        and min(gaps) > 0 and max(gaps) <= .2)
 
 
+def linux_scheduler():
+    try:
+        runtime, wait, switches = map(int, Path('/proc/self/schedstat').read_text().split())
+    except (OSError, ValueError):
+        return {}
+    return dict(scheduled_runtime_ns=runtime, runqueue_wait_ns=wait, schedule_count=switches)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--seconds', type=float, default=60)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--ready-file', type=Path, help='Mark the first observed sample')
     args = parser.parse_args()
     if not 0 < args.seconds <= 3600:
         parser.error('--seconds must be in (0, 3600]')
@@ -43,12 +53,17 @@ def main():
             difference = ((wall - previous_wall) - (mono - previous_mono)) / 1e9
             samples.append(dict(elapsed_s=(mono-start)/1e9, wall_ns=wall, monotonic_ns=mono,
                                 wall_minus_steady_step_s=difference,
+                                **linux_scheduler(),
                                 **{name: time.clock_gettime_ns(clock)
                                    for name, clock in diagnostic_clocks.items()}))
+            if len(samples) == 1 and args.ready_file:
+                args.ready_file.touch(exist_ok=False)
             previous_wall = wall; previous_mono = mono
     except KeyboardInterrupt:
         pass  # The lab runner ends the continuous probe after the workload exits.
     report = summarize(samples, start, start_wall, args.seconds)
+    if hasattr(os, 'sched_getaffinity'):
+        report['cpu_affinity'] = sorted(os.sched_getaffinity(0))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k != 'samples'}))

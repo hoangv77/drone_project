@@ -75,6 +75,18 @@ def record_trial_qualification(suite_path, report):
     suite_path.write_text(json.dumps(suite, indent=2)+'\n')
 
 
+def workload_cpus(allowed, monitor_cpu):
+    if monitor_cpu not in allowed or len(allowed) < 2:
+        raise ValueError('Clock monitor CPU must be allowed and leave at least one workload CPU')
+    return sorted(allowed - {monitor_cpu})
+
+
+def cpu_accounting():
+    root = Path('/sys/fs/cgroup')
+    return {name: (root/name).read_text().strip()
+            for name in ('cpu.max', 'cpu.stat', 'cpuset.cpus.effective') if (root/name).is_file()}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--source', type=Path, default=Path(__file__).resolve().parents[3])
@@ -84,7 +96,21 @@ def main():
                         str(Path.home()/'Micro-XRCE-DDS-Agent/build/MicroXRCEAgent'))))
     parser.add_argument('--reuse-workspace', type=Path, help='Reuse a hash-verified clean build')
     parser.add_argument('--reuse-evidence', type=Path, help='Original evidence for --reuse-workspace')
+    parser.add_argument('--monitor-cpu', type=int, help='Linux CPU reserved for clock probes')
+    parser.add_argument('--build-jobs', type=int, default=4, help='Maximum concurrent build jobs')
     args = parser.parse_args()
+    if args.build_jobs < 1:
+        parser.error('--build-jobs must be positive')
+    probe_prefix = []
+    cpus = None
+    if args.monitor_cpu is not None:
+        if not hasattr(os, 'sched_getaffinity') or not shutil.which('taskset'):
+            parser.error('--monitor-cpu requires Linux CPU affinity and taskset')
+        try:
+            cpus = workload_cpus(os.sched_getaffinity(0), args.monitor_cpu)
+        except ValueError as error:
+            parser.error(str(error))
+        probe_prefix = ['taskset', '-c', str(args.monitor_cpu)]
     source = args.source.resolve(); output = args.output.resolve(); px4 = args.px4.resolve()
     if output.exists() and any(output.iterdir()):
         parser.error('--output must be new or empty; preserve previous evidence')
@@ -94,10 +120,12 @@ def main():
     workspace = (args.reuse_workspace.resolve() if args.reuse_workspace else
                  Path(tempfile.mkdtemp(prefix='drone-phase2a-', dir='/var/tmp')))
     report = dict(workspace=str(workspace), source=str(source), px4_commit=PIN, phases={},
-                  environment_validated=False, flight_safety_passed=False)
+                  environment_validated=False, flight_safety_passed=False, phase_intervals={},
+                  clock_probe_cpu=args.monitor_cpu, workload_cpus=cpus, build_jobs=args.build_jobs,
+                  cpu_accounting_at_start=cpu_accounting())
     env = dict(os.environ, ROS_LOCALHOST_ONLY='1', ROS_DOMAIN_ID='71',
                PX4_ROOT=str(px4), PX4_COMPATIBILITY_PROFILE='modern_px4',
-               CMAKE_BUILD_PARALLEL_LEVEL='4', PYTHONNOUSERSITE='1')
+               CMAKE_BUILD_PARALLEL_LEVEL=str(args.build_jobs), PYTHONNOUSERSITE='1')
     env['MICRO_XRCE_AGENT'] = str(args.agent.resolve())
     monitor = None; monitor_log = None
 
@@ -106,8 +134,12 @@ def main():
 
     def phase(name, command, cwd=workspace):
         print(f'PHASE {name}', flush=True)
+        interval = {'start_monotonic_ns': time.monotonic_ns()}
         with (output/(name+'.log')).open('w') as handle:
             result = subprocess.run(command, cwd=cwd, env=env, stdout=handle, stderr=subprocess.STDOUT)
+        interval['end_monotonic_ns'] = time.monotonic_ns()
+        interval['cpu_accounting'] = cpu_accounting()
+        report['phase_intervals'][name] = interval
         report['phases'][name] = result.returncode; save()
         return result.returncode
 
@@ -124,13 +156,21 @@ def main():
             if ntp or implicit != 'Y':
                 raise RuntimeError('Use wsl_clock_session.sh; competing WSL clock authority is not qualified')
         probe = source/'drone_project/simulation/tools/probe_clock.py'
-        if phase('clock-preflight', [sys.executable, str(probe), '--seconds', '60',
+        if phase('clock-preflight', [*probe_prefix, sys.executable, str(probe), '--seconds', '60',
                                    '--output', str(output/'clock-preflight.json')]):
             raise RuntimeError('Clock preflight failed; no build or flight tests started')
         monitor_log = (output/'clock-workload.log').open('w')
-        monitor = subprocess.Popen([sys.executable, str(probe), '--seconds', '3600',
-                                    '--output', str(output/'clock-workload.json')],
+        ready = output/'clock-workload.ready'
+        monitor = subprocess.Popen([*probe_prefix, sys.executable, str(probe), '--seconds', '3600',
+                                    '--output', str(output/'clock-workload.json'), '--ready-file', str(ready)],
                                    stdout=monitor_log, stderr=subprocess.STDOUT, start_new_session=True)
+        deadline = time.monotonic() + 5
+        while not ready.exists():
+            if monitor.poll() is not None or time.monotonic() >= deadline:
+                raise RuntimeError('Continuous clock probe failed to start before the workload')
+            time.sleep(.01)
+        if cpus is not None:
+            os.sched_setaffinity(0, cpus)
         snapshot = workspace/'source'
         # Stage Git-visible inputs only, never inherited build/install/runtime trees.
         # copy() gives them fresh Linux mtimes instead of host/DrvFS timestamps.
@@ -185,7 +225,7 @@ def main():
         paths = [str(workspace/'px4_msgs')]+[str(snapshot/'drone_project'/p) for p in PACKAGES]
         ros = 'source /opt/ros/humble/setup.bash; '
         if not args.reuse_workspace and phase('build', ['bash', '-c', ros+'exec '+shlex.join([
-                'colcon', 'build', '--merge-install', '--base-paths', *paths,
+                'colcon', 'build', '--merge-install', '--executor', 'sequential', '--base-paths', *paths,
                 '--cmake-args', '-DPX4_COMPATIBILITY_PROFILE=modern_px4'])]):
             raise RuntimeError('Current modern packages failed to build')
         ros += 'source '+shlex.quote(str(workspace/'install/local_setup.bash'))+'; '

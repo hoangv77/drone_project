@@ -6,10 +6,16 @@ import unittest
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from run_lab_validation import current_target_coverage, qualified_workload_clock, record_trial_qualification
+from run_lab_validation import current_target_coverage, qualified_workload_clock, record_trial_qualification, workload_cpus
 
 
 class LabGateTests(unittest.TestCase):
+    def test_clock_probe_cpu_is_excluded_from_workload(self):
+        self.assertEqual(workload_cpus({2, 3, 8}, 8), [2, 3])
+        for allowed, monitor in (({2}, 2), ({2, 3}, 1)):
+            with self.assertRaises(ValueError):
+                workload_cpus(allowed, monitor)
+
     def test_monitor_must_cover_workload_end(self):
         clock = dict(passed=True, observed_duration_s=90,
                      samples=[dict(monotonic_ns=100000000000)])
