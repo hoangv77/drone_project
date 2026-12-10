@@ -34,3 +34,7 @@ and ROS child-failure reports. A clean intentional refusal and an abnormal
 termination are distinct observations. A missing per-trial terminal state,
 contact/trajectory evidence, command transition or workload clock record
 cannot earn qualification.
+
+The [later P0 follow-up](../DEVELOPMENT_PREFLIGHT_REPORT.md#december-10-clock-and-ack-follow-up)
+adds the reserved-CPU experiment, independent pointwise timing
+measurements and the pinned DDS service correlation review.

@@ -20,7 +20,7 @@ Run inside the isolated environment:
 ```bash
 export ROS_LOCALHOST_ONLY=1 GZ_IP=127.0.0.1 PYTHONNOUSERSITE=1
 export PIP_NO_INDEX=1 PIP_FIND_LINKS=/inputs/wheels
-/inputs/agent/bin/MicroXRCEAgent --version
+sha256sum /inputs/agent/bin/MicroXRCEAgent /inputs/firmware-modern/build/px4_sitl_default/bin/px4
 python3 drone_project/simulation/tools/run_lab_validation.py \
   --monitor-cpu 7 --build-jobs 3 \
   --px4 /inputs/firmware-modern --agent /inputs/agent/bin/MicroXRCEAgent \

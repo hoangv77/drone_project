@@ -393,3 +393,161 @@ Autonomous flight, precision landing and Throw Launch
 remain blocked. Qualifying this host's clock does not establish native ACK
 correlation or the powered adverse recovery envelope. Live mission replay
 and a native crash backtrace remain outstanding.
+
+## December 10 clock and ACK follow-up
+
+Branch `codex/development-sitl-clock-ack` starts at
+`ba71a7d97dc79273163c311dc59e839a96545558`. This section preserves the earlier
+campaigns. The isolated runner and offline proof candidate were published at
+`e403fe2db6475ab069bf6530c7b5c3d7848f0f11`.
+
+### Clock qualification
+
+Keep macOS idle sleep inhibited for the duration of the isolated session.
+The December 9 large discontinuities remain attributed to host idle sleep
+and wake. The separate December 10 sampling gaps were 222.619 ms during
+competing builds and 268.614 ms during the serial state-machine ROS test
+phase. The latter is bracketed by the safety CTest completion at
+14:56:58.926 and state-machine CTest completion at 14:58:55.172 local time.
+The workload suite began after that. In both cases wall time and steady time
+advanced by nearly the same amount across the gap. The evidence supports
+a late guest observation rather than another wall-clock step. The prior
+runs did not record enough scheduling evidence to distinguish a runnable
+probe delay from virtual CPU descheduling.
+
+The new lab reserves guest CPU 7 for the clock probe and restricts its
+workload to CPUs 0–6. It caps the build at three jobs and runs packages
+sequentially. The probe confirms its first sample before starting the
+workload. Phase timestamps, Linux runqueue observations and cgroup
+throttling counters are retained. The experiment kept the original 50 ms
+step, 50 ms cumulative offset and 200 ms sampling-gap limits.
+
+The environment was the December 10 ARM64 LinuxKit container and pinned
+PX4, Gazebo, ROS, Agent and wheel versions listed above. The campaign
+used `--network none`, no device mapping or published port, a read-only
+source mount, and the process-lifetime `caffeinate -i` assertion.
+
+| Observation | Duration | Largest wall step | Cumulative offset | Largest sampling gap |
+| --- | ---: | ---: | ---: | ---: |
+| Guest idle, CPU 7 | 60.037 s | 0.664 ms | 0.636 ms | 58.251 ms |
+| Guest full workload, CPU 7 | 556.249 s | 3.776 ms | 3.757 ms | **310.865 ms, failed** |
+| Host through full campaign | 618.690 s | 0.423 ms | 2.122 ms | 194.713 ms |
+| Short disjoint-CPU probe, no quota | 20.027 s | 1.156 ms | 1.151 ms | 55.310 ms |
+| Short disjoint-CPU probe, 0.25 CPU quota | 20.013 s | 0.254 ms | 0.279 ms | 126.194 ms |
+
+The latest guest gap occurred at 15:17:21.440 local time, within ROS
+tests. Wall-minus-steady changed by just 1.168 μs. The sampler accumulated
+0.430 ms of guest runqueue wait and 9.743 ms of CPU runtime between the
+logged observations. The full container had `cpu.max=max 100000` and zero
+throttled periods. Its reserved sampler CPU had no child workload.
+The host probe had a 194.713 ms gap overlapping the same wall-time
+window. Together these observations rule out CFS quota throttling
+in the measured run and weigh against contention from the launched
+build or ROS workload on the sampler CPU. Host or VM scheduling or timer
+delivery remain plausible. The exact mechanism is unresolved.
+
+The short quota comparison pinned the worker and probe to different CPUs
+in the same cgroup. The quota case throttled all 203 periods and more
+than doubled the maximum sample gap compared with the no-quota case.
+The probes characterize scheduling under these conditions. The full
+campaign's guest clock remains unqualified.
+
+The [native Linux runbook](phase2d/NATIVE_LINUX_SITL.md) gives the
+independent reproduction environment and exact launch flags. No separately
+provisioned native Linux simulator was available on this development PC.
+
+### Native ACK correlation
+
+The adapter publishes to the pinned XRCE `vehicle_command` subscription.
+PX4 deserializes into uORB using the session offset. Commander generates
+the ACK with fresh native HRT and copies the command number and return
+address. The outbound serializer applies the current smoothed offset.
+That can differ from the offset applied at inbound dispatch. A ROS
+callback receipt after dispatch establishes arrival order only. The
+native log records ACK generation, while the adapter trace identifies
+the software dispatch and ROS receipt. None of those identifiers is
+an echoed native request token.
+[Commander ACK implementation](https://github.com/PX4/PX4-Autopilot/blob/97a3c7f01793e2b0b9e5a30425b8e88e69741f27/src/modules/commander/Commander.cpp#L2859) ·
+[XRCE translation](https://github.com/PX4/PX4-Autopilot/blob/97a3c7f01793e2b0b9e5a30425b8e88e69741f27/src/modules/uxrce_dds_client/uxrce_dds_client.cpp)
+
+The command topic's `confirmation` field is a retransmission indicator
+and is absent from the ACK. The pinned DDS service attaches an XRCE request
+identity after selecting a native ACK by command number and HRT
+watermark. A delayed ACK generated for an earlier instance of the same
+command can satisfy that test. Using the service would therefore leave
+the native identity ambiguity open.
+[Command service matcher](https://github.com/PX4/PX4-Autopilot/blob/97a3c7f01793e2b0b9e5a30425b8e88e69741f27/src/modules/uxrce_dds_client/vehicle_command_srv.cpp#L50)
+
+The read-only probe brackets the native HRT read using guest realtime and
+steady clocks, accounting for the listener's rounding. The Agent epoch
+clock uses that same Linux realtime in this build. This gives a pointwise
+offset interval under continuous realtime during the query. The compared
+filter estimate comes from the last DDS timesync sample. Even a zero DDS
+RTT in the native clock domain does not shrink the independent interval
+to zero. The interval does not cover an ACK generation event outside
+the measured read or bound clock drift between observations.
+
+| Case | Native ACCEPTED time | ROS source minus fence | ROS receipt minus fence | Nearest estimate minus observation |
+| --- | ---: | ---: | ---: | ---: |
+| Nominal preflight | 26.680 s | −46.229 ms | +7.563 ms | 53.261 ms |
+| Operator-abort preflight | 50.380 s | −55.189 ms | +9.188 ms | 64.072 ms |
+
+The closest native DDS time samples reproduce the translated stamps
+within 165 μs for nominal and exactly for operator abort. Both actual
+rows failed only the existing dispatch-fence predicate. The live ULog
+records native ACK generation but does not carry a binding to the
+adapter request. The synthetic replay reproduces why an earlier
+same-command event is ambiguous even when arrival and timestamps are
+valid.
+
+In a separate disarmed simulator session the passive probe retained 75
+valid observations of 39 distinct DDS timesync samples. All DDS RTTs
+were zero. The independent pointwise offset-interval widths ranged from
+5.585 to 22.521 ms, with a median of 19.022 ms. The union of signed
+estimate-minus-offset intervals spans −28.615 to +20.584 ms.
+One pointwise interval excluded zero. The pointwise results characterize
+this disarmed sample set. The operating bound at ACK generation remains
+unverified, particularly through simulator slowdown. The first passive
+probe attempt failed to load the Agent library. The repeat used the
+verified Humble Fast DDS library and kept the original failure log.
+
+The offline prototype requires an independently witnessed native token,
+the expected session and writer, and a bounded ACK generation interval
+inside the original command window. Missing, duplicate, delayed,
+reordered, wrong-source or future evidence cannot rescue a failed
+correlation. The prototype cannot send commands and is disconnected
+from runtime authorization. The actual topic schema cannot supply its
+native token. The deployed correlation gate, timeout and strictly newer
+confirming vehicle state requirements stay unchanged.
+
+### Campaign and release disposition
+
+| Scenario | Observed outcome | Qualification |
+| --- | --- | --- |
+| Nominal | Preflight ACK older than dispatch, abort before release | Failed |
+| Unfavorable orientation | Unsupported plan refused before release | Failed for flight |
+| Below threshold | Unsupported plan refused before release | Failed for flight |
+| Launch timeout | Confirmed preflight, mode, ARM and DISARM. Fresh grounded abort and independent simulator evidence met the scenario criteria | Clock blocked |
+| Operator abort | Preflight ACK older than dispatch, abort before the operator step | Failed |
+
+All five cases ended landed and disarmed with fresh vehicle and mission
+evidence and clean child shutdown. The two unsupported cases stayed
+inside the existing trial admission policy. No scenario earned a
+qualification pass.
+
+The full lab reported 155 modern ROS checks passed, all 19 focused
+assertion markers, and 52 deterministic checks passed in its staged
+snapshot. The final offline suite included the new regressions and
+reported 58 simulation tests and 7 retained-evidence replays passed,
+with zero failures or skips. The
+[fast candidate workflow](https://github.com/hoangv77/drone_project/actions/runs/48649918829)
+passed. The trusted-main extended condition was preserved.
+
+The [machine-readable evidence](DEVELOPMENT_PREFLIGHT_RESULTS.json)
+adds the new measurements alongside the historical failures. The local archive contains 165 verified evidence files.
+Its SHA-256 is `b892d9a6f0f656d8258533b1ff0537de535045932ded97b006b6b94e414b247a`.
+
+Autonomous flight, precision landing and Throw Launch release gates
+remain closed. Clock results are scoped to this workload and host.
+Native command identity, an ACK-time mapping bound and powered adverse
+recovery still require verified evidence.
