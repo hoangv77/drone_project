@@ -3,7 +3,7 @@ name: Phase 8.5 regression
 on:
   pull_request:
   push:
-    branches: [main, codex/development-preflight-sitl, codex/development-sitl-safety-qualification]
+    branches: [main, codex/development-preflight-sitl, codex/development-sitl-safety-qualification, codex/development-sitl-clock-ack]
   workflow_dispatch:
 
 permissions:
@@ -113,4 +113,5 @@ jobs:
             ${{ runner.temp }}/phase85-*/ros-raw.tar.gz
             ${{ runner.temp }}/phase85-*/sitl-evidence-*/**/*.log
             ${{ runner.temp }}/phase85-*/sitl-evidence-*/**/metrics.json
+            ${{ runner.temp }}/phase85-*/sitl-evidence-*/**/process-exits.json
             ${{ runner.temp }}/phase85-*/sitl-evidence-*/**/*.ulg
