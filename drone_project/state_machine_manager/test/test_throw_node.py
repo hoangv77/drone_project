@@ -153,6 +153,18 @@ class TestThrowNode(unittest.TestCase):
         self.assertEqual(self.requests[:3], [(C.Request.RUN_PREFLIGHT_CHECKS, ''),
                                              (C.Request.SET_MODE, 'LOITER'), (C.Request.ARM, '')])
 
+    def test_00_ambiguous_safety_source_refuses_cached_readiness(self):
+        other = self.node.create_publisher(S, P+'/drone/safety_status', 1)
+        try:
+            self.spin(.18)
+            response = self.call('start')
+            self.assertFalse(response.success)
+            self.spin(.12)
+            self.assertEqual(self.requests, [])
+            self.target_reached(['conflicting_safety_writer', 'no_preflight_dispatch'])
+        finally:
+            self.node.destroy_publisher(other)
+
     def test_01_no_automatic_arming(self):
         self.spin(); self.assertFalse(self.drone.armed); self.assertEqual(self.commands, [])
 

@@ -1,8 +1,10 @@
 from pathlib import Path
 import sys
 import unittest
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from readiness import ground_checks
 from evidence import ReadinessDwell, StartupReadiness, SourceProgress, command_log_evidence, final_outcome, ground_evidence
 
 
@@ -55,6 +57,34 @@ class EvidenceTests(unittest.TestCase):
         self.assertTrue(readiness.events[0]['checks']['native'])
         self.assertFalse(readiness.events[1]['checks']['native'])
         self.assertEqual(readiness.events[1]['sources']['query_ns'], 1_000_000_000)
+
+    def test_qualified_dwell_is_invalid_after_writer_replacement_or_loss(self):
+        readiness = StartupReadiness(seconds=.25)
+        for now in (0, .1, .2, .3):
+            qualified = readiness.observe(now, [('source_fresh', True)], writers={'safety': 'first'})
+        self.assertTrue(qualified)
+        self.assertFalse(readiness.observe(.31, [('source_fresh', True)], writers={'safety': 'second'}))
+        self.assertTrue(readiness.events[-1]['dwell_reset'])
+        self.assertEqual(readiness.events[-1]['dwell_elapsed_s'], 0)
+        self.assertFalse(readiness.observe(.32, [('source_fresh', False)], writers={'safety': None}))
+
+    def test_ground_checks_require_coherent_native_estimator_and_safety_signals(self):
+        drone = SimpleNamespace(pre_flight_checks_pass=True, land_detected_fresh=True, landed=True,
+            armed=False, local_position_fresh=True, position_valid=True, local_position_invalid=False,
+            local_velocity_invalid=False, command_pending=False)
+        safety = SimpleNamespace(telemetry_healthy=True, position_healthy=True, gnss_healthy=True,
+                                 battery_healthy=True, landed=True, px4_failsafe_active=False)
+        self.assertTrue(all(passed for _, passed in ground_checks(drone, safety)))
+        for source, field, value, reason in (
+                (drone, 'armed', True, 'ground_state_unconfirmed'),
+                (drone, 'pre_flight_checks_pass', False, 'native_preflight_checks_failed'),
+                (drone, 'local_velocity_invalid', True, 'estimator_invalid'),
+                (safety, 'landed', False, 'safety_ground_unconfirmed'),
+                (safety, 'gnss_healthy', False, 'sensors_unhealthy')):
+            before = getattr(source, field)
+            setattr(source, field, value)
+            self.assertFalse(dict(ground_checks(drone, safety))[reason])
+            setattr(source, field, before)
 
     def test_latched_stabilization_cannot_hide_later_failure(self):
         self.assertEqual(final_outcome('FAULT', False, 'stabilized'), 'fault')

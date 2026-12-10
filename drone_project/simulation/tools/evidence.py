@@ -94,13 +94,15 @@ class SourceProgress:
         self.limit = limit
         self.watermark = 0
         self.received = None
+        self.writer = None
 
-    def observe(self, stamp_ns, wall_ns, monotonic):
+    def observe(self, stamp_ns, wall_ns, monotonic, writer=None):
         age = (wall_ns - stamp_ns) / 1e9
         if stamp_ns <= self.watermark or not 0 <= age < self.limit:
             return False
         self.watermark = stamp_ns
         self.received = monotonic - age
+        self.writer = writer
         return True
 
     def fresh(self, now):
@@ -131,15 +133,21 @@ class StartupReadiness:
         self.dwell = ReadinessDwell(seconds)
         self.events = []
         self.checks = None
+        self.writers = None
 
-    def observe(self, now, checks, sources=None):
+    def observe(self, now, checks, sources=None, writers=None):
         state = {name: bool(passed) for name, passed in checks}
         reason = next((name for name, passed in state.items() if not passed), 'ready')
         previous_start = self.dwell.since
+        writer_changed = self.writers is not None and self.writers != writers
+        if writer_changed:
+            self.dwell.since = None
         qualified = self.dwell.observe(reason == 'ready', now)
         reset = previous_start is not None and previous_start != self.dwell.since
         if state != self.checks or reset:
             self.events.append(dict(monotonic_s=now, reason=reason, dwell_reset=reset,
-                                    checks=state, sources=sources))
+                                    checks=state, sources=sources, writers=writers,
+                                    dwell_elapsed_s=0 if self.dwell.since is None else now-self.dwell.since))
             self.checks = state
+        self.writers = writers
         return qualified

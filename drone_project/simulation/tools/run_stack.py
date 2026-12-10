@@ -78,7 +78,8 @@ def main():
             # hung test before our finally block can terminate its group.
             test = spawn('scenario', ['python3', str(tools/'run_scenario.py'), '--scenario', args.scenario,
                                      '--output', str(metrics), '--command-log', str(run/(trial+'-ros.log')),
-                                     *(['--diagnostic-drop'] if args.diagnostic_drop else [])])
+                                     *(['--diagnostic-drop'] if args.diagnostic_drop else [])],
+                         dict(env, PYTHONFAULTHANDLER='1'))
             deadline = time.monotonic() + 210
             while test.poll() is None:
                 if time.monotonic() >= deadline:

@@ -20,6 +20,15 @@ class VerdictTests(unittest.TestCase):
                                      trajectory_verified=True, prohibited_impact=False,
                                      terminal_telemetry_fresh=True, **evidence()))['passed'])
 
+    def test_ground_recovery_cannot_pass_when_native_terminal_evidence_times_out(self):
+        report = dict(scenario='launch_timeout', execution_ok=True, outcome='aborted',
+                      release_sim_time_s=None, native_detected=False, final_armed=False,
+                      final_landed=True, prohibited_impact=False, terminal_telemetry_fresh=True,
+                      terminal_native_required=True, **evidence())
+        for state in (False, None):
+            self.assertFalse(evaluate(dict(report, terminal_native_verified=state))['passed'])
+        self.assertTrue(evaluate(dict(report, terminal_native_verified=True))['passed'])
+
     def test_read_only_diagnostics_cannot_hide_contact_or_missing_coverage(self):
         report=dict(scenario='valid',execution_ok=True,outcome='stabilized',
                     release_sim_time_s=2.,native_detected=True,final_armed=True,

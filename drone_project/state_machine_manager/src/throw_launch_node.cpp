@@ -105,7 +105,8 @@ public:
           r->message = "Requires explicit manual deployed/latched wings and fresh stable held attitude";
           return;
         }
-        if (active_ || pending_ || awaiting_command_state_ || !native_fresh(t) || native_.armed || !native_.lockdown ||
+        if (active_ || pending_ || awaiting_command_state_ || !ground_sources_present() ||
+          !native_fresh(t) || native_.armed || !native_.lockdown ||
           native_.kill || native_.termination || !client_->service_is_ready())
         {
           r->success = false;
@@ -147,11 +148,23 @@ private:
     command_context_->publish(context);
   }
 
-  bool native_fresh(sm::Time t) const
-  {return native_.px4_timestamp != 0 && t >= native_rx_ && t - native_rx_ < sm::Milliseconds(1200);}
+  bool ground_sources_present()
+  {
+    return drone_lease_.source_present(*this, drone_sub_->get_topic_name()) &&
+           safety_lease_.source_present(*this, safety_sub_->get_topic_name());
+  }
 
-  bool attitude_fresh(sm::Time t) const
-  {return attitude_timestamp_ != 0 && t >= attitude_rx_ && t - attitude_rx_ < sm::Milliseconds(300);}
+  bool native_fresh(sm::Time t)
+  {
+    return native_.px4_timestamp != 0 && t >= native_rx_ && t - native_rx_ < sm::Milliseconds(1200) &&
+           native_lease_.source_present(*this, native_sub_->get_topic_name());
+  }
+
+  bool attitude_fresh(sm::Time t)
+  {
+    return attitude_timestamp_ != 0 && t >= attitude_rx_ && t - attitude_rx_ < sm::Milliseconds(300) &&
+           attitude_lease_.source_present(*this, attitude_sub_->get_topic_name());
+  }
 
   void feedback(uint8_t event, const std::string & detail, sm::Time t = sm::Clock::now())
   {
@@ -222,6 +235,9 @@ private:
     if (pending_ && t - command_started_ > sm::Milliseconds(9000) && active_) {
       fail("Command service response timeout; request outcome uncertain, no retry of arming");
     }
+    if (active_ && !ground_sources_present()) {
+      fail("Vehicle or safety source missing or ambiguous");
+    }
     if (active_ && (!native_fresh(t) || native_.kill || native_.termination)) {
       fail("Native launch status lost or PX4 kill/termination active");
     }
@@ -270,6 +286,7 @@ private:
       state.current_state == sm::Mission::FAULT || state.current_state == sm::Mission::STANDBY)
     {active_ = false;}
     if (state.current_state == sm::Mission::RECOVERY && !pending_ && !awaiting_command_state_ && recovery_attempts_ < 3 &&
+      drone_lease_.source_present(*this, drone_sub_->get_topic_name()) &&
       t - drone_rx_ < sm::Milliseconds(500) && drone_.status_fresh && drone_.land_detected_fresh &&
       drone_.armed && !drone_.command_pending && t - recovery_last_ >= sm::Milliseconds(1000))
     {

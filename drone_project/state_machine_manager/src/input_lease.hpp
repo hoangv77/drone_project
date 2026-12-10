@@ -5,6 +5,7 @@
 #include <state_machine_manager/mission_machine.hpp>
 
 #include <algorithm>
+#include <array>
 #include <optional>
 
 namespace state_machine_manager
@@ -31,11 +32,19 @@ public:
     {return std::nullopt;}
     const auto endpoint_gid = endpoints.front().endpoint_gid();
     if (!std::equal(endpoint_gid.begin(), endpoint_gid.end(), gid.data)) {return std::nullopt;}
+    std::copy(endpoint_gid.begin(), endpoint_gid.end(), writer_.begin());
     watermark_ = source;
     return Clock::now() - std::chrono::nanoseconds(age);
   }
 
+  bool source_present(rclcpp::Node & node, const char * topic) const
+  {
+    const auto endpoints = node.get_publishers_info_by_topic(topic);
+    return watermark_ != 0 && endpoints.size() == 1 && endpoints.front().endpoint_gid() == writer_;
+  }
+
 private:
+  std::array<uint8_t, RMW_GID_STORAGE_SIZE> writer_{};
   int64_t watermark_{0};
 };
 

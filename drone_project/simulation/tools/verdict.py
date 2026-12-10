@@ -42,6 +42,8 @@ def evaluate(report):
                     and report.get('prohibited_impact') is False
                     and report.get('actual_contact_after_release') is not True
                     and isinstance(commands, dict) and commands.get('complete') is True)
+        if report.get('terminal_native_required') is True:
+            evidence = evidence and report.get('terminal_native_verified') is True
         if report.get('diagnostics_required') is True:
             evidence = (evidence and report.get('diagnostics_coverage') is True
                         and report.get('contact_sensor_observed') is True

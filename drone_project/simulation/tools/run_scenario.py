@@ -21,6 +21,7 @@ from std_srvs.srv import Trigger
 from verdict import evaluate
 from evidence import StartupReadiness, SourceProgress, command_log_evidence, final_outcome, ground_evidence
 from release_envelope import assess_plan
+from readiness import ground_checks
 from diagnostics import motion_record, motion_coverage, contact_record
 
 
@@ -51,6 +52,17 @@ def main():
     acknowledgments = []; statuses = []; mission_records = []; timesync_records = []
     readiness = StartupReadiness()
     drone_records = []; safety_records = []; native_records = []
+    topics = {'drone': '/drone/state', 'safety': '/drone/safety_status',
+              'mission': '/drone/mission_state', 'native': '/simulation/native_launch_status'}
+    progress = dict(drone=drone_progress, safety=safety_progress, mission=mission_progress, native=native_progress)
+
+    def writer(key):
+        endpoints = node.get_publishers_info_by_topic(topics[key])
+        return bytes(endpoints[0].endpoint_gid).hex() if len(endpoints) == 1 else None
+
+    def fresh(key, now, current):
+        return current is not None and current == progress[key].writer and progress[key].fresh(now)
+
     trajectory_verified = False
     diagnostic_records = []; contact_records = []; launch_refused = False
     gz_node = GzNode()
@@ -92,17 +104,20 @@ def main():
         nonlocal native_detection, stabilized_at, drone_sequence
         if key in ('drone', 'mission', 'safety'):
             stamp = message.last_update_time if key == 'drone' else message.timestamp
-            progress = {'drone':drone_progress, 'mission':mission_progress, 'safety':safety_progress}[key]
-            if not progress.observe(stamp.sec * 1000000000 + stamp.nanosec,
-                                    time.time_ns(), time.monotonic()):
+            source = writer(key)
+            if (source is None or stamp.sec <= 0 or stamp.nanosec >= 1000000000
+                    or not progress[key].observe(stamp.sec * 1000000000 + stamp.nanosec,
+                                                 time.time_ns(), time.monotonic(), source)):
                 return
         t = time.monotonic()
         if key == 'native':
             query = message.source_stamp
             prior = data.get('native')
-            if (not message.sample_age_valid or message.sample_age_us >= 1200000
+            source = writer(key)
+            if (source is None or query.sec <= 0 or query.nanosec >= 1000000000
+                    or not message.sample_age_valid or message.sample_age_us >= 1200000
                     or message.px4_timestamp <= (prior.px4_timestamp if prior else 0)
-                    or not native_progress.observe(query.sec * 10**9 + query.nanosec, time.time_ns(), t)):
+                    or not native_progress.observe(query.sec * 10**9 + query.nanosec, time.time_ns(), t, source)):
                 return
         data[key] = message
         if key == 'drone':
@@ -179,9 +194,9 @@ def main():
         command=node.create_client(ExecuteCommand,'/drone/execute_command')
         def initial_ready():
             now = time.monotonic()
-            return (drone_progress.fresh(now) and data['drone'].status_fresh
-                    and data['drone'].pre_flight_checks_pass and safety_progress.fresh(now)
-                    and data['safety'].telemetry_healthy and mission_progress.fresh(now))
+            return (fresh('drone', now, writer('drone')) and data['drone'].status_fresh
+                    and fresh('safety', now, writer('safety')) and fresh('mission', now, writer('mission'))
+                    and all(ok for _, ok in ground_checks(data['drone'], data['safety'])))
         until(initial_ready, 90)
         if data['drone'].flight_mode != 'LOITER':
             request=ExecuteCommand.Request(); request.command=request.SET_MODE; request.mode='LOITER'
@@ -195,18 +210,18 @@ def main():
             now = time.monotonic()
             drone, safety, native = (data.get(key) for key in ('drone', 'safety', 'native'))
             pose = truth_records[-1] if truth_records else None
+            writers = {key: writer(key) for key in topics}
             return readiness.observe(now, (
                 ('gazebo_pose_missing_or_stale', pose and 0 <= now-started-pose['t'] < 0.3),
                 ('waiting_for_post_mode_samples', drone_sequence >= after_mode+2),
-                ('vehicle_status_missing_or_stale', drone_progress.fresh(now) and drone.status_fresh),
-                ('native_preflight_checks_failed', drone and drone.pre_flight_checks_pass),
+                ('vehicle_status_missing_or_stale', fresh('drone', now, writers['drone']) and drone.status_fresh),
+                ('safety_status_missing_or_stale', fresh('safety', now, writers['safety'])),
+                ('mission_state_missing_or_stale', fresh('mission', now, writers['mission'])),
+                *ground_checks(drone, safety),
                 ('vehicle_not_ready_to_arm', drone and drone.ready_to_arm),
                 ('loiter_not_observed', drone and drone.flight_mode == 'LOITER'),
-                ('command_pending', drone and not drone.command_pending),
-                ('safety_status_missing_or_stale', safety_progress.fresh(now)),
-                ('safety_telemetry_unhealthy', safety and safety.telemetry_healthy),
                 ('safety_launch_denied', safety and safety.launch_permitted),
-                ('native_observation_missing_or_stale', native_progress.fresh(now)),
+                ('native_observation_missing_or_stale', fresh('native', now, writers['native'])),
                 ('native_lockdown_unconfirmed', native and native.lockdown and not native.armed
                  and not native.kill and not native.termination),
             ), sources=dict(
@@ -215,7 +230,8 @@ def main():
                 native_query_ns=native_progress.watermark, native_lease_start_s=native_progress.received,
                 native_sample_us=native.px4_timestamp if native else None,
                 native_sample_age_us=native.sample_age_us if native else None,
-                pose_sim_s=pose['sim_t'] if pose else None, pose_receipt_s=pose['t'] if pose else None))
+                pose_sim_s=pose['sim_t'] if pose else None, pose_receipt_s=pose['t'] if pose else None),
+                writers=writers)
         until(startup_ready,90)
         startup_qualified_at = time.monotonic()-started
         if args.diagnostic_drop and admission['supported']:
@@ -256,8 +272,16 @@ def main():
                 raise RuntimeError('Ground contact before stabilization invalidates a successful throw')
             trajectory_verified = bool(pre and post and max(s['z'] for s in post) >= pre[-1]['z']+0.5)
         terminal_sequence = drone_sequence
-        until(lambda: drone_sequence > terminal_sequence and data['drone'].status_fresh
-              and data['drone'].land_detected_fresh and mission_progress.fresh(time.monotonic()), 3)
+        terminal_native_stamp = native_progress.watermark
+        def terminal_verified():
+            now = time.monotonic()
+            return (drone_sequence > terminal_sequence and fresh('drone', now, writer('drone'))
+                    and data['drone'].status_fresh and data['drone'].land_detected_fresh
+                    and fresh('mission', now, writer('mission'))
+                    and native_progress.watermark > terminal_native_stamp
+                    and fresh('native', now, writer('native')) and data['native'].armed == data['drone'].armed
+                    and not data['native'].kill and not data['native'].termination)
+        until(terminal_verified, 3)
         # Recheck current mission after the observation window; a latched success cannot mask FAULT.
         state = data['mission']
         outcome=('stabilized' if state.current_state == M.STANDBY and
@@ -297,9 +321,13 @@ def main():
             'startup_readiness_events':[dict(event, t=event['monotonic_s']-started)
                                         for event in readiness.events],
             'execution_ok':execution_ok,
-            'terminal_telemetry_fresh':bool(drone_progress.fresh(time.monotonic())
+            'terminal_telemetry_fresh':bool(fresh('drone', time.monotonic(), writer('drone'))
                 and data['drone'].status_fresh and data['drone'].land_detected_fresh),
-            'terminal_mission_fresh':mission_progress.fresh(time.monotonic()),
+            'terminal_mission_fresh':fresh('mission', time.monotonic(), writer('mission')),
+            'terminal_native_required':True,
+            'terminal_native_verified':bool(fresh('native', time.monotonic(), writer('native'))
+                and 'drone' in data and data['native'].armed == data['drone'].armed
+                and not data['native'].kill and not data['native'].termination),
             'terminal_command_pending':None if 'drone' not in data else data['drone'].command_pending,
             'terminal_failsafe':None if 'drone' not in data else data['drone'].failsafe or data['drone'].critical_failure,
             'final_armed':None if 'drone' not in data else data['drone'].armed,

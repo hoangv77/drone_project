@@ -18,6 +18,7 @@ import xml.etree.ElementTree as ET
 PIN = '97a3c7f01793e2b0b9e5a30425b8e88e69741f27'
 PACKAGES = ('px4_interface_node', 'safety_monitor', 'state_machine_manager')
 TARGETS = {'test_03_command_rejection',
+           'test_00_ambiguous_safety_source_refuses_cached_readiness',
            'test_43_translated_clock_lag_cannot_confirm_land',
            'test_13_advancing_old_attitude_starts_recovery',
            'test_14_future_attitude_cannot_renew_stabilization',
