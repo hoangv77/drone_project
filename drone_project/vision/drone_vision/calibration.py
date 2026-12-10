@@ -26,5 +26,7 @@ def calibration_error(image, info, optical_frame):
     return ''
 
 
-def stamp_seconds(stamp):
-    return stamp.sec + stamp.nanosec * 1e-9
+def stamp_nanoseconds(stamp):
+    if stamp.sec < 0 or not 0 <= stamp.nanosec < 1_000_000_000:
+        return 0
+    return stamp.sec * 1_000_000_000 + stamp.nanosec

@@ -46,6 +46,7 @@ def main():
     native_detection = None; stabilized_at = None; release_sim_t = None; ground_stable_at = None
     truth_records = []
     drone_progress = SourceProgress(); mission_progress = SourceProgress(); safety_progress = SourceProgress()
+    native_progress = SourceProgress(limit=1.2)
     startup_qualified_at = None
     acknowledgments = []; statuses = []; mission_records = []; timesync_records = []
     readiness = StartupReadiness()
@@ -95,8 +96,15 @@ def main():
             if not progress.observe(stamp.sec * 1000000000 + stamp.nanosec,
                                     time.time_ns(), time.monotonic()):
                 return
-        data[key] = message
         t = time.monotonic()
+        if key == 'native':
+            query = message.source_stamp
+            prior = data.get('native')
+            if (not message.sample_age_valid or message.sample_age_us >= 1200000
+                    or message.px4_timestamp <= (prior.px4_timestamp if prior else 0)
+                    or not native_progress.observe(query.sec * 10**9 + query.nanosec, time.time_ns(), t)):
+                return
+        data[key] = message
         if key == 'drone':
             drone_sequence += 1
             drone_records.append(dict(t=t-started, **{k:getattr(message,k) for k in
@@ -155,8 +163,10 @@ def main():
             if time.monotonic() >= deadline:
                 raise TimeoutError('SITL readiness/outcome deadline: '+str({k:str(v) for k,v in data.items() if k in ['safety','mission']}))
             rclpy.spin_once(node, timeout_sec=0.02)
-    def call(client, request):
+    def call(client, request, ready=None):
         if not client.wait_for_service(timeout_sec=10): raise TimeoutError('Service unavailable')
+        if ready is not None and not ready():
+            raise RuntimeError('Readiness lost before service dispatch')
         future=client.call_async(request); until(future.done,10); return future.result()
     def release_model():
         release=subprocess.run(['gz','service','-s','/phase6/release','--reqtype','gz.msgs.Boolean',
@@ -167,12 +177,15 @@ def main():
     execution_ok = False
     try:
         command=node.create_client(ExecuteCommand,'/drone/execute_command')
-        until(lambda: 'drone' in data and data['drone'].status_fresh
-              and data['drone'].pre_flight_checks_pass and 'safety' in data
-              and data['safety'].telemetry_healthy and 'mission' in data, 90)
+        def initial_ready():
+            now = time.monotonic()
+            return (drone_progress.fresh(now) and data['drone'].status_fresh
+                    and data['drone'].pre_flight_checks_pass and safety_progress.fresh(now)
+                    and data['safety'].telemetry_healthy and mission_progress.fresh(now))
+        until(initial_ready, 90)
         if data['drone'].flight_mode != 'LOITER':
             request=ExecuteCommand.Request(); request.command=request.SET_MODE; request.mode='LOITER'
-            result=call(command,request)
+            result=call(command,request,initial_ready)
             if not result.success: raise RuntimeError(result.message)
         after_mode = drone_sequence
         # First-ready can precede native GNSS/barometer calibration. Qualify
@@ -180,9 +193,10 @@ def main():
         # The coordinator still performs its own guarded preflight transaction.
         def startup_ready():
             now = time.monotonic()
-            drone, safety = data.get('drone'), data.get('safety')
+            drone, safety, native = (data.get(key) for key in ('drone', 'safety', 'native'))
+            pose = truth_records[-1] if truth_records else None
             return readiness.observe(now, (
-                ('gazebo_pose_missing_or_stale', truth_records and 0 <= now-started-truth_records[-1]['t'] < 0.3),
+                ('gazebo_pose_missing_or_stale', pose and 0 <= now-started-pose['t'] < 0.3),
                 ('waiting_for_post_mode_samples', drone_sequence >= after_mode+2),
                 ('vehicle_status_missing_or_stale', drone_progress.fresh(now) and drone.status_fresh),
                 ('native_preflight_checks_failed', drone and drone.pre_flight_checks_pass),
@@ -192,8 +206,16 @@ def main():
                 ('safety_status_missing_or_stale', safety_progress.fresh(now)),
                 ('safety_telemetry_unhealthy', safety and safety.telemetry_healthy),
                 ('safety_launch_denied', safety and safety.launch_permitted),
-                ('native_observation_missing', 'native' in data),
-            ))
+                ('native_observation_missing_or_stale', native_progress.fresh(now)),
+                ('native_lockdown_unconfirmed', native and native.lockdown and not native.armed
+                 and not native.kill and not native.termination),
+            ), sources=dict(
+                drone_stamp_ns=drone_progress.watermark, drone_lease_start_s=drone_progress.received,
+                safety_stamp_ns=safety_progress.watermark, safety_lease_start_s=safety_progress.received,
+                native_query_ns=native_progress.watermark, native_lease_start_s=native_progress.received,
+                native_sample_us=native.px4_timestamp if native else None,
+                native_sample_age_us=native.sample_age_us if native else None,
+                pose_sim_s=pose['sim_t'] if pose else None, pose_receipt_s=pose['t'] if pose else None))
         until(startup_ready,90)
         startup_qualified_at = time.monotonic()-started
         if args.diagnostic_drop and admission['supported']:
@@ -207,7 +229,7 @@ def main():
                 until(lambda: diagnostic_records and diagnostic_records[-1]['sim_t'] >= release_sim_t+3.,15)
             raise UnsupportedPlan('Unsupported planned release: '+'; '.join(admission['reasons']))
         start=node.create_client(Trigger,'/drone/mission/start')
-        result=call(start,Trigger.Request())
+        result=call(start,Trigger.Request(),startup_ready)
         if not result.success: raise RuntimeError(result.message)
         until(lambda: data.get('mission') and data['mission'].current_state in
               (M.ARMED_WAITING, M.ABORTED, M.FAULT), 15)

@@ -90,20 +90,21 @@ def command_log_evidence(log):
 
 class SourceProgress:
     """Repeated, regressing, future, and old aggregate stamps cannot renew a lease."""
-    def __init__(self):
+    def __init__(self, limit=0.5):
+        self.limit = limit
         self.watermark = 0
         self.received = None
 
     def observe(self, stamp_ns, wall_ns, monotonic):
         age = (wall_ns - stamp_ns) / 1e9
-        if stamp_ns <= self.watermark or not 0 <= age < 0.5:
+        if stamp_ns <= self.watermark or not 0 <= age < self.limit:
             return False
         self.watermark = stamp_ns
         self.received = monotonic - age
         return True
 
     def fresh(self, now):
-        return self.received is not None and 0 <= now - self.received < 0.5
+        return self.received is not None and 0 <= now - self.received < self.limit
 
 
 class ReadinessDwell:
@@ -129,14 +130,16 @@ class StartupReadiness:
     def __init__(self, seconds=10.0):
         self.dwell = ReadinessDwell(seconds)
         self.events = []
-        self.reason = None
+        self.checks = None
 
-    def observe(self, now, checks):
-        reason = next((name for name, passed in checks if not passed), 'ready')
+    def observe(self, now, checks, sources=None):
+        state = {name: bool(passed) for name, passed in checks}
+        reason = next((name for name, passed in state.items() if not passed), 'ready')
         previous_start = self.dwell.since
         qualified = self.dwell.observe(reason == 'ready', now)
         reset = previous_start is not None and previous_start != self.dwell.since
-        if reason != self.reason or reset:
-            self.events.append(dict(monotonic_s=now, reason=reason, dwell_reset=reset))
-            self.reason = reason
+        if state != self.checks or reset:
+            self.events.append(dict(monotonic_s=now, reason=reason, dwell_reset=reset,
+                                    checks=state, sources=sources))
+            self.checks = state
         return qualified

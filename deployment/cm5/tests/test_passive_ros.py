@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 import signal
 import subprocess
+import tempfile
 import time
 import unittest
 
@@ -30,9 +31,11 @@ class PassiveLaunchTests(unittest.TestCase):
         probe.create_subscription(DroneState, '/drone/state', drone.append, qos_profile_sensor_data)
         probe.create_subscription(SafetyStatus, '/drone/safety_status', safety.append, qos_profile_sensor_data)
         profile = os.environ['PX4_COMPATIBILITY_PROFILE']
+        output = tempfile.TemporaryFile(mode='w+t')
+        self.addCleanup(output.close)
         launch = subprocess.Popen(['ros2', 'launch', str(CM5 / 'launch/onboard.launch.py'),
                                    f'compatibility_profile:={profile}'],
-                                  start_new_session=True)
+                                  start_new_session=True, stdout=output, stderr=subprocess.STDOUT)
 
         def stop():
             if launch.poll() is None:
@@ -109,8 +112,15 @@ class PassiveLaunchTests(unittest.TestCase):
 
         # A competing mission publisher forces the onboard launch down.
         competing = probe.create_publisher(MissionState, '/drone/mission_state', 10)
-        self.assertEqual(launch.wait(timeout=12), 0)
+        result = launch.wait(timeout=12)
         probe.destroy_publisher(competing)
+        output.seek(0)
+        log = output.read()
+        print(log, end='')
+        self.assertEqual(result, 0, log)
+        self.assertNotIn('process has died', log)
+        for name in ('px4_interface_node', 'safety_monitor', 'state_machine_manager'):
+            self.assertRegex(log, rf'\[{name}-\d+\]: process has finished cleanly')
 
 
 if __name__ == '__main__':

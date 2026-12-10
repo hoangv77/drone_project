@@ -182,7 +182,8 @@ def main():
             raise RuntimeError('Installed firmware/message contract failed verification')
         shutil.copy(workspace/'schema.json', output/'schema.json')
         phase('ros-tests', ['bash', '-c', ros+'exec '+shlex.join([
-            'colcon', 'test', '--merge-install', '--executor', 'sequential', '--base-paths', *paths,
+            'colcon', 'test', '--merge-install', '--executor', 'sequential', '--return-code-on-test-failure',
+            '--base-paths', *paths,
             '--packages-select', *PACKAGES, '--ctest-args', '-j1'])])
         phase('ros-results', ['bash', '-c', ros+'exec colcon test-result --verbose'])
         with tarfile.open(output/'ros-raw.tar.gz', 'w:gz') as archive:
@@ -198,7 +199,7 @@ def main():
         qa = source/'drone_project/simulation/test'
         report['qa_source_hashes'] = {p.name:hashlib.sha256(p.read_bytes()).hexdigest()
                                      for p in qa.glob('test_*.py')}
-        phase('simulation-unit', [sys.executable, '-m', 'unittest', 'discover', '-s', str(qa), '-v'])
+        phase('simulation-unit', [str(venv/'bin/python3'), '-m', 'unittest', 'discover', '-s', str(qa), '-v'])
         env.update(ROS_DOMAIN_ID='72', GZ_PARTITION='phase2a-'+workspace.name)
         phase('sitl-suite', ['bash', '-c', ros+'exec '+shlex.join([
             sys.executable, str(tools/'run_suite.py'), '--cases', 'valid', 'unfavorable_orientation',
@@ -223,14 +224,24 @@ def main():
                 report['clock_monitor_covered_workload'] = monitor_alive
                 report['workload_clock_passed'] = qualified_workload_clock(clock, monitor_alive, workload_end)
         report['ros_environment_validated'] = (report.get('workload_clock_passed') is True
+            and report['phases'].get('ros-tests') == 0
             and report['phases'].get('ros-results') == 0
             and report.get('target_assertions_executed') is True)
         report['environment_validated'] = (report['ros_environment_validated']
             and report.get('sitl_terminal_sources_fresh') is True)
+        report['qualified_flight_safety_passed'] = bool(report['environment_validated']
+            and report['flight_safety_passed'] and report['phases'].get('simulation-unit') == 0)
+        suite_path = output/'sitl.json'
+        if suite_path.is_file():
+            suite = json.loads(suite_path.read_text())
+            for trial in suite['trials']:
+                trial['workload_clock_qualified'] = report.get('workload_clock_passed') is True
+                trial['qualified_passed'] = bool(trial['passed'] and report['environment_validated']
+                                                 and report['phases'].get('simulation-unit') == 0)
+            suite_path.write_text(json.dumps(suite, indent=2)+'\n')
         save()
     print(json.dumps(report, indent=2), flush=True)
-    return int(not (report['environment_validated'] and report['flight_safety_passed']
-                    and report['phases'].get('simulation-unit') == 0))
+    return int(not report['qualified_flight_safety_passed'])
 
 
 if __name__ == '__main__': raise SystemExit(main())

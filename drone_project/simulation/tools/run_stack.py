@@ -9,6 +9,27 @@ import subprocess
 import time
 
 
+def signal_child(label, child, sig, entry):
+    try:
+        if label == 'ros':
+            child.send_signal(sig)  # ROS launch owns its own child signaling.
+        else:
+            os.killpg(child.pid, sig)
+    except ProcessLookupError:
+        return
+    entry['signals'].append(sig.name)
+
+
+def clean_exit(label, entry):
+    status, signals = entry['returncode'], entry['signals']
+    if label == 'scenario':
+        # 0 is a pass and 1 is an ordinary scenario verdict failure.
+        return not signals and status in (0, 1)
+    if signals != ['SIGINT'] or entry['returncode_before_shutdown'] is not None:
+        return False
+    return status == 0 if label == 'ros' else status in (0, -signal.SIGINT, 130)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--scenario', default='valid')
@@ -36,13 +57,12 @@ def main():
     agent = os.environ.get('MICRO_XRCE_AGENT', str(Path.home()/'Micro-XRCE-DDS-Agent/build/MicroXRCEAgent'))
     if subprocess.run(['pgrep','-x','px4'], capture_output=True).returncode == 0:
         raise SystemExit('A PX4 process is already running; stop it before starting an isolated scenario')
-    children = []; handles = []; launch_pids = set()
+    children = {}; handles = []
     def spawn(label, command, child_env=None):
         handle = (run/(trial+'-'+label+'.log')).open('w'); handles.append(handle)
         process = subprocess.Popen(command, stdout=handle, stderr=subprocess.STDOUT,
                                    env=child_env or env, start_new_session=True)
-        children.append(process)
-        if label=='ros': launch_pids.add(process.pid)
+        children[label] = process
         return process
     try:
         spawn('agent', [agent,'udp4','-p','8888'])
@@ -56,42 +76,54 @@ def main():
             metrics = args.metrics or run/(trial+'-metrics.json')
             # Do not use Popen's context manager: __exit__ would wait for a
             # hung test before our finally block can terminate its group.
-            test = subprocess.Popen(['python3', str(tools/'run_scenario.py'), '--scenario', args.scenario,
+            test = spawn('scenario', ['python3', str(tools/'run_scenario.py'), '--scenario', args.scenario,
                                      '--output', str(metrics), '--command-log', str(run/(trial+'-ros.log')),
-                                     *(['--diagnostic-drop'] if args.diagnostic_drop else [])],
-                                    env=env, start_new_session=True)
-            children.append(test)
+                                     *(['--diagnostic-drop'] if args.diagnostic_drop else [])])
             deadline = time.monotonic() + 210
             while test.poll() is None:
                 if time.monotonic() >= deadline:
                     raise RuntimeError('Scenario exceeded 210-second wall deadline; inspect '+str(run))
-                if any(child.poll() is not None for child in children if child is not test):
-                    test.terminate()
+                if any(child.poll() is not None for label, child in children.items() if label != 'scenario'):
                     raise RuntimeError('SITL dependency exited during test; inspect '+str(run))
                 time.sleep(0.1)
-            return test.returncode
-        print('SITL stack started. Launch requires /drone/mission/start or a separate run_scenario.py request.', flush=True)
-        while True:
-            for child in children:
-                if child.poll() is not None: raise RuntimeError('Stack process exited; inspect '+str(run))
-            time.sleep(0.5)
+            result = test.returncode
+        else:
+            print('SITL stack started. Launch requires /drone/mission/start or a separate run_scenario.py request.', flush=True)
+            while True:
+                for child in children.values():
+                    if child.poll() is not None: raise RuntimeError('Stack process exited; inspect '+str(run))
+                time.sleep(0.5)
     except KeyboardInterrupt:
-        return 130 if args.test else 0
+        result = 130 if args.test else 0
     finally:
-        for child in reversed(children):
-            if child.poll() is None:
-                # ROS launch forwards the signal to its own children.
-                if child.pid in launch_pids: child.send_signal(signal.SIGINT)
-                else: os.killpg(child.pid, signal.SIGINT)
-        for child in children:
-            try: child.wait(timeout=5)
+        exit_observations = {}
+        for label, child in reversed(children.items()):
+            status = child.poll()
+            exit_observations[label] = {'pid': child.pid, 'returncode_before_shutdown': status, 'signals': []}
+            if status is None:
+                signal_child(label, child, signal.SIGINT, exit_observations[label])
+        for label, child in children.items():
+            entry = exit_observations[label]
+            try:
+                child.wait(timeout=5)
             except subprocess.TimeoutExpired:
-                os.killpg(child.pid,signal.SIGTERM)
-                try: child.wait(timeout=5)
+                signal_child(label, child, signal.SIGTERM, entry)
+                try:
+                    child.wait(timeout=5)
                 except subprocess.TimeoutExpired:
-                    os.killpg(child.pid,signal.SIGKILL)
+                    signal_child(label, child, signal.SIGKILL, entry)
                     child.wait()
+            entry['returncode'] = child.returncode
+            entry['clean'] = clean_exit(label, entry)
         for handle in handles: handle.close()
+        ros_log = run/(trial+'-ros.log')
+        ros_child_error = ros_log.is_file() and 'process has died' in ros_log.read_text(errors='replace')
+        if ros_child_error:
+            exit_observations['ros']['clean'] = False
+        clean = bool(exit_observations) and all(e['clean'] for e in exit_observations.values())
+        (run/'process-exits.json').write_text(json.dumps(dict(
+            clean=clean, ros_child_error=ros_child_error, processes=exit_observations), indent=2)+'\n')
+    return result or int(not clean)
 
 
 if __name__ == '__main__': raise SystemExit(main())

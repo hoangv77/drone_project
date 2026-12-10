@@ -524,10 +524,12 @@ private:
         command.from_external = true;
         command_publisher_->publish(command);
         RCLCPP_INFO(get_logger(),
-            "Command dispatch request=%llu command=%u timestamp=%llu fence=%llu",
+            "Command dispatch request=%llu command=%u timestamp=%llu fence=%llu steady_us=%lld",
             static_cast<unsigned long long>(pending_command_->response.request_id), command.command,
             static_cast<unsigned long long>(pending_command_->dispatch_timestamp),
-            static_cast<unsigned long long>(pending_command_->status_timestamp_at_request));
+            static_cast<unsigned long long>(pending_command_->status_timestamp_at_request),
+            static_cast<long long>(std::chrono::duration_cast<std::chrono::microseconds>(
+                pending_command_->dispatched.time_since_epoch()).count()));
     }
 
     void command_ack_callback(CommandAck::SharedPtr msg)

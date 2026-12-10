@@ -96,6 +96,19 @@ class MissionObserverTests(unittest.TestCase):
         self.assertEqual(self.send('MISSION_CURRENT', 2.1, received=.1), 'stale_or_reordered')
         self.assertEqual(self.observer.snapshot(2.1)['mission_status'], 'observation_lost')
 
+    def test_reconnection_does_not_inherit_completion_or_ground_state(self):
+        self.current(0, state=5)
+        self.mode(.1, 6, armed=False)
+        self.send('EXTENDED_SYS_STATE', .2, landed_state=1)
+        self.assertTrue(self.observer.snapshot(.2)['landed_disarmed_observed'])
+        self.assertEqual(self.send('HEARTBEAT', 3, session='reconnected'), 'source_mismatch')
+        self.assertEqual(self.observer.snapshot(3)['mission_status'], 'observation_lost')
+        self.observer = MissionObserver('reconnected', 1, 1, max_age=2, mission_timeout=5)
+        self.assertEqual(self.send('MISSION_CURRENT', 3.1), 'source_mismatch')
+        row = self.observer.snapshot(3.1)
+        self.assertIsNone(row['plan_id'])
+        self.assertFalse(row['landed_disarmed_observed'])
+
     def test_packet_wrap_and_capture_gap(self):
         self.index = 254
         self.mode(0, 4)

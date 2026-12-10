@@ -32,6 +32,13 @@ def main():
             metrics = None
         record = suite_record(case, result.returncode, metrics)
         record['evidence_directory'] = str(directory.resolve())
+        try:
+            process_exits = json.loads((directory / 'process-exits.json').read_text())
+        except (OSError, ValueError):
+            process_exits = None
+        record['process_exits'] = process_exits
+        if not isinstance(process_exits, dict) or process_exits.get('clean') is not True:
+            record['passed'] = False
         if metrics is None:
             record['detail'] = result.stdout + result.stderr
         results.append(record)

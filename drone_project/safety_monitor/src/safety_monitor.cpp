@@ -4,6 +4,7 @@
 #include <safety_monitor/safety_policy.hpp>
 
 #include <chrono>
+#include <cstdint>
 #include <memory>
 #include <stdexcept>
 
@@ -56,9 +57,26 @@ public:
     subscription_ = create_subscription<safety_monitor::State>(
       "/drone/state", rclcpp::QoS(1).best_effort().durability_volatile(),
       [this](safety_monitor::State::SharedPtr state) {
+        const auto & stamp = state->last_update_time;
+        if (stamp.sec <= 0 || stamp.nanosec >= 1000000000u ||
+          subscription_->get_publisher_count() != 1)
+        {
+          return;
+        }
+        // Consume the adapter's system-time stamp, as the mission node does.
+        // Project its age onto a steady clock so a wall-clock jump cannot renew it.
+        const auto source_ns = rclcpp::Time(stamp, RCL_SYSTEM_TIME).nanoseconds();
+        const auto received_at = std::chrono::steady_clock::now();
+        const auto age = std::chrono::nanoseconds(
+          rclcpp::Clock(RCL_SYSTEM_TIME).now().nanoseconds() - source_ns);
+        if (source_ns <= last_source_ns_ || age < std::chrono::nanoseconds::zero() ||
+          age > state_timeout_)
+        {
+          return;
+        }
         state_ = *state;
-        received_ = true;
-        last_receive_ = std::chrono::steady_clock::now();
+        last_source_ns_ = source_ns;
+        source_at_ = received_at - age;
         // Never let a lost status stream turn an armed vehicle into a benign
         // ground failure. Clear this latch only with both fresh confirmations.
         if (state_.armed || (state_.land_detected_fresh && !state_.landed)) {
@@ -77,7 +95,7 @@ private:
   void publish()
   {
     safety_monitor::Status status;
-    if (!received_) {
+    if (last_source_ns_ == 0) {
       status.level = safety_monitor::Status::UNKNOWN;
       status.phase = safety_monitor::Status::PHASE_UNKNOWN;
       status.reason = "Waiting for /drone/state";
@@ -85,7 +103,8 @@ private:
       status.autonomous_flight_block_reason = status.reason;
       status.visual_landing_block_reason = status.reason;
     } else {
-      const bool fresh = std::chrono::steady_clock::now() - last_receive_ <= state_timeout_;
+      const bool fresh = subscription_->get_publisher_count() == 1 &&
+        std::chrono::steady_clock::now() - source_at_ <= state_timeout_;
       status = safety_monitor::evaluate(state_, policy_, fresh, flight_active_);
     }
     status.timestamp = now();
@@ -115,11 +134,11 @@ private:
   }
   safety_monitor::Policy policy_;
   safety_monitor::State state_;
-  bool received_{false};
+  int64_t last_source_ns_{0};
   bool flight_active_{false};
   uint8_t last_level_{255};
   std::string last_reason_;
-  std::chrono::steady_clock::time_point last_receive_{};
+  std::chrono::steady_clock::time_point source_at_{};
   std::chrono::milliseconds state_timeout_{500};
   rclcpp::Subscription<safety_monitor::State>::SharedPtr subscription_;
   rclcpp::Publisher<safety_monitor::Status>::SharedPtr publisher_;

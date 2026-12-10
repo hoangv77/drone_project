@@ -33,13 +33,18 @@ def main():
     start = previous_mono = time.monotonic_ns()
     start_wall = previous_wall = time.time_ns()
     samples = []
+    diagnostic_clocks = {name: getattr(time, constant) for name, constant in (
+        ('boottime_ns', 'CLOCK_BOOTTIME'), ('monotonic_raw_ns', 'CLOCK_MONOTONIC_RAW'),
+        ('uptime_raw_ns', 'CLOCK_UPTIME_RAW')) if hasattr(time, constant)}
     try:
         while (time.monotonic_ns() - start) / 1e9 < args.seconds:
             time.sleep(.05)
             wall = time.time_ns(); mono = time.monotonic_ns()
             difference = ((wall - previous_wall) - (mono - previous_mono)) / 1e9
             samples.append(dict(elapsed_s=(mono-start)/1e9, wall_ns=wall, monotonic_ns=mono,
-                                wall_minus_steady_step_s=difference))
+                                wall_minus_steady_step_s=difference,
+                                **{name: time.clock_gettime_ns(clock)
+                                   for name, clock in diagnostic_clocks.items()}))
             previous_wall = wall; previous_mono = mono
     except KeyboardInterrupt:
         pass  # The lab runner ends the continuous probe after the workload exits.

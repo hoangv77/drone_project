@@ -355,6 +355,7 @@ class TestFlightMode(unittest.TestCase):
             {'command': VehicleCommand.VEHICLE_CMD_COMPONENT_ARM_DISARM},
             {'target_system': 43}, {'target_component': 191},
             {'from_external': True}, {'timestamp': old_timestamp},
+            {'timestamp': self.px4_time() + 1000000},
         ]:
             self.ack(A.VEHICLE_CMD_RESULT_DENIED, **overrides)
         self.spin_for(0.1)

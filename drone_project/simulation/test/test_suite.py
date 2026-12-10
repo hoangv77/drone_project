@@ -50,6 +50,16 @@ class SuiteTests(unittest.TestCase):
     def test_wrong_scenario_metrics_cannot_pass(self):
         self.run_trial(dict(scenario='valid', outcome='stabilized'), 0)
 
+    def test_process_exit_distinguishes_refusal_abort_and_forced_shutdown(self):
+        def status(code, signals=(), before=None):
+            return dict(returncode=code, signals=list(signals), returncode_before_shutdown=before)
+        self.assertTrue(stack.clean_exit('scenario', status(1, before=1)))
+        self.assertFalse(stack.clean_exit('scenario', status(-stack.signal.SIGABRT, before=-6)))
+        self.assertFalse(stack.clean_exit('ros', status(0, before=0)))
+        self.assertTrue(stack.clean_exit('ros', status(0, ['SIGINT'])))
+        self.assertFalse(stack.clean_exit('ros', status(0, ['SIGINT', 'SIGTERM'])))
+        self.assertFalse(stack.clean_exit('agent', status(-stack.signal.SIGABRT, ['SIGINT'])))
+
     def test_hung_scenario_deadline_terminates_owned_groups_before_waiting(self):
         processes = []
         def popen(*args, **kwargs):
@@ -75,6 +85,7 @@ class SuiteTests(unittest.TestCase):
                 stack.main()
         self.assertEqual(len(processes), 5)
         self.assertTrue(all(p.returncode is not None for p in processes))
+        self.assertEqual(processes[-1].returncode, -stack.signal.SIGINT)
 
 
 if __name__ == '__main__': unittest.main()

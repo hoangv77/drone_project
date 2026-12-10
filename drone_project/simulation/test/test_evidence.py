@@ -42,6 +42,20 @@ class EvidenceTests(unittest.TestCase):
                          [('pose', False), ('status', False), ('ready', False),
                           ('status', True), ('ready', False), ('ready', True)])
 
+    def test_readiness_records_secondary_prerequisite_and_native_query_expiry(self):
+        freshness = SourceProgress(limit=1.2)
+        self.assertTrue(freshness.observe(1_000_000_000, 1_100_000_000, 2.0))
+        self.assertFalse(freshness.observe(1_000_000_000, 1_200_000_000, 2.1))
+        readiness = StartupReadiness()
+        readiness.observe(3.0, [('pose', False), ('native', freshness.fresh(3.0))],
+                          sources={'query_ns': freshness.watermark})
+        readiness.observe(3.2, [('pose', False), ('native', freshness.fresh(3.2))],
+                          sources={'query_ns': freshness.watermark})
+        self.assertEqual([event['reason'] for event in readiness.events], ['pose', 'pose'])
+        self.assertTrue(readiness.events[0]['checks']['native'])
+        self.assertFalse(readiness.events[1]['checks']['native'])
+        self.assertEqual(readiness.events[1]['sources']['query_ns'], 1_000_000_000)
+
     def test_latched_stabilization_cannot_hide_later_failure(self):
         self.assertEqual(final_outcome('FAULT', False, 'stabilized'), 'fault')
         self.assertEqual(final_outcome('ABORTED', False, 'stabilized'), 'aborted')
