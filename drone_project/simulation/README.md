@@ -302,3 +302,27 @@ References: [PX4 native throw guide](https://docs.px4.io/main/en/flight_modes_mc
 [audited native detector source](https://github.com/PX4/PX4-Autopilot/blob/97a3c7f01793e2b0b9e5a30425b8e88e69741f27/src/modules/commander/MulticopterThrowLaunch/MulticopterThrowLaunch.cpp).
 Sensor blocks are derived from the installed PX4 x500 base model; PX4's BSD
 license and the upstream source revision apply to that sensor definition data.
+
+## Workload clock qualification on macOS
+
+Use the existing lab runner inside a disposable, network-disabled Linux
+container with the exact PX4, Agent and schema inputs from the
+[development preflight report](../../docs/qa/DEVELOPMENT_PREFLIGHT_REPORT.md#december-10-remediation).
+Give the container only the read-only source and wheelhouse plus a writable
+evidence mount. Start a fresh workspace for each campaign.
+
+On macOS, prefix the container invocation with `caffeinate -i` to inhibit
+system idle sleep for the lifetime of that command. Keep the lid open.
+Capture `pmset -g log` sleep/wake records for the measured interval. The
+qualification gate still uses the workload-long guest probe and its existing
+limits of 50 ms for step and cumulative offset and 200 ms for sampling gaps.
+The probe records extra raw and suspend-aware clocks where the platform
+exposes them. Keep their time origins separate.
+
+The lab writes per-trial `workload_clock_qualified` and `qualified_passed`
+fields into its suite summary. A standalone trial's `passed` field describes
+its scenario evidence. The qualification result also requires the workload
+clock, ROS/schema validation and fresh terminal evidence. Preserve the raw
+`process-exits.json` file, scenario log, ULog and metrics for every attempt.
+The trusted extended GitHub job remains manually dispatched and separate from
+fast fixture tests.

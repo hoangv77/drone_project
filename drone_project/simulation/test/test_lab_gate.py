@@ -6,7 +6,7 @@ import unittest
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from run_lab_validation import current_target_coverage, qualified_workload_clock
+from run_lab_validation import current_target_coverage, qualified_workload_clock, record_trial_qualification
 
 
 class LabGateTests(unittest.TestCase):
@@ -22,6 +22,21 @@ class LabGateTests(unittest.TestCase):
                     samples=[dict(monotonic_ns=100000000000)])
         for change in ({'passed': False}, {'observed_duration_s': 59}, {'samples': []}):
             self.assertFalse(qualified_workload_clock(dict(base, **change), True, 100000000000))
+
+    def test_individual_pass_requires_qualified_clock_and_partial_file_is_retained(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'sitl.json'
+            report = dict(workload_clock_passed=False, environment_validated=False,
+                          phases={'simulation-unit': 0})
+            path.write_text('{"trials":[{"passed":true}]}')
+            record_trial_qualification(path, report)
+            trial, = json.loads(path.read_text())['trials']
+            self.assertTrue(trial['passed'])
+            self.assertFalse(trial['qualified_passed'])
+            self.assertFalse(trial['workload_clock_qualified'])
+            path.write_text('{"trials":')
+            record_trial_qualification(path, report)
+            self.assertEqual(path.read_text(), '{"trials":')
 
     def test_only_current_passed_ctest_markers_count(self):
         with tempfile.TemporaryDirectory() as tmp:

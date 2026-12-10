@@ -201,3 +201,195 @@ for delayed-message and loss-of-observation checks.
 - Integrate and revalidate the audited recorder evidence fix before a clean extended ROS run. The baseline can report a finished session with an empty bag.
 - Verify the read-only observer with an isolated, version-matched native
   waypoint and RTL capture. Keep precision landing and Throw Launch gated.
+
+## December 10 remediation
+
+Branch `codex/development-sitl-safety-qualification` starts at the published
+December 9 commit `a75b2ce1419a7e88e56cbfef1743a27880d6f061`. The workspace's
+existing CM5 worktree was left alone. Latest inspected `main` was
+`0a82c99448fa266fa52a82ce30d8edd69c656f12`.
+The candidate runtime changes are in `ef0ae5a802f1d4a7112abd26c62b63eedc09e0cf`.
+The CI branch filter is in `922b9c40f1cee34144b318ae0bc5da7f9643a052`.
+[Phase 2D follow-up](phase2d/DECEMBER_10_REMEDIATION.md)
+
+### Host clock and simulator revisions
+
+The retained wall timestamp of every December 9 guest clock excursion follows
+a macOS **idle sleep and wake** in the host's power log. The underlying sleep
+durations are close to the guest step sizes. The elapsed time between wake and
+the guest's recorded step is consistent with a delayed guest correction after
+resume. The historical evidence identifies host suspension as the contributor
+to the large steps. The exact hypervisor correction path and the contribution
+of other workloads remain unverified.
+
+| Guest step | Host idle interval, America/Chicago | Guest wall-clock observation |
+| --- | --- | --- |
+| 81.055 s | 15:21:06–15:22:29, 83 s | 15:22:30.583 |
+| 5.538 s | 15:39:20–15:39:27, 7 s | 15:39:50.366 |
+| 16.683 s | 15:41:43–15:42:02, 19 s | 15:42:07.106 |
+| 46.287 s | 15:44:20–15:45:08, 48 s | 15:45:23.359 |
+| 121.802 s | 15:47:24–15:49:27, 123 s | 15:49:55.176 |
+
+A temporary `caffeinate -i` process held the macOS idle-sleep assertion during
+the probes and campaign. This was a process-lifetime change. The host ran
+macOS 27.2.1 build 26B131. Docker 29.7.2 arm64 ran image
+`sha256:aa599d4d40df2f5c05989fd90e3b2924754a34a5c9e361cb91aad4b996f6267a`
+with LinuxKit 7.0.12 and `arch_sys_counter`. The image contains Ubuntu 22.04,
+Gazebo Harmonic, `libgz-sim8` 8.15.0, ROS 2 Humble `rclpy` 3.3.22 and
+Micro XRCE-DDS Agent v2.4.2. PX4 and the Agent matched both December 9 binary
+hashes. The build checked 272 modern and 184 legacy message contracts at the
+same firmware pins. The pinned wheels remained pymavlink 2.4.50, fastcrc 0.5.0
+and lxml 4.8.0. The development computer exposed one Docker Desktop runtime
+and no independent preprovisioned Linux simulator.
+
+| Probe | Steady duration | Largest wall/steady step | Maximum offset change | Largest sampling gap |
+| --- | ---: | ---: | ---: | ---: |
+| Host paired probe | 185.010 s | 0.176 ms | 0.850 ms | 59.174 ms |
+| Guest idle | 60.054 s | 0.713 ms | 0.853 ms | 56.662 ms |
+| Guest sustained CPU load | 120.008 s | 1.290 ms | 1.290 ms | 55.113 ms |
+| Current campaign preflight | 60.031 s | 1.128 ms | 1.233 ms | 55.931 ms |
+| Concurrent-build campaign workload | 625.734 s | 6.774 ms | 7.368 ms | **222.619 ms, failed** |
+| Host overlapping the live trials | 317.612 s | 0.388 ms | 1.324 ms | 66.958 ms |
+| Serial repeat preflight | 60.001 s | 3.349 ms | 3.522 ms | 56.266 ms |
+| Serial repeat workload | 527.656 s | 1.744 ms | 1.621 ms | **268.614 ms, failed** |
+| Host through serial repeat | 590.193 s | 1.377 ms | 1.502 ms | 116.865 ms |
+
+The first workload had no step over 50 ms and no historical-scale drift.
+Its sole clock failure was a 222.619 ms guest sampling gap at workload
+89.750 s during concurrent modern and legacy builds. The wall-minus-steady
+step at that gap was under 1 μs. This is consistent with a guest scheduling
+delay. The macOS power log had no sleep or wake event during the campaign.
+A repeat ran without a competing container build. The host probe passed
+across that run. The guest nevertheless missed the sample gap limit once,
+at workload 310.570 s and 14:58:24.155 local time, before the first trial.
+The step in wall-minus-steady at that point was under 1 μs. The
+uninterrupted guest sample cadence required for the complete campaign
+remains unqualified. A preprovisioned isolated native-Linux host was
+unavailable for comparison.
+
+The original 50 ms step, 50 ms cumulative offset, 200 ms sampling gap and
+workload coverage requirements remain in use. Follow the
+[isolated macOS runner instructions](../../drone_project/simulation/README.md#workload-clock-qualification-on-macos).
+The core simulator ran with Docker networking disabled, no published ports,
+no host devices and loopback-only ROS, DDS and Gazebo.
+
+### ACKs, readiness and recovery
+
+The adapter now records steady-time dispatch next to every wall-time fence.
+The offline replays still reproduce the historical stale ACK failures.
+Fixtures cover delayed, duplicate, reordered, wrong-address, stale and future
+observations. The adapter's correlation acceptance criteria and fresh
+confirming-state requirement are unchanged. The pinned topic includes no
+independent request ID, and the smoothed native-to-Agent mapping lacks a
+validated error bound. A callback received after dispatch cannot prove
+association with that request.
+In the first December 10 run, three native ACCEPTED preflight ACKs reached
+ROS after dispatch and failed the same request-fence predicate. The nearest
+native DDS timesync samples differed from the applied translations by
+47–213 μs and showed estimated-minus-observed offsets of 9.486, 53.166 and
+69.452 ms. These are diagnostic matches, independent of the guest probe's
+earlier scheduling gap. The observed offset does not bound other ACKs.
+
+| Case | Source minus dispatch | Callback receipt minus dispatch |
+| --- | ---: | ---: |
+| Nominal | −2.367 ms | +7.625 ms |
+| Launch-timeout preflight | −50.590 ms | +2.907 ms |
+| Operator-abort preflight | −65.911 ms | +4.052 ms |
+
+The serial repeat reproduced two older-than-dispatch ACKs and one
+future-at-receipt ACK. The nominal ACCEPTED ACK appeared 11.169 ms after
+the fence and 198 μs ahead of callback receipt. Its translated stamp
+exactly matches the logged native timestamp and nearest DDS offset.
+The launch-timeout and operator-abort cases had preflight ACK stamps
+89.720 ms and 58.960 ms before dispatch. Ignoring the fence or accepting
+small future stamps would bypass established correlation criteria.
+No protocol-level replacement was validated.
+
+The readiness trace records all dwell prerequisite flags and their source
+watermarks, even if the first blocker stays the same. The runner requires an
+advancing native query within the existing 1.2-second lease, a valid native
+sample age, and disarmed lockdown evidence. The runner rechecks startup
+readiness after discovering the service and before dispatch, and rejects stale
+aggregate observations before its LOITER setup request. The previous ten-second
+dwell, 90-second startup bound and Phase 2B ARM handoff stay in force.
+In the first new campaign, four trials reset dwell when native preflight
+and ready-to-arm dropped. The below-threshold trial stayed blocked on stale
+vehicle status, then unhealthy landing evidence, until 70.35 s and
+finished the dwell at 80.54 s. Unsupported
+profiles remain refusal cases and cannot count as powered adverse recovery.
+
+### SITL and process abort
+
+| Scenario | Concurrent-build run | Serial repeat |
+| --- | --- | --- |
+| Nominal | FAILED. Preflight ACK older than dispatch. Aborted disarmed and landed before release. | FAILED. Preflight ACK 198 μs ahead of receipt. Aborted disarmed and landed before release. |
+| Unfavorable orientation | FAILED for flight. Unsupported plan refused before release. Disarmed and landed. | Same refusal and safe ground observation. Clean process exits. |
+| Below threshold | FAILED for flight. Unsupported plan refused before release. Disarmed and landed. | Same refusal and safe ground observation. Clean process exits. |
+| Launch timeout | FAILED. Preflight ACK older than dispatch, so armed timeout and recovery sequencing were never reached. | Same failure path with a different measured ACK delta. |
+| Operator abort | FAILED. Preflight ACK older than dispatch, so operator abort was never reached. | Same failure path with a different measured ACK delta. |
+
+All ten trials recorded fresh landed/disarmed telemetry and fresh mission
+state. The three preflight failures in each campaign lacked confirmed
+command transitions. Neither campaign earned a scenario or qualification
+pass. Independent simulation evidence remains in the raw trial metrics.
+No powered adverse trial was admitted.
+
+The December 9 code had one path returning a child status directly: the
+scenario Python process. The recorded shell code 250 therefore identifies
+its `SIGABRT` status, and the inherited stderr contains the C++ terminate
+message after the metrics were written. Its exact native frame is unverified.
+No core was retained and the image has `addr2line` but no native debugger or
+symbolized Gazebo transport build. Gazebo transport teardown is a hypothesis.
+New process evidence identifies the scenario and each dependency, preserves
+its stderr, retains signed return codes, and fails unknown or forced teardown.
+Both December 10 runs recorded clean exits in all ten trials, including
+each policy refusal. The earlier abort remains open.
+
+### Integrated fixes and verification
+
+The branch selectively applied the safety freshness commit `727d1d6`, the
+timestamp and recorder commit `7b9afa6`, and deployment test paths from
+`dfd837f`. These require advancing adapter source stamps for permission,
+preserve integer-nanosecond image identity, bound discovery, reject empty or
+malformed rosbag metadata, and assert the three passive ROS child exits.
+The passive profile selection, firmware contract, and release permissions were preserved.
+The existing read-only mission observer gained reconnect coverage. No suitable
+version-matched waypoint/RTL capture was found in the tracked or retained lab
+evidence, so native replay remains open.
+
+| Current independent software suites | Passed | Failed | Skipped |
+| --- | ---: | ---: | ---: |
+| Modern ROS and C++ | 155 | 0 | 0 |
+| Legacy ROS and C++ | 103 | 0 | 0 |
+| Modern and legacy passive launch interlocks | 2 | 0 | 0 |
+| Deterministic simulation and mission replay | 52 | 0 | 0 |
+| Retained Phase 2D replay | 7 | 0 | 0 |
+| Deployment and both pinned schemas | 40 | 0 | 2 |
+| Vision ROS, recorder, and unit suite | 18 | 0 | 0 |
+| Safety policy ASan/UBSan | 23 | 0 | 0 |
+
+Deployment skips were the optional passive test in the unsourced offline run
+and the live systemd user-manager fixture. The passive fixture ran separately.
+The listed suites report 400 passes, zero failures and two skips. Counts omit
+repeat CTest runs and the separate live flight verdicts.
+The modern suite retained all 19 focused assertion markers, including
+lost or delayed LAND responses, native freshness, uncertain ARM and the
+Phase 2B handoff. The ASan/UBSan run covered the application safety policy
+with matching generated headers. The packaged Gazebo library was outside
+that sanitizer run.
+The [GitHub fast check on the candidate](https://github.com/hoangv77/drone_project/actions/runs/48643331924)
+passed. The extended job remains manually dispatched from trusted main.
+
+The [results manifest](DEVELOPMENT_PREFLIGHT_RESULTS.json) adds
+`remediation_2026_12_10` and preserves the December 9 entries. The development
+evidence is stored under `/private/tmp/drone-qual-dec10`. The archive contains
+both campaigns, the clock and sleep traces, signed process exit statuses, ROS
+XML, ULogs, native ACK analyses and software test logs. The archive has 373 verified files. Its SHA-256 is
+`8071ef9704ac28d0c758a290f99348b802989b6c85a850b67c5f0fbe5125e53a`.
+
+### Release disposition
+
+Autonomous flight, precision landing and Throw Launch
+remain blocked. Qualifying this host's clock does not establish native ACK
+correlation or the powered adverse recovery envelope. Live mission replay
+and a native crash backtrace remain outstanding.

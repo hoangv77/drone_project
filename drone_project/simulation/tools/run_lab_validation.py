@@ -62,6 +62,19 @@ def qualified_workload_clock(clock, monitor_alive, workload_end_ns):
                 and abs(workload_end_ns-samples[-1]['monotonic_ns']) <= 200000000)
 
 
+def record_trial_qualification(suite_path, report):
+    """Keep partial evidence intact even when a trial writer was interrupted."""
+    try:
+        suite = json.loads(suite_path.read_text())
+    except (OSError, ValueError):
+        return
+    for trial in suite['trials']:
+        trial['workload_clock_qualified'] = report.get('workload_clock_passed') is True
+        trial['qualified_passed'] = (trial['passed'] is True and report['environment_validated']
+                                     and report['phases'].get('simulation-unit') == 0)
+    suite_path.write_text(json.dumps(suite, indent=2)+'\n')
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--source', type=Path, default=Path(__file__).resolve().parents[3])
@@ -231,14 +244,7 @@ def main():
             and report.get('sitl_terminal_sources_fresh') is True)
         report['qualified_flight_safety_passed'] = bool(report['environment_validated']
             and report['flight_safety_passed'] and report['phases'].get('simulation-unit') == 0)
-        suite_path = output/'sitl.json'
-        if suite_path.is_file():
-            suite = json.loads(suite_path.read_text())
-            for trial in suite['trials']:
-                trial['workload_clock_qualified'] = report.get('workload_clock_passed') is True
-                trial['qualified_passed'] = bool(trial['passed'] and report['environment_validated']
-                                                 and report['phases'].get('simulation-unit') == 0)
-            suite_path.write_text(json.dumps(suite, indent=2)+'\n')
+        record_trial_qualification(output/'sitl.json', report)
         save()
     print(json.dumps(report, indent=2), flush=True)
     return int(not report['qualified_flight_safety_passed'])
