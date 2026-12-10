@@ -60,6 +60,33 @@ class SuiteTests(unittest.TestCase):
         self.assertFalse(stack.clean_exit('ros', status(0, ['SIGINT', 'SIGTERM'])))
         self.assertFalse(stack.clean_exit('agent', status(-stack.signal.SIGABRT, ['SIGINT'])))
 
+    def test_scenario_sigabrt_is_retained_and_not_signaled_again(self):
+        processes = {}
+
+        def popen(argv, **kwargs):
+            is_scenario = any(Path(part).name == 'run_scenario.py' for part in argv)
+            child = SimpleNamespace(pid=100+len(processes), returncode=None)
+            if is_scenario:
+                self.assertEqual(kwargs['env']['PYTHONFAULTHANDLER'], '1')
+                child.returncode = -stack.signal.SIGABRT
+            child.poll = lambda: child.returncode
+            child.wait = lambda **kw: child.returncode
+            child.send_signal = lambda sig: setattr(child, 'returncode', 0)
+            processes[child.pid] = child
+            return child
+
+        with tempfile.TemporaryDirectory() as tmp, \
+             patch.object(sys, 'argv', ['run_stack', '--test', '--evidence-dir', tmp]), \
+             patch.dict(stack.os.environ, {'ROS_DOMAIN_ID': '61'}), \
+             patch.object(stack.subprocess, 'run', return_value=subprocess.CompletedProcess([], 1)), \
+             patch.object(stack.subprocess, 'Popen', popen), \
+             patch.object(stack.os, 'killpg', lambda pid, sig: processes[pid].send_signal(sig), create=True):
+            self.assertEqual(stack.main(), -stack.signal.SIGABRT)
+            process = json.loads((Path(tmp)/'process-exits.json').read_text())
+            self.assertFalse(process['clean'])
+            self.assertEqual(process['processes']['scenario']['signals'], [])
+            self.assertEqual(process['processes']['scenario']['returncode'], -stack.signal.SIGABRT)
+
     def test_hung_scenario_deadline_terminates_owned_groups_before_waiting(self):
         processes = []
         def popen(*args, **kwargs):

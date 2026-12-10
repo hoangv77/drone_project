@@ -262,6 +262,7 @@ def main():
         sitl = json.loads((output/'sitl.json').read_text())
         report['sitl_terminal_sources_fresh'] = (len(sitl['trials']) == 5 and all(
             t.get('terminal_telemetry_fresh') is True and t.get('terminal_mission_fresh') is True
+            and t.get('terminal_native_verified') is True
             for t in sitl['trials']))
     except Exception as error:
         report['error'] = str(error)

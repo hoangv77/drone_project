@@ -227,6 +227,7 @@ def main():
             ), sources=dict(
                 drone_stamp_ns=drone_progress.watermark, drone_lease_start_s=drone_progress.received,
                 safety_stamp_ns=safety_progress.watermark, safety_lease_start_s=safety_progress.received,
+                mission_stamp_ns=mission_progress.watermark, mission_lease_start_s=mission_progress.received,
                 native_query_ns=native_progress.watermark, native_lease_start_s=native_progress.received,
                 native_sample_us=native.px4_timestamp if native else None,
                 native_sample_age_us=native.sample_age_us if native else None,
@@ -271,27 +272,36 @@ def main():
             if args.scenario=='valid' and min(s['z'] for s in post)<0.05:
                 raise RuntimeError('Ground contact before stabilization invalidates a successful throw')
             trajectory_verified = bool(pre and post and max(s['z'] for s in post) >= pre[-1]['z']+0.5)
-        terminal_sequence = drone_sequence
-        terminal_native_stamp = native_progress.watermark
-        def terminal_verified():
-            now = time.monotonic()
-            return (drone_sequence > terminal_sequence and fresh('drone', now, writer('drone'))
-                    and data['drone'].status_fresh and data['drone'].land_detected_fresh
-                    and fresh('mission', now, writer('mission'))
-                    and native_progress.watermark > terminal_native_stamp
-                    and fresh('native', now, writer('native')) and data['native'].armed == data['drone'].armed
-                    and not data['native'].kill and not data['native'].termination)
-        until(terminal_verified, 3)
-        # Recheck current mission after the observation window; a latched success cannot mask FAULT.
-        state = data['mission']
-        outcome=('stabilized' if state.current_state == M.STANDBY and
-                 state.mission_result == M.RESULT_SUCCEEDED else state.state_name.lower())
         execution_ok = True
     except UnsupportedPlan as error:
         outcome = 'unsupported'; detail = str(error); execution_ok = True
     except Exception as error:
         detail=str(error)
     finally:
+        terminal_sequence = drone_sequence
+        terminal_native_stamp = native_progress.watermark
+        terminal_mission_stamp = mission_progress.watermark
+
+        def terminal_verified():
+            now = time.monotonic()
+            return (drone_sequence > terminal_sequence and fresh('drone', now, writer('drone'))
+                    and data['drone'].status_fresh and data['drone'].land_detected_fresh
+                    and mission_progress.watermark > terminal_mission_stamp
+                    and fresh('mission', now, writer('mission'))
+                    and native_progress.watermark > terminal_native_stamp
+                    and fresh('native', now, writer('native')) and data['native'].armed == data['drone'].armed
+                    and not data['native'].kill and not data['native'].termination)
+
+        terminal_confirmation = False
+        try:
+            until(terminal_verified, 3)
+            terminal_confirmation = terminal_verified()
+        except TimeoutError:
+            pass
+        if not terminal_confirmation:
+            execution_ok = False
+            detail = (detail + '. ' if detail else '') + 'Independent terminal confirmation timed out'
+        # A fresh FAULT observed at shutdown invalidates a previous success.
         if 'mission' in data:
             outcome = final_outcome(data['mission'].state_name,
                                     data['mission'].mission_result == M.RESULT_SUCCEEDED, outcome)
@@ -325,9 +335,9 @@ def main():
                 and data['drone'].status_fresh and data['drone'].land_detected_fresh),
             'terminal_mission_fresh':fresh('mission', time.monotonic(), writer('mission')),
             'terminal_native_required':True,
-            'terminal_native_verified':bool(fresh('native', time.monotonic(), writer('native'))
-                and 'drone' in data and data['native'].armed == data['drone'].armed
-                and not data['native'].kill and not data['native'].termination),
+            'terminal_native_verified':terminal_confirmation,
+            'terminal_fence':dict(drone_sequence=terminal_sequence, native_query_ns=terminal_native_stamp,
+                                  mission_stamp_ns=terminal_mission_stamp),
             'terminal_command_pending':None if 'drone' not in data else data['drone'].command_pending,
             'terminal_failsafe':None if 'drone' not in data else data['drone'].failsafe or data['drone'].critical_failure,
             'final_armed':None if 'drone' not in data else data['drone'].armed,
@@ -356,6 +366,7 @@ def main():
         report['policy_refusal_verified'] = bool(launch_refused and execution_ok and not args.diagnostic_drop
             and report['final_armed'] is False and report['terminal_command_pending'] is False
             and report['terminal_telemetry_fresh'] and report['terminal_mission_fresh']
+            and report['terminal_native_verified'] and report['final_landed'] is True
             and report['release_sim_time_s'] is None and not report['command_evidence']['commands'])
         args.output.parent.mkdir(parents=True,exist_ok=True)
         args.output.write_text(json.dumps(report,indent=2)+'\n')

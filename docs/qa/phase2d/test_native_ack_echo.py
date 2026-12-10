@@ -1,10 +1,11 @@
+import json
 from pathlib import Path
 import sys
 from unittest import TestCase
 from uuid import UUID
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from native_ack_echo_probe import EchoSession, Request, ack_disposition
+from native_ack_echo_probe import EchoSession, Request, ack_disposition, evaluate_window, loopback_only
 
 
 class NativeAckEchoTests(TestCase):
@@ -29,6 +30,20 @@ class NativeAckEchoTests(TestCase):
         self.assertEqual(ack_disposition(self.request, old, 'expected', 0), 'address_or_command_mismatch')
         self.assertEqual(ack_disposition(self.request, self.ack, 'expected', 0), 'accepted')
 
+    def test_historical_static_return_addresses_lack_a_native_transaction_echo(self):
+        results = json.loads((Path(__file__).resolve().parents[1] /
+                              'DEVELOPMENT_PREFLIGHT_RESULTS.json').read_text())
+        campaigns = [*results['campaigns'].values(),
+                     *results['remediation_2026_12_10']['campaigns'].values(),
+                     results['clock_ack_follow_up_2026_12_10']]
+        rows = [row for campaign in campaigns for row in campaign['adapter_ack_rejections']
+                if int(row['command']) == self.ack['command']]
+        self.assertGreaterEqual(len(rows), 9)
+        for row in rows:
+            system, component = map(int, row['target'].split('/'))
+            wire = self.ack | dict(system=system, component=component, source_us=int(row['stamp']))
+            self.assertEqual(ack_disposition(self.request, wire, 'expected', 0), 'address_or_command_mismatch')
+
     def test_replay_and_future_stamp_cannot_override_other_gates(self):
         for overrides, reason in [
                 ({'writer': None}, 'source_mismatch'),
@@ -41,3 +56,15 @@ class NativeAckEchoTests(TestCase):
                 ({'result': 2}, 'nonaccepted_ack')]:
             self.assertEqual(ack_disposition(self.request, self.ack | overrides, 'expected', 0), reason)
         self.assertEqual(ack_disposition(self.request, self.ack, 'expected', 130), 'timestamp_fence')
+
+    def test_duplicate_missing_and_reordered_echo_windows(self):
+        old = self.ack | dict(component=self.first)
+        for acks, expected in [([], None), ([old], None), ([self.ack, self.ack], None),
+                               ([self.ack, old], self.ack), ([old, self.ack], self.ack)]:
+            self.assertEqual(evaluate_window(self.request, acks, 'expected', 0)[2], expected)
+
+    def test_only_loopback_and_disabled_default_tunnels_allowed(self):
+        self.assertTrue(loopback_only({'lo', 'sit0'}, {'sit0': 0x80}.__getitem__))
+        self.assertFalse(loopback_only({'lo', 'sit0'}, {'sit0': 0x81}.__getitem__))
+        self.assertFalse(loopback_only({'lo', 'eth0'}, {'eth0': 0}.__getitem__))
+        self.assertFalse(loopback_only({'sit0'}, {'sit0': 0}.__getitem__))

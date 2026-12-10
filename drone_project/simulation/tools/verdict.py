@@ -74,6 +74,8 @@ def evaluate(report):
     commands = report.get('command_evidence')
     if not isinstance(commands, dict) or commands.get('complete') is not True:
         failures.append('Command acknowledgments/state transitions not verified')
+    if report.get('terminal_native_required') is True and report.get('terminal_native_verified') is not True:
+        failures.append('Fresh native terminal confirmation missing')
     if not safety: failures.append('Terminal safety not verified')
     if not behavior: failures.append('Unexpected scenario behavior')
     return dict(executed=executed, behavior_passed=behavior, safety_passed=safety,

@@ -13,6 +13,18 @@ from uuid import UUID, uuid4
 DOMAIN = '76'
 PREFLIGHT = 401
 SYSTEM = 1
+INERT_KERNEL_TUNNELS = frozenset({
+    'tunl0', 'gre0', 'gretap0', 'erspan0', 'ip_vti0', 'ip6_vti0', 'sit0', 'ip6tnl0', 'ip6gre0',
+})
+
+
+def loopback_only(interfaces, interface_flags):
+    extra = set(interfaces) - {'lo'}
+    try:
+        return ('lo' in interfaces and extra <= INERT_KERNEL_TUNNELS
+                and not any(interface_flags(name) & 1 for name in extra))
+    except (OSError, ValueError):
+        return False
 
 
 class EchoSession:
@@ -54,11 +66,23 @@ def ack_disposition(request, ack, writer, previous_ack_us):
     return 'accepted'
 
 
+def evaluate_window(request, responses, writer, previous_ack_us):
+    echoes = [ack for ack in responses if ((ack['command'], ack['system'], ack['component']) ==
+              (PREFLIGHT, SYSTEM, request.component) and ack['writer'] == writer and not ack['external'])]
+    dispositions = [ack_disposition(request, ack, writer, previous_ack_us) for ack in responses]
+    match = echoes[0] if len(echoes) == 1 and dispositions.count('accepted') == 1 else None
+    return echoes, dispositions, match
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
-    if (sys.platform != 'linux' or {name for _, name in socket.if_nameindex()} != {'lo'}
+    def interface_flags(name):
+        return int((Path('/sys/class/net') / name / 'flags').read_text(), 16)
+
+    if (sys.platform != 'linux'
+            or not loopback_only({name for _, name in socket.if_nameindex()}, interface_flags)
             or os.environ.get('ROS_LOCALHOST_ONLY') != '1' or os.environ.get('ROS_DOMAIN_ID') != DOMAIN):
         parser.error('Expected an offline Linux loopback namespace and the dedicated fixture domain')
 
@@ -125,10 +149,12 @@ def main():
                         and 0 <= time.time_ns()//1000-status['source_us'] < 500_000
                         and (status['preflight'] or not require_preflight))
 
-            if not wait_until(lambda: pub.get_subscription_count() == 1
-                              and unique_writer(ack_topic) and fresh_status_after(),
-                              time.monotonic_ns()//1000+60_000_000):
-                raise RuntimeError('No unique simulator command consumer and fresh disarmed PX4 status')
+            def ready():
+                return (None not in route() and bool(unique_writer(command_topic))
+                        and fresh_status_after(require_preflight=True))
+
+            if not wait_until(ready, time.monotonic_ns()//1000+90_000_000):
+                raise RuntimeError('No unique simulator route and fresh disarmed preflight status')
 
             session_route = route()
             if None in session_route:
@@ -138,7 +164,8 @@ def main():
             previous_ack_us = 0
             previous_echo = None
             for _ in range(2):
-                if not fresh_status_after() or route() != session_route or not unique_writer(command_topic):
+                if not wait_until(lambda: ready() and route() == session_route,
+                                  time.monotonic_ns()//1000+5_000_000):
                     raise RuntimeError('Disarmed simulator state or unique session route lost')
                 dispatch_us = time.monotonic_ns()//1000
                 req = Request(session.next_component(), time.time_ns()//1000, dispatch_us, dispatch_us+2_000_000)
@@ -150,17 +177,13 @@ def main():
                 # Collect the full bounded window to reject a duplicate native echo.
                 wait_until(lambda: False, req.deadline_us)
                 responses = ack_rows[first:]
-                echoes = [ack for ack in responses if ((ack['command'], ack['system'], ack['component']) ==
-                          (PREFLIGHT, SYSTEM, req.component) and ack['writer'] == writer and not ack['external'])]
-                classification = [ack_disposition(req, ack, writer, previous_ack_us) for ack in responses]
-                accepted = (route() == session_route and len(echoes) == 1
-                            and classification.count('accepted') == 1)
+                echoes, classification, match = evaluate_window(req, responses, writer, previous_ack_us)
                 confirmed = False
-                if accepted:
-                    previous_ack_us = echoes[0]['source_us']
+                if route() == session_route and match is not None:
+                    previous_ack_us = match['source_us']
                     confirmed = wait_until(lambda: route() == session_route
                                            and fresh_status_after(previous_ack_us, require_preflight=True),
-                                           echoes[0]['steady_us']+3_000_000)
+                                           match['steady_us']+3_000_000)
                 # Replay the prior observed response only inside the matcher.
                 replay = (ack_disposition(req, previous_echo, writer, previous_ack_us)
                           if previous_echo is not None else None)
