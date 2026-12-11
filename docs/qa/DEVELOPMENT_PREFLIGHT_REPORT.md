@@ -1,5 +1,7 @@
 # Development preflight SITL report
 
+The [December 10–11 development stack remediation report](DEVELOPMENT_STACK_REMEDIATION_REPORT.md) records the latest readiness, native ACK and SITL qualification results.
+
 December 9, 2026 · `codex/development-preflight-sitl`
 
 ## Safety disposition
