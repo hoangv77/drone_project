@@ -91,6 +91,7 @@ public:
     abort_service_ = control_service("/drone/mission/abort", &sm::MissionMachine::abort);
     reset_service_ = control_service("/drone/mission/reset", &sm::MissionMachine::reset);
     tick_timer_ = create_wall_timer(sm::Milliseconds(20), [this]() {
+        validate_sources();
         machine_->tick(sm::Clock::now());
         log_transition();
       });
@@ -99,6 +100,12 @@ public:
   }
 
 private:
+  void validate_sources()
+  {
+    machine_->invalidate_sources(
+      drone_lease_.source_present(*this, drone_sub_->get_topic_name()),
+      safety_lease_.source_present(*this, safety_sub_->get_topic_name()));
+  }
   using Trigger = std_srvs::srv::Trigger;
   using Control = sm::Result (sm::MissionMachine::*)(sm::Time);
   rclcpp::Service<Trigger>::SharedPtr control_service(const char * name, Control control)
@@ -110,6 +117,7 @@ private:
           response->message = "Mission manager is monitoring only";
           return;
         }
+        validate_sources();
         const auto result = ((*machine_).*control)(sm::Clock::now());
         response->success = result.accepted;
         response->message = result.reason;

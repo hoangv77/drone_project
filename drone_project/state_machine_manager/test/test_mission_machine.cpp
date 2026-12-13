@@ -172,7 +172,7 @@ TEST_F(MissionTest, MissingSafetyHeartbeatRemainsUnsafeWithCachedHealthyFlags)
   now += sm::Milliseconds(501);
   machine.receive_drone(drone, now);
   machine.tick(now);
-  EXPECT_EQ(state().current_state, M::ABORTED);
+  EXPECT_EQ(state().current_state, M::RECOVERY);
   EXPECT_FALSE(state().safety_fresh);
   EXPECT_FALSE(machine.reset(now).accepted);
 }
@@ -517,6 +517,86 @@ TEST_F(MissionTest, PendingArmCommandIsNotSafeGroundForAbortCompletion)
   sync();
   ASSERT_TRUE(machine.abort(now).accepted);
   EXPECT_EQ(state().current_state, M::RECOVERY);
+}
+
+TEST_F(MissionTest, AbortCannotCompleteWithoutCurrentAgreeingSafetyGround)
+{
+  ASSERT_TRUE(machine.start(now).accepted);
+  now += sm::Milliseconds(501);
+  machine.receive_drone(drone, now);  // Safety heartbeat expired independently.
+  ASSERT_TRUE(machine.abort(now).accepted);
+  EXPECT_EQ(state().current_state, M::RECOVERY);
+  safety.phase = S::FLIGHT;
+  safety.landed = false;
+  sync(); machine.tick(now);
+  EXPECT_EQ(state().current_state, M::RECOVERY);
+  ground(); machine.tick(now);
+  EXPECT_EQ(state().current_state, M::ABORTED);
+}
+
+TEST_F(MissionTest, ContradictoryGroundAndFailsafeCannotConfirmRecovery)
+{
+  arm();
+  ASSERT_TRUE(machine.abort(now).accepted);
+  drone.armed = false; drone.landed = true;
+  safety.landed = false; safety.phase = S::FLIGHT;
+  sync(); machine.tick(now);
+  EXPECT_EQ(state().current_state, M::RECOVERY);
+  safety.landed = true; safety.phase = S::GROUNDED;
+  drone.failsafe = true;
+  sync(); machine.tick(now);
+  EXPECT_EQ(state().current_state, M::RECOVERY);
+  now += config.recovery_timeout;
+  sync(); machine.tick(now);
+  EXPECT_EQ(state().current_state, M::FAULT);
+  EXPECT_EQ(state().mission_result, M::RESULT_FAILED);
+  EXPECT_FALSE(machine.reset(now).accepted);
+}
+
+TEST_F(MissionTest, ContradictorySafetyCannotConfirmPrecisionLanding)
+{
+  land_stage();
+  drone.armed = false; drone.landed = true;
+  // Safety still reports VISUAL_LANDING and airborne.
+  sync(); machine.tick(now);
+  EXPECT_NE(state().mission_result, M::RESULT_SUCCEEDED);
+  EXPECT_EQ(state().current_state, M::RECOVERY);
+}
+
+TEST_F(MissionTest, SourceLossCannotReuseCachedGroundAfterGraphReturns)
+{
+  for (bool lose_drone : {false, true}) {
+    ground();
+    sm::MissionMachine core(config, now);
+    core.receive_drone(drone, now); core.receive_safety(safety, now);
+    ASSERT_TRUE(core.start(now).accepted);
+    core.invalidate_sources(!lose_drone, lose_drone);
+    ASSERT_TRUE(core.abort(now).accepted);
+    EXPECT_EQ(core.snapshot(now).current_state, M::RECOVERY);
+    core.invalidate_sources(true, true);  // Discovery alone cannot restore data.
+    core.tick(now);
+    EXPECT_EQ(core.snapshot(now).current_state, M::RECOVERY);
+    EXPECT_FALSE(core.reset(now).accepted);
+    core.receive_drone(drone, now); core.receive_safety(safety, now);
+    core.tick(now);
+    EXPECT_EQ(core.snapshot(now).current_state, M::ABORTED);
+  }
+}
+
+TEST_F(MissionTest, SourceLossBlocksStartAndResetInsideAgeLease)
+{
+  machine.invalidate_sources(true, false);
+  EXPECT_FALSE(machine.start(now).accepted);
+  sync();
+  ASSERT_TRUE(machine.start(now).accepted);
+  ASSERT_TRUE(machine.abort(now).accepted);
+  ASSERT_EQ(state().current_state, M::ABORTED);
+  machine.invalidate_sources(true, false);
+  EXPECT_FALSE(machine.reset(now).accepted);
+  machine.invalidate_sources(true, true);
+  EXPECT_FALSE(machine.reset(now).accepted);
+  sync();
+  EXPECT_TRUE(machine.reset(now).accepted);
 }
 
 TEST_F(MissionTest, InvalidOperatorRequestsDoNotChangeState)

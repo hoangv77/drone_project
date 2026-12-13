@@ -62,6 +62,12 @@ void MissionMachine::receive_safety(const Safety & safety, Time now)
   safety_gate_.receive(safety, now);
 }
 
+void MissionMachine::invalidate_sources(bool drone_present, bool safety_present)
+{
+  if (!drone_present) {have_drone_ = false;}
+  if (!safety_present) {have_safety_ = false;}
+}
+
 bool MissionMachine::drone_fresh(Time now) const
 {
   return have_drone_ && now >= drone_rx_ && now - drone_rx_ <= config_.telemetry_timeout &&
@@ -79,6 +85,14 @@ bool MissionMachine::ground_confirmed(Time now) const
          !external_command_pending_;
 }
 
+bool MissionMachine::safe_ground_confirmed(Time now) const
+{
+  return ground_confirmed(now) && !drone_.failsafe && !drone_.critical_failure &&
+         safety_fresh(now) && safety_.telemetry_healthy && safety_.landed &&
+         safety_.phase == Safety::GROUNDED && (safety_.level == Safety::READY ||
+         safety_.level == Safety::WARNING || safety_.level == Safety::BLOCKED);
+}
+
 bool MissionMachine::px4_healthy(Time now) const
 {
   return drone_fresh(now) && !drone_.failsafe && !drone_.critical_failure &&
@@ -90,7 +104,7 @@ bool MissionMachine::px4_healthy(Time now) const
 
 bool MissionMachine::launch_allowed(Time now) const
 {
-  return ground_confirmed(now) && px4_healthy(now) && drone_.ready_to_arm &&
+  return ground_confirmed(now) && safety_fresh(now) && px4_healthy(now) && drone_.ready_to_arm &&
          drone_.pre_flight_checks_pass && drone_.safety_off && !drone_.calibration_enabled &&
          safety_.phase == Safety::GROUNDED && safety_.landed &&
          safety_gate_.permits(safety_monitor::SafetyGate::Operation::Launch, false, now);
@@ -101,7 +115,7 @@ bool MissionMachine::flight_allowed(Time now) const
   const auto & mode = drone_.flight_mode;
   const bool mission_mode = mode == "LOITER" || mode == "OFFBOARD" ||
     mode == "TAKEOFF" || mode == "MISSION";
-  return px4_healthy(now) && drone_.armed && !drone_.command_pending && mission_mode &&
+  return px4_healthy(now) && safety_fresh(now) && drone_.armed && !drone_.command_pending && mission_mode &&
          safety_.phase == Safety::FLIGHT &&
          safety_gate_.permits(safety_monitor::SafetyGate::Operation::AutonomousFlight,
            config_.allow_flight_warnings, now);
@@ -109,7 +123,7 @@ bool MissionMachine::flight_allowed(Time now) const
 
 bool MissionMachine::visual_allowed(Time now) const
 {
-  return px4_healthy(now) && drone_.armed && !drone_.landed && !drone_.command_pending &&
+  return px4_healthy(now) && safety_fresh(now) && drone_.armed && !drone_.landed && !drone_.command_pending &&
          drone_.flight_mode == "PRECISION_LAND" && safety_.phase == Safety::VISUAL_LANDING &&
          safety_gate_.permits(safety_monitor::SafetyGate::Operation::VisualLanding, false, now);
 }
@@ -154,7 +168,7 @@ void MissionMachine::enter(uint8_t state, const std::string & reason, Time now)
 void MissionMachine::stop_normal(const std::string & reason, Time now, uint8_t result)
 {
   pending_result_ = result;
-  enter(ground_confirmed(now) ? Mission::ABORTED : Mission::RECOVERY, reason, now);
+  enter(safe_ground_confirmed(now) ? Mission::ABORTED : Mission::RECOVERY, reason, now);
 }
 
 Result MissionMachine::start(Time now)
@@ -256,9 +270,7 @@ void MissionMachine::tick(Time now)
     stop_normal("Overall mission timeout", now);
     return;
   }
-  const bool safe_ground_report = ground_confirmed(now) && safety_fresh(now) &&
-    safety_.telemetry_healthy && (safety_.level == Safety::READY ||
-    safety_.level == Safety::WARNING || safety_.level == Safety::BLOCKED);
+  const bool safe_ground_report = safe_ground_confirmed(now);
   if (state == Mission::RECOVERY) {
     if (safe_ground_report) {
       enter(Mission::ABORTED, "External recovery confirmed disarmed and landed; reset required", now);

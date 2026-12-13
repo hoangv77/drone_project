@@ -1,0 +1,72 @@
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+Note: Google Test filter = *AgreeingSafetyGround:*Contradictory*
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from MissionTest
+[ RUN      ] MissionTest.AbortCannotCompleteWithoutCurrentAgreeingSafetyGround
+/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_machine.cpp:528: Failure
+Expected equality of these values:
+  state().current_state
+    Which is: '\t' (9)
+  M::RECOVERY
+    Which is: '\b' (8)
+/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_machine.cpp:532: Failure
+Expected equality of these values:
+  state().current_state
+    Which is: '\t' (9)
+  M::RECOVERY
+    Which is: '\b' (8)
+[  FAILED  ] MissionTest.AbortCannotCompleteWithoutCurrentAgreeingSafetyGround (1 ms)
+[ RUN      ] MissionTest.ContradictoryGroundAndFailsafeCannotConfirmRecovery
+/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_machine.cpp:544: Failure
+Expected equality of these values:
+  state().current_state
+    Which is: '\t' (9)
+  M::RECOVERY
+    Which is: '\b' (8)
+/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_machine.cpp:548: Failure
+Expected equality of these values:
+  state().current_state
+    Which is: '\t' (9)
+  M::RECOVERY
+    Which is: '\b' (8)
+/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_machine.cpp:551: Failure
+Expected equality of these values:
+  state().current_state
+    Which is: '\t' (9)
+  M::FAULT
+    Which is: '\n' (10, 0xA)
+With diff:
+@@ -1,1 +1,2 @@
+-'\t' (9)
++'
++' (10, 0xA)
+
+/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_machine.cpp:552: Failure
+Expected equality of these values:
+  state().mission_result
+    Which is: '\x3' (3)
+  M::RESULT_FAILED
+    Which is: '\x4' (4)
+[  FAILED  ] MissionTest.ContradictoryGroundAndFailsafeCannotConfirmRecovery (2 ms)
+[ RUN      ] MissionTest.ContradictorySafetyCannotConfirmPrecisionLanding
+/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_machine.cpp:562: Failure
+Expected: (state().mission_result) != (M::RESULT_SUCCEEDED), actual: '\x2' (2) vs '\x2' (2)
+/mnt/c/dev/drone_project/drone_project/state_machine_manager/test/test_mission_machine.cpp:563: Failure
+Expected equality of these values:
+  state().current_state
+    Which is: '\0'
+  M::RECOVERY
+    Which is: '\b' (8)
+[  FAILED  ] MissionTest.ContradictorySafetyCannotConfirmPrecisionLanding (1 ms)
+[----------] 3 tests from MissionTest (5 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (8 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 3 tests, listed below:
+[  FAILED  ] MissionTest.AbortCannotCompleteWithoutCurrentAgreeingSafetyGround
+[  FAILED  ] MissionTest.ContradictoryGroundAndFailsafeCannotConfirmRecovery
+[  FAILED  ] MissionTest.ContradictorySafetyCannotConfirmPrecisionLanding
+
+ 3 FAILED TESTS

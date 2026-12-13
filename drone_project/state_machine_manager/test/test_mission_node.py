@@ -209,9 +209,24 @@ class TestMissionNode(unittest.TestCase):
         self.assertTrue(self.call('start').success)
         self.wait_state(M.PREFLIGHT)
         type(self).safety_enabled = False
-        state = self.wait_state(M.ABORTED)
+        state = self.wait_state(M.RECOVERY)
         self.assertIn('safety', state.transition_reason.lower())
         self.assertFalse(self.call('reset').success)
+        self.wait_state(M.FAULT)
+
+    def test_03_ambiguous_source_invalidates_cached_ground_before_abort(self):
+        self.ground()
+        self.assertTrue(self.call('start').success)
+        other = self.node.create_publisher(S, PREFIX + '/drone/safety_status', 1)
+        try:
+            self.until(lambda: len(self.node.get_publishers_info_by_topic(
+                PREFIX + '/drone/safety_status')) == 2)
+            self.assertTrue(self.call('abort').success)
+            self.wait_state(M.RECOVERY)
+            self.assertFalse(self.call('reset').success)
+        finally:
+            self.node.destroy_publisher(other)
+        self.wait_state(M.ABORTED)  # New agreeing samples can establish ground.
 
     def test_04_default_feedback_cannot_enter_flight_states(self):
         self.arm()

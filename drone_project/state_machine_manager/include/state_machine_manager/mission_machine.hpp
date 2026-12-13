@@ -52,6 +52,8 @@ public:
     uint64_t first_mission_id = 1);
   void receive_drone(const Drone & drone, Time now);
   void receive_safety(const Safety & safety, Time now);
+  // Source loss invalidates cached evidence until a new admitted sample arrives.
+  void invalidate_sources(bool drone_present, bool safety_present);
   Result receive_feedback(const Feedback & feedback, Time now);
   Result start(Time now);
   Result abort(Time now);
@@ -67,6 +69,7 @@ private:
   bool drone_fresh(Time now) const;
   bool safety_fresh(Time now) const;
   bool ground_confirmed(Time now) const;
+  bool safe_ground_confirmed(Time now) const;
   bool launch_allowed(Time now) const;
   bool flight_allowed(Time now) const;
   bool visual_allowed(Time now) const;

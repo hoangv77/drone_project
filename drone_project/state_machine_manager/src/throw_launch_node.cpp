@@ -97,6 +97,7 @@ public:
       });
     start_ = create_service<Trigger>("/drone/mission/start",
       [this](Trigger::Request::SharedPtr, Trigger::Response::SharedPtr r) {
+        validate_sources();
         const auto t = sm::Clock::now();
         if (wing_state_ != "deployed_latched" || !attitude_fresh(t) ||
           !std::isfinite(tilt_) || tilt_ >= 0.17)
@@ -123,12 +124,14 @@ public:
       });
     abort_ = create_service<Trigger>("/drone/mission/abort",
       [this](Trigger::Request::SharedPtr, Trigger::Response::SharedPtr r) {
+        validate_sources();
         const auto result = machine_->abort(sm::Clock::now());
         r->success = result.accepted; r->message = result.reason;
         if (result.accepted) {active_ = false; stable_since_.reset();}
       });
     reset_ = create_service<Trigger>("/drone/mission/reset",
       [this](Trigger::Request::SharedPtr, Trigger::Response::SharedPtr r) {
+        validate_sources();
         if (pending_ || awaiting_command_state_) {r->success = false; r->message = "Command/state handoff still pending"; return;}
         const auto result = machine_->reset(sm::Clock::now());
         r->success = result.accepted; r->message = result.reason;
@@ -137,6 +140,12 @@ public:
   }
 
 private:
+  void validate_sources()
+  {
+    machine_->invalidate_sources(
+      drone_lease_.source_present(*this, drone_sub_->get_topic_name()),
+      safety_lease_.source_present(*this, safety_sub_->get_topic_name()));
+  }
   void publish_command_context(uint8_t state)
   {
     using Context = px4_interface_node::msg::CommandContext;
@@ -226,6 +235,7 @@ private:
   {
     const auto t = sm::Clock::now();
     // Evaluate the newest safety/status inputs before any command side effect.
+    validate_sources();
     machine_->tick(t);
     auto state = machine_->snapshot(t);
     publish_command_context(state.current_state);
