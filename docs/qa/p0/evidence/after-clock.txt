@@ -1,0 +1,10 @@
+test_nonfinite_and_noninteger_clock_samples_fail_closed (test_clock.ClockTests.test_nonfinite_and_noninteger_clock_samples_fail_closed) ... ok
+test_pulse_and_accumulated_drift_fail (test_clock.ClockTests.test_pulse_and_accumulated_drift_fail) ... ok
+test_raw_clock_step_cannot_be_hidden_by_serialized_step_field (test_clock.ClockTests.test_raw_clock_step_cannot_be_hidden_by_serialized_step_field) ... ok
+test_sampling_gap_cannot_validate_clock (test_clock.ClockTests.test_sampling_gap_cannot_validate_clock) ... ok
+test_steady_and_empty (test_clock.ClockTests.test_steady_and_empty) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

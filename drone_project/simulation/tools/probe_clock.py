@@ -8,7 +8,18 @@ import time
 
 
 def summarize(samples, start_mono, start_wall, requested):
-    steps = [abs(s['wall_minus_steady_step_s']) for s in samples]
+    valid = (type(start_mono) is int and type(start_wall) is int and
+             all(isinstance(s, dict) and all(type(s.get(k)) is int
+                 for k in ('wall_ns', 'monotonic_ns')) for s in samples))
+    if not valid:
+        return dict(duration_s=requested, samples=samples, passed=False,
+                    error='Clock samples require integer wall and monotonic nanoseconds')
+    # Replay derives every gate from the original clocks, never a serialized
+    # derived field that could be inconsistent with those observations.
+    previous = [dict(monotonic_ns=start_mono, wall_ns=start_wall)] + samples
+    steps = [abs((b['wall_ns']-a['wall_ns']) -
+                 (b['monotonic_ns']-a['monotonic_ns']))/1e9
+             for a, b in zip(previous, samples)]
     changes = [abs(((s['wall_ns']-start_wall)-(s['monotonic_ns']-start_mono))/1e9)
                for s in samples]
     gaps = [(b['monotonic_ns']-a['monotonic_ns'])/1e9
