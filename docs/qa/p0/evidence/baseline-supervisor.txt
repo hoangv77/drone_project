@@ -1,0 +1,11 @@
+test_exit_zero_armed_fault_preserves_evidence_and_fails (test_suite.SuiteTests.test_exit_zero_armed_fault_preserves_evidence_and_fails) ... ok
+test_hung_scenario_deadline_terminates_owned_groups_before_waiting (test_suite.SuiteTests.test_hung_scenario_deadline_terminates_owned_groups_before_waiting) ... ok
+test_missing_metrics_and_dependency_failure_preserve_evidence (test_suite.SuiteTests.test_missing_metrics_and_dependency_failure_preserve_evidence) ... ok
+test_process_exit_distinguishes_refusal_abort_and_forced_shutdown (test_suite.SuiteTests.test_process_exit_distinguishes_refusal_abort_and_forced_shutdown) ... ok
+test_scenario_sigabrt_is_retained_and_not_signaled_again (test_suite.SuiteTests.test_scenario_sigabrt_is_retained_and_not_signaled_again) ... ok
+test_wrong_scenario_metrics_cannot_pass (test_suite.SuiteTests.test_wrong_scenario_metrics_cannot_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.144s
+
+OK

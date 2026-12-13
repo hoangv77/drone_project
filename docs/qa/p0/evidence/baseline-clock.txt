@@ -1,0 +1,8 @@
+test_pulse_and_accumulated_drift_fail (test_clock.ClockTests.test_pulse_and_accumulated_drift_fail) ... ok
+test_sampling_gap_cannot_validate_clock (test_clock.ClockTests.test_sampling_gap_cannot_validate_clock) ... ok
+test_steady_and_empty (test_clock.ClockTests.test_steady_and_empty) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
