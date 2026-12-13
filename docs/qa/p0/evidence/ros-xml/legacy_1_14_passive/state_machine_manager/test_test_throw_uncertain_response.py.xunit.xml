@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="state_machine_manager.test_throw_uncertain_response" tests="1" failures="0" errors="0" time="10.672"><testsuite name="state_machine_manager.test_throw_uncertain_response.launch_tests" tests="1" failures="0" errors="0" skipped="0" time="10.672"><testcase classname="state_machine_manager.TestUncertainResponse" name="test_delayed_arm_reply_stops_progress_and_never_retries_arm" time="10.672" /></testsuite></testsuites>

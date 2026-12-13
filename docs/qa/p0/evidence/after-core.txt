@@ -1,0 +1,100 @@
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 41 tests from 4 test suites.
+[----------] Global test environment set-up.
+[----------] 38 tests from MissionTest
+[ RUN      ] MissionTest.StartAndPublishedTransitionMetadata
+[       OK ] MissionTest.StartAndPublishedTransitionMetadata (0 ms)
+[ RUN      ] MissionTest.SafetyCannotBeBypassedByHealthyDrone
+[       OK ] MissionTest.SafetyCannotBeBypassedByHealthyDrone (0 ms)
+[ RUN      ] MissionTest.RawPx4ConditionsCannotBeBypassedBySafetyTrue
+[       OK ] MissionTest.RawPx4ConditionsCannotBeBypassedBySafetyTrue (0 ms)
+[ RUN      ] MissionTest.MissingSafetyHeartbeatRemainsUnsafeWithCachedHealthyFlags
+[       OK ] MissionTest.MissingSafetyHeartbeatRemainsUnsafeWithCachedHealthyFlags (0 ms)
+[ RUN      ] MissionTest.MissingDroneHeartbeatCannotBeHiddenByFreshSafety
+[       OK ] MissionTest.MissingDroneHeartbeatCannotBeHiddenByFreshSafety (0 ms)
+[ RUN      ] MissionTest.ExternalArmingNeedsMatchingSafetyPhase
+[       OK ] MissionTest.ExternalArmingNeedsMatchingSafetyPhase (0 ms)
+[ RUN      ] MissionTest.ArmingSafetyHandoffIsBounded
+[       OK ] MissionTest.ArmingSafetyHandoffIsBounded (0 ms)
+[ RUN      ] MissionTest.VerifiedFutureStagePath
+[       OK ] MissionTest.VerifiedFutureStagePath (0 ms)
+[ RUN      ] MissionTest.ArmingAndAirborneAloneNeverProveThrow
+[       OK ] MissionTest.ArmingAndAirborneAloneNeverProveThrow (0 ms)
+[ RUN      ] MissionTest.ThrowFeedbackCannotAdvanceWhileLanded
+[       OK ] MissionTest.ThrowFeedbackCannotAdvanceWhileLanded (0 ms)
+[ RUN      ] MissionTest.WrongMissionStateUnverifiedAndReplayRejected
+[       OK ] MissionTest.WrongMissionStateUnverifiedAndReplayRejected (0 ms)
+[ RUN      ] MissionTest.InvalidEventDoesNotSkipStates
+[       OK ] MissionTest.InvalidEventDoesNotSkipStates (0 ms)
+[ RUN      ] MissionTest.StageFailureWinsOverPositiveObservation
+[       OK ] MissionTest.StageFailureWinsOverPositiveObservation (0 ms)
+[ RUN      ] MissionTest.GroundStageFailureAborts
+[       OK ] MissionTest.GroundStageFailureAborts (0 ms)
+[ RUN      ] MissionTest.StageFailureCannotExpireIntoPositiveProgress
+[       OK ] MissionTest.StageFailureCannotExpireIntoPositiveProgress (0 ms)
+[ RUN      ] MissionTest.FailsafeTakesPriorityOverPositiveStageFeedback
+[       OK ] MissionTest.FailsafeTakesPriorityOverPositiveStageFeedback (0 ms)
+[ RUN      ] MissionTest.OperatorTakeoverAndNativeRecoveryModeStopNormalMission
+[       OK ] MissionTest.OperatorTakeoverAndNativeRecoveryModeStopNormalMission (0 ms)
+[ RUN      ] MissionTest.TagLossReturnsToSearchUnderSafeConditions
+[       OK ] MissionTest.TagLossReturnsToSearchUnderSafeConditions (0 ms)
+[ RUN      ] MissionTest.TagHeartbeatExpiryReturnsToSearch
+[       OK ] MissionTest.TagHeartbeatExpiryReturnsToSearch (0 ms)
+[ RUN      ] MissionTest.TagLossCannotBeHiddenByNewHeartbeatAfterExecutorDelay
+[       OK ] MissionTest.TagLossCannotBeHiddenByNewHeartbeatAfterExecutorDelay (0 ms)
+[ RUN      ] MissionTest.QueuedTimelyTagHeartbeatPreventsFalseExpiry
+[       OK ] MissionTest.QueuedTimelyTagHeartbeatPreventsFalseExpiry (0 ms)
+[ RUN      ] MissionTest.CurrentMonitorCannotAuthorizeVisualLanding
+[       OK ] MissionTest.CurrentMonitorCannotAuthorizeVisualLanding (0 ms)
+[ RUN      ] MissionTest.VisualPermissionAloneCannotReplaceActivePx4Mode
+[       OK ] MissionTest.VisualPermissionAloneCannotReplaceActivePx4Mode (0 ms)
+[ RUN      ] MissionTest.PreflightTimeoutAbortsWithoutFlightActions
+[       OK ] MissionTest.PreflightTimeoutAbortsWithoutFlightActions (0 ms)
+[ RUN      ] MissionTest.FlightStageTimeoutAndRecoveryTimeout
+[       OK ] MissionTest.FlightStageTimeoutAndRecoveryTimeout (0 ms)
+[ RUN      ] MissionTest.EachTimedFlightStageStopsOnDeadline
+[       OK ] MissionTest.EachTimedFlightStageStopsOnDeadline (0 ms)
+[ RUN      ] MissionTest.DeadlineWinsOverLateSuccess
+[       OK ] MissionTest.DeadlineWinsOverLateSuccess (0 ms)
+[ RUN      ] MissionTest.OverallMissionDeadlineBoundsRepeatedTagReacquisition
+[       OK ] MissionTest.OverallMissionDeadlineBoundsRepeatedTagReacquisition (0 ms)
+[ RUN      ] MissionTest.AbortAndResetRequireVerifiedGroundAndSafety
+[       OK ] MissionTest.AbortAndResetRequireVerifiedGroundAndSafety (0 ms)
+[ RUN      ] MissionTest.PendingArmCommandIsNotSafeGroundForAbortCompletion
+[       OK ] MissionTest.PendingArmCommandIsNotSafeGroundForAbortCompletion (0 ms)
+[ RUN      ] MissionTest.AbortCannotCompleteWithoutCurrentAgreeingSafetyGround
+[       OK ] MissionTest.AbortCannotCompleteWithoutCurrentAgreeingSafetyGround (0 ms)
+[ RUN      ] MissionTest.ContradictoryGroundAndFailsafeCannotConfirmRecovery
+[       OK ] MissionTest.ContradictoryGroundAndFailsafeCannotConfirmRecovery (0 ms)
+[ RUN      ] MissionTest.ContradictorySafetyCannotConfirmPrecisionLanding
+[       OK ] MissionTest.ContradictorySafetyCannotConfirmPrecisionLanding (0 ms)
+[ RUN      ] MissionTest.SourceLossCannotReuseCachedGroundAfterGraphReturns
+[       OK ] MissionTest.SourceLossCannotReuseCachedGroundAfterGraphReturns (0 ms)
+[ RUN      ] MissionTest.InvalidOperatorRequestsDoNotChangeState
+[       OK ] MissionTest.InvalidOperatorRequestsDoNotChangeState (0 ms)
+[ RUN      ] MissionTest.NativeIntegrationRequiresArmingAcknowledgment
+[       OK ] MissionTest.NativeIntegrationRequiresArmingAcknowledgment (0 ms)
+[ RUN      ] MissionTest.AbortBeforePendingTelemetryCannotCompleteWithCachedDisarmedState
+[       OK ] MissionTest.AbortBeforePendingTelemetryCannotCompleteWithCachedDisarmedState (0 ms)
+[ RUN      ] MissionTest.NativeIntegrationCompletesInAirborneHoldWithoutTagSearch
+[       OK ] MissionTest.NativeIntegrationCompletesInAirborneHoldWithoutTagSearch (0 ms)
+[----------] 38 tests from MissionTest (33 ms total)
+
+[----------] 1 test from MissionWithoutInput
+[ RUN      ] MissionWithoutInput.StartRequiresBothTopics
+[       OK ] MissionWithoutInput.StartRequiresBothTopics (0 ms)
+[----------] 1 test from MissionWithoutInput (1 ms total)
+
+[----------] 1 test from MissionDefaults
+[ RUN      ] MissionDefaults.FutureFeedbackDisabled
+[       OK ] MissionDefaults.FutureFeedbackDisabled (0 ms)
+[----------] 1 test from MissionDefaults (1 ms total)
+
+[----------] 1 test from MissionConfiguration
+[ RUN      ] MissionConfiguration.NonpositiveTimeoutRejected
+[       OK ] MissionConfiguration.NonpositiveTimeoutRejected (0 ms)
+[----------] 1 test from MissionConfiguration (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 41 tests from 4 test suites ran. (42 ms total)
+[  PASSED  ] 41 tests.

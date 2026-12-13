@@ -1,0 +1,10 @@
+{
+  "repository": "hoangv77/drone_project",
+  "commit": "f08f965ac01e27529bec102a5a168580e927ec3a",
+  "event": "push",
+  "run_id": 49175371920,
+  "url": "https://github.com/hoangv77/drone_project/actions/runs/49175371920",
+  "conclusion": "success",
+  "fast_job": {"id": 151275538977, "conclusion": "success"},
+  "extended_job": {"id": 151275540099, "conclusion": "skipped", "reason": "manual trusted-main gate preserved"}
+}

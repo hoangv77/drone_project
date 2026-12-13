@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="state_machine_manager.test_throw_lost_response" tests="1" failures="0" errors="0" time="39.451"><testsuite name="state_machine_manager.test_throw_lost_response.launch_tests" tests="1" failures="0" errors="0" skipped="0" time="39.451"><testcase classname="state_machine_manager.TestUncertainResponse" name="test_permanently_lost_arm_reply_faults_without_retry_or_reset" time="39.451" /></testsuite></testsuites>

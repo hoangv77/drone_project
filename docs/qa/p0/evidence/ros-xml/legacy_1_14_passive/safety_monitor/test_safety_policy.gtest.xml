@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="23" failures="0" disabled="0" errors="0" time="0" timestamp="2026-12-13T16:58:00" name="AllTests">
+  <testsuite name="SafetyPolicy" tests="21" failures="0" disabled="0" errors="0" time="0" timestamp="2026-12-13T16:58:00">
+    <testcase name="HealthyGroundPermitsLaunchOnly" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="safety_monitor.SafetyPolicy" />
+    <testcase name="PreflightChecksBlockLaunchButNotEstablishedFlight" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="safety_monitor.SafetyPolicy" />
+    <testcase name="FailsafeGroundBlockedFlightEmergency" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="safety_monitor.SafetyPolicy" />
+    <testcase name="StreamLossUsesLastFlightPhase" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="safety_monitor.SafetyPolicy" />
+    <testcase name="EveryRequiredSourceMustBeFresh" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="safety_monitor.SafetyPolicy" />
+    <testcase name="InvalidAndNonfinitePositionBlockAutonomy" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="safety_monitor.SafetyPolicy" />
+    <testcase name="CriticalBatteryCodesAndBothWarningSources" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="safety_monitor.SafetyPolicy" />
+    <testcase name="ChargingIsBlockedAndNotOrderedAsEmergency" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="safety_monitor.SafetyPolicy" />
+    <testcase name="BatteryReservesDependOnFlightPhase" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="safety_monitor.SafetyPolicy" />
+    <testcase name="BadBatteryMeasurementsFailClosed" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="safety_monitor.SafetyPolicy" />
+    <testcase name="ExactFloatBatteryThresholdsAreConsistent" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="safety_monitor.SafetyPolicy" />
+    <testcase name="Px4BatteryHealthAndTimeWarningsRespected" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="safety_monitor.SafetyPolicy" />
+    <testcase name="RequiredOperatorLinksFailClosed" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="safety_monitor.SafetyPolicy" />
+    <testcase name="OptionalLinksAreExplicitPolicyChoices" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="safety_monitor.SafetyPolicy" />
+    <testcase name="GnssLossBlocksOnlyWhenRequiredAndDoesNotDemandEmergencyLanding" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="safety_monitor.SafetyPolicy" />
+    <testcase name="ManualTakeoverBlocksAutonomyWithoutDeclaringEmergency" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="safety_monitor.SafetyPolicy" />
+    <testcase name="UnknownModeCannotAuthorizeAutonomy" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="safety_monitor.SafetyPolicy" />
+    <testcase name="OffboardLossOnlyAppliesInOffboard" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="safety_monitor.SafetyPolicy" />
+    <testcase name="RtlNeedsHomeAndLandingDoesNotNeedPreflight" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="safety_monitor.SafetyPolicy" />
+    <testcase name="VisualLandingIsBlockedUntilTrackerAndEnvelopeExist" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="safety_monitor.SafetyPolicy" />
+    <testcase name="SafetySwitchCalibrationAndAirborneStateBlockLaunch" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="safety_monitor.SafetyPolicy" />
+  </testsuite>
+  <testsuite name="SafetyGate" tests="2" failures="0" disabled="0" errors="0" time="0" timestamp="2026-12-13T16:58:00">
+    <testcase name="MissingStaleAndBlockedMessagesDenyTransitions" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="safety_monitor.SafetyGate" />
+    <testcase name="WarningRequiresExplicitPhasePermissionAndConsent" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="safety_monitor.SafetyGate" />
+  </testsuite>
+</testsuites>

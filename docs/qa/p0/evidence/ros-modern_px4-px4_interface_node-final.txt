@@ -1,0 +1,11 @@
+Internal ctest changing into directory: /home/hoang/drone-px4-compat-20261117/modern_px4/build/px4_interface_node
+Test project /home/hoang/drone-px4-compat-20261117/modern_px4/build/px4_interface_node
+    Start 1: test_test_flight_mode.py
+1/1 Test #1: test_test_flight_mode.py .........   Passed   33.54 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+launch_test    =  33.54 sec*proc (1 test)
+
+Total Test time (real) =  33.54 sec

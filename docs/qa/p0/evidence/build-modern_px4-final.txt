@@ -1,0 +1,8 @@
+Starting >>> px4_interface_node
+Finished <<< px4_interface_node [0.51s]
+Starting >>> safety_monitor
+Finished <<< safety_monitor [0.55s]
+Starting >>> state_machine_manager
+Finished <<< state_machine_manager [6.65s]
+
+Summary: 3 packages finished [8.26s]

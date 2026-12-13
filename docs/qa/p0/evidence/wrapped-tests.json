@@ -1,0 +1,7 @@
+{
+  "scope": "Disconnected ROS fixtures only; no PX4/Agent/Gazebo mapping or flight qualification",
+  "test_returncode": 1,
+  "monitor_alive_at_end": true,
+  "workload_end_ns": 444576877928,
+  "clock_qualified": false
+}

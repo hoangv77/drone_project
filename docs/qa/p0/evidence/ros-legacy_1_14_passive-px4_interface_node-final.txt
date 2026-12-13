@@ -1,0 +1,11 @@
+Internal ctest changing into directory: /home/hoang/drone-px4-compat-20261117/legacy_1_14_passive/build/px4_interface_node
+Test project /home/hoang/drone-px4-compat-20261117/legacy_1_14_passive/build/px4_interface_node
+    Start 1: test_test_legacy_telemetry.py
+1/1 Test #1: test_test_legacy_telemetry.py ....   Passed    5.27 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+launch_test    =   5.27 sec*proc (1 test)
+
+Total Test time (real) =   5.27 sec

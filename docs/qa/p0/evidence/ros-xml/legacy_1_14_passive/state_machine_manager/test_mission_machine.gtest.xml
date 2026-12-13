@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="42" failures="0" disabled="0" errors="0" time="0.001" timestamp="2026-12-13T16:58:00" name="AllTests">
+  <testsuite name="MissionTest" tests="39" failures="0" disabled="0" errors="0" time="0.001" timestamp="2026-12-13T16:58:00">
+    <testcase name="StartAndPublishedTransitionMetadata" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="SafetyCannotBeBypassedByHealthyDrone" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="RawPx4ConditionsCannotBeBypassedBySafetyTrue" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="MissingSafetyHeartbeatRemainsUnsafeWithCachedHealthyFlags" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="MissingDroneHeartbeatCannotBeHiddenByFreshSafety" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="ExternalArmingNeedsMatchingSafetyPhase" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="ArmingSafetyHandoffIsBounded" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="VerifiedFutureStagePath" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="ArmingAndAirborneAloneNeverProveThrow" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="ThrowFeedbackCannotAdvanceWhileLanded" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="WrongMissionStateUnverifiedAndReplayRejected" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="InvalidEventDoesNotSkipStates" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="StageFailureWinsOverPositiveObservation" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="GroundStageFailureAborts" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="StageFailureCannotExpireIntoPositiveProgress" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="FailsafeTakesPriorityOverPositiveStageFeedback" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="OperatorTakeoverAndNativeRecoveryModeStopNormalMission" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="TagLossReturnsToSearchUnderSafeConditions" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="TagHeartbeatExpiryReturnsToSearch" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="TagLossCannotBeHiddenByNewHeartbeatAfterExecutorDelay" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="QueuedTimelyTagHeartbeatPreventsFalseExpiry" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="CurrentMonitorCannotAuthorizeVisualLanding" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="VisualPermissionAloneCannotReplaceActivePx4Mode" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="PreflightTimeoutAbortsWithoutFlightActions" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="FlightStageTimeoutAndRecoveryTimeout" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="EachTimedFlightStageStopsOnDeadline" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="DeadlineWinsOverLateSuccess" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="OverallMissionDeadlineBoundsRepeatedTagReacquisition" status="run" result="completed" time="0.001" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="AbortAndResetRequireVerifiedGroundAndSafety" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="PendingArmCommandIsNotSafeGroundForAbortCompletion" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="AbortCannotCompleteWithoutCurrentAgreeingSafetyGround" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="ContradictoryGroundAndFailsafeCannotConfirmRecovery" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="ContradictorySafetyCannotConfirmPrecisionLanding" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="SourceLossCannotReuseCachedGroundAfterGraphReturns" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="SourceLossBlocksStartAndResetInsideAgeLease" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="InvalidOperatorRequestsDoNotChangeState" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="NativeIntegrationRequiresArmingAcknowledgment" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="AbortBeforePendingTelemetryCannotCompleteWithCachedDisarmedState" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+    <testcase name="NativeIntegrationCompletesInAirborneHoldWithoutTagSearch" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionTest" />
+  </testsuite>
+  <testsuite name="MissionWithoutInput" tests="1" failures="0" disabled="0" errors="0" time="0" timestamp="2026-12-13T16:58:00">
+    <testcase name="StartRequiresBothTopics" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionWithoutInput" />
+  </testsuite>
+  <testsuite name="MissionDefaults" tests="1" failures="0" disabled="0" errors="0" time="0" timestamp="2026-12-13T16:58:00">
+    <testcase name="FutureFeedbackDisabled" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionDefaults" />
+  </testsuite>
+  <testsuite name="MissionConfiguration" tests="1" failures="0" disabled="0" errors="0" time="0" timestamp="2026-12-13T16:58:00">
+    <testcase name="NonpositiveTimeoutRejected" status="run" result="completed" time="0" timestamp="2026-12-13T16:58:00" classname="state_machine_manager.MissionConfiguration" />
+  </testsuite>
+</testsuites>

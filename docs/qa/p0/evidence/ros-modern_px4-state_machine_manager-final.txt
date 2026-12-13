@@ -1,0 +1,22 @@
+Internal ctest changing into directory: /home/hoang/drone-px4-compat-20261117/modern_px4/build/state_machine_manager
+Test project /home/hoang/drone-px4-compat-20261117/modern_px4/build/state_machine_manager
+    Start 1: test_mission_machine
+1/6 Test #1: test_mission_machine ....................   Passed    0.05 sec
+    Start 2: test_test_mission_node.py
+2/6 Test #2: test_test_mission_node.py ...............   Passed    8.62 sec
+    Start 3: test_test_throw_node.py
+3/6 Test #3: test_test_throw_node.py .................   Passed   56.99 sec
+    Start 4: test_test_throw_uncertain_response.py
+4/6 Test #4: test_test_throw_uncertain_response.py ...   Passed   11.31 sec
+    Start 5: test_test_throw_lost_response.py
+5/6 Test #5: test_test_throw_lost_response.py ........   Passed   40.16 sec
+    Start 6: test_test_throw_readiness.py
+6/6 Test #6: test_test_throw_readiness.py ............   Passed    0.88 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Label Time Summary:
+gtest          =   0.05 sec*proc (1 test)
+launch_test    = 117.96 sec*proc (5 tests)
+
+Total Test time (real) = 118.03 sec

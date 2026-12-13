@@ -1,0 +1,72 @@
+{
+  "baseline": "2fed67a7344b6d7d7f09be00b11b0791ddb1a342",
+  "tested_candidate": "f08f965ac01e27529bec102a5a168580e927ec3a",
+  "source_hashes": {
+    ".github/workflows/phase85.yml": {
+      "git_blob_sha256": "7dfbae99425a5624a333d3cec76b1446d48e5a9099286cb63e5cd1099af7475a",
+      "worktree_bytes_sha256": "10cca4ae3ae10210b6503021e8a3d1c82f7e7777c1b481b001db3e3b88fb0374"
+    },
+    "drone_project/simulation/test/test_ack_proof.py": {
+      "git_blob_sha256": "ff5237c15b8103f6f6c979df67674da392afb280de192a2ddc4b210b6383660f",
+      "worktree_bytes_sha256": "481bd5487c70a706e89382fd80fc84902430a10d473f49711ae4ad6b60b964ca"
+    },
+    "drone_project/simulation/test/test_clock.py": {
+      "git_blob_sha256": "474cdc47afecb424577c6b13103be04fd450fdfbfff29df9f1ae0888b3d391b1",
+      "worktree_bytes_sha256": "a07b34ec05279112997ff7fa79472953e2c18e305aa76ad37f0b282a29d64bc7"
+    },
+    "drone_project/simulation/tools/ack_proof.py": {
+      "git_blob_sha256": "8f028629327231d4379e53990bbbac166db146c3d29cde425ecfb1eacc2db74f",
+      "worktree_bytes_sha256": "1175263eb7577adae22058e10072e449df17fca4a6106531ecbec8bad5539f83"
+    },
+    "drone_project/simulation/tools/probe_clock.py": {
+      "git_blob_sha256": "3b1959c85c7b0bb1044fb87990b9816ece9eb2989cd90cdac4120ce1a21d7189",
+      "worktree_bytes_sha256": "aed82ddedb12a97a87abc9f20efcdb551ac6e3bd822169fbbb20425208d06e1f"
+    },
+    "drone_project/state_machine_manager/include/state_machine_manager/mission_machine.hpp": {
+      "git_blob_sha256": "34f4563d1ae167c7681c6b48be931b4e1f658478f33426365fd42a131846a0cb",
+      "worktree_bytes_sha256": "e18a23e76de4154f404a9765c056e0c7cb0b63e7fa7a273e28f4b7f0cce8f859"
+    },
+    "drone_project/state_machine_manager/src/mission_machine.cpp": {
+      "git_blob_sha256": "d017d9cd6978f336b8afc348529270433e1efd3bbf4af4cb60ccbba3ca19c29e",
+      "worktree_bytes_sha256": "348881038a4d434617f539948bf22f306ce079ad89e4e7d09cfef9c68e654ce9"
+    },
+    "drone_project/state_machine_manager/src/state_machine_manager.cpp": {
+      "git_blob_sha256": "47e56f4c47a0765a4fa92f1360f6d7513767cd2f57b9d02519d2e84242c6cf42",
+      "worktree_bytes_sha256": "95471fe80c15c617456e6691b35a6e5947a3f500c75517a7ea95e83f79a24beb"
+    },
+    "drone_project/state_machine_manager/src/throw_launch_node.cpp": {
+      "git_blob_sha256": "4255032268482aeb6660a4acc72dc36877de2313ddb7e8df4d682bc13ce2a07a",
+      "worktree_bytes_sha256": "5ecc488231bbf166fc62d5ccd1b3c3a08153c920d24902208b8f1c41f7cc27b4"
+    },
+    "drone_project/state_machine_manager/test/test_mission_machine.cpp": {
+      "git_blob_sha256": "92711682d4f40a14e4d587d9b2ed57aa3cef110627d821e88b75dc08154350f6",
+      "worktree_bytes_sha256": "2da09d1aa358d5ba56e7514350e7dcea50c6784aaa11ec77eead3609d4fc08b1"
+    },
+    "drone_project/state_machine_manager/test/test_mission_node.py": {
+      "git_blob_sha256": "7185280c046b8777597f632dd733fb1d610dc9b716933f01c7fd39c690f797d0",
+      "worktree_bytes_sha256": "bda76d2f8e4076e7059c764fc19b5b36515b6a216d6bfbcca13614c63c2f5681"
+    }
+  },
+  "branch_tips": [
+    "origin 0a82c99448fa266fa52a82ce30d8edd69c656f12",
+    "origin/audit/cm5-firmware-compatibility ccd607918f46d3fc60a3da4db508c9d14300fc2f",
+    "origin/audit/nxtpx4v2-build-verification ee269882d15d82527b0e10615fe51831bec91576",
+    "origin/audit/phase2d-vision-validation d249eafb65f5c5d0e1f44eb9e494347de7fca521",
+    "origin/codex/cm5-software-only-audit dfd837fd9ca697eefaf629675eb9ecdf8e44289f",
+    "origin/codex/development-preflight-sitl a75b2ce1419a7e88e56cbfef1743a27880d6f061",
+    "origin/codex/development-sitl-clock-ack 09b8a60d34549cdb968b4fc89b9fd3c5f2a76d76",
+    "origin/codex/development-sitl-safety-qualification ba71a7d97dc79273163c311dc59e839a96545558",
+    "origin/codex/development-stack-remediation 2fed67a7344b6d7d7f09be00b11b0791ddb1a342",
+    "origin/codex/p0-clock-ack-recovery-remediation f08f965ac01e27529bec102a5a168580e927ec3a",
+    "origin/codex/phase6-throw-launch 2f87cb909b5de5e4f7dd82c75b5b6cb79e073b4e",
+    "origin/codex/phase7-cm5-deployment 0c61a5807d514761222056063490ad2cab83ff5b",
+    "origin/codex/phase7b-cm5-dds-transport bacee141c4859fc510e360e357de509b64a833cf",
+    "origin/codex/phase8-5-safety-remediation cf4191f99ac450a9fcd3bfb3c98cca6c1b76b08f",
+    "origin/codex/software-audit-integration f2454404898f8439cf17742b0137bd1f28ffe388",
+    "origin/docs/cm5-phase7-validation afff8266d29f0889fc0990c8a404a6b8dcb56edd",
+    "origin/docs/cm5-xrce-debug 1be69a1a1515ab9e7e33ceacfb64c9235f8c808a",
+    "origin/docs/roadmap-update-nov-2026 78c2d3a539fd6557e9e08b2feaab588d9e008ade",
+    "origin/hoang/PX4_Compatibility_Update cab5175489997f12f7a3060218b474075c9c1d10",
+    "origin/main 0a82c99448fa266fa52a82ce30d8edd69c656f12"
+  ]
+}

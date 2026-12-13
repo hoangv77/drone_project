@@ -1,0 +1,31 @@
+Harness failures transcribed from this chat's tool results, December 13, 2026.
+These are not original raw flight or simulator logs. No SITL was launched.
+
+1. The first inline WSL command lost its shell variable while crossing the
+   Windows command boundary:
+   bash: line 1: /install/local_setup.bash: No such file or directory
+   Correction: use a literal Bash script instead of nested shell interpolation.
+
+2. The initial post-correction gtest invoked the build executable with the older
+   installed mission library earlier in the loader path:
+   undefined symbol: _ZN21state_machine_manager14MissionMachine18invalidate_sourcesEbb
+   Correction: select the newly built library for the focused check, then
+   incrementally install the complete affected packages before ROS tests.
+
+3. The first wrapped harness passed its 60-second idle probe, then stopped
+   before any ROS test:
+   /opt/ros/humble/setup.bash: line 8: AMENT_TRACE_SETUP_FILES: unbound variable
+   Correction: remove nounset while sourcing Humble's environment. The wrapper
+   restored prior WSL time settings. wrapped-tests.json records failure and a
+   0.153-second workload probe; it does not qualify a test workload. Separate
+   *-final files contain the corrected harness execution.
+
+4. Initial raw-checkout historical replay failed its exact SHA-256 check because
+   Git checked out a historical JSON with CRLF. retained-evidence.txt preserves
+   that failure. Canonical replay used git archive without editing the original
+   evidence or changing its expected digest.
+
+5. Initial unwrapped adapter test_25 failed SITL authorization. Its complete
+   CTest output is ros-modern-px4_interface_node.txt. The concurrent WSL probe
+   failed wall-step/cumulative-offset gates. A separate wrapped run tests the
+   changed clock-authority hypothesis; it does not erase this result.

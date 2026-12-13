@@ -1,0 +1,141 @@
+{
+  "modern_px4": {
+    "totals": {
+      "tests": 153,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "files": [
+      {
+        "path": "ros-xml/modern_px4/px4_interface_node/test_test_flight_mode.py.xunit.xml",
+        "tests": 45,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "path": "ros-xml/modern_px4/safety_monitor/test_safety_policy.gtest.xml",
+        "tests": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "path": "ros-xml/modern_px4/safety_monitor/test_test_safety_pipeline.py.xunit.xml",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "path": "ros-xml/modern_px4/state_machine_manager/test_mission_machine.gtest.xml",
+        "tests": 42,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "path": "ros-xml/modern_px4/state_machine_manager/test_test_mission_node.py.xunit.xml",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "path": "ros-xml/modern_px4/state_machine_manager/test_test_throw_lost_response.py.xunit.xml",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "path": "ros-xml/modern_px4/state_machine_manager/test_test_throw_node.py.xunit.xml",
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "path": "ros-xml/modern_px4/state_machine_manager/test_test_throw_readiness.py.xunit.xml",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "path": "ros-xml/modern_px4/state_machine_manager/test_test_throw_uncertain_response.py.xunit.xml",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "legacy_1_14_passive": {
+    "totals": {
+      "tests": 102,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "files": [
+      {
+        "path": "ros-xml/legacy_1_14_passive/px4_interface_node/test_test_legacy_telemetry.py.xunit.xml",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "path": "ros-xml/legacy_1_14_passive/safety_monitor/test_safety_policy.gtest.xml",
+        "tests": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "path": "ros-xml/legacy_1_14_passive/state_machine_manager/test_mission_machine.gtest.xml",
+        "tests": 42,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "path": "ros-xml/legacy_1_14_passive/state_machine_manager/test_test_mission_node.py.xunit.xml",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "path": "ros-xml/legacy_1_14_passive/state_machine_manager/test_test_throw_lost_response.py.xunit.xml",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "path": "ros-xml/legacy_1_14_passive/state_machine_manager/test_test_throw_node.py.xunit.xml",
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "path": "ros-xml/legacy_1_14_passive/state_machine_manager/test_test_throw_readiness.py.xunit.xml",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "path": "ros-xml/legacy_1_14_passive/state_machine_manager/test_test_throw_uncertain_response.py.xunit.xml",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  }
+}
