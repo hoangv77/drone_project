@@ -1,0 +1,22 @@
+test_dispatch_clock_is_independent_of_source_watermark (test_ack_proof.AckProofTests.test_dispatch_clock_is_independent_of_source_watermark) ... FAIL
+test_malformed_request_or_event_interval_is_not_proof (test_ack_proof.AckProofTests.test_malformed_request_or_event_interval_is_not_proof) ... ok
+test_missing_duplicate_delayed_and_reordered_acks (test_ack_proof.AckProofTests.test_missing_duplicate_delayed_and_reordered_acks) ... ok
+test_only_unique_ack_with_independent_token_and_event_interval_correlates (test_ack_proof.AckProofTests.test_only_unique_ack_with_independent_token_and_event_interval_correlates) ... ok
+test_source_session_and_original_time_fences_still_apply (test_ack_proof.AckProofTests.test_source_session_and_original_time_fences_still_apply) ... ok
+test_wall_steady_discontinuity_cannot_prove_an_ack (test_ack_proof.AckProofTests.test_wall_steady_discontinuity_cannot_prove_an_ack) ... ok
+test_missing_stale_foreign_or_discontinuous_sample_is_unusable (test_ack_proof.NativeClockIntervalTests.test_missing_stale_foreign_or_discontinuous_sample_is_unusable) ... ok
+test_pointwise_bound_retains_nonzero_uncertainty_even_with_zero_dds_rtt (test_ack_proof.NativeClockIntervalTests.test_pointwise_bound_retains_nonzero_uncertainty_even_with_zero_dds_rtt) ... ok
+
+======================================================================
+FAIL: test_dispatch_clock_is_independent_of_source_watermark (test_ack_proof.AckProofTests.test_dispatch_clock_is_independent_of_source_watermark)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\drone_project\drone_project\simulation\test\test_ack_proof.py", line 60, in test_dispatch_clock_is_independent_of_source_watermark
+    self.assertIsNone(correlate(request, [ack]))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Ack(session='session', native_token=12, command=401, address=(1, 191), writer='writer', external=False, source_us=60104, receipt_us=60108, receipt_steady_us=16, generation_wall_interval_us=(60103, 60105)) is not None
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.003s
+
+FAILED (failures=1)

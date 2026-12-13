@@ -1,0 +1,35 @@
+test_malformed_request_or_event_interval_is_not_proof (test_ack_proof.AckProofTests.test_malformed_request_or_event_interval_is_not_proof) ... ERROR
+test_missing_duplicate_delayed_and_reordered_acks (test_ack_proof.AckProofTests.test_missing_duplicate_delayed_and_reordered_acks) ... ok
+test_only_unique_ack_with_independent_token_and_event_interval_correlates (test_ack_proof.AckProofTests.test_only_unique_ack_with_independent_token_and_event_interval_correlates) ... ok
+test_source_session_and_original_time_fences_still_apply (test_ack_proof.AckProofTests.test_source_session_and_original_time_fences_still_apply) ... ok
+test_wall_steady_discontinuity_cannot_prove_an_ack (test_ack_proof.AckProofTests.test_wall_steady_discontinuity_cannot_prove_an_ack) ... FAIL
+test_missing_stale_foreign_or_discontinuous_sample_is_unusable (test_ack_proof.NativeClockIntervalTests.test_missing_stale_foreign_or_discontinuous_sample_is_unusable) ... ok
+test_pointwise_bound_retains_nonzero_uncertainty_even_with_zero_dds_rtt (test_ack_proof.NativeClockIntervalTests.test_pointwise_bound_retains_nonzero_uncertainty_even_with_zero_dds_rtt) ... ok
+
+======================================================================
+ERROR: test_malformed_request_or_event_interval_is_not_proof (test_ack_proof.AckProofTests.test_malformed_request_or_event_interval_is_not_proof)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\drone_project\drone_project\simulation\test\test_ack_proof.py", line 53, in test_malformed_request_or_event_interval_is_not_proof
+    self.assertIsNone(correlate(self.request, [replace(
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+        self.ack, generation_wall_interval_us=interval)]))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\drone_project\drone_project\simulation\tools\ack_proof.py", line 47, in correlate
+    lower_us, upper_us = ack.generation_wall_interval_us
+    ^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 2, got 1)
+
+======================================================================
+FAIL: test_wall_steady_discontinuity_cannot_prove_an_ack (test_ack_proof.AckProofTests.test_wall_steady_discontinuity_cannot_prove_an_ack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\drone_project\drone_project\simulation\test\test_ack_proof.py", line 46, in test_wall_steady_discontinuity_cannot_prove_an_ack
+    self.assertIsNone(correlate(request, [ack]))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Ack(session='session', native_token=12, command=401, address=(1, 191), writer='writer', external=False, source_us=100004, receipt_us=150005, receipt_steady_us=100016, generation_wall_interval_us=(100003, 100005)) is not None
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.005s
+
+FAILED (failures=1, errors=1)

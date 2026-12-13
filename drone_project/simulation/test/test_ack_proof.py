@@ -10,7 +10,7 @@ from measure_native_clock import clock_interval
 
 class AckProofTests(unittest.TestCase):
     def setUp(self):
-        self.request = Request('session', 12, 401, (1, 191), 'writer', 100, 10, 20)
+        self.request = Request('session', 12, 401, (1, 191), 'writer', 100, 10, 20, 100)
         self.ack = Ack('session', 12, 401, (1, 191), 'writer', False, 104, 108, 16, (103, 105))
 
     def test_only_unique_ack_with_independent_token_and_event_interval_correlates(self):
@@ -35,6 +35,30 @@ class AckProofTests(unittest.TestCase):
                        {'session': 'previous'}, {'writer': 'other'}, {'external': True},
                        {'receipt_steady_us': 9}):
             self.assertIsNone(correlate(self.request, [replace(self.ack, **change)]))
+
+    def test_wall_steady_discontinuity_cannot_prove_an_ack(self):
+        # Identity, source fence and event interval still fit after a wall step.
+        for delta in (-50_001, 50_001):
+            request = replace(self.request, fence_us=100_000, dispatch_wall_us=100_000,
+                              deadline_steady_us=200_000)
+            ack = replace(self.ack, source_us=100_004, receipt_us=200_006+delta,
+                          receipt_steady_us=100_016,
+                          generation_wall_interval_us=(100_003, 100_005))
+            self.assertIsNone(correlate(request, [ack]))
+
+    def test_malformed_request_or_event_interval_is_not_proof(self):
+        for request in (replace(self.request, token=-1),
+                        replace(self.request, deadline_steady_us=10)):
+            self.assertIsNone(correlate(request, [self.ack]))
+        for interval in ((103,), (103, 105, 106), (103, float('inf'))):
+            self.assertIsNone(correlate(self.request, [replace(
+                self.ack, generation_wall_interval_us=interval)]))
+
+    def test_dispatch_clock_is_independent_of_source_watermark(self):
+        request = replace(self.request, fence_us=60_100)
+        ack = replace(self.ack, source_us=60_104, receipt_us=60_108,
+                      generation_wall_interval_us=(60_103, 60_105))
+        self.assertIsNone(correlate(request, [ack]))
 
 
 class NativeClockIntervalTests(unittest.TestCase):
