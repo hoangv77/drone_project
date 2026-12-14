@@ -13,31 +13,37 @@ FIELDS = ('source_protocol', 'remote_timestamp', 'observed_offset', 'estimated_o
 
 def clock_interval(output, wall_before_ns, wall_after_ns, steady_before_ns, steady_after_ns):
     """Bound Agent-minus-native at the listener's HRT read, with a shared guest realtime clock."""
+    clocks = (wall_before_ns, wall_after_ns, steady_before_ns, steady_after_ns)
+    if any(type(t) is not int or t < 0 for t in clocks):
+        raise ValueError('Expected nonnegative integer clock brackets')
     elapsed = steady_after_ns - steady_before_ns
     if elapsed <= 0 or wall_after_ns < wall_before_ns or abs((wall_after_ns - wall_before_ns) - elapsed) > 50_000_000:
         raise ValueError('Clock discontinuity during query')
-    match = STAMP.search(output)
-    if not match:
+    matches = list(STAMP.finditer(output))
+    if len(matches) != 1 or len(re.findall(r'^\s*timestamp:', output, re.M)) != 1:
         raise ValueError('No native timestamp and six-digit age')
-    stamp, seconds, fraction = map(int, match.groups())
+    stamp, seconds, fraction = map(int, matches[0].groups())
     age_us = seconds * 1_000_000 + fraction
     if stamp == 0 or age_us >= 2_000_000:
         raise ValueError('No recent native timesync sample')
     values = {}
     for name in FIELDS:
-        field = re.search(r'^\s*' + name + r':\s*(-?\d+)\b', output, re.M)
-        if field is None:
-            raise ValueError('Missing ' + name)
-        values[name] = int(field[1])
+        fields = re.findall(r'^\s*' + name + r':[ \t]*(-?\d+)[ \t]*$', output, re.M)
+        if len(fields) != 1 or len(re.findall(r'^\s*' + name + ':', output, re.M)) != 1:
+            raise ValueError('Missing, malformed or duplicate ' + name)
+        values[name] = int(fields[0])
     if values['source_protocol'] != 2 or values['remote_timestamp'] <= 0:
         raise ValueError('Expected a DDS timesync observation')
+    if values['round_trip_time'] < 0:
+        raise ValueError('Negative round trip time')
     # The pinned printer converts the integer age to float seconds, then
     # prints six decimals. Below 2 seconds the total rounding is under 2 us.
     native_us = stamp + age_us
     low_us = wall_before_ns // 1000 - native_us - 2
     high_us = (wall_after_ns + 999) // 1000 - native_us + 2
     estimate_us = -values['estimated_offset']
-    return dict(values, sample_native_us=stamp, sample_age_us=age_us, native_read_us=native_us,
+    return dict(values, mapping_scope='pointwise_listener_read_only',
+                query_elapsed_ns=elapsed, sample_native_us=stamp, sample_age_us=age_us, native_read_us=native_us,
                 offset_interval_us=[low_us, high_us],
                 estimate_error_interval_us=[estimate_us - high_us, estimate_us - low_us])
 

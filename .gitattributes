@@ -11,3 +11,6 @@ docs/qa/p0/evidence/** -text -whitespace
 # Preserve captured output, including intentional trailing whitespace.
 docs/qa/phase1/evidence/*.log text eol=lf -whitespace
 docs/qa/phase2a/evidence/**/*.log text eol=lf -whitespace
+
+# P0E diagnostic evidence preserves exact recorded bytes.
+docs/qa/p0_native/evidence/** -text -whitespace
