@@ -61,8 +61,8 @@ def command_log_evidence(log):
                           r'fresh=(true|false) armed=(true|false) mode=(\S*)[ \t]*$')
     for line in log.splitlines():
         begin = request.search(line); end = response.search(line)
-        if ('Command requested ' in line and begin is None) or (
-                'Command result ' in line and end is None):
+        requests, responses = line.count('Command requested'), line.count('Command result')
+        if requests + responses > 1 or (requests and begin is None) or (responses and end is None):
             integrity = False
         if begin:
             if pending is not None: integrity = False

@@ -136,7 +136,9 @@ class EvidenceTests(unittest.TestCase):
                     self.request + self.response + 'Command result request=4 kind=0 result=4 success=false\n',
                     self.request + self.response + 'Command requested kind=0 mode=LAND\n',
                     self.request + self.response + self.response.replace('fresh=true', 'fresh=false'),
-                    self.request + self.response.replace('armed=true', 'armed=false armed=true')):
+                    self.request + self.response.replace('armed=true', 'armed=false armed=true'),
+                    self.request + self.response + 'Command result\n',
+                    self.request.rstrip() + ' ' + self.request + self.response):
             with self.subTest(log=log):
                 result = command_log_evidence(log)
                 self.assertFalse(result['complete'])
