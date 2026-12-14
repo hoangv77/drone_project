@@ -24,7 +24,7 @@ def summarize(samples, start_mono, start_wall, requested):
                for s in samples]
     gaps = [(b['monotonic_ns']-a['monotonic_ns'])/1e9
             for a,b in zip([dict(monotonic_ns=start_mono)]+samples, samples)]
-    return dict(duration_s=requested,
+    return dict(duration_s=requested, start_monotonic_ns=start_mono, start_wall_ns=start_wall,
                 observed_duration_s=(samples[-1]['monotonic_ns']-start_mono)/1e9 if samples else 0,
                 samples=samples, maximum_absolute_step_s=max(steps, default=0),
                 maximum_absolute_offset_change_s=max(changes, default=0),

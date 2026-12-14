@@ -41,3 +41,8 @@ class ClockTests(unittest.TestCase):
             samples = self.samples([0, 0])
             samples[0]['monotonic_ns'] = value
             self.assertFalse(summarize(samples, 0, 1000000000, 60)['passed'])
+
+    def test_recorded_integer_anchors_support_exact_replay(self):
+        report = summarize(self.samples([0, 1000, -1000]), 0, 1000000000, 60)
+        replay = summarize(report['samples'], report['start_monotonic_ns'], report['start_wall_ns'], report['duration_s'])
+        self.assertEqual(replay, report)
