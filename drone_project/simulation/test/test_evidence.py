@@ -131,6 +131,17 @@ class EvidenceTests(unittest.TestCase):
                 response = response.replace(f'armed={str(armed).lower()}', f'armed={str(not armed).lower()}')
                 self.assertFalse(command_log_evidence(request + response)['complete'])
 
+    def test_malformed_or_contradictory_command_observation_invalidates_window(self):
+        for log in (self.request + self.response.replace('mode=LAND', 'mode=LAND mode=LOITER'),
+                    self.request + self.response + 'Command result request=4 kind=0 result=4 success=false\n',
+                    self.request + self.response + 'Command requested kind=0 mode=LAND\n',
+                    self.request + self.response + self.response.replace('fresh=true', 'fresh=false'),
+                    self.request + self.response.replace('armed=true', 'armed=false armed=true')):
+            with self.subTest(log=log):
+                result = command_log_evidence(log)
+                self.assertFalse(result['complete'])
+                self.assertFalse(result['log_integrity'])
+
     def test_impact_is_latched_after_pose_loss(self):
         samples = [dict(t=t, sim_t=t, z=z) for t,z in [(0.,1.), (.2,.5), (.4,.01)]]
         result = ground_evidence(samples, .1, 10.)

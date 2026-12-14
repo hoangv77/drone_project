@@ -55,12 +55,15 @@ def command_log_evidence(log):
     """
     results = []
     pending = None; integrity = True; last_id = 0
-    request = re.compile(r'Command requested kind=(\d+) mode=(\S*) recovery=(true|false)')
+    request = re.compile(r'Command requested kind=(\d+) mode=(\S*) recovery=(true|false)[ \t]*$')
     response = re.compile(r'Command result request=(\d+) kind=(\d+) result=(\d+) '
                           r'success=(true|false) accepted=(true|false) ack=(\d+) '
-                          r'fresh=(true|false) armed=(true|false) mode=(\S*)')
+                          r'fresh=(true|false) armed=(true|false) mode=(\S*)[ \t]*$')
     for line in log.splitlines():
         begin = request.search(line); end = response.search(line)
+        if ('Command requested ' in line and begin is None) or (
+                'Command result ' in line and end is None):
+            integrity = False
         if begin:
             if pending is not None: integrity = False
             pending = dict(kind=int(begin[1]), mode=begin[2], recovery=begin[3] == 'true',
