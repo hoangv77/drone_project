@@ -1,0 +1,65 @@
+{
+  "duration_s": 3600.0,
+  "start_monotonic_ns": 151288631207,
+  "start_wall_ns": 1797208219217261621,
+  "observed_duration_s": 0.154035508,
+  "samples": [
+    {
+      "elapsed_s": 0.050203701,
+      "wall_ns": 1797208219267459734,
+      "monotonic_ns": 151338834908,
+      "wall_minus_steady_step_s": -5.588e-06,
+      "scheduled_runtime_ns": 26415465,
+      "runqueue_wait_ns": 0,
+      "schedule_count": 79,
+      "boottime_ns": 151339160102,
+      "monotonic_raw_ns": 151269206829
+    },
+    {
+      "elapsed_s": 0.103806492,
+      "wall_ns": 1797208219321064480,
+      "monotonic_ns": 151392437699,
+      "wall_minus_steady_step_s": 1.955e-06,
+      "scheduled_runtime_ns": 27067704,
+      "runqueue_wait_ns": 0,
+      "schedule_count": 93,
+      "boottime_ns": 151392555584,
+      "monotonic_raw_ns": 151322593701
+    },
+    {
+      "elapsed_s": 0.154035508,
+      "wall_ns": 1797208219371293110,
+      "monotonic_ns": 151442666715,
+      "wall_minus_steady_step_s": -3.86e-07,
+      "scheduled_runtime_ns": 27212130,
+      "runqueue_wait_ns": 0,
+      "schedule_count": 94,
+      "boottime_ns": 151442810772,
+      "monotonic_raw_ns": 151372841436
+    }
+  ],
+  "maximum_absolute_step_s": 5.588e-06,
+  "maximum_absolute_offset_change_s": 5.588e-06,
+  "maximum_sampling_gap_s": 0.053602791,
+  "monotonic_regressions": 0,
+  "steps_above_adapter_50ms_limit": 0,
+  "passed": true,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ]
+}

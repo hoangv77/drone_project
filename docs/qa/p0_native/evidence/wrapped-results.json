@@ -1,0 +1,7 @@
+{
+  "scope": "Disconnected adapter fixtures only, no PX4/Agent/Gazebo or native timing qualification",
+  "fixture_returncode": 2,
+  "workload_end_ns": 151389156291,
+  "monitor_alive_at_end": true,
+  "clock_qualified": false
+}

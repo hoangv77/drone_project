@@ -1,0 +1,24 @@
+{
+  "commit": "991b7de0a39ee671b34e088e010bb3bd2f687c10",
+  "run_id": 49185866163,
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "fast",
+      "id": 151309248898,
+      "conclusion": "success",
+      "steps": [
+        "syntax",
+        "offline simulation and retained failure replay",
+        "offline deployment and vision contracts"
+      ]
+    },
+    {
+      "name": "extended",
+      "id": 151309250610,
+      "conclusion": "skipped"
+    }
+  ],
+  "source": "GitHub connected fetch_commit_workflow_runs and fetch_workflow_run_jobs; observed in this chat"
+}

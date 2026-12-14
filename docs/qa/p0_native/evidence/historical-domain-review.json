@@ -1,0 +1,15 @@
+{
+  "source_git_blob_sha256": "2214c5f8cd25df3f62a1e79955bd21eec32144f24f866c408023c05a623d37ed",
+  "source_kind": "historical summarized pointwise listener observations; raw query brackets absent in this summary",
+  "samples": 75,
+  "distinct_sample_native_stamps": 39,
+  "repeated_sample_stamps": 36,
+  "native_read_regressions": 0,
+  "malformed_offset_intervals": [],
+  "minimum_interval_width_us": 5585,
+  "maximum_interval_width_us": 22521,
+  "repeated_samples_scope": "Repeated cached timesync samples are not independent new timesync exchanges; listener HRT read can still advance.",
+  "unsupported_extrapolation": "These pointwise intervals cannot bound ACK generation elsewhere; no clock rate or inter-query continuity bound is retained here.",
+  "historical_wrapped_probe_has_integer_initial_anchors": false,
+  "historical_probe_scope": "Original verdict retained. Previous report did not serialize exact initial anchors, so complete raw replay of the first interval is unavailable; new probe serializes both anchors."
+}

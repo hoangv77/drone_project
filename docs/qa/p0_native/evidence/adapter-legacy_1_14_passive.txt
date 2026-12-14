@@ -1,0 +1,20 @@
+[INFO] [launch]: All log files can be found below /mnt/c/Users/hoang/.codex/worktrees/p0-native-clock-ack/drone_project/.phase6/p0e/ros-legacy_1_14_passive/2026-12-13-18-32-43-608199-DESKTOP-S8FK48P-567
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [px4_interface_node-1]: process started with pid [570]
+[px4_interface_node-1] [INFO] [1797208363.675636452] [legacy_interface_test]: PX4 interface profile=legacy_1_14_passive; publishing /drone/state at 10 Hz; command services disabled (read-only).
+test_contract (test_legacy_telemetry.TestLegacyTelemetry) ... ok
+test_runtime_profile_mismatch_exits (test_legacy_telemetry.TestLegacyTelemetry) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 4.520s
+
+OK
+[INFO] [px4_interface_node-1]: sending signal 'SIGINT' to process[px4_interface_node-1]
+[px4_interface_node-1] [INFO] [1797208368.161871072] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [px4_interface_node-1]: process has finished cleanly [pid 570]
+test_clean_exit (test_legacy_telemetry.TestShutdown) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK

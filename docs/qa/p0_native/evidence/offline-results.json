@@ -1,0 +1,7 @@
+{
+  "offline-simulation": 0,
+  "retained-evidence": 1,
+  "historical-clock-replay": 0,
+  "syntax": 0,
+  "native-prerequisites-wsl": 2
+}

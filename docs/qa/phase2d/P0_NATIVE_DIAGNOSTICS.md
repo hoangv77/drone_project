@@ -55,6 +55,26 @@ non-actuating SITL launcher with actuator outputs unavailable. The repository's
 powered campaign launcher must not be substituted. Native runner access and
 such a launcher are prerequisites still missing in this session.
 
+After that separately reviewed launcher has established a disarmed, actuator-free
+instance in the same namespace, use the existing diagnostic tools:
+
+```bash
+python3 deployment/cm5/schema.py verify /inputs/workspace /inputs/workspace/install \
+  --profile modern_px4 --firmware-commit 97a3c7f01793e2b0b9e5a30425b8e88e69741f27
+python3 drone_project/simulation/tools/measure_native_clock.py \
+  --px4-bin /inputs/PX4-Autopilot/build/px4_sitl_default/bin \
+  --instance 0 --samples 60 --output /evidence/new-run/listener-clock.jsonl
+python3 docs/qa/phase2d/native_ack_echo_probe.py \
+  --output /evidence/new-run/preflight-echo.json
+```
+
+Retain every listener row/error and raw output; the observer's exit zero means
+at least one observation, not a complete valid window. The echo's one-allocation
+marker requires a new disposable namespace/session environment for each attempt.
+Its callback records the writer found by discovery, rather than the actual
+callback GID; route discovery does not prove sample identity through replacement.
+The operational C++ adapter's callback-source checks are stronger and unchanged.
+
 Record independent native command/ACK generation stamps, serializer input cap,
 XRCE offset at each serialization/deserialization boundary, Agent realtime and
 monotonic brackets, Gazebo clock samples, DDS writer/reader GIDs and ROS receipt

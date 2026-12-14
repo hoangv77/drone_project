@@ -1,0 +1,6 @@
+float source: Ack(session='s', native_token=12, command=401, address=(1, 191), writer='w', external=False, source_us=104.5, receipt_us=108, receipt_steady_us=16, generation_wall_interval_us=(103, 105))
+string receipt: RAISED TypeError: '<=' not supported between instances of 'int' and 'str'
+invalid duplicate: Ack(session='s', native_token=12, command=401, address=(1, 191), writer='w', external=False, source_us=104, receipt_us=108, receipt_steady_us=16, generation_wall_interval_us=(103, 105))
+malformed age: REJECTED No native timestamp and six-digit age
+duplicate stamp: ACCEPTED {'source_protocol': 2, 'remote_timestamp': 2000000, 'observed_offset': -1000000, 'estimated_offset': -1000040, 'round_trip_time': 0, 'sample_native_us': 900000, 'sample_age_us': 100000, 'native_read_us': 1000000, 'offset_interval_us': [999998, 1002002], 'estimate_error_interval_us': [-1962, 42]}
+negative RTT: ACCEPTED {'source_protocol': 2, 'remote_timestamp': 2000000, 'observed_offset': -1000000, 'estimated_offset': -1000040, 'round_trip_time': -1, 'sample_native_us': 900000, 'sample_age_us': 100000, 'native_read_us': 1000000, 'offset_interval_us': [999998, 1002002], 'estimate_error_interval_us': [-1962, 42]}

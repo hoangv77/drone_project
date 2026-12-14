@@ -1,0 +1,6 @@
+clock_session: timesync_implicit=Y -> Y; stopped guest NTP for this lab session
+clock_session: clocksource=tsc
+clock_session: running tests as hoang; suspend/resume is outside this session's validation
+{"duration_s": 60.0, "start_monotonic_ns": 199879158220, "start_wall_ns": 1797208267807788974, "observed_duration_s": 60.028127072, "maximum_absolute_step_s": 4.5298e-05, "maximum_absolute_offset_change_s": 4.9805e-05, "maximum_sampling_gap_s": 0.05085159, "monotonic_regressions": 0, "steps_above_adapter_50ms_limit": 0, "passed": true, "cpu_affinity": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}
+{"duration_s": 3600.0, "start_monotonic_ns": 260035729943, "start_wall_ns": 1797208327964360431, "observed_duration_s": 40.532692785, "maximum_absolute_step_s": 5.437e-05, "maximum_absolute_offset_change_s": 5.9023e-05, "maximum_sampling_gap_s": 0.053430387, "monotonic_regressions": 0, "steps_above_adapter_50ms_limit": 0, "passed": true, "cpu_affinity": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}
+clock_session: restored timesync_implicit=Y

@@ -1,0 +1,42 @@
+{
+  "baseline": "53a88c768e98b988918c2118d2a5ff24f12df4f2",
+  "branches_reviewed": {
+    "codex/development-sitl-clock-ack": {
+      "tip": "09b8a60d34549cdb968b4fc89b9fd3c5f2a76d76",
+      "ancestor": true
+    },
+    "codex/development-sitl-safety-qualification": {
+      "tip": "ba71a7d97dc79273163c311dc59e839a96545558",
+      "ancestor": true
+    },
+    "codex/development-preflight-sitl": {
+      "tip": "a75b2ce1419a7e88e56cbfef1743a27880d6f061",
+      "ancestor": true
+    },
+    "codex/development-stack-remediation": {
+      "tip": "2fed67a7344b6d7d7f09be00b11b0791ddb1a342",
+      "ancestor": true
+    },
+    "audit/phase2d-vision-validation": {
+      "tip": "d249eafb65f5c5d0e1f44eb9e494347de7fca521",
+      "ancestor": false
+    }
+  },
+  "unchanged_boundaries": {
+    "drone_project/px4_interface_node": [],
+    "drone_project/safety_monitor": [],
+    "drone_project/state_machine_manager": [],
+    "deployment/cm5": [],
+    "drone_project/simulation/config": [],
+    "drone_project/simulation/gz": []
+  },
+  "isolation": "Separate Codex Git worktree; only own documentation cherry-picked; shared lifecycle branch/history preserved; no new builds or writes to cached build/test output trees. ROS logs/XML in worktree .phase6/p0e and docs/qa/p0_native/evidence.",
+  "available_environments": [
+    "Windows + WSL2 Ubuntu-22.04",
+    "Mac + Docker Desktop (user confirmed)",
+    "project Cloud non-runnable"
+  ],
+  "native_access": "User confirmed no known native Ubuntu runner or approved SSH access; infrastructure blocker, not implementation failure.",
+  "final_tested_implementation": "991b7de0a39ee671b34e088e010bb3bd2f687c10",
+  "initial_full_suite_candidate": "d57a5db8ea6dcf30d1f2088a74c50773dfcf3da1"
+}

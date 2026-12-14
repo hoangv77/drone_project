@@ -1,0 +1,14 @@
+clock_session: timesync_implicit=Y -> Y; stopped guest NTP for this lab session
+clock_session: clocksource=tsc
+clock_session: running tests as hoang; suspend/resume is outside this session's validation
+{"duration_s": 60.0, "start_monotonic_ns": 91215297594, "start_wall_ns": 1797208159143928282, "observed_duration_s": 60.009934835, "maximum_absolute_step_s": 5.6405e-05, "maximum_absolute_offset_change_s": 6.0707e-05, "maximum_sampling_gap_s": 0.050585391, "monotonic_regressions": 0, "steps_above_adapter_50ms_limit": 0, "passed": true, "cpu_affinity": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}
+/mnt/c/Users/hoang/.codex/worktrees/p0-native-clock-ack/drone_project/docs/qa/p0_native/evidence/harness/fixtures.sh: line 2: set: pipefail
+: invalid option name
+/mnt/c/Users/hoang/.codex/worktrees/p0-native-clock-ack/drone_project/docs/qa/p0_native/evidence/harness/fixtures.sh: line 4: cd: $'/mnt/c/Users/hoang/.codex/worktrees/p0-native-clock-ack/drone_project\r\r': No such file or directory
+Error: argument of "multicast" must be "on" or "off", not "on
+"
+/mnt/c/Users/hoang/.codex/worktrees/p0-native-clock-ack/drone_project/docs/qa/p0_native/evidence/harness/fixtures.sh: line 18: syntax error near unexpected token `)'
+/mnt/c/Users/hoang/.codex/worktrees/p0-native-clock-ack/drone_project/docs/qa/p0_native/evidence/harness/fixtures.sh: line 18: `) || result=1
+'
+{"duration_s": 3600.0, "start_monotonic_ns": 151288631207, "start_wall_ns": 1797208219217261621, "observed_duration_s": 0.154035508, "maximum_absolute_step_s": 5.588e-06, "maximum_absolute_offset_change_s": 5.588e-06, "maximum_sampling_gap_s": 0.053602791, "monotonic_regressions": 0, "steps_above_adapter_50ms_limit": 0, "passed": true, "cpu_affinity": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}
+clock_session: restored timesync_implicit=Y

@@ -1,0 +1,2 @@
+contradictory duplicate field: {'complete': True, 'log_integrity': True, 'commands': [{'kind': 0, 'mode': 'LAND', 'recovery': True, 'confirmed': True, 'reason': 'confirmed', 'request_id': 4, 'result': 0, 'ack_result': 0}]}
+truncated contradictory response: {'complete': True, 'log_integrity': True, 'commands': [{'kind': 0, 'mode': 'LAND', 'recovery': True, 'confirmed': True, 'reason': 'confirmed', 'request_id': 4, 'result': 0, 'ack_result': 0}]}

@@ -1,0 +1,4 @@
+Guest timesyncd: active
+timesync_implicit: Y
+462623d8d365d0ee2864c1bfed3c0f31cb8c2b5cea7816fc2ef797751a65937a  modern_px4 adapter
+d36ddb68de94a66332fd7a50459c86a16c1b8fc122f875ea5b59a33fac76526a  legacy_1_14_passive adapter

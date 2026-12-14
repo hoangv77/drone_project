@@ -1,0 +1,1 @@
+Retained clock evidence replayed; three source-old ACKs and mapping lag confirmed.

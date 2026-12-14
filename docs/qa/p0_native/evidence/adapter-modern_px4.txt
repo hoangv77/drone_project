@@ -1,0 +1,268 @@
+[INFO] [launch]: All log files can be found below /mnt/c/Users/hoang/.codex/worktrees/p0-native-clock-ack/drone_project/.phase6/p0e/ros-modern_px4/2026-12-13-18-32-10-049071-DESKTOP-S8FK48P-515
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [px4_interface_node-1]: process started with pid [519]
+[px4_interface_node-1] [INFO] [1797208330.273204951] [px4_interface_under_test]: PX4 interface profile=modern_px4; publishing /drone/state at 10 Hz; command services enabled.
+test_00_missing_status (test_flight_mode.TestFlightMode) ... ok
+test_01_success_requires_ack_and_actual_mode (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208330.461259653] [px4_interface_under_test]: Command dispatch request=2 command=176 timestamp=1797208330461202 fence=1797208330461202 steady_us=262532573
+[px4_interface_node-1] [INFO] [1797208330.461956340] [px4_interface_under_test]: ACK observed observation=1 pending_request=2 command=176 target=42/190 external=0 result=0 stamp=1797208330461818 receipt=1797208330461954 receipt_steady_us=262533326 publishers=1
+[px4_interface_node-1] [INFO] [1797208330.649890517] [px4_interface_under_test]: Command terminal request=2 command=176 result=0 accepted=1 ack_result=0 ack_stamp=1797208330461818 status_stamp=1797208330649789
+ok
+[px4_interface_node-1] [INFO] [1797208330.649943781] [px4_interface_under_test]: Request 2 command 0: PX4 accepted and fresh telemetry confirmed requested state
+test_02_status_can_arrive_before_ack (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208330.860582001] [px4_interface_under_test]: Command dispatch request=3 command=176 timestamp=1797208330860515 fence=1797208330860515 steady_us=262931887
+ok
+[px4_interface_node-1] [INFO] [1797208330.990817900] [px4_interface_under_test]: ACK observed observation=2 pending_request=3 command=176 target=42/190 external=0 result=0 stamp=1797208330860750 receipt=1797208330990814 receipt_steady_us=263062186 publishers=1
+test_03_terminal_rejections (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208330.990913709] [px4_interface_under_test]: Command terminal request=3 command=176 result=0 accepted=1 ack_result=0 ack_stamp=1797208330860750 status_stamp=1797208330884719
+[px4_interface_node-1] [INFO] [1797208330.990923212] [px4_interface_under_test]: Request 3 command 0: PX4 accepted and fresh telemetry confirmed requested state
+[px4_interface_node-1] [INFO] [1797208331.160889886] [px4_interface_under_test]: Command dispatch request=4 command=176 timestamp=1797208331160826 fence=1797208331160826 steady_us=263232198
+[px4_interface_node-1] [INFO] [1797208331.161444190] [px4_interface_under_test]: ACK observed observation=3 pending_request=4 command=176 target=42/190 external=0 result=1 stamp=1797208331161248 receipt=1797208331161441 receipt_steady_us=263232813 publishers=1
+[px4_interface_node-1] [INFO] [1797208331.161485945] [px4_interface_under_test]: Command terminal request=4 command=176 result=4 accepted=0 ack_result=1 ack_stamp=1797208331161248 status_stamp=1797208331160144
+[px4_interface_node-1] [INFO] [1797208331.161494306] [px4_interface_under_test]: Request 4 command 0: PX4 rejected command (ACK result 1)
+[px4_interface_node-1] [INFO] [1797208331.260863467] [px4_interface_under_test]: Command dispatch request=5 command=176 timestamp=1797208331260802 fence=1797208331260802 steady_us=263332174
+[px4_interface_node-1] [INFO] [1797208331.261489055] [px4_interface_under_test]: ACK observed observation=4 pending_request=5 command=176 target=42/190 external=0 result=2 stamp=1797208331261378 receipt=1797208331261487 receipt_steady_us=263332859 publishers=1
+[px4_interface_node-1] [INFO] [1797208331.261511389] [px4_interface_under_test]: Command terminal request=5 command=176 result=4 accepted=0 ack_result=2 ack_stamp=1797208331261378 status_stamp=1797208331249891
+[px4_interface_node-1] [INFO] [1797208331.261516338] [px4_interface_under_test]: Request 5 command 0: PX4 rejected command (ACK result 2)
+[px4_interface_node-1] [INFO] [1797208331.361266265] [px4_interface_under_test]: Command dispatch request=6 command=176 timestamp=1797208331361221 fence=1797208331361221 steady_us=263432593
+[px4_interface_node-1] [INFO] [1797208331.361896319] [px4_interface_under_test]: ACK observed observation=5 pending_request=6 command=176 target=42/190 external=0 result=3 stamp=1797208331361777 receipt=1797208331361894 receipt_steady_us=263433266 publishers=1
+[px4_interface_node-1] [INFO] [1797208331.361917652] [px4_interface_under_test]: Command terminal request=6 command=176 result=4 accepted=0 ack_result=3 ack_stamp=1797208331361777 status_stamp=1797208331340249
+[px4_interface_node-1] [INFO] [1797208331.361931627] [px4_interface_under_test]: Request 6 command 0: PX4 rejected command (ACK result 3)
+[px4_interface_node-1] [INFO] [1797208331.460825866] [px4_interface_under_test]: Command dispatch request=7 command=176 timestamp=1797208331460762 fence=1797208331460762 steady_us=263532133
+[px4_interface_node-1] [INFO] [1797208331.461868036] [px4_interface_under_test]: ACK observed observation=6 pending_request=7 command=176 target=42/190 external=0 result=4 stamp=1797208331461496 receipt=1797208331461865 receipt_steady_us=263533237 publishers=1
+[px4_interface_node-1] [INFO] [1797208331.462724547] [px4_interface_under_test]: Command terminal request=7 command=176 result=4 accepted=0 ack_result=4 ack_stamp=1797208331461496 status_stamp=1797208331460197
+[px4_interface_node-1] [INFO] [1797208331.462746533] [px4_interface_under_test]: Request 7 command 0: PX4 rejected command (ACK result 4)
+[px4_interface_node-1] [INFO] [1797208331.560876730] [px4_interface_under_test]: Command dispatch request=8 command=176 timestamp=1797208331560829 fence=1797208331560829 steady_us=263632200
+[px4_interface_node-1] [INFO] [1797208331.561446070] [px4_interface_under_test]: ACK observed observation=7 pending_request=8 command=176 target=42/190 external=0 result=6 stamp=1797208331561351 receipt=1797208331561444 receipt_steady_us=263632816 publishers=1
+[px4_interface_node-1] [INFO] [1797208331.561459657] [px4_interface_under_test]: Command terminal request=8 command=176 result=4 accepted=0 ack_result=6 ack_stamp=1797208331561351 status_stamp=1797208331549982
+[px4_interface_node-1] [INFO] [1797208331.561465144] [px4_interface_under_test]: Request 8 command 0: PX4 rejected command (ACK result 6)
+[px4_interface_node-1] [INFO] [1797208331.661846299] [px4_interface_under_test]: Command dispatch request=9 command=176 timestamp=1797208331661787 fence=1797208331661787 steady_us=263733158
+ok
+[px4_interface_node-1] [INFO] [1797208331.662495119] [px4_interface_under_test]: ACK observed observation=8 pending_request=9 command=176 target=42/190 external=0 result=99 stamp=1797208331662368 receipt=1797208331662493 receipt_steady_us=263733865 publishers=1
+test_04_mode_without_ack_times_out (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208331.662517323] [px4_interface_under_test]: Command terminal request=9 command=176 result=4 accepted=0 ack_result=99 ack_stamp=1797208331662368 status_stamp=1797208331640706
+[px4_interface_node-1] [INFO] [1797208331.662531628] [px4_interface_under_test]: Request 9 command 0: PX4 rejected command (ACK result 99)
+[px4_interface_node-1] [INFO] [1797208331.760357391] [px4_interface_under_test]: Command dispatch request=10 command=176 timestamp=1797208331760313 fence=1797208331760313 steady_us=263831684
+[px4_interface_node-1] [INFO] [1797208332.473088668] [px4_interface_under_test]: Command terminal request=10 command=176 result=5 accepted=0 ack_result=255 ack_stamp=0 status_stamp=1797208332450256
+ok
+[px4_interface_node-1] [INFO] [1797208332.473206298] [px4_interface_under_test]: Request 10 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+test_05_accepted_without_mode_times_out (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208332.660492605] [px4_interface_under_test]: Command dispatch request=11 command=176 timestamp=1797208332660447 fence=1797208332660447 steady_us=264731819
+[px4_interface_node-1] [INFO] [1797208332.661097279] [px4_interface_under_test]: ACK observed observation=9 pending_request=11 command=176 target=42/190 external=0 result=0 stamp=1797208332660988 receipt=1797208332661095 receipt_steady_us=264732467 publishers=1
+[px4_interface_node-1] [INFO] [1797208333.372795057] [px4_interface_under_test]: Command terminal request=11 command=176 result=6 accepted=1 ack_result=0 ack_stamp=1797208332660988 status_stamp=1797208333349869
+ok
+[px4_interface_node-1] [INFO] [1797208333.372907645] [px4_interface_under_test]: Request 11 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+test_06_in_progress_then_accepted (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208333.461091801] [px4_interface_under_test]: Command dispatch request=12 command=176 timestamp=1797208333461038 fence=1797208333461038 steady_us=265532409
+[px4_interface_node-1] [INFO] [1797208333.461688124] [px4_interface_under_test]: ACK observed observation=10 pending_request=12 command=176 target=42/190 external=0 result=5 stamp=1797208333461558 receipt=1797208333461686 receipt_steady_us=265533058 publishers=1
+[px4_interface_node-1] [INFO] [1797208333.570678346] [px4_interface_under_test]: ACK observed observation=11 pending_request=12 command=176 target=42/190 external=0 result=0 stamp=1797208333570441 receipt=1797208333570675 receipt_steady_us=265642047 publishers=1
+[px4_interface_node-1] [INFO] [1797208333.590486242] [px4_interface_under_test]: Command terminal request=12 command=176 result=0 accepted=1 ack_result=0 ack_stamp=1797208333570441 status_stamp=1797208333590162
+ok
+[px4_interface_node-1] [INFO] [1797208333.590598819] [px4_interface_under_test]: Request 12 command 0: PX4 accepted and fresh telemetry confirmed requested state
+test_07_progress_does_not_extend_ack_deadline (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208333.761079925] [px4_interface_under_test]: Command dispatch request=13 command=176 timestamp=1797208333761036 fence=1797208333761036 steady_us=265832408
+[px4_interface_node-1] [INFO] [1797208333.761880978] [px4_interface_under_test]: ACK observed observation=12 pending_request=13 command=176 target=42/190 external=0 result=5 stamp=1797208333761539 receipt=1797208333761879 receipt_steady_us=265833251 publishers=1
+[px4_interface_node-1] [INFO] [1797208333.850687227] [px4_interface_under_test]: ACK observed observation=13 pending_request=13 command=176 target=42/190 external=0 result=5 stamp=1797208333850483 receipt=1797208333850684 receipt_steady_us=265922056 publishers=1
+[px4_interface_node-1] [INFO] [1797208333.940861255] [px4_interface_under_test]: ACK observed observation=14 pending_request=13 command=176 target=42/190 external=0 result=5 stamp=1797208333940434 receipt=1797208333940857 receipt_steady_us=266012229 publishers=1
+[px4_interface_node-1] [INFO] [1797208334.021153271] [px4_interface_under_test]: ACK observed observation=15 pending_request=13 command=176 target=42/190 external=0 result=5 stamp=1797208334020841 receipt=1797208334021149 receipt_steady_us=266092522 publishers=1
+[px4_interface_node-1] [INFO] [1797208334.110259357] [px4_interface_under_test]: ACK observed observation=16 pending_request=13 command=176 target=42/190 external=0 result=5 stamp=1797208334109969 receipt=1797208334110256 receipt_steady_us=266181628 publishers=1
+[px4_interface_node-1] [INFO] [1797208334.190394218] [px4_interface_under_test]: ACK observed observation=17 pending_request=13 command=176 target=42/190 external=0 result=5 stamp=1797208334190218 receipt=1797208334190392 receipt_steady_us=266261764 publishers=1
+[px4_interface_node-1] [INFO] [1797208334.270598403] [px4_interface_under_test]: ACK observed observation=18 pending_request=13 command=176 target=42/190 external=0 result=5 stamp=1797208334270352 receipt=1797208334270594 receipt_steady_us=266341967 publishers=1
+[px4_interface_node-1] [INFO] [1797208334.360749954] [px4_interface_under_test]: ACK observed observation=19 pending_request=13 command=176 target=42/190 external=0 result=5 stamp=1797208334360491 receipt=1797208334360746 receipt_steady_us=266432119 publishers=1
+[px4_interface_node-1] [INFO] [1797208334.450635928] [px4_interface_under_test]: ACK observed observation=20 pending_request=13 command=176 target=42/190 external=0 result=5 stamp=1797208334450391 receipt=1797208334450633 receipt_steady_us=266522005 publishers=1
+[px4_interface_node-1] [INFO] [1797208334.472416887] [px4_interface_under_test]: Command terminal request=13 command=176 result=5 accepted=0 ack_result=5 ack_stamp=1797208334450391 status_stamp=1797208334459510
+[px4_interface_node-1] [INFO] [1797208334.472547285] [px4_interface_under_test]: Request 13 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+ok
+test_08_concurrent_request_is_busy (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208334.661035714] [px4_interface_under_test]: Command dispatch request=14 command=176 timestamp=1797208334660953 fence=1797208334660953 steady_us=266732324
+[px4_interface_node-1] [INFO] [1797208334.661941051] [px4_interface_under_test]: ACK observed observation=21 pending_request=14 command=176 target=42/190 external=0 result=0 stamp=1797208334661819 receipt=1797208334661939 receipt_steady_us=266733311 publishers=1
+[px4_interface_node-1] [INFO] [1797208334.669488780] [px4_interface_under_test]: Command terminal request=14 command=176 result=0 accepted=1 ack_result=0 ack_stamp=1797208334661819 status_stamp=1797208334669366
+ok
+[px4_interface_node-1] [INFO] [1797208334.669540910] [px4_interface_under_test]: Request 14 command 0: PX4 accepted and fresh telemetry confirmed requested state
+test_09_invalid_modes_do_not_publish (test_flight_mode.TestFlightMode) ... ok
+test_10_stale_status_blocks_commands (test_flight_mode.TestFlightMode) ... ok
+test_11_unrelated_or_stale_acks_are_ignored (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208337.360308106] [px4_interface_under_test]: Command dispatch request=21 command=176 timestamp=1797208337360252 fence=1797208337360252 steady_us=269431624
+[px4_interface_node-1] [INFO] [1797208337.360640777] [px4_interface_under_test]: ACK observed observation=22 pending_request=21 command=400 target=42/190 external=0 result=2 stamp=1797208337360533 receipt=1797208337360627 receipt_steady_us=269431999 publishers=1
+[px4_interface_node-1] [WARN] [1797208337.360657235] [px4_interface_under_test]: ACK ignored request=21 publishers=1 command=400 expected=176 target=42/190 expected_target=42/190 external=0 accepted=0 stamp=1797208337360533 fence=1797208337360252 last_ack=1797208334661819 receipt=1797208337360627 observation=22
+[px4_interface_node-1] [INFO] [1797208337.360678432] [px4_interface_under_test]: ACK observed observation=23 pending_request=21 command=176 target=43/190 external=0 result=2 stamp=1797208337360588 receipt=1797208337360677 receipt_steady_us=269432049 publishers=1
+[px4_interface_node-1] [WARN] [1797208337.360682258] [px4_interface_under_test]: ACK ignored request=21 publishers=1 command=176 expected=176 target=43/190 expected_target=42/190 external=0 accepted=0 stamp=1797208337360588 fence=1797208337360252 last_ack=1797208334661819 receipt=1797208337360677 observation=23
+[px4_interface_node-1] [INFO] [1797208337.360694775] [px4_interface_under_test]: ACK observed observation=24 pending_request=21 command=176 target=42/191 external=0 result=2 stamp=1797208337360605 receipt=1797208337360694 receipt_steady_us=269432066 publishers=1
+[px4_interface_node-1] [WARN] [1797208337.360698334] [px4_interface_under_test]: ACK ignored request=21 publishers=1 command=176 expected=176 target=42/191 expected_target=42/190 external=0 accepted=0 stamp=1797208337360605 fence=1797208337360252 last_ack=1797208334661819 receipt=1797208337360694 observation=24
+[px4_interface_node-1] [INFO] [1797208337.360710324] [px4_interface_under_test]: ACK observed observation=25 pending_request=21 command=176 target=42/190 external=1 result=2 stamp=1797208337360655 receipt=1797208337360710 receipt_steady_us=269432081 publishers=1
+[px4_interface_node-1] [WARN] [1797208337.360716669] [px4_interface_under_test]: ACK ignored request=21 publishers=1 command=176 expected=176 target=42/190 expected_target=42/190 external=1 accepted=0 stamp=1797208337360655 fence=1797208337360252 last_ack=1797208334661819 receipt=1797208337360710 observation=25
+[px4_interface_node-1] [INFO] [1797208337.360729145] [px4_interface_under_test]: ACK observed observation=26 pending_request=21 command=176 target=42/190 external=0 result=2 stamp=1797208336359962 receipt=1797208337360728 receipt_steady_us=269432100 publishers=1
+[px4_interface_node-1] [WARN] [1797208337.360732832] [px4_interface_under_test]: ACK ignored request=21 publishers=1 command=176 expected=176 target=42/190 expected_target=42/190 external=0 accepted=0 stamp=1797208336359962 fence=1797208337360252 last_ack=1797208334661819 receipt=1797208337360728 observation=26
+[px4_interface_node-1] [INFO] [1797208337.360795625] [px4_interface_under_test]: ACK observed observation=27 pending_request=21 command=176 target=42/190 external=0 result=2 stamp=1797208338360517 receipt=1797208337360794 receipt_steady_us=269432166 publishers=1
+[px4_interface_node-1] [WARN] [1797208337.360803203] [px4_interface_under_test]: ACK ignored request=21 publishers=1 command=176 expected=176 target=42/190 expected_target=42/190 external=0 accepted=0 stamp=1797208338360517 fence=1797208337360252 last_ack=1797208334661819 receipt=1797208337360794 observation=27
+[px4_interface_node-1] [INFO] [1797208337.469685904] [px4_interface_under_test]: ACK observed observation=28 pending_request=21 command=176 target=42/190 external=0 result=0 stamp=1797208337469459 receipt=1797208337469682 receipt_steady_us=269541054 publishers=1
+[px4_interface_node-1] [INFO] [1797208337.489510571] [px4_interface_under_test]: Command terminal request=21 command=176 result=0 accepted=1 ack_result=0 ack_stamp=1797208337469459 status_stamp=1797208337489242
+ok
+[px4_interface_node-1] [INFO] [1797208337.489638422] [px4_interface_under_test]: Request 21 command 0: PX4 accepted and fresh telemetry confirmed requested state
+test_12_cached_matching_status_cannot_confirm_entry (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208337.660336814] [px4_interface_under_test]: Command dispatch request=22 command=176 timestamp=1797208337660291 fence=1797208337660291 steady_us=269731663
+[px4_interface_node-1] [INFO] [1797208337.661006900] [px4_interface_under_test]: ACK observed observation=29 pending_request=22 command=176 target=42/190 external=0 result=0 stamp=1797208337660864 receipt=1797208337661004 receipt_steady_us=269732376 publishers=1
+[px4_interface_node-1] [INFO] [1797208338.372205990] [px4_interface_under_test]: Command terminal request=22 command=176 result=6 accepted=1 ack_result=0 ack_stamp=1797208337660864 status_stamp=1797208337639289
+ok
+[px4_interface_node-1] [INFO] [1797208338.372390539] [px4_interface_under_test]: Request 22 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+test_13_already_in_mode_still_needs_ack_and_new_status (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208338.460204449] [px4_interface_under_test]: Command dispatch request=23 command=176 timestamp=1797208338460157 fence=1797208338460157 steady_us=270531528
+[px4_interface_node-1] [INFO] [1797208338.569381556] [px4_interface_under_test]: ACK observed observation=30 pending_request=23 command=176 target=42/190 external=0 result=0 stamp=1797208338569310 receipt=1797208338569380 receipt_steady_us=270640751 publishers=1
+[px4_interface_node-1] [INFO] [1797208338.599323942] [px4_interface_under_test]: Command terminal request=23 command=176 result=0 accepted=1 ack_result=0 ack_stamp=1797208338569310 status_stamp=1797208338599163
+ok
+[px4_interface_node-1] [INFO] [1797208338.599378473] [px4_interface_under_test]: Request 23 command 0: PX4 accepted and fresh telemetry confirmed requested state
+test_14_late_ack_from_previous_request_is_ignored (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208338.760089312] [px4_interface_under_test]: Command dispatch request=24 command=176 timestamp=1797208338760044 fence=1797208338760044 steady_us=270831415
+[px4_interface_node-1] [INFO] [1797208339.469392219] [px4_interface_under_test]: Command terminal request=24 command=176 result=5 accepted=0 ack_result=255 ack_stamp=0 status_stamp=1797208339469308
+[px4_interface_node-1] [INFO] [1797208339.469446463] [px4_interface_under_test]: Request 24 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+[px4_interface_node-1] [INFO] [1797208339.559713080] [px4_interface_under_test]: Command dispatch request=25 command=176 timestamp=1797208339559669 fence=1797208339559669 steady_us=271631040
+[px4_interface_node-1] [INFO] [1797208339.559981908] [px4_interface_under_test]: ACK observed observation=31 pending_request=25 command=176 target=42/190 external=0 result=0 stamp=1797208338760536 receipt=1797208339559980 receipt_steady_us=271631352 publishers=1
+[px4_interface_node-1] [WARN] [1797208339.559993495] [px4_interface_under_test]: ACK ignored request=25 publishers=1 command=176 expected=176 target=42/190 expected_target=42/190 external=0 accepted=0 stamp=1797208338760536 fence=1797208339559669 last_ack=1797208338569310 receipt=1797208339559980 observation=31
+[px4_interface_node-1] [INFO] [1797208339.670361035] [px4_interface_under_test]: ACK observed observation=32 pending_request=25 command=176 target=42/190 external=0 result=0 stamp=1797208339670049 receipt=1797208339670356 receipt_steady_us=271741728 publishers=1
+[px4_interface_node-1] [INFO] [1797208339.679477923] [px4_interface_under_test]: Command terminal request=25 command=176 result=0 accepted=1 ack_result=0 ack_stamp=1797208339670049 status_stamp=1797208339679391
+ok
+[px4_interface_node-1] [INFO] [1797208339.679529343] [px4_interface_under_test]: Request 25 command 0: PX4 accepted and fresh telemetry confirmed requested state
+test_15_all_mode_mappings_and_command_fields (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208340.260158366] [px4_interface_under_test]: Command dispatch request=30 command=176 timestamp=1797208340260117 fence=1797208340260117 steady_us=272331488
+[px4_interface_node-1] [INFO] [1797208340.260795884] [px4_interface_under_test]: ACK observed observation=33 pending_request=30 command=176 target=42/190 external=0 result=0 stamp=1797208340260668 receipt=1797208340260793 receipt_steady_us=272332165 publishers=1
+[px4_interface_node-1] [INFO] [1797208340.279461738] [px4_interface_under_test]: Command terminal request=30 command=176 result=0 accepted=1 ack_result=0 ack_stamp=1797208340260668 status_stamp=1797208340279389
+[px4_interface_node-1] [INFO] [1797208340.279508263] [px4_interface_under_test]: Request 30 command 0: PX4 accepted and fresh telemetry confirmed requested state
+ok
+test_16_latest_status_must_match (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208341.059555098] [px4_interface_under_test]: Command dispatch request=37 command=176 timestamp=1797208341059508 fence=1797208341059508 steady_us=273130879
+[px4_interface_node-1] [INFO] [1797208341.200146734] [px4_interface_under_test]: ACK observed observation=34 pending_request=37 command=176 target=42/190 external=0 result=0 stamp=1797208341060099 receipt=1797208341200144 receipt_steady_us=273271516 publishers=1
+[px4_interface_node-1] [INFO] [1797208341.309745346] [px4_interface_under_test]: Command terminal request=37 command=176 result=0 accepted=1 ack_result=0 ack_stamp=1797208341060099 status_stamp=1797208341309465
+ok
+[px4_interface_node-1] [INFO] [1797208341.309804892] [px4_interface_under_test]: Request 37 command 0: PX4 accepted and fresh telemetry confirmed requested state
+test_17_wrong_vehicle_status_cannot_confirm_entry (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208341.459924693] [px4_interface_under_test]: Command dispatch request=38 command=176 timestamp=1797208341459879 fence=1797208341459879 steady_us=273531250
+[px4_interface_node-1] [INFO] [1797208341.460469200] [px4_interface_under_test]: ACK observed observation=35 pending_request=38 command=176 target=42/190 external=0 result=0 stamp=1797208341460377 receipt=1797208341460467 receipt_steady_us=273531839 publishers=1
+ok
+[px4_interface_node-1] [INFO] [1797208341.569247563] [px4_interface_under_test]: Command terminal request=38 command=176 result=0 accepted=1 ack_result=0 ack_stamp=1797208341460377 status_stamp=1797208341569130
+test_18_paused_ros_clock_does_not_stop_timeout (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208341.569300874] [px4_interface_under_test]: Request 38 command 0: PX4 accepted and fresh telemetry confirmed requested state
+[px4_interface_node-1] [INFO] [1797208341.814227974] [px4_interface_under_test]: Command dispatch request=39 command=176 timestamp=1797208341814207 fence=1797208341814207 steady_us=273885579
+[px4_interface_node-1] [INFO] [1797208342.528881434] [px4_interface_under_test]: Command terminal request=39 command=176 result=5 accepted=0 ack_result=255 ack_stamp=0 status_stamp=1797208342528795
+ok
+[px4_interface_node-1] [INFO] [1797208342.528935218] [px4_interface_under_test]: Request 39 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+test_19_gps_telemetry_validity (test_flight_mode.TestFlightMode) ... ok
+test_20_arm_preconditions_block_publication (test_flight_mode.TestFlightMode) ... ok
+test_21_arm_requires_ack_and_armed_telemetry (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208344.159336933] [px4_interface_under_test]: Command dispatch request=46 command=400 timestamp=1797208344159294 fence=1797208344159294 steady_us=276230665
+[px4_interface_node-1] [INFO] [1797208344.160046293] [px4_interface_under_test]: ACK observed observation=36 pending_request=46 command=400 target=42/190 external=0 result=0 stamp=1797208344159924 receipt=1797208344160044 receipt_steady_us=276231416 publishers=1
+[px4_interface_node-1] [INFO] [1797208344.298653008] [px4_interface_under_test]: Command terminal request=46 command=400 result=0 accepted=1 ack_result=0 ack_stamp=1797208344159924 status_stamp=1797208344298500
+ok
+[px4_interface_node-1] [INFO] [1797208344.298706378] [px4_interface_under_test]: Request 46 command 1: PX4 accepted and fresh telemetry confirmed requested state
+test_22_disarm_requires_ack_and_disarmed_telemetry (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208344.459370723] [px4_interface_under_test]: Command dispatch request=47 command=400 timestamp=1797208344459324 fence=1797208344459324 steady_us=276530695
+[px4_interface_node-1] [INFO] [1797208344.460049856] [px4_interface_under_test]: ACK observed observation=37 pending_request=47 command=400 target=42/190 external=0 result=0 stamp=1797208344459902 receipt=1797208344460047 receipt_steady_us=276531419 publishers=1
+[px4_interface_node-1] [INFO] [1797208344.598660693] [px4_interface_under_test]: Command terminal request=47 command=400 result=0 accepted=1 ack_result=0 ack_stamp=1797208344459902 status_stamp=1797208344598546
+[px4_interface_node-1] [INFO] [1797208344.598712921] [px4_interface_under_test]: Request 47 command 2: PX4 accepted and fresh telemetry confirmed requested state
+ok
+test_23_airborne_disarm_is_blocked (test_flight_mode.TestFlightMode) ... ok
+test_24_stale_land_detection_blocks_arm_and_disarm (test_flight_mode.TestFlightMode) ... ok
+test_25_armed_state_without_ack_is_not_success (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208347.359145332] [px4_interface_under_test]: Command dispatch request=51 command=400 timestamp=1797208347359101 fence=1797208347359101 steady_us=279430473
+[px4_interface_node-1] [INFO] [1797208348.071837517] [px4_interface_under_test]: Command terminal request=51 command=400 result=5 accepted=0 ack_result=255 ack_stamp=0 status_stamp=1797208348048810
+ok
+[px4_interface_node-1] [INFO] [1797208348.071953802] [px4_interface_under_test]: Request 51 command 1: Timed out waiting for terminal acknowledgment or confirmed state transition
+test_26_disarm_ack_without_transition_times_out (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208348.161051163] [px4_interface_under_test]: Command dispatch request=52 command=400 timestamp=1797208348161004 fence=1797208348161004 steady_us=280232376
+[px4_interface_node-1] [INFO] [1797208348.161600848] [px4_interface_under_test]: ACK observed observation=38 pending_request=52 command=400 target=42/190 external=0 result=0 stamp=1797208348161486 receipt=1797208348161599 receipt_steady_us=280232971 publishers=1
+[px4_interface_node-1] [INFO] [1797208348.871734746] [px4_interface_under_test]: Command terminal request=52 command=400 result=6 accepted=1 ack_result=0 ack_stamp=1797208348161486 status_stamp=1797208348858899
+ok
+[px4_interface_node-1] [INFO] [1797208348.871909970] [px4_interface_under_test]: Request 52 command 2: Timed out waiting for terminal acknowledgment or confirmed state transition
+test_27_services_share_one_pending_command (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208349.060030575] [px4_interface_under_test]: Command dispatch request=53 command=176 timestamp=1797208349059981 fence=1797208349059981 steady_us=281131353
+[px4_interface_node-1] [INFO] [1797208349.060929966] [px4_interface_under_test]: ACK observed observation=39 pending_request=53 command=176 target=42/190 external=0 result=0 stamp=1797208349060826 receipt=1797208349060928 receipt_steady_us=281132300 publishers=1
+[px4_interface_node-1] [INFO] [1797208349.068667900] [px4_interface_under_test]: Command terminal request=53 command=176 result=0 accepted=1 ack_result=0 ack_stamp=1797208349060826 status_stamp=1797208349068548
+ok
+[px4_interface_node-1] [INFO] [1797208349.068709755] [px4_interface_under_test]: Request 53 command 0: PX4 accepted and fresh telemetry confirmed requested state
+test_28_arm_ignores_mode_ack_and_preserves_denial_details (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208349.259702168] [px4_interface_under_test]: Command dispatch request=55 command=400 timestamp=1797208349259634 fence=1797208349259634 steady_us=281331006
+[px4_interface_node-1] [INFO] [1797208349.260513904] [px4_interface_under_test]: ACK observed observation=40 pending_request=55 command=176 target=42/190 external=0 result=0 stamp=1797208349260347 receipt=1797208349260511 receipt_steady_us=281331883 publishers=1
+[px4_interface_node-1] [WARN] [1797208349.260541769] [px4_interface_under_test]: ACK ignored request=55 publishers=1 command=176 expected=400 target=42/190 expected_target=42/190 external=0 accepted=0 stamp=1797208349260347 fence=1797208349259634 last_ack=1797208349060826 receipt=1797208349260511 observation=40
+ok
+[px4_interface_node-1] [INFO] [1797208349.368618902] [px4_interface_under_test]: ACK observed observation=41 pending_request=55 command=400 target=42/190 external=0 result=2 stamp=1797208349368552 receipt=1797208349368617 receipt_steady_us=281439989 publishers=1
+test_29_preflight_check_reports_actual_outcome (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208349.368713497] [px4_interface_under_test]: Command terminal request=55 command=400 result=4 accepted=0 ack_result=2 ack_stamp=1797208349368552 status_stamp=1797208349368437
+[px4_interface_node-1] [INFO] [1797208349.368722733] [px4_interface_under_test]: Request 55 command 1: PX4 rejected command (ACK result 2)
+[px4_interface_node-1] [INFO] [1797208349.559329864] [px4_interface_under_test]: Command dispatch request=56 command=401 timestamp=1797208349559257 fence=1797208349559257 steady_us=281630629
+[px4_interface_node-1] [INFO] [1797208349.560268669] [px4_interface_under_test]: ACK observed observation=42 pending_request=56 command=401 target=42/190 external=0 result=0 stamp=1797208349560082 receipt=1797208349560266 receipt_steady_us=281631638 publishers=1
+[px4_interface_node-1] [INFO] [1797208349.578452774] [px4_interface_under_test]: Command terminal request=56 command=401 result=7 accepted=1 ack_result=0 ack_stamp=1797208349560082 status_stamp=1797208349578300
+[px4_interface_node-1] [INFO] [1797208349.578509341] [px4_interface_under_test]: Request 56 command 3: PX4 accepted preflight check but reports failed checks
+[px4_interface_node-1] [INFO] [1797208349.759037414] [px4_interface_under_test]: Command dispatch request=57 command=401 timestamp=1797208349758888 fence=1797208349758888 steady_us=281830259
+[px4_interface_node-1] [INFO] [1797208349.760298254] [px4_interface_under_test]: ACK observed observation=43 pending_request=57 command=401 target=42/190 external=0 result=0 stamp=1797208349759330 receipt=1797208349760297 receipt_steady_us=281831668 publishers=1
+[px4_interface_node-1] [INFO] [1797208349.788624157] [px4_interface_under_test]: Command terminal request=57 command=401 result=0 accepted=1 ack_result=0 ack_stamp=1797208349759330 status_stamp=1797208349788424
+ok
+[px4_interface_node-1] [INFO] [1797208349.788752126] [px4_interface_under_test]: Request 57 command 3: PX4 accepted preflight check and reports checks passed
+test_30_invalid_commands_are_not_published (test_flight_mode.TestFlightMode) ... ok
+test_31_failsafe_allows_only_recovery_modes (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208350.059341263] [px4_interface_under_test]: Command dispatch request=63 command=176 timestamp=1797208350059295 fence=1797208350059295 steady_us=282130666
+[px4_interface_node-1] [INFO] [1797208350.060142630] [px4_interface_under_test]: ACK observed observation=44 pending_request=63 command=176 target=42/190 external=0 result=0 stamp=1797208350059976 receipt=1797208350060140 receipt_steady_us=282131512 publishers=1
+[px4_interface_node-1] [INFO] [1797208350.088695648] [px4_interface_under_test]: Command terminal request=63 command=176 result=0 accepted=1 ack_result=0 ack_stamp=1797208350059976 status_stamp=1797208350088282
+ok
+[px4_interface_node-1] [INFO] [1797208350.088775828] [px4_interface_under_test]: Request 63 command 0: PX4 accepted and fresh telemetry confirmed requested state
+test_32_status_loss_during_transition_is_reported (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208351.969059454] [px4_interface_under_test]: Command dispatch request=64 command=176 timestamp=1797208351969006 fence=1797208351969006 steady_us=284040377
+[px4_interface_node-1] [INFO] [1797208351.970031906] [px4_interface_under_test]: ACK observed observation=45 pending_request=64 command=176 target=42/190 external=0 result=0 stamp=1797208351969674 receipt=1797208351970027 receipt_steady_us=284041400 publishers=1
+[px4_interface_node-1] [INFO] [1797208352.250963755] [px4_interface_under_test]: Command terminal request=64 command=176 result=3 accepted=1 ack_result=0 ack_stamp=1797208351969674 status_stamp=1797208350238250
+ok
+[px4_interface_node-1] [INFO] [1797208352.251023373] [px4_interface_under_test]: Request 64 command 0: VehicleStatus became stale during command
+test_33_command_relevant_state_is_exposed (test_flight_mode.TestFlightMode) ... ok
+test_34_late_arm_ack_cannot_complete_disarm (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208352.759034558] [px4_interface_under_test]: Command dispatch request=65 command=400 timestamp=1797208352758890 fence=1797208352758890 steady_us=284830262
+[px4_interface_node-1] [INFO] [1797208352.759530713] [px4_interface_under_test]: ACK observed observation=46 pending_request=65 command=400 target=42/190 external=0 result=0 stamp=1797208352759308 receipt=1797208352759527 receipt_steady_us=284830900 publishers=1
+[px4_interface_node-1] [INFO] [1797208352.788796633] [px4_interface_under_test]: Command terminal request=65 command=400 result=0 accepted=1 ack_result=0 ack_stamp=1797208352759308 status_stamp=1797208352788528
+[px4_interface_node-1] [INFO] [1797208352.788882899] [px4_interface_under_test]: Request 65 command 1: PX4 accepted and fresh telemetry confirmed requested state
+[px4_interface_node-1] [INFO] [1797208352.959468258] [px4_interface_under_test]: Command dispatch request=66 command=400 timestamp=1797208352959425 fence=1797208352959425 steady_us=285030797
+[px4_interface_node-1] [INFO] [1797208352.959792297] [px4_interface_under_test]: ACK observed observation=47 pending_request=66 command=400 target=42/190 external=0 result=0 stamp=1797208352759308 receipt=1797208352959790 receipt_steady_us=285031162 publishers=1
+[px4_interface_node-1] [WARN] [1797208352.959815182] [px4_interface_under_test]: ACK ignored request=66 publishers=1 command=400 expected=400 target=42/190 expected_target=42/190 external=0 accepted=0 stamp=1797208352759308 fence=1797208352959425 last_ack=1797208352759308 receipt=1797208352959790 observation=47
+[px4_interface_node-1] [INFO] [1797208353.069229860] [px4_interface_under_test]: ACK observed observation=48 pending_request=66 command=400 target=42/190 external=0 result=0 stamp=1797208353068941 receipt=1797208353069225 receipt_steady_us=285140597 publishers=1
+[px4_interface_node-1] [INFO] [1797208353.088366929] [px4_interface_under_test]: Command terminal request=66 command=400 result=0 accepted=1 ack_result=0 ack_stamp=1797208353068941 status_stamp=1797208353088216
+ok
+[px4_interface_node-1] [INFO] [1797208353.088427906] [px4_interface_under_test]: Request 66 command 2: PX4 accepted and fresh telemetry confirmed requested state
+test_35_user_intention_does_not_confirm_active_mode (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208353.259927090] [px4_interface_under_test]: Command dispatch request=67 command=176 timestamp=1797208353259878 fence=1797208353259878 steady_us=285331250
+[px4_interface_node-1] [INFO] [1797208353.260295031] [px4_interface_under_test]: ACK observed observation=49 pending_request=67 command=176 target=42/190 external=0 result=0 stamp=1797208353260169 receipt=1797208353260293 receipt_steady_us=285331665 publishers=1
+[px4_interface_node-1] [INFO] [1797208353.971148198] [px4_interface_under_test]: Command terminal request=67 command=176 result=6 accepted=1 ack_result=0 ack_stamp=1797208353260169 status_stamp=1797208353958325
+ok
+[px4_interface_node-1] [INFO] [1797208353.971344680] [px4_interface_under_test]: Request 67 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+test_36_boundary_rejects_blocked_and_stale_safety (test_flight_mode.TestFlightMode) ... ok
+test_37_repeated_and_future_samples_do_not_renew_status (test_flight_mode.TestFlightMode) ... ok
+test_38_prior_ack_and_status_above_old_watermark_cannot_confirm_retry (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208357.759347123] [px4_interface_under_test]: Command dispatch request=70 command=176 timestamp=1797208357759300 fence=1797208357759300 steady_us=289830671
+[px4_interface_node-1] [INFO] [1797208358.470879743] [px4_interface_under_test]: Command terminal request=70 command=176 result=5 accepted=0 ack_result=255 ack_stamp=0 status_stamp=1797208357738226
+[px4_interface_node-1] [INFO] [1797208358.471065421] [px4_interface_under_test]: Request 70 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+[px4_interface_node-1] [INFO] [1797208358.472207841] [px4_interface_under_test]: Command dispatch request=71 command=176 timestamp=1797208358472130 fence=1797208358472130 steady_us=290543501
+[px4_interface_node-1] [INFO] [1797208358.472873728] [px4_interface_under_test]: ACK observed observation=50 pending_request=71 command=176 target=42/190 external=0 result=0 stamp=1797208357759852 receipt=1797208358472870 receipt_steady_us=290544242 publishers=1
+[px4_interface_node-1] [WARN] [1797208358.472914169] [px4_interface_under_test]: ACK ignored request=71 publishers=1 command=176 expected=176 target=42/190 expected_target=42/190 external=0 accepted=0 stamp=1797208357759852 fence=1797208358472130 last_ack=1797208353260169 receipt=1797208358472870 observation=50
+[px4_interface_node-1] [INFO] [1797208358.598826917] [px4_interface_under_test]: ACK observed observation=51 pending_request=71 command=176 target=42/190 external=0 result=0 stamp=1797208358598578 receipt=1797208358598824 receipt_steady_us=290670196 publishers=1
+[px4_interface_node-1] [INFO] [1797208358.659111941] [px4_interface_under_test]: Command terminal request=71 command=176 result=0 accepted=1 ack_result=0 ack_stamp=1797208358598578 status_stamp=1797208358658765
+ok
+[px4_interface_node-1] [INFO] [1797208358.659200753] [px4_interface_under_test]: Request 71 command 0: PX4 accepted and fresh telemetry confirmed requested state
+test_39_safety_restart_and_duplicate_writer_fail_closed (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208359.229244948] [px4_interface_under_test]: Command dispatch request=74 command=400 timestamp=1797208359229199 fence=1797208359229199 steady_us=291300571
+ok
+[px4_interface_node-1] [INFO] [1797208359.229922608] [px4_interface_under_test]: ACK observed observation=52 pending_request=74 command=400 target=42/190 external=0 result=2 stamp=1797208359229792 receipt=1797208359229920 receipt_steady_us=291301292 publishers=1
+test_40_airborne_land_rejection_and_lost_ack (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208359.229946381] [px4_interface_under_test]: Command terminal request=74 command=400 result=4 accepted=0 ack_result=2 ack_stamp=1797208359229792 status_stamp=1797208359208225
+[px4_interface_node-1] [INFO] [1797208359.229951512] [px4_interface_under_test]: Request 74 command 1: PX4 rejected command (ACK result 2)
+[px4_interface_node-1] [INFO] [1797208359.358564986] [px4_interface_under_test]: Command dispatch request=75 command=176 timestamp=1797208359358502 fence=1797208359358502 steady_us=291429874
+[px4_interface_node-1] [INFO] [1797208359.359043199] [px4_interface_under_test]: ACK observed observation=53 pending_request=75 command=176 target=42/190 external=0 result=2 stamp=1797208359358903 receipt=1797208359359040 receipt_steady_us=291430412 publishers=1
+[px4_interface_node-1] [INFO] [1797208359.359085146] [px4_interface_under_test]: Command terminal request=75 command=176 result=4 accepted=0 ack_result=2 ack_stamp=1797208359358903 status_stamp=1797208359358086
+[px4_interface_node-1] [INFO] [1797208359.359093757] [px4_interface_under_test]: Request 75 command 0: PX4 rejected command (ACK result 2)
+[px4_interface_node-1] [INFO] [1797208359.359791704] [px4_interface_under_test]: Command dispatch request=76 command=176 timestamp=1797208359359739 fence=1797208359359739 steady_us=291431110
+[px4_interface_node-1] [INFO] [1797208360.070835557] [px4_interface_under_test]: Command terminal request=76 command=176 result=5 accepted=0 ack_result=255 ack_stamp=0 status_stamp=1797208360047989
+QA_TARGET {"test": "test_40_airborne_land_rejection_and_lost_ack", "assertions": ["airborne_armed", "LAND_denied", "LAND_mode_without_ACK_fails", "no_automatic_retry", "no_disarm"]}
+ok
+[px4_interface_node-1] [INFO] [1797208360.070945114] [px4_interface_under_test]: Request 76 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+test_41_delayed_land_requires_ack_and_later_active_mode (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208360.258528415] [px4_interface_under_test]: Command dispatch request=77 command=176 timestamp=1797208360258489 fence=1797208360258489 steady_us=292329860
+[px4_interface_node-1] [INFO] [1797208360.418626208] [px4_interface_under_test]: ACK observed observation=54 pending_request=77 command=176 target=42/190 external=0 result=0 stamp=1797208360418403 receipt=1797208360418623 receipt_steady_us=292489995 publishers=1
+QA_TARGET {"test": "test_41_delayed_land_requires_ack_and_later_active_mode", "assertions": ["airborne_armed", "delayed_ACK_pending", "ACK_without_mode_pending", "fresh_active_LAND_required", "still_armed"]}
+ok
+[px4_interface_node-1] [INFO] [1797208360.588408506] [px4_interface_under_test]: Command terminal request=77 command=176 result=0 accepted=1 ack_result=0 ack_stamp=1797208360418403 status_stamp=1797208360588278
+test_42_land_transition_timeout_and_late_ack_cannot_confirm_retry (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208360.588496946] [px4_interface_under_test]: Request 77 command 0: PX4 accepted and fresh telemetry confirmed requested state
+[px4_interface_node-1] [INFO] [1797208360.759287377] [px4_interface_under_test]: Command dispatch request=78 command=176 timestamp=1797208360759242 fence=1797208360759242 steady_us=292830613
+[px4_interface_node-1] [INFO] [1797208360.759906478] [px4_interface_under_test]: ACK observed observation=55 pending_request=78 command=176 target=42/190 external=0 result=0 stamp=1797208360759776 receipt=1797208360759904 receipt_steady_us=292831276 publishers=1
+[px4_interface_node-1] [INFO] [1797208361.470886800] [px4_interface_under_test]: Command terminal request=78 command=176 result=6 accepted=1 ack_result=0 ack_stamp=1797208360759776 status_stamp=1797208361458041
+[px4_interface_node-1] [INFO] [1797208361.471001394] [px4_interface_under_test]: Request 78 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+[px4_interface_node-1] [INFO] [1797208361.472908019] [px4_interface_under_test]: Command dispatch request=79 command=176 timestamp=1797208361472846 fence=1797208361472846 steady_us=293544218
+[px4_interface_node-1] [INFO] [1797208361.473495122] [px4_interface_under_test]: ACK observed observation=56 pending_request=79 command=176 target=42/190 external=0 result=0 stamp=1797208360759776 receipt=1797208361473491 receipt_steady_us=293544864 publishers=1
+[px4_interface_node-1] [WARN] [1797208361.473536981] [px4_interface_under_test]: ACK ignored request=79 publishers=1 command=176 expected=176 target=42/190 expected_target=42/190 external=0 accepted=0 stamp=1797208360759776 fence=1797208361472846 last_ack=1797208360759776 receipt=1797208361473491 observation=56
+[px4_interface_node-1] [INFO] [1797208361.628875235] [px4_interface_under_test]: ACK observed observation=57 pending_request=79 command=176 target=42/190 external=0 result=0 stamp=1797208361628628 receipt=1797208361628872 receipt_steady_us=293700244 publishers=1
+[px4_interface_node-1] [INFO] [1797208361.638145037] [px4_interface_under_test]: Command terminal request=79 command=176 result=0 accepted=1 ack_result=0 ack_stamp=1797208361628628 status_stamp=1797208361638052
+QA_TARGET {"test": "test_42_land_transition_timeout_and_late_ack_cannot_confirm_retry", "assertions": ["accepted_without_active_LAND_times_out", "late_ACK_ignored", "new_ACK_required_for_explicit_retry", "still_armed"]}
+ok
+[px4_interface_node-1] [INFO] [1797208361.638203697] [px4_interface_under_test]: Request 79 command 0: PX4 accepted and fresh telemetry confirmed requested state
+test_43_translated_clock_lag_cannot_confirm_land (test_flight_mode.TestFlightMode) ... [px4_interface_node-1] [INFO] [1797208361.758217105] [px4_interface_under_test]: Command dispatch request=80 command=176 timestamp=1797208361758171 fence=1797208361758171 steady_us=293829543
+[px4_interface_node-1] [INFO] [1797208361.758741701] [px4_interface_under_test]: ACK observed observation=58 pending_request=80 command=176 target=42/190 external=0 result=0 stamp=1797208361678171 receipt=1797208361758739 receipt_steady_us=293830112 publishers=1
+[px4_interface_node-1] [WARN] [1797208361.758764041] [px4_interface_under_test]: ACK ignored request=80 publishers=1 command=176 expected=176 target=42/190 expected_target=42/190 external=0 accepted=0 stamp=1797208361678171 fence=1797208361758171 last_ack=1797208361628628 receipt=1797208361758739 observation=58
+[px4_interface_node-1] [INFO] [1797208362.470873833] [px4_interface_under_test]: Command terminal request=80 command=176 result=5 accepted=0 ack_result=255 ack_stamp=0 status_stamp=1797208362447931
+QA_TARGET {"test": "test_43_translated_clock_lag_cannot_confirm_land", "assertions": ["accepted_ACK_delivered_with_80ms_source_lag", "active_LAND_does_not_override_dispatch_watermark", "ACK_TIMEOUT", "still_armed"]}
+ok
+[px4_interface_node-1] [INFO] [1797208362.470962903] [px4_interface_under_test]: Request 80 command 0: Timed out waiting for terminal acknowledgment or confirmed state transition
+
+----------------------------------------------------------------------
+Ran 44 tests in 32.280s
+
+OK
+[INFO] [px4_interface_node-1]: sending signal 'SIGINT' to process[px4_interface_node-1]
+[px4_interface_node-1] [INFO] [1797208362.487734838] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [px4_interface_node-1]: process has finished cleanly [pid 519]
+test_clean_exit (test_flight_mode.TestShutdown) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

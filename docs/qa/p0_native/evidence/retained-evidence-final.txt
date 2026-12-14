@@ -1,0 +1,20 @@
+test_missing_and_malformed_receipts_are_unknown (test_ack_diagnostics.AckDiagnosticsTest) ... ok
+test_reports_all_evidenced_predicates (test_ack_diagnostics.AckDiagnosticsTest) ... ok
+test_trace_attributes_predicates_to_adapter_line_and_digest (test_ack_diagnostics.AckDiagnosticsTest) ... ok
+test_observations_and_terminals_preserve_independent_local_ids (test_ack_diagnostics.AdapterLifecycleTests) ... ok
+test_contradictory_duplicate_result_cannot_confirm_echo (test_native_ack_echo.NativeAckEchoTests) ... ok
+test_distinct_session_uuids_can_alias_finite_wire_identity (test_native_ack_echo.NativeAckEchoTests) ... ok
+test_duplicate_missing_and_reordered_echo_windows (test_native_ack_echo.NativeAckEchoTests) ... ok
+test_historical_static_return_addresses_lack_a_native_transaction_echo (test_native_ack_echo.NativeAckEchoTests) ... ok
+test_native_address_space_is_session_scoped_and_never_reused (test_native_ack_echo.NativeAckEchoTests) ... ok
+test_old_same_command_native_address_never_matches_retry (test_native_ack_echo.NativeAckEchoTests) ... ok
+test_only_loopback_and_disabled_default_tunnels_allowed (test_native_ack_echo.NativeAckEchoTests) ... ok
+test_replay_and_future_stamp_cannot_override_other_gates (test_native_ack_echo.NativeAckEchoTests) ... ok
+test_bound_adapter_log_reproduces_the_signed_fence_delta (test_retained_evidence.RetainedEvidenceTest) ... ok
+test_clock_replay_preserves_existing_output (test_retained_evidence.RetainedEvidenceTest) ... ok
+test_incomplete_readiness_and_adverse_recovery_still_fail (test_retained_evidence.RetainedEvidenceTest) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.127s
+
+OK
