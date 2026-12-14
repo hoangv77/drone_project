@@ -3,7 +3,8 @@
 December 13, 2026. Branch `codex/p0-native-clock-ack-validation`.
 Baseline `53a88c768e98b988918c2118d2a5ff24f12df4f2`;
 final tested implementation `991b7de0a39ee671b34e088e010bb3bd2f687c10`.
-Report/evidence delivery follows in later commits. Origin fetched; four requested
+Evidence delivery `ce992db6c2bff413bf154555ea0e51f75c1ed6b0`; this closing
+documentation update leaves tested code unchanged. Origin fetched; four requested
 development tips are ancestors, audit proposals compared; no merges.
 
 - Separate worktree: `C:/Users/hoang/.codex/worktrees/p0-native-clock-ack/drone_project`.
@@ -26,7 +27,8 @@ development tips are ancestors, audit proposals compared; no merges.
   Canonical replay uses Windows `git -c core.autocrlf=false archive`; do not change
   original bytes or expected digests. New corrected fixture uses LF bytes.
 - Hosted fast CI on final code 991b7de passed: run 49185866163. Extended skipped
-  by unchanged trusted manual main gate. Delivery-only CI tracked separately.
+  by unchanged trusted manual main gate. Evidence-delivery CI: run 49186327983; final status is in the completion reply.
+  All 40 committed evidence-file hashes verified against Git blobs.
 - Evidence: `p0_native/evidence/`; summary, hashes/provenance, raw clocks, XML,
   logs, failures and harness snapshots. Report: `P0_NATIVE_CLOCK_ACK_REPORT.md`.
 - Future native procedure: `phase2d/P0_NATIVE_DIAGNOSTICS.md`. Needs approved

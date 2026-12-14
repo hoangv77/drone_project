@@ -6,9 +6,10 @@ infrastructure, not an implementation failure.
 
 Baseline: `53a88c768e98b988918c2118d2a5ff24f12df4f2`.
 Final implementation/test candidate: `991b7de0a39ee671b34e088e010bb3bd2f687c10`.
-Branch: `codex/p0-native-clock-ack-validation`. Subsequent commits deliver only
-documentation/evidence; the report's Git history identifies the delivery revision
-without a self-referential hash. No development branches merged.
+Evidence delivery: `ce992db6c2bff413bf154555ea0e51f75c1ed6b0`.
+Branch: `codex/p0-native-clock-ack-validation`. This closing documentation update
+changes no tested implementation; its own revision is available in Git history.
+No development branches merged.
 
 ## Prior proposals and baseline
 
