@@ -60,6 +60,50 @@ class AckProofTests(unittest.TestCase):
                       generation_wall_interval_us=(60_103, 60_105))
         self.assertIsNone(correlate(request, [ack]))
 
+    def test_numeric_fields_reject_strings_floats_booleans_and_nonfinite(self):
+        for record, fields in ((self.request, ('token', 'command', 'fence_us', 'dispatch_wall_us',
+                                              'dispatch_steady_us', 'deadline_steady_us', 'last_ack_us')),
+                               (self.ack, ('native_token', 'command', 'source_us', 'receipt_us',
+                                          'receipt_steady_us'))):
+            for field in fields:
+                for value in ('104', 104.5, True, float('nan'), float('inf'), None):
+                    with self.subTest(record=type(record).__name__, field=field, value=value):
+                        changed = replace(record, **{field: value})
+                        request, ack = (changed, self.ack) if isinstance(record, Request) else (self.request, changed)
+                        self.assertIsNone(correlate(request, [ack]))
+        for address in ((True, 191), (1.0, 191), [1, 191], (1,), (0, 191)):
+            self.assertIsNone(correlate(replace(self.request, address=address), [self.ack]))
+            self.assertIsNone(correlate(self.request, [replace(self.ack, address=address)]))
+        self.assertIsNone(correlate(self.request, [replace(self.ack, external=0)]))
+        self.assertIsNone(correlate(self.request, [None]))
+        self.assertIsNone(correlate(self.request, None))
+
+    def test_matching_duplicate_cannot_be_filtered_into_unique_proof(self):
+        for change in ({'generation_wall_interval_us': (105, 103)},
+                       {'generation_wall_interval_us': None}, {'source_us': 100},
+                       {'receipt_steady_us': 20}, {'external': True}):
+            duplicate = replace(self.ack, **change)
+            for window in ([duplicate, self.ack], [self.ack, duplicate]):
+                with self.subTest(change=change):
+                    self.assertIsNone(correlate(self.request, window))
+
+    def test_session_and_writer_replacement_and_same_command_replay(self):
+        old = self.ack
+        request = replace(self.request, session='replacement', writer='new-writer')
+        self.assertIsNone(correlate(request, [old]))
+        current = replace(self.ack, session=request.session, writer=request.writer)
+        self.assertIs(correlate(request, [old, current]), current)
+        # Same-command repetition needs independent native identity, not local IDs.
+        self.assertIsNone(correlate(replace(self.request, token=13), [old]))
+
+    def test_exact_clock_step_limit_and_one_microsecond_over(self):
+        for delta, accepted in ((-50000, True), (50000, True), (-50001, False), (50001, False)):
+            request = replace(self.request, fence_us=100000, dispatch_wall_us=100000,
+                              deadline_steady_us=200000)
+            ack = replace(self.ack, source_us=100004, receipt_us=200006+delta,
+                          receipt_steady_us=100016, generation_wall_interval_us=(100003, 100005))
+            self.assertEqual(correlate(request, [ack]) is ack, accepted)
+
 
 class NativeClockIntervalTests(unittest.TestCase):
     output = '''timestamp: 900000 (0.100000 seconds ago)
@@ -82,3 +126,31 @@ round_trip_time: 0
                 clock_interval(output, 2_000_000_000, 2_002_000_000, 5, 2_000_005)
         with self.assertRaises(ValueError):
             clock_interval(self.output, 2_000_000_000, 2_203_000_000, 5, 2_000_005)
+
+    def test_malformed_ambiguous_listener_samples_and_fields_rejected(self):
+        for output in (self.output+self.output,
+                       self.output+'estimated_offset: -1000041\n',
+                       self.output.replace('estimated_offset: -1000040', 'estimated_offset: -1000040.5'),
+                       self.output.replace('round_trip_time: 0', 'round_trip_time: -1'),
+                       self.output.replace('0.100000', '0.1000000'),
+                       self.output.replace('timestamp: 900000', 'timestamp: 0')):
+            with self.subTest(output=output), self.assertRaises(ValueError):
+                clock_interval(output, 2000000000, 2002000000, 5, 2000005)
+
+    def test_clock_brackets_must_be_integer_and_forward(self):
+        clocks = (2000000000, 2002000000, 5, 2000005)
+        for index in range(4):
+            for value in (True, -1, '2000', float('nan'), float('inf'), 1.5):
+                changed = list(clocks); changed[index] = value
+                with self.subTest(index=index, value=value), self.assertRaises(ValueError):
+                    clock_interval(self.output, *changed)
+        for changed in ((2000000000, 1999999999, 5, 2000005), (2000000000, 2000000000, 5, 5)):
+            with self.assertRaises(ValueError):
+                clock_interval(self.output, *changed)
+
+    def test_pointwise_intervals_do_not_establish_cross_event_mapping(self):
+        first = clock_interval(self.output, 2000000000, 2002000000, 5, 2000005)
+        later = clock_interval(self.output, 2100000000, 2102000000, 100000005, 102000005)
+        self.assertEqual(first['mapping_scope'], 'pointwise_listener_read_only')
+        self.assertEqual(first['query_elapsed_ns'], 2000000)
+        self.assertLess(first['offset_interval_us'][1], later['offset_interval_us'][0])

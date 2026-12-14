@@ -68,3 +68,17 @@ class NativeAckEchoTests(TestCase):
         self.assertFalse(loopback_only({'lo', 'sit0'}, {'sit0': 0x81}.__getitem__))
         self.assertFalse(loopback_only({'lo', 'eth0'}, {'eth0': 0}.__getitem__))
         self.assertFalse(loopback_only({'sit0'}, {'sit0': 0}.__getitem__))
+
+    def test_distinct_session_uuids_can_alias_finite_wire_identity(self):
+        first = EchoSession(UUID(int=1)).next_component()
+        alias = EchoSession(UUID(int=64)).next_component()
+        self.assertEqual(first, alias)
+        # UUID is evidence-local; the wire matcher cannot distinguish these.
+        request = Request(first, 100, 1000, 2000)
+        self.assertEqual(ack_disposition(request, self.ack | dict(component=alias), 'expected', 0), 'accepted')
+        # This is a documented diagnostic limitation, never operational proof.
+
+    def test_contradictory_duplicate_result_cannot_confirm_echo(self):
+        contradictory = self.ack | dict(result=2)
+        for responses in ([self.ack, contradictory], [contradictory, self.ack]):
+            self.assertIsNone(evaluate_window(self.request, responses, 'expected', 0)[2])

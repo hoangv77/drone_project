@@ -59,12 +59,18 @@ def correlate(request, observations):
             or not 0 < request.dispatch_wall_us <= request.fence_us
             or not 0 <= request.dispatch_steady_us < request.deadline_steady_us):
         return None
+    if not isinstance(observations, (list, tuple)):
+        return None
     echoes = []
     for ack in observations:
         # A malformed record cannot establish uniqueness of the evidence window.
         if (not isinstance(ack, Ack)
                 or not integers(ack, ('native_token', 'command', 'source_us', 'receipt_us', 'receipt_steady_us'))
-                or type(ack.external) is not bool):
+                or type(ack.external) is not bool
+                or not isinstance(ack.session, str) or not ack.session
+                or not isinstance(ack.writer, str) or not ack.writer
+                or not isinstance(ack.address, tuple) or len(ack.address) != 2
+                or any(type(t) is not int or t <= 0 for t in ack.address)):
             return None
         if identity(ack, ack.native_token) == identity(request, request.token):
             echoes.append(ack)
