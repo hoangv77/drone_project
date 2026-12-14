@@ -1,5 +1,8 @@
 # Native Linux qualification runner
 
+For the non-actuating P0E scope, use [P0 native diagnostics](P0_NATIVE_DIAGNOSTICS.md).
+The full campaign below includes powered scenarios and is outside that scope.
+
 Use a dedicated Ubuntu 22.04 Linux runner with no flight hardware, ROS 2
 Humble, Gazebo Harmonic, the checkout's pinned PX4 SITL build, Micro
 XRCE-DDS Agent v2.4.2 and an offline wheelhouse. Record the native kernel,
