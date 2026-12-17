@@ -95,7 +95,7 @@ public:
         transition_timeout_ = timeout_parameter(
             "transition_timeout_ms", static_cast<int>(legacy_timeout.count()));
 
-        if (!px4_compatibility::passive) {
+        if (!px4_compatibility::legacy_telemetry) {
             land_subscription_ = create_subscription<px4_msgs::msg::VehicleLandDetected>(
                 topic("vehicle_land_detected", "/fmu/out/vehicle_land_detected"), rclcpp::SensorDataQoS(),
                 [this](px4_msgs::msg::VehicleLandDetected::SharedPtr msg) {
@@ -145,7 +145,7 @@ public:
                     this,
                     std::placeholders::_1));
 
-        if (!px4_compatibility::passive) {
+        if (!px4_compatibility::legacy_telemetry) {
             battery_subscription_ =
                 create_subscription<px4_msgs::msg::BatteryStatus>(
                     topic("battery_status", "/fmu/out/battery_status_v1"),

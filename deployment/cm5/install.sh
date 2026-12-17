@@ -70,6 +70,19 @@ if [[ ! -x $agent/bin/MicroXRCEAgent ]]; then
     source_ros
     dependencies=$(ldd "$work/install/bin/MicroXRCEAgent")
     [[ $dependencies != *'not found'* ]] || die "Agent library dependencies unresolved: $dependencies"
+    # New H743 releases require provenance for this exact binary. Existing
+    # prefixes without it remain usable by the historical profiles only.
+    python3 - "$work/install" "$agent_commit" <<'PY'
+import hashlib
+import json
+from pathlib import Path
+import sys
+prefix = Path(sys.argv[1])
+record = dict(agent_version='2.4.2', agent_commit=sys.argv[2],
+              binary_sha256=hashlib.sha256((prefix / 'bin/MicroXRCEAgent').read_bytes()).hexdigest(),
+              system_fastdds=True, system_fastcdr=True)
+(prefix / 'agent-build.json').write_text(json.dumps(record, indent=2) + '\n')
+PY
     sudo test ! -e "$agent" || die "Incomplete agent prefix $agent. Inspect it before retrying."
     sudo mv -T "$work/install" "$agent"
     sudo chown -R root:root "$agent"

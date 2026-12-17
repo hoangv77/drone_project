@@ -9,7 +9,7 @@ from schema import check_profile
 def telemetry_advancing(samples, profile='modern_px4'):
     check_profile(profile)
     fields = ('status', 'local_position', 'odometry', 'gps', 'failsafe_flags')
-    if profile == 'modern_px4':
+    if profile != 'legacy_1_14_passive':
         fields += ('land_detected', 'battery')
     if len(samples) < 2:
         return False

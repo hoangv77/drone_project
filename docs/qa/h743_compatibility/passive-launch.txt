@@ -1,0 +1,12 @@
+1797474125.0105920 [INFO] [launch]: All log files can be found below /tmp/h743-compat-20261217/ros-log/2026-12-16-20-22-05-008954-DESKTOP-S8FK48P-28651
+1797474125.0107758 [INFO] [launch]: Default logging verbosity is set to INFO
+1797474127.2724769 [INFO] [launch.user]: CM5 monitoring only. PX4 commands and mission requests are disabled.
+1797474127.2961273 [INFO] [px4_interface_node-1]: process started with pid [28709]
+1797474127.2963791 [INFO] [safety_monitor-2]: process started with pid [28711]
+1797474127.2965310 [INFO] [state_machine_manager-3]: process started with pid [28713]
+1797474129.3030686 [INFO] [state_machine_manager-3]: sending signal 'SIGINT' to process[state_machine_manager-3]
+1797474129.3035750 [INFO] [safety_monitor-2]: sending signal 'SIGINT' to process[safety_monitor-2]
+1797474129.3041513 [INFO] [px4_interface_node-1]: sending signal 'SIGINT' to process[px4_interface_node-1]
+1797474129.4149356 [INFO] [safety_monitor-2]: process has finished cleanly [pid 28711]
+1797474129.4165864 [INFO] [state_machine_manager-3]: process has finished cleanly [pid 28713]
+1797474129.4192824 [INFO] [px4_interface_node-1]: process has finished cleanly [pid 28709]

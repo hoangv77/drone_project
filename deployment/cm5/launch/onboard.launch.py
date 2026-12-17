@@ -82,7 +82,8 @@ def generate_launch_description():
         ]
 
     return LaunchDescription([
-        DeclareLaunchArgument('compatibility_profile', choices=['modern_px4', 'legacy_1_14_passive']),
+        DeclareLaunchArgument('compatibility_profile', choices=[
+            'modern_px4', 'legacy_1_14_passive', 'h743_v2_px4_1_18_passive']),
         DeclareLaunchArgument('safety_config', default_value=str(safety / 'config/safety_monitor.yaml')),
         DeclareLaunchArgument('mission_config', default_value=str(mission / 'config/mission.yaml')),
         OpaqueFunction(function=start),

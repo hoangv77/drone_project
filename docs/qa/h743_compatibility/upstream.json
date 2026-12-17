@@ -1,0 +1,40 @@
+{
+  "agent": {
+    "html_url": "https://github.com/eProsima/Micro-XRCE-DDS-Agent/releases/tag/v2.4.2",
+    "prerelease": false,
+    "published_at": "2023-11-22T06:47:14Z",
+    "tag_name": "v2.4.2"
+  },
+  "firmware": {
+    "assets": [
+      {
+        "browser_download_url": "https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/corvon_743v2_bootloader.bin",
+        "digest": "sha256:6e2b6231b9a87d2624f9cff5addc3a6f91338f8d0ccf82a67001e39d968ef81f",
+        "name": "corvon_743v2_bootloader.bin",
+        "size": 41244
+      },
+      {
+        "browser_download_url": "https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/corvon_743v2_default.px4",
+        "digest": "sha256:b8c59953abcec286916d6e8bf4e287c9bc5bff610482cfc5e4fc74fe60ce9ab5",
+        "name": "corvon_743v2_default.px4",
+        "size": 1606113
+      },
+      {
+        "browser_download_url": "https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/corvon_743v2_default.sbom.spdx.json",
+        "digest": "sha256:6c6292af0d0e178aed70275de9a80f052b88572cbab103f83105a0abbe77fc30",
+        "name": "corvon_743v2_default.sbom.spdx.json",
+        "size": 144520
+      }
+    ],
+    "html_url": "https://github.com/PX4/PX4-Autopilot/releases/tag/v1.18.0",
+    "prerelease": false,
+    "published_at": "2026-11-24T02:09:02Z",
+    "tag_name": "v1.18.0"
+  },
+  "messages": {
+    "html_url": "https://github.com/PX4/px4_msgs/releases/tag/v1.18.0",
+    "prerelease": false,
+    "published_at": "2026-11-24T04:07:39Z",
+    "tag_name": "v1.18.0"
+  }
+}

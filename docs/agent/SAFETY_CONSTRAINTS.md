@@ -9,6 +9,11 @@ distinguishes implementation completion from flight acceptance.
 - Physical PX4 1.14.3 uses build/runtime `legacy_1_14_passive`, firmware-derived
   schemas and telemetry-only behavior. Do not publish physical flight commands,
   automatically arm motors, upgrade firmware or enable throw launch.
+- The proposed CORVON replacement has unconfirmed physical identity. Its
+  `h743_v2_px4_1_18_passive` profile pins official PX4 v1.18.0 and disables
+  command construction even with conflicting overrides. The
+  [H743 compatibility report](../../H743_PX4_COMPATIBILITY_REPORT.md) documents
+  board/power/peripheral checks still required; it grants no hardware authority.
 - Modern `modern_px4` SITL is pinned to
   `97a3c7f01793e2b0b9e5a30425b8e88e69741f27`. Use a dedicated localhost DDS
   domain, matching `px4_msgs`, fresh runtime and no physical controller. Do not

@@ -2,14 +2,24 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 
 DDS_TOPICS = 'src/modules/uxrce_dds_client/dds_topics.yaml'
 LEGACY_COMMIT = '4a0e65f2331b23b9c8352656e9ccb6edeaea5d6c'
-PROFILES = ('modern_px4', 'legacy_1_14_passive')
+H743_PROFILE = 'h743_v2_px4_1_18_passive'
+H743_COMMIT = '935addf1d6bec6e955b155494a52e7eb4b750eb3'
+H743_MSGS_COMMIT = 'df266a085bee25557883dd387efcaee2d837f39c'
+H743_INPUTS = ('boards/corvon/743v2/default.px4board',
+               'boards/corvon/743v2/firmware.prototype',
+               'boards/corvon/743v2/init/rc.board_defaults',
+               'src/modules/uxrce_dds_client/Kconfig',
+               'src/modules/uxrce_dds_client/CMakeLists.txt')
+PROFILES = ('modern_px4', 'legacy_1_14_passive', H743_PROFILE)
 UNAVAILABLE = {
     '/fmu/out/battery_status': 'px4_msgs::msg::BatteryStatus',
     '/fmu/out/vehicle_land_detected': 'px4_msgs::msg::VehicleLandDetected',
@@ -30,6 +40,118 @@ def check_profile(profile, revision=None):
             raise ValueError('PX4 revision must be the full lowercase firmware commit SHA')
         if profile == 'legacy_1_14_passive' and revision != LEGACY_COMMIT:
             raise ValueError(f'legacy_1_14_passive requires exact firmware commit {LEGACY_COMMIT}')
+        if profile == H743_PROFILE and revision != H743_COMMIT:
+            raise ValueError(f'{H743_PROFILE} requires exact firmware commit {H743_COMMIT}')
+
+
+def h743_contract():
+    return json.loads(Path(__file__).with_name('h743_v2_1_18_contract.json').read_text())
+
+
+def check_transport(profile, client_major, use_dds_v3, agent_version, agent_commit,
+                    ros_distro, fastdds_version, fastcdr_version):
+    """Validate explicit build identities, not the presence of a reachable controller."""
+    check_profile(profile)
+    if profile != H743_PROFILE:
+        raise ValueError('Pinned transport validation requires the H743 profile')
+    expected = h743_contract()['dds']
+    if (client_major != expected['client_major'] or use_dds_v3 != expected['use_dds_v3'] or
+            agent_version != expected['agent_version'] or agent_commit != expected['agent_commit'] or
+            ros_distro != expected['ros_distro'] or
+            not re.fullmatch(r'2\.6\.\d+(?:[-+].*)?', fastdds_version) or
+            not re.fullmatch(r'1\.\d+\.\d+(?:[-+].*)?', fastcdr_version)):
+        raise ValueError('Incompatible DDS client/Agent/ROS/Fast DDS combination for H743')
+
+
+def check_messages(checkout, revision, profile):
+    check_profile(profile)
+    if profile != H743_PROFILE or revision != H743_MSGS_COMMIT:
+        raise ValueError(f'H743 requires exact px4_msgs revision {H743_MSGS_COMMIT}')
+    # Archive the selected commit, never a possibly modified working tree.
+    actual = subprocess.check_output(['git', '-C', str(checkout), 'rev-parse',
+                                      f'{revision}^{{commit}}'], text=True).strip()
+    if actual != revision:
+        raise ValueError('px4_msgs revision must identify a commit')
+    with tempfile.TemporaryDirectory() as directory:
+        archive = subprocess.check_output(['git', '-C', str(checkout), 'archive', revision, 'msg', 'srv'])
+        subprocess.run(['tar', '-xf', '-', '-C', directory], input=archive, check=True)
+        if schema_hashes(Path(directory)) != h743_contract()['px4_msgs_schemas']:
+            raise ValueError('px4_msgs schemas differ from the pinned release')
+    print(f'px4_msgs {revision}: exact release schemas verified')
+
+
+def check_message_schemas(directory, profile):
+    check_profile(profile)
+    if profile != H743_PROFILE or schema_hashes(directory) != h743_contract()['px4_msgs_schemas']:
+        raise ValueError('Installed px4_msgs schemas differ from the pinned H743 release')
+
+
+def message_delta(legacy, current):
+    """Compare declarations from verified inputs; do not infer semantic renames."""
+    trusted = json.loads(Path(__file__).with_name('legacy_contract.json').read_text())
+    expected = {p: value for p, value in trusted['firmware_inputs'].items() if p.endswith('.msg')}
+    if schema_hashes(legacy) != expected:
+        raise ValueError('Message comparison requires the exact legacy schemas')
+    check_message_schemas(current, H743_PROFILE)
+    names = ('VehicleStatus', 'VehicleLocalPosition', 'VehicleOdometry', 'SensorGps',
+             'FailsafeFlags', 'BatteryStatus', 'VehicleLandDetected', 'VehicleCommandAck', 'VehicleCommand')
+
+    def compare(old, new):
+        return dict(added={k: new[k] for k in new.keys() - old.keys()},
+                    removed={k: old[k] for k in old.keys() - new.keys()},
+                    changed={k: dict(legacy=old[k], h743=new[k])
+                             for k in old.keys() & new.keys() if old[k] != new[k]})
+
+    messages = {}
+    for name in names:
+        old_fields, old_constants = declarations(legacy / 'msg' / (name + '.msg'))
+        new_fields, new_constants = declarations(current / 'msg' / (name + '.msg'))
+        messages[name] = dict(fields=compare(old_fields, new_fields), constants=compare(old_constants, new_constants))
+    return dict(legacy_commit=LEGACY_COMMIT, h743_commit=H743_COMMIT, messages=messages)
+
+
+def check_agent_build(prefix):
+    record = json.loads((prefix / 'agent-build.json').read_text())
+    expected = h743_contract()['dds']
+    if (record.get('agent_version') != expected['agent_version'] or
+            record.get('agent_commit') != expected['agent_commit'] or
+            record.get('binary_sha256') != digest(prefix / 'bin/MicroXRCEAgent') or
+            record.get('system_fastdds') is not True or record.get('system_fastcdr') is not True):
+        raise ValueError('Agent binary/build provenance differs from the H743 contract')
+    return record
+
+
+def check_firmware_asset(path, profile):
+    check_profile(profile)
+    if profile != H743_PROFILE:
+        raise ValueError('Firmware asset validation requires the H743 profile')
+    trusted = h743_contract()
+    if digest(path) != trusted['firmware_asset']['sha256']:
+        raise ValueError('Firmware asset checksum differs from the official H743 release')
+    identity = json.loads(path.read_text())
+    if (identity.get('board_id') != trusted['board_id'] or
+            identity.get('git_hash') != H743_COMMIT or identity.get('git_identity') != 'v1.18.0'):
+        raise ValueError('Firmware asset identity differs from the H743 release')
+    print('Official H743 firmware asset checksum, board ID and release commit verified (offline)')
+
+
+def check_host_transport(prefix, profile):
+    record = check_agent_build(prefix)
+    versions = [subprocess.check_output(['dpkg-query', '-W', '-f=${Version}', package],
+                                        text=True).strip()
+                for package in ('ros-humble-fastrtps', 'ros-humble-fastcdr')]
+    check_transport(profile, 2, False, record['agent_version'], record['agent_commit'],
+                    os.environ.get('ROS_DISTRO', ''), *versions)
+    # The installer builds against /opt/ros/humble; refuse missing or redirected
+    # DDS libraries even when dpkg reports a compatible package is installed.
+    linked = subprocess.check_output(['ldd', str(prefix / 'bin/MicroXRCEAgent')], text=True)
+    if 'not found' in linked:
+        raise ValueError('Agent shared library dependency is missing')
+    for library in ('libfastrtps.so', 'libfastcdr.so'):
+        line = next((line for line in linked.splitlines() if library in line), '')
+        if not re.search(r'=> /opt/ros/humble/lib/' + re.escape(library) + r'[.\d]*\s', line):
+            raise ValueError(f'Agent must use Humble system {library}')
+    print('H743 host transport: pinned Agent binary and Humble DDS libraries verified')
 
 
 def required_publications(profile, staged):
@@ -49,6 +171,8 @@ def required_publications(profile, staged):
         gnss = ('vehicle_gps_position', 'SensorGps') if (staged / 'msg/SensorGps.msg').exists() else (
             'vehicle_gnss', 'VehicleGnss')
         expected[gnss[0]] = (gnss[1], 0)
+        if profile == H743_PROFILE:
+            expected['vehicle_command_ack'] = ('VehicleCommandAck', 1)
     return {f'/fmu/out/{topic}': (name, version) for topic, (name, version) in expected.items()}
 
 
@@ -178,19 +302,24 @@ def schema_hashes(directory):
             for pattern in ('msg/*.msg', 'srv/*.srv') for path in sorted(directory.glob(pattern))}
 
 
-def firmware_inputs(firmware):
-    return {path.relative_to(firmware).as_posix(): digest(path)
+def firmware_inputs(firmware, profile='modern_px4'):
+    inputs = {path.relative_to(firmware).as_posix(): digest(path)
             for pattern in ('msg/**/*.msg', 'srv/**/*.srv', DDS_TOPICS)
             for path in sorted(firmware.glob(pattern))}
+    if profile == H743_PROFILE:
+        inputs.update({path: digest(firmware / path) for path in H743_INPUTS})
+    return inputs
 
 
 def check_firmware(firmware, staged, profile, revision):
     check_profile(profile, revision)
-    inputs = firmware_inputs(firmware)
+    inputs = firmware_inputs(firmware, profile)
     if profile == 'legacy_1_14_passive':
         trusted = json.loads(Path(__file__).with_name('legacy_contract.json').read_text())
         if revision != trusted['firmware_commit'] or inputs != trusted['firmware_inputs']:
             raise ValueError('Firmware inputs differ from the exact legacy firmware contract')
+    if profile == H743_PROFILE and inputs != h743_contract()['firmware_inputs']:
+        raise ValueError('Firmware inputs differ from the exact H743 firmware contract')
     expected = {}
     for folder in (firmware / 'msg', firmware / 'msg/versioned'):
         expected.update({f'msg/{path.name}': digest(path) for path in folder.glob('*.msg')})
@@ -211,6 +340,12 @@ def prepare(root, checkout, revision, profile='modern_px4'):
     firmware = root / 'firmware'
     firmware.mkdir()
     paths = ['msg', DDS_TOPICS]
+    if profile == H743_PROFILE:
+        paths.extend(H743_INPUTS)
+        client = subprocess.check_output(['git', '-C', checkout, 'rev-parse',
+            f'{revision}:src/modules/uxrce_dds_client/Micro-XRCE-DDS-Client'], text=True).strip()
+        if client != h743_contract()['dds']['client_commit']:
+            raise ValueError('DDS client Git revision differs from the H743 contract')
     for optional in ('srv', 'LICENSE'):
         if subprocess.run(['git', '-C', checkout, 'cat-file', '-e', f'{revision}:{optional}'],
                           stderr=subprocess.DEVNULL).returncode == 0:
@@ -234,6 +369,8 @@ def prepare(root, checkout, revision, profile='modern_px4'):
         required_publications={topic: f'px4_msgs::msg::{name}' for topic, (name, _) in
                                required_publications(profile, staged).items()},
         unavailable_publications=UNAVAILABLE if profile == 'legacy_1_14_passive' else {})
+    if profile == H743_PROFILE:
+        manifest['platform_contract'] = h743_contract()
     (root / 'schema.json').write_text(json.dumps(manifest, indent=2, sort_keys=True) + '\n')
 
 
@@ -246,6 +383,8 @@ def verify(root, prefix, profile, revision=None):
         raise ValueError('Incomplete or obsolete schema manifest; rebuild with an explicit profile')
     if manifest['compatibility_profile'] != profile:
         raise ValueError('Compatibility profile differs from the manifest')
+    if profile == H743_PROFILE and manifest.get('platform_contract') != h743_contract():
+        raise ValueError('H743 platform/message/transport contract differs from the reviewed pin')
     if revision is not None and revision != manifest['firmware_commit']:
         raise ValueError('Firmware commit differs from the manifest')
     if prefix.resolve() != (root / 'install').resolve():
@@ -288,11 +427,53 @@ if __name__ == '__main__':
     check.add_argument('prefix', type=Path)
     check.add_argument('--profile', choices=PROFILES, required=True)
     check.add_argument('--firmware-commit')
+    messages = sub.add_parser('check-messages')
+    messages.add_argument('checkout')
+    messages.add_argument('revision')
+    messages.add_argument('--profile', choices=PROFILES, required=True)
+    transport = sub.add_parser('check-transport')
+    transport.add_argument('--profile', choices=PROFILES, required=True)
+    transport.add_argument('--client-major', type=int, required=True)
+    transport.add_argument('--use-dds-v3', action='store_true')
+    for flag in ('agent-version', 'agent-commit', 'ros-distro', 'fastdds-version', 'fastcdr-version'):
+        transport.add_argument('--' + flag, required=True)
+    host = sub.add_parser('check-host-transport')
+    host.add_argument('--profile', choices=PROFILES, required=True)
+    host.add_argument('--agent-prefix', type=Path, required=True)
+    identity = sub.add_parser('check-profile')
+    identity.add_argument('profile', choices=PROFILES)
+    identity.add_argument('revision')
+    asset = sub.add_parser('check-firmware-asset')
+    asset.add_argument('path', type=Path)
+    asset.add_argument('--profile', choices=PROFILES, required=True)
+    schemas = sub.add_parser('check-message-schemas')
+    schemas.add_argument('directory', type=Path)
+    schemas.add_argument('--profile', choices=PROFILES, required=True)
+    delta = sub.add_parser('message-delta')
+    delta.add_argument('legacy', type=Path)
+    delta.add_argument('current', type=Path)
+    delta.add_argument('output', type=Path)
     args = parser.parse_args()
     try:
         if args.mode == 'prepare':
             prepare(args.root, args.checkout, args.revision, args.profile)
-        else:
+        elif args.mode == 'verify':
             verify(args.root, args.prefix, args.profile, args.firmware_commit)
+        elif args.mode == 'check-messages':
+            check_messages(args.checkout, args.revision, args.profile)
+        elif args.mode == 'check-profile':
+            check_profile(args.profile, args.revision)
+        elif args.mode == 'check-host-transport':
+            check_host_transport(args.agent_prefix, args.profile)
+        elif args.mode == 'check-firmware-asset':
+            check_firmware_asset(args.path, args.profile)
+        elif args.mode == 'check-message-schemas':
+            check_message_schemas(args.directory, args.profile)
+        elif args.mode == 'message-delta':
+            args.output.write_text(json.dumps(message_delta(args.legacy, args.current), indent=2, sort_keys=True) + '\n')
+        else:
+            check_transport(args.profile, args.client_major, args.use_dds_v3, args.agent_version,
+                            args.agent_commit, args.ros_distro, args.fastdds_version, args.fastcdr_version)
+            print('H743 DDS build identities match the pinned compatibility matrix')
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
         sys.exit(f'PX4 schema check failed: {exc}')

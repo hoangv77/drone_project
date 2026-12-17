@@ -40,13 +40,19 @@ load_runtime_config() {
     set -a
     . "$file"
     set +a
-    case ${PX4_COMPATIBILITY_PROFILE:-} in modern_px4|legacy_1_14_passive) ;;
-        *) die "Set explicit PX4_COMPATIBILITY_PROFILE=modern_px4 or legacy_1_14_passive in $file." ;;
+    case ${PX4_COMPATIBILITY_PROFILE:-} in modern_px4|legacy_1_14_passive|h743_v2_px4_1_18_passive) ;;
+        *) die "Set explicit PX4_COMPATIBILITY_PROFILE to modern_px4, legacy_1_14_passive or h743_v2_px4_1_18_passive in $file." ;;
     esac
     [[ ${ROS_DOMAIN_ID:-} =~ ^(0|[1-9][0-9]?)$ ]] || die "ROS_DOMAIN_ID must be 0–99."
     [[ -r /etc/drone/fastdds.xml ]] || die "Missing the Fast DDS loopback profile."
     export ROS_LOCALHOST_ONLY=1 RMW_IMPLEMENTATION=rmw_fastrtps_cpp
     export FASTRTPS_DEFAULT_PROFILES_FILE=/etc/drone/fastdds.xml
+}
+verify_h743_transport() {
+    if [[ $1 == h743_v2_px4_1_18_passive ]]; then
+        python3 "$here/schema.py" check-host-transport --profile "$1" \
+            --agent-prefix /opt/drone/agent-v2.4.2
+    fi
 }
 # Preserve existing operator configuration. Unit files also require comparison.
 install_default() {
