@@ -1,5 +1,7 @@
 """Launch the CM5 monitoring stack with fixed command and mission interlocks."""
 from pathlib import Path
+import json
+import sys
 import time
 
 from ament_index_python.packages import get_package_share_directory
@@ -12,11 +14,18 @@ from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 import rclpy
 from rclpy.context import Context
+from rclpy.executors import SingleThreadedExecutor
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from hardware_health import HealthObserver
 
 
 def generate_launch_description():
     safety = Path(get_package_share_directory('safety_monitor'))
     mission = Path(get_package_share_directory('state_machine_manager'))
+    health_config = Path('/etc/drone/hardware-health.json')
+    if not health_config.is_file():
+        health_config = Path(__file__).resolve().parents[1] / 'config/hardware-health.json'
     nodes = [
         Node(package='px4_interface_node', executable='px4_interface_node', output='screen',
              parameters=[{'read_only': True, 'sitl_commands': False, 'use_sim_time': False,
@@ -35,7 +44,16 @@ def generate_launch_description():
         rclpy.init(args=[], context=graph_context)
         probe = rclpy.create_node('onboard_graph_guard', context=graph_context,
                                   enable_rosout=False, start_parameter_services=False)
+        executor = SingleThreadedExecutor(context=graph_context)
+        executor.add_node(probe)
         closed = False
+        health_config = Path(LaunchConfiguration('health_config').perform(context))
+        observer = HealthObserver(probe, json.loads(health_config.read_text()))
+
+        def health(_):
+            executor.spin_once(timeout_sec=0.0)
+            observer.tick()
+            return [TimerAction(period=0.2, actions=[OpaqueFunction(function=health)])]
 
         def conflict(starting):
             managers = [name for name, _ in probe.get_node_names_and_namespaces()
@@ -52,6 +70,9 @@ def generate_launch_description():
             nonlocal closed
             if not closed:
                 closed = True
+                executor.remove_node(probe)
+                executor.shutdown()
+                observer.close()
                 probe.destroy_node()
                 if graph_context.ok():
                     graph_context.shutdown()
@@ -78,11 +99,13 @@ def generate_launch_description():
               for node in nodes],
             LogInfo(msg='CM5 monitoring only. PX4 commands and mission requests are disabled.'),
             *nodes,
+            TimerAction(period=0.2, actions=[OpaqueFunction(function=health)]),
             TimerAction(period=2.0, actions=[OpaqueFunction(function=watch)]),
         ]
 
     return LaunchDescription([
         DeclareLaunchArgument('compatibility_profile', choices=['modern_px4', 'legacy_1_14_passive']),
+        DeclareLaunchArgument('health_config', default_value=str(health_config)),
         DeclareLaunchArgument('safety_config', default_value=str(safety / 'config/safety_monitor.yaml')),
         DeclareLaunchArgument('mission_config', default_value=str(mission / 'config/mission.yaml')),
         OpaqueFunction(function=start),

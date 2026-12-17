@@ -1,0 +1,95 @@
+test_corrupt_or_missing_previous_release_denies_boot (test_activation.ActivationTest) ... ok
+test_insufficient_storage_preserves_committed_state (test_activation.ActivationTest) ... ok
+test_killed_updater_releases_lock_and_boot_rolls_back (test_activation.ActivationTest) ... ok
+test_reconcile_interrupted_phases (test_activation.ActivationTest) ... ok
+test_success_and_initial_rollback (test_activation.ActivationTest) ... ok
+test_missing_and_stale_telemetry (test_deployment.DataTests) ... ok
+test_units_retry_and_stack_starts_after_agent (test_deployment.DataTests) ... ok
+test_wrong_dds_topic_type (test_deployment.DataTests) ... ok
+test_wrong_firmware_pin (test_deployment.DataTests) ... ok
+test_wrong_topic_version (test_deployment.DataTests) ... ok
+test_agent_failure_propagates (test_deployment.LinuxShellTests) ... ok
+test_arm64_kernel_and_userspace_required (test_deployment.LinuxShellTests) ... ok
+test_failed_update_health_check_rolls_back_running_services (test_deployment.LinuxShellTests) ... ok
+test_install_defaults_preserve_existing_configuration (test_deployment.LinuxShellTests) ... ok
+test_missing_dependency (test_deployment.LinuxShellTests) ... ok
+test_missing_serial_device (test_deployment.LinuxShellTests) ... ok
+test_runtime_profile_requires_explicit_supported_selection (test_deployment.LinuxShellTests) ... ok
+test_unsupported_os (test_deployment.LinuxShellTests) ... ok
+test_changes_heartbeat_rotation_and_corrupt_evidence (test_hardware_health.EvidenceTests) ... ok
+test_concurrent_evidence_writer_is_rejected (test_hardware_health.EvidenceTests) ... ok
+test_restart_and_boot_change_are_distinct_cause_unknown (test_hardware_health.EvidenceTests) ... ok
+test_storage_failure_not_silently_healthy (test_hardware_health.EvidenceTests) ... ok
+test_observer_has_only_diagnostic_publisher_no_clients (test_hardware_health.NonActuationTests) ... ok
+test_bitmask_current_and_historical (test_hardware_health.ProviderTests) ... ok
+test_invalid_thresholds_rejected (test_hardware_health.ProviderTests) ... ok
+test_missing_malformed_timeout_and_nonfinite_unknown (test_hardware_health.ProviderTests) ... ok
+test_no_shell_and_bounded_query (test_hardware_health.ProviderTests) ... ok
+test_normal_and_explicit_unsupported (test_hardware_health.ProviderTests) ... ok
+test_serial_missing_permissions_and_unconfigured (test_hardware_health.ProviderTests) ... ok
+test_temperature_thresholds_and_stale_future_samples (test_hardware_health.ProviderTests) ... ok
+test_battery_unavailable_nan_and_reported_faults (test_hardware_health.TelemetryTests) ... ok
+test_normal_loss_and_publisher_ambiguity (test_hardware_health.TelemetryTests) ... ok
+test_source_replay_future_backward_clock_and_missing_flags (test_hardware_health.TelemetryTests) ... ok
+test_observer_publishes_unknown_faults_loss_and_persistent_evidence (test_hardware_health_ros.HardwareDiagnosticsROSTests) ... ok
+test_disconnected_launch_and_service_interlocks (test_passive_ros.PassiveLaunchTests) ... [INFO] [launch]: All log files can be found below /home/hoang/.ros/log/2026-12-16-20-25-32-027464-DESKTOP-S8FK48P-1833
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: CM5 monitoring only. PX4 commands and mission requests are disabled.
+[INFO] [px4_interface_node-1]: process started with pid [1885]
+[INFO] [safety_monitor-2]: process started with pid [1887]
+[INFO] [state_machine_manager-3]: process started with pid [1889]
+[safety_monitor-2] [INFO] [1797474334.631712784] [safety_monitor]: Safety permissions publishing at 10 Hz; RC=yes GCS=yes GNSS=yes required
+[state_machine_manager-3] [INFO] [1797474334.639724583] [state_machine_manager]: Mission manager started in STANDBY; passive observation only
+[px4_interface_node-1] [INFO] [1797474334.645302978] [px4_interface_node]: PX4 interface profile=modern_px4; publishing /drone/state at 10 Hz; command services disabled (read-only).
+[safety_monitor-2] [INFO] [1797474334.731778709] [safety_monitor]: Safety level 0: Waiting for /drone/state
+[ERROR] [launch]: Caught exception in launch (see debug for traceback): __enter__
+Exception ignored in: <function Executor.__del__ at 0x7ca98def6830>
+Traceback (most recent call last):
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 272, in __del__
+    if self._sigint_gc is not None:
+AttributeError: 'SingleThreadedExecutor' object has no attribute '_sigint_gc'
+[INFO] [state_machine_manager-3]: sending signal 'SIGINT' to process[state_machine_manager-3]
+[INFO] [safety_monitor-2]: sending signal 'SIGINT' to process[safety_monitor-2]
+[INFO] [px4_interface_node-1]: sending signal 'SIGINT' to process[px4_interface_node-1]
+[state_machine_manager-3] [INFO] [1797474334.775224005] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[safety_monitor-2] [INFO] [1797474334.775593860] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[px4_interface_node-1] [INFO] [1797474334.775958913] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [safety_monitor-2]: process has finished cleanly [pid 1887]
+[INFO] [px4_interface_node-1]: process has finished cleanly [pid 1885]
+[INFO] [state_machine_manager-3]: process has finished cleanly [pid 1889]
+FAIL
+Staged 184 firmware message schemas
+test_dds_config_changes_fail (test_schema_profiles.FirmwareTests) ... ok
+test_duplicates_and_unexpected_optional_publications (test_schema_profiles.FirmwareTests) ... ok
+test_exact_legacy_contract_and_unversioned_schemas (test_schema_profiles.FirmwareTests) ... ok
+test_installed_staged_and_archived_schema_changes_fail (test_schema_profiles.FirmwareTests) ... ok
+test_legacy_does_not_weaken_modern_versions (test_schema_profiles.FirmwareTests) ... ok
+test_missing_required_publications (test_schema_profiles.FirmwareTests) ... ok
+test_missing_versions_are_not_proof_of_compatibility (test_schema_profiles.FirmwareTests) ... ok
+test_modern_version_declaration_keeps_its_type_contract (test_schema_profiles.FirmwareTests) ... ok
+test_profile_firmware_and_compiled_profile_mismatches (test_schema_profiles.FirmwareTests) ... ok
+test_referenced_constants_and_nested_dependencies (test_schema_profiles.FirmwareTests) ... ok
+test_rewritten_manifest_cannot_redefine_pinned_legacy_inputs (test_schema_profiles.FirmwareTests) ... ok
+test_wrong_commit_rejected_before_preparation (test_schema_profiles.FirmwareTests) ... ok
+test_wrong_dds_types (test_schema_profiles.FirmwareTests) ... ok
+test_real_modern_preparation_and_verification (test_schema_profiles.ModernFirmwareTests) ... Staged 271 firmware message schemas
+ok
+test_cli_requires_explicit_profile (test_schema_profiles.ProfileTests) ... ok
+test_passive_health_never_requires_unavailable_streams (test_schema_profiles.ProfileTests) ... ok
+test_unknown_profile_and_legacy_pin_fail_closed (test_schema_profiles.ProfileTests) ... ok
+test_failed_process_restarts_with_unit_policy (test_systemd.SystemdTests) ... skipped 'requires systemd user manager'
+
+======================================================================
+FAIL: test_disconnected_launch_and_service_interlocks (test_passive_ros.PassiveLaunchTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/Users/hoang/.codex/worktrees/hardware-health-diagnostics/drone_project/deployment/cm5/tests/test_passive_ros.py", line 65, in test_disconnected_launch_and_service_interlocks
+    self.assertTrue(diagnostics)
+AssertionError: [] is not true
+
+----------------------------------------------------------------------
+Ran 53 tests in 21.254s
+
+FAILED (failures=1, skipped=1)
+PX4 4a0e65f2331b23b9c8352656e9ccb6edeaea5d6c, profile=legacy_1_14_passive, 184 verified schemas
+PX4 97a3c7f01793e2b0b9e5a30425b8e88e69741f27, profile=modern_px4, 272 verified schemas

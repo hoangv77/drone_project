@@ -1,0 +1,27 @@
+test_observer_publishes_unknown_faults_loss_and_persistent_evidence (test_hardware_health_ros.HardwareDiagnosticsROSTests) ... ok
+test_disconnected_launch_and_service_interlocks (test_passive_ros.PassiveLaunchTests) ... [INFO] [launch]: All log files can be found below /home/hoang/.ros/log/2026-12-16-20-29-11-148459-DESKTOP-S8FK48P-17021
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: CM5 monitoring only. PX4 commands and mission requests are disabled.
+[INFO] [px4_interface_node-1]: process started with pid [17048]
+[INFO] [safety_monitor-2]: process started with pid [17050]
+[INFO] [state_machine_manager-3]: process started with pid [17052]
+[safety_monitor-2] [INFO] [1797474553.704167310] [safety_monitor]: Safety permissions publishing at 10 Hz; RC=yes GCS=yes GNSS=yes required
+[px4_interface_node-1] [INFO] [1797474553.706240606] [px4_interface_node]: PX4 interface profile=modern_px4; publishing /drone/state at 10 Hz; command services disabled (read-only).
+[state_machine_manager-3] [INFO] [1797474553.720625175] [state_machine_manager]: Mission manager started in STANDBY; passive observation only
+[safety_monitor-2] [INFO] [1797474553.804320768] [safety_monitor]: Safety level 0: Waiting for /drone/state
+[safety_monitor-2] [INFO] [1797474553.904287533] [safety_monitor]: Safety level 3: PX4 vehicle status missing/stale; PX4 local position missing/stale; PX4 battery telemetry missing/stale; PX4 land detection missing/stale; PX4 failsafe flags missing/stale; Local position or velocity estimate unavailable/invalid; Required operator link lost or unavailable; Required GNSS unavailable/invalid; Battery measurement unavailable/invalid; PX4 preflight checks have not passed; Safety enabled or calibration active; Launch requires disarmed, confirmed landed state; Current mode does not permit launch; Battery does not meet launch reserve requirements
+[INFO] [state_machine_manager-3]: sending signal 'SIGINT' to process[state_machine_manager-3]
+[INFO] [safety_monitor-2]: sending signal 'SIGINT' to process[safety_monitor-2]
+[INFO] [px4_interface_node-1]: sending signal 'SIGINT' to process[px4_interface_node-1]
+[state_machine_manager-3] [INFO] [1797474555.647176909] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[safety_monitor-2] [INFO] [1797474555.647833578] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[px4_interface_node-1] [INFO] [1797474555.648331815] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [safety_monitor-2]: process has finished cleanly [pid 17050]
+[INFO] [px4_interface_node-1]: process has finished cleanly [pid 17048]
+[INFO] [state_machine_manager-3]: process has finished cleanly [pid 17052]
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 7.303s
+
+OK

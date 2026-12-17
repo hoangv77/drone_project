@@ -1,5 +1,9 @@
 # CM5 passive deployment
 
+Read-only OS/PX4 health diagnostics run inside the existing onboard graph guard.
+See [hardware health report](../../HARDWARE_HEALTH_REPORT.md) for configuration,
+evidence storage and limitations.
+
 PX4 firmware contracts are explicit: `modern_px4` preserves the modern SITL ABI;
 `legacy_1_14_passive` pins vendor PX4 1.14.3 and forces telemetry-only operation.
 See [compatibility profiles and validation](COMPATIBILITY.md) before building.

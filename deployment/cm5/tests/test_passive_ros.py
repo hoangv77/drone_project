@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 import signal
 import subprocess
+import tempfile
 import time
 import unittest
 
@@ -25,13 +26,22 @@ class PassiveLaunchTests(unittest.TestCase):
         self.addCleanup(rclpy.shutdown)
         probe = rclpy.create_node('cm5_passive_test')
         self.addCleanup(probe.destroy_node)
-        mission, drone, safety = [], [], []
+        from diagnostic_msgs.msg import DiagnosticArray
+        mission, drone, safety, diagnostics = [], [], [], []
+        probe.create_subscription(DiagnosticArray, '/diagnostics', diagnostics.append, 10)
         probe.create_subscription(MissionState, '/drone/mission_state', mission.append, 10)
         probe.create_subscription(DroneState, '/drone/state', drone.append, qos_profile_sensor_data)
         probe.create_subscription(SafetyStatus, '/drone/safety_status', safety.append, qos_profile_sensor_data)
         profile = os.environ['PX4_COMPATIBILITY_PROFILE']
+        config_directory = tempfile.TemporaryDirectory()
+        self.addCleanup(config_directory.cleanup)
+        health_config = Path(config_directory.name) / 'health.json'
+        import json
+        health_config.write_text(json.dumps({'evidence_directory': str(Path(config_directory.name) / 'evidence'),
+                                            'temperature_path': '/nonexistent/cm5-temperature',
+                                            'vcgencmd': '/nonexistent/vcgencmd'}))
         launch = subprocess.Popen(['ros2', 'launch', str(CM5 / 'launch/onboard.launch.py'),
-                                   f'compatibility_profile:={profile}'],
+                                   f'compatibility_profile:={profile}', f'health_config:={health_config}'],
                                   start_new_session=True)
 
         def stop():
@@ -49,6 +59,15 @@ class PassiveLaunchTests(unittest.TestCase):
             self.assertIsNone(launch.poll())
             rclpy.spin_once(probe, timeout_sec=0.2)
         self.assertTrue(mission and drone)
+        deadline = time.monotonic() + 5
+        while not diagnostics and time.monotonic() < deadline:
+            rclpy.spin_once(probe, timeout_sec=0.1)
+        self.assertTrue(diagnostics)
+        hardware = {entry.name: entry for entry in diagnostics[-1].status}
+        self.assertEqual(hardware['hardware/fc_5v_rail'].level, bytes([3]))
+        self.assertEqual(hardware['hardware/battery'].level, bytes([3]))
+        self.assertFalse(any(topic.startswith('/fmu/in/') and probe.count_publishers(topic)
+                             for topic, _ in probe.get_topic_names_and_types()))
         self.assertFalse(drone[-1].status_fresh)
         self.assertEqual(mission[-1].current_state, MissionState.STANDBY)
 

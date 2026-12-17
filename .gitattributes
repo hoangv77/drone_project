@@ -1,3 +1,6 @@
+# Deployment entry points run under Linux even from Windows worktrees.
+deployment/cm5/**/*.sh text eol=lf
+deployment/cm5/*.sh text eol=lf
 # The SITL entry point is executed by Linux Bash from Windows checkouts.
 drone_project/simulation/tools/*.sh text eol=lf
 docs/qa/phase2b/*.sh text eol=lf

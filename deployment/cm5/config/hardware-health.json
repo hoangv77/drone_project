@@ -1,0 +1,14 @@
+{
+  "thresholds": {
+    "temperature_warn_c": 75.0,
+    "temperature_error_c": 85.0,
+    "battery_warn_fraction": 0.30,
+    "battery_error_fraction": 0.10,
+    "os_max_age_s": 3.0,
+    "telemetry_timeout_s": 0.5
+  },
+  "temperature_path": "/sys/class/thermal/thermal_zone0/temp",
+  "boot_id_path": "/proc/sys/kernel/random/boot_id",
+  "vcgencmd": "/usr/bin/vcgencmd",
+  "evidence_directory": "/var/lib/drone-runtime/health"
+}
