@@ -54,6 +54,7 @@ exec 9< /opt/drone
 flock -n 9 || die "Another install, build or update is running."
 scripts=$candidate/source/deployment/cm5
 load_runtime_config
+python3 "$here/runtime_config.py" /etc/drone/drone.env --release "$candidate" >/dev/null
 bash "$scripts/verify.sh" build "$candidate" "$PX4_COMPATIBILITY_PROFILE"
 commit=$(cat "$candidate/commit")
 activation=/opt/drone/recovery/activation.py

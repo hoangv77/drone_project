@@ -21,7 +21,7 @@ if ! dpkg-query -W -f='${db:Status-Status}' ros2-apt-source 2>/dev/null | grep -
 fi
 sudo apt-get update
 sudo apt-get install -y git build-essential cmake python3-colcon-common-extensions \
-    python3-rosdep python3-yaml libspdlog-dev libssl-dev libtinyxml2-dev ros-humble-ros-base \
+    python3-rosdep python3-yaml libspdlog-dev libssl-dev libtinyxml2-dev binutils ros-humble-ros-base \
     ros-humble-fastrtps ros-humble-fastcdr ros-humble-rmw-fastrtps-cpp
 if [[ ${DRONE_WITH_VISION:-0} == 1 ]]; then
     sudo apt-get install -y ffmpeg ros-humble-camera-calibration
@@ -68,11 +68,16 @@ if [[ ! -x $agent/bin/MicroXRCEAgent ]]; then
     cmake --build "$work/build" --parallel 1
     cmake --install "$work/build"
     source_ros
+    require_dds_abi
     dependencies=$(ldd "$work/install/bin/MicroXRCEAgent")
     [[ $dependencies != *'not found'* ]] || die "Agent library dependencies unresolved: $dependencies"
     sudo test ! -e "$agent" || die "Incomplete agent prefix $agent. Inspect it before retrying."
+    printf '%s\n' "$agent_commit" > "$work/install/source.commit"
+    (cd "$work/install" && sha256sum bin/MicroXRCEAgent > binary.sha256)
     sudo mv -T "$work/install" "$agent"
     sudo chown -R root:root "$agent"
 fi
-[[ -x $agent/bin/MicroXRCEAgent ]] || die "Agent installation incomplete."
+source_ros
+require_dds_abi
+require_agent
 printf 'Installed dependencies and unit files. Configure /etc/drone/drone.env, then build and activate a release.\n'

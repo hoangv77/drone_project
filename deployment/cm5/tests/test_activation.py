@@ -25,6 +25,19 @@ class ActivationTest(unittest.TestCase):
             path = Path(value)
             path.mkdir(parents=True)
             (path / 'verified').touch()
+            for name in ('commit', 'schema.json', 'install/local_setup.bash',
+                         'source/deployment/cm5/run.sh', 'source/deployment/cm5/verify.sh'):
+                target = path / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.touch()
+
+    def test_incomplete_marker_only_release_cannot_activate(self):
+        t = self.transaction
+        path = Path(self.new) / 'install/local_setup.bash'
+        path.unlink()
+        with self.assertRaisesRegex(ValueError, 'Incomplete release'):
+            t.run('prepare', self.new)
+        self.assertFalse(t.current.exists())
 
     def activate_old(self):
         t = self.transaction

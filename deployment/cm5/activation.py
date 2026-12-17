@@ -30,6 +30,10 @@ class Activation:
         if (path.parent != self.root / 'releases' or path.resolve() != path
                 or not (path / 'verified').is_file()):
             raise ValueError(f'Release unavailable or unverified: {value}')
+        for name in ('commit', 'schema.json', 'install/local_setup.bash',
+                     'source/deployment/cm5/run.sh', 'source/deployment/cm5/verify.sh'):
+            if not (path / name).is_file():
+                raise ValueError(f'Incomplete release {value}: missing {name}')
         return path
 
     def read(self):

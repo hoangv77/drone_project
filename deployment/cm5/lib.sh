@@ -37,9 +37,10 @@ load_runtime_config() {
     # The operator-owned file uses assignments compatible with both bash and systemd.
     local file=/etc/drone/drone.env
     [[ -r $file ]] || die "Missing $file. Run install.sh and configure the transport."
-    set -a
-    . "$file"
-    set +a
+    local assignments
+    assignments=$(python3 "$here/runtime_config.py" "$file") || die "Invalid runtime configuration."
+    # Only the validated parser's shell-quoted exports are evaluated.
+    eval "$assignments"
     case ${PX4_COMPATIBILITY_PROFILE:-} in modern_px4|legacy_1_14_passive) ;;
         *) die "Set explicit PX4_COMPATIBILITY_PROFILE=modern_px4 or legacy_1_14_passive in $file." ;;
     esac
@@ -47,6 +48,27 @@ load_runtime_config() {
     [[ -r /etc/drone/fastdds.xml ]] || die "Missing the Fast DDS loopback profile."
     export ROS_LOCALHOST_ONLY=1 RMW_IMPLEMENTATION=rmw_fastrtps_cpp
     export FASTRTPS_DEFAULT_PROFILES_FILE=/etc/drone/fastdds.xml
+}
+require_dds_abi() {
+    local version
+    version=$(dpkg-query -W -f='${Version}' ros-humble-fastrtps) || die "Missing Humble Fast DDS."
+    [[ $version =~ ^([0-9]+:)?2\.6\. ]] || die "Humble requires Fast DDS 2.6.x; found $version."
+    version=$(dpkg-query -W -f='${Version}' ros-humble-fastcdr) || die "Missing Humble Fast CDR."
+    [[ $version =~ ^([0-9]+:)?1\. ]] || die "Humble requires Fast CDR 1.x; found $version."
+}
+# ldd is used only on trusted binaries built by this release pipeline.
+require_libraries() {
+    local dependencies
+    dependencies=$(ldd "$1" 2>&1) || die "Cannot resolve shared libraries for $1: $dependencies"
+    [[ $dependencies != *'not found'* ]] || die "Missing shared libraries for $1: $dependencies"
+}
+require_agent() {
+    local prefix=/opt/drone/agent-v2.4.2
+    [[ -x $prefix/bin/MicroXRCEAgent ]] || die "Agent missing at $prefix. Run install.sh."
+    [[ -r $prefix/source.commit && $(cat "$prefix/source.commit") == 57d086216d01ec43121845d385894a25987f8a2c ]] ||
+        die "Agent provenance missing or wrong; reinstall the pinned v2.4.2 Agent."
+    (cd "$prefix" && sha256sum --status -c binary.sha256) || die "Agent binary integrity check failed."
+    require_libraries "$prefix/bin/MicroXRCEAgent"
 }
 # Preserve existing operator configuration. Unit files also require comparison.
 install_default() {

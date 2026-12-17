@@ -2,7 +2,9 @@
 Description=Drone onboard passive ROS 2 stack
 Wants=drone-agent.service
 After=drone-agent.service
-StartLimitIntervalSec=0
+StartLimitIntervalSec=300
+StartLimitBurst=3
+RequiresMountsFor=/opt/drone /etc/drone
 
 [Service]
 Type=exec
@@ -13,8 +15,8 @@ EnvironmentFile=/etc/drone/drone.env
 ExecStartPre=+/usr/bin/python3 -I /opt/drone/recovery/activation.py boot
 ExecStart=/usr/bin/python3 -I /opt/drone/recovery/activation.py launch stack
 ReadWritePaths=/opt/drone/state
-Restart=always
-RestartSec=5s
+Restart=on-failure
+RestartSec=15s
 TimeoutStopSec=30s
 NoNewPrivileges=true
 ProtectSystem=strict

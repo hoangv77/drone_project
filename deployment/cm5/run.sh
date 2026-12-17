@@ -9,12 +9,11 @@ source_ros
 case ${1:-} in
     agent)
         agent=/opt/drone/agent-v2.4.2/bin/MicroXRCEAgent
-        [[ -x $agent ]] || die "Agent missing at $agent. Run install.sh."
+        require_agent
         case ${PX4_TRANSPORT:-} in
             serial|usb)
                 device=${PX4_SERIAL_DEVICE:-}
-                [[ $device == /dev/* && -c $device ]] || die "Serial device missing: $device"
-                [[ -r $device && -w $device ]] || die "Serial access denied: $device"
+                python3 "$here/runtime_config.py" /etc/drone/drone.env --device >/dev/null
                 [[ ${PX4_BAUD_RATE:-} =~ ^[1-9][0-9]{2,6}$ ]] || die "Invalid PX4_BAUD_RATE."
                 exec "$agent" serial -D "$device" -b "$PX4_BAUD_RATE"
                 ;;
@@ -28,7 +27,11 @@ case ${1:-} in
         esac
         ;;
     stack)
+        python3 "$here/runtime_config.py" /etc/drone/drone.env --release "$here/../../.." >/dev/null
         source_overlay "$here/../../.."
+        for executable in px4_interface_node/px4_interface_node safety_monitor/safety_monitor state_machine_manager/state_machine_manager; do
+            require_libraries "$here/../../../install/lib/$executable"
+        done
         python3 "$here/schema.py" verify "$here/../../.." "$(ros2 pkg prefix px4_msgs)" \
             --profile "$PX4_COMPATIBILITY_PROFILE"
         exec ros2 launch "$here/launch/onboard.launch.py" \

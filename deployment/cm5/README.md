@@ -1,5 +1,9 @@
 # CM5 passive deployment
 
+For the H743 V2 candidate and reproducible disconnected preparation, use
+[the offline procedure](OFFLINE_DEPLOYMENT.md) and
+[deployment report](../../H743_CM5_DEPLOYMENT_REPORT.md).
+
 PX4 firmware contracts are explicit: `modern_px4` preserves the modern SITL ABI;
 `legacy_1_14_passive` pins vendor PX4 1.14.3 and forces telemetry-only operation.
 See [compatibility profiles and validation](COMPATIBILITY.md) before building.
@@ -34,9 +38,9 @@ For the 24.04 host, set up LXD on the CM5 and create an unprivileged system cont
 ```bash
 sudo snap install lxd --channel=5.21/stable
 sudo lxd init
-sudo lxc launch ubuntu:22.04 drone-humble
-sudo lxc config set drone-humble boot.autostart true
-sudo lxc exec drone-humble -- sudo -iu ubuntu
+sudo lxc launch ubuntu:22.04 drone-ros2
+sudo lxc config set drone-ros2 boot.autostart true
+sudo lxc exec drone-ros2 -- sudo -iu ubuntu
 cat /etc/os-release
 uname -m; dpkg --print-architecture
 ```
@@ -44,8 +48,8 @@ uname -m; dpkg --print-architecture
 The container uses the host kernel, so confirm the device works on the host before passing it through. For UART or USB serial, add only the selected character device. Set `DEVICE_ON_HOST` to the actual stable path on the CM5. Run this on the host and configure `PX4_SERIAL_DEVICE=/dev/px4` inside the container. Verify device permissions and reconnect behavior on your carrier. [LXD guest compatibility](https://documentation.ubuntu.com/lxd/latest/guest-os-compatibility/), [LXD character devices](https://canonical.com/lxd/docs/stable-5.21/reference/devices_unix_char/)
 
 ```bash
-GID=$(sudo lxc exec drone-humble -- getent group dialout | cut -d: -f3)
-sudo lxc config device add drone-humble px4 unix-char source="$DEVICE_ON_HOST" \
+GID=$(sudo lxc exec drone-ros2 -- getent group dialout | cut -d: -f3)
+sudo lxc config device add drone-ros2 px4 unix-char source="$DEVICE_ON_HOST" \
     path=/dev/px4 gid="$GID" mode=0660 required=false
 ```
 
@@ -154,7 +158,7 @@ SSH to the CM5 and enter Jammy if using LXD. Use the same operator account and a
 
 ```bash
 ssh OPERATOR@CM5_ADDRESS
-# For LXD: sudo lxc exec drone-humble -- sudo -iu ubuntu
+# For LXD: sudo lxc exec drone-ros2 -- sudo -iu ubuntu
 cd ~/drone_project
 bash deployment/cm5/update.sh "$APPROVED_GIT_REF" "$PX4_SOURCE" "$PX4_COMMIT" "$PROFILE"
 bash deployment/cm5/verify.sh passive "$RELEASE" "$PROFILE"

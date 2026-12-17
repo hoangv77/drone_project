@@ -14,7 +14,9 @@ trap 'printf "FAIL verification aborted at line %s\n" "$LINENO" >&2' ERR
 # Run in a subshell so die() contributes a check result.
 if (require_platform); then echo 'PASS ARM64 Ubuntu 22.04'; else echo 'FAIL operating environment'; exit 1; fi
 source_ros
+require_dds_abi
 source_overlay "$release"
+require_agent
 echo 'PASS Humble and deployment overlay loaded'
 for executable in 'px4_interface_node px4_interface_node' 'safety_monitor safety_monitor' \
     'state_machine_manager state_machine_manager' 'state_machine_manager throw_launch_manager'; do
@@ -22,6 +24,8 @@ for executable in 'px4_interface_node px4_interface_node' 'safety_monitor safety
     prefix=$(ros2 pkg prefix "$pkg")
     [[ $(realpath "$prefix") == "$(realpath "$release/install")" &&
        -x $prefix/lib/$pkg/$name ]] || die "FAIL missing deployed executable $pkg/$name"
+    readelf -h "$prefix/lib/$pkg/$name" | grep -q 'Machine:.*AArch64' || die "FAIL executable is not AArch64: $pkg/$name"
+    require_libraries "$prefix/lib/$pkg/$name"
 done
 for interface in px4_msgs/msg/FailsafeFlags px4_msgs/msg/VehicleStatus \
     px4_interface_node/msg/DroneState px4_interface_node/srv/ExecuteCommand \
