@@ -1,0 +1,61 @@
+--- development/Tools/setup/requirements.txt
++++ stable/Tools/setup/requirements.txt
+@@ -17,7 +17,7 @@
+ psutil
+ pycryptodome
+ pygments
+-pymavlink>=2.4.42
++pymavlink
+ pynacl
+ pyros-genmsg
+ pyserial
+--- development/src/modules/simulation/gz_bridge/server.config
++++ stable/src/modules/simulation/gz_bridge/server.config
+@@ -8,13 +8,8 @@
+     <plugin entity_name="*" entity_type="world" filename="gz-sim-air-pressure-system" name="gz::sim::systems::AirPressure"/>
+     <plugin entity_name="*" entity_type="world" filename="gz-sim-air-speed-system" name="gz::sim::systems::AirSpeed"/>
+     <plugin entity_name="*" entity_type="world" filename="gz-sim-apply-link-wrench-system" name="gz::sim::systems::ApplyLinkWrench"/>
+-    <plugin entity_name="*" entity_type="world" filename="gz-sim-wind-effects-system" name="gz::sim::systems::WindEffects"/>
+     <plugin entity_name="*" entity_type="world" filename="gz-sim-navsat-system" name="gz::sim::systems::NavSat"/>
+-    <plugin entity_name="*" entity_type="world" filename="gz-sim-magnetometer-system" name="gz::sim::systems::Magnetometer">
+-      <!-- Field in tesla, in the sensor frame with a correct earth frame (gz-sim PR #2460) -->
+-      <use_units_gauss>false</use_units_gauss>
+-      <use_earth_frame_ned>false</use_earth_frame_ned>
+-    </plugin>
++    <plugin entity_name="*" entity_type="world" filename="gz-sim-magnetometer-system" name="gz::sim::systems::Magnetometer"/>
+     <plugin entity_name="*" entity_type="world" filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+       <render_engine>ogre2</render_engine>
+     </plugin>
+--- development/ROMFS/px4fmu_common/init.d-posix/px4-rc.gzsim
++++ stable/ROMFS/px4fmu_common/init.d-posix/px4-rc.gzsim
+@@ -1,15 +1,5 @@
+ #!/bin/sh
+ # shellcheck disable=SC2154
+-
+-# Setup gz environment variables. This comes first because on macOS it
+-# also puts the gz from Tools/setup/macos/pixi.toml on PATH.
+-  if [ -f ./gz_env.sh ]; then
+-      . ./gz_env.sh
+-  elif [ -f ../gz_env.sh ]; then
+-      . ../gz_env.sh
+-  elif [ -f ../../gz_env.sh ]; then
+-      . ../../gz_env.sh
+-  fi
+ 
+ # Enforce minimum gz version as Harmonic (gz-sim8)
+ MIN_GZ_VERSION="8.0.0"
+@@ -46,6 +36,14 @@
+ 
+ 	# shellcheck disable=SC2153
+ 	if [ -z "${gz_world}" ] && [ -n "${PX4_GZ_WORLD}" ]; then
++
++		# Setup gz environment variables
++		if [ -f ./gz_env.sh ]; then
++			. ./gz_env.sh
++
++		elif [ -f ../gz_env.sh ]; then
++			. ../gz_env.sh
++		fi
+ 
+ 		echo "INFO  [init] Starting gazebo with world: ${PX4_GZ_WORLDS}/${PX4_GZ_WORLD}.sdf"
+ 

@@ -1,0 +1,88 @@
+test_dispatch_clock_is_independent_of_source_watermark (test_ack_proof.AckProofTests) ... ok
+test_malformed_request_or_event_interval_is_not_proof (test_ack_proof.AckProofTests) ... ok
+test_missing_duplicate_delayed_and_reordered_acks (test_ack_proof.AckProofTests) ... ok
+test_only_unique_ack_with_independent_token_and_event_interval_correlates (test_ack_proof.AckProofTests) ... ok
+test_source_session_and_original_time_fences_still_apply (test_ack_proof.AckProofTests) ... ok
+test_wall_steady_discontinuity_cannot_prove_an_ack (test_ack_proof.AckProofTests) ... ok
+test_missing_stale_foreign_or_discontinuous_sample_is_unusable (test_ack_proof.NativeClockIntervalTests) ... ok
+test_pointwise_bound_retains_nonzero_uncertainty_even_with_zero_dds_rtt (test_ack_proof.NativeClockIntervalTests) ... ok
+test_failed_preflight_retains_false_report_without_spawning (test_baseline.BaselineTests) ... ok
+test_failed_setup_preserves_logs_and_cannot_reuse_directory (test_baseline.BaselineTests) ... ok
+test_manifest_uses_full_commits_and_preserves_rollback (test_baseline.BaselineTests) ... ok
+test_network_must_be_loopback_only_and_no_other_sitl (test_baseline.BaselineTests) ... ok
+test_schema_identity_and_versioned_topic (test_baseline.BaselineTests) ... ok
+test_translated_telemetry_requires_fresh_advancing_single_source (test_baseline.BaselineTests) ... ok
+test_wrong_firmware_dirty_or_incomplete_submodules_refuse (test_baseline.BaselineTests) ... ok
+test_nonfinite_and_noninteger_clock_samples_fail_closed (test_clock.ClockTests) ... ok
+test_pulse_and_accumulated_drift_fail (test_clock.ClockTests) ... ok
+test_raw_clock_step_cannot_be_hidden_by_serialized_step_field (test_clock.ClockTests) ... ok
+test_sampling_gap_cannot_validate_clock (test_clock.ClockTests) ... ok
+test_steady_and_empty (test_clock.ClockTests) ... ok
+test_contact_force_is_not_claimed_as_solver_impulse (test_diagnostics.DiagnosticsTests) ... ok
+test_coverage_needs_continuous_fresh_simulator_observations (test_diagnostics.DiagnosticsTests) ... ok
+test_incomplete_and_nonfinite_velocity_cannot_qualify (test_diagnostics.DiagnosticsTests) ... ok
+test_arm_disarm_and_preflight_status (test_evidence.EvidenceTests) ... ok
+test_contact_free_requires_complete_advancing_truth (test_evidence.EvidenceTests) ... ok
+test_ground_checks_require_coherent_native_estimator_and_safety_signals (test_evidence.EvidenceTests) ... ok
+test_impact_is_latched_after_pose_loss (test_evidence.EvidenceTests) ... ok
+test_land_ack_and_later_land_status_required (test_evidence.EvidenceTests) ... ok
+test_latched_stabilization_cannot_hide_later_failure (test_evidence.EvidenceTests) ... ok
+test_missing_observation_and_false_readiness_restart_dwell (test_evidence.EvidenceTests) ... ok
+test_native_calibration_transient_restarts_startup_dwell (test_evidence.EvidenceTests) ... ok
+test_progress_and_retry_do_not_reuse_evidence (test_evidence.EvidenceTests) ... ok
+test_qualified_dwell_is_invalid_after_writer_replacement_or_loss (test_evidence.EvidenceTests) ... ok
+test_readiness_records_secondary_prerequisite_and_native_query_expiry (test_evidence.EvidenceTests) ... ok
+test_readiness_reports_first_prerequisite_and_resets_after_success (test_evidence.EvidenceTests) ... ok
+test_stamp_progress_and_source_age (test_evidence.EvidenceTests) ... ok
+test_clock_probe_cpu_is_excluded_from_workload (test_lab_gate.LabGateTests) ... ok
+test_individual_pass_requires_qualified_clock_and_partial_file_is_retained (test_lab_gate.LabGateTests) ... ok
+test_monitor_must_cover_workload_end (test_lab_gate.LabGateTests) ... ok
+test_only_current_passed_ctest_markers_count (test_lab_gate.LabGateTests) ... ok
+test_short_failed_or_missing_clock_cannot_qualify (test_lab_gate.LabGateTests) ... ok
+test_mode_loss_cannot_confirm_active_route (test_mission_observer.MissionObserverTests) ... ok
+test_packet_wrap_and_capture_gap (test_mission_observer.MissionObserverTests) ... ok
+test_pause_and_resume_require_coherent_vehicle_and_mission_mode (test_mission_observer.MissionObserverTests) ... ok
+test_plan_replacement_clears_previous_reach_and_landing_epoch (test_mission_observer.MissionObserverTests) ... ok
+test_read_only_cli_decodes_mavlink_bytes_and_rejects_bad_crc (test_mission_observer.MissionObserverTests) ... ok
+test_reconnection_does_not_inherit_completion_or_ground_state (test_mission_observer.MissionObserverTests) ... ok
+test_reordered_delayed_and_foreign_messages_cannot_renew_evidence (test_mission_observer.MissionObserverTests) ... ok
+test_rtl_and_landing_require_distinct_fresh_ground_evidence (test_mission_observer.MissionObserverTests) ... ok
+test_timeout_cannot_be_rescued_by_late_completion (test_mission_observer.MissionObserverTests) ... ok
+test_unknown_legacy_fields_and_inconsistent_count (test_mission_observer.MissionObserverTests) ... ok
+test_waypoint_progress_requires_explicit_native_completion (test_mission_observer.MissionObserverTests) ... ok
+test_generated_motor_allocation_matches_flu_to_frd (test_model.ModelTest) ... ok
+test_mass_and_parallel_axis_inertia (test_model.ModelTest) ... ok
+test_native_parser_rejects_partial_and_accepts_boolean (test_model.ModelTest) ... ok
+test_native_source_age_is_required_and_bounded (test_model.ModelTest) ... ok
+test_scenarios_preserve_threshold_and_no_release_failures (test_model.ModelTest) ... ok
+test_exact_nominal_and_no_release_controls (test_release_envelope.ReleaseEnvelopeTests) ... ok
+test_missing_invalid_and_nonfinite_inputs_fail_closed (test_release_envelope.ReleaseEnvelopeTests) ... ok
+test_proposed_sweep_refuses_unqualified_conditions (test_release_envelope.ReleaseEnvelopeTests) ... ok
+test_yaw_and_wing_assertion_are_not_implicit (test_release_envelope.ReleaseEnvelopeTests) ... ok
+test_exit_zero_armed_fault_preserves_evidence_and_fails (test_suite.SuiteTests) ... ok
+test_hung_scenario_deadline_terminates_owned_groups_before_waiting (test_suite.SuiteTests) ... ok
+test_missing_metrics_and_dependency_failure_preserve_evidence (test_suite.SuiteTests) ... ok
+test_process_exit_distinguishes_refusal_abort_and_forced_shutdown (test_suite.SuiteTests) ... ok
+test_scenario_sigabrt_is_retained_and_not_signaled_again (test_suite.SuiteTests) ... ok
+test_wrong_scenario_metrics_cannot_pass (test_suite.SuiteTests) ... ok
+test_ground_recovery_cannot_pass_when_native_terminal_evidence_times_out (test_verdict.VerdictTests) ... ok
+test_malformed_and_audited_outcomes_fail (test_verdict.VerdictTests) ... ok
+test_nominal (test_verdict.VerdictTests) ... ok
+test_nominal_missing_evidence_and_suite_identity (test_verdict.VerdictTests) ... ok
+test_read_only_diagnostics_cannot_hide_contact_or_missing_coverage (test_verdict.VerdictTests) ... ok
+test_recovery_and_rejection (test_verdict.VerdictTests) ... ok
+test_unsafe_reasons_survive_execution_failure (test_verdict.VerdictTests) ... ok
+
+----------------------------------------------------------------------
+Ran 74 tests in 1.511s
+
+OK
+{
+  "passive_checks_passed": false,
+  "environment_qualified": false,
+  "flight_qualified": false,
+  "diagnostic_existing_build": true,
+  "error": "RuntimeError: Dependency preflight failed; inspect preflight.json",
+  "processes": {},
+  "shutdown_passed": false
+}

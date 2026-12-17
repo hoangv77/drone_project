@@ -1,0 +1,14 @@
+{
+  "parent_pid": 1298,
+  "pid": 1695,
+  "argv": [
+    "gz",
+    "sim",
+    "-r",
+    "-s",
+    "/home/hoang/PX4-Autopilot/Tools/simulation/gz/worlds/default.sdf"
+  ],
+  "signal": "SIGTERM",
+  "monotonic_ns": 1351534607803,
+  "wall_ns": 1797474762260437723
+}

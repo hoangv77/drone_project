@@ -1,0 +1,220 @@
+[
+  {
+    "name": "passive-04",
+    "argv": [
+      "wsl",
+      "-d",
+      "Ubuntu-22.04",
+      "-u",
+      "root",
+      "--",
+      "bash",
+      "/mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/drone_project/simulation/tools/wsl_clock_session.sh",
+      "--user",
+      "hoang",
+      "--",
+      "bash",
+      "/mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/drone_project/simulation/tools/passive_baseline.sh",
+      "rollback",
+      "/home/hoang/PX4-Autopilot",
+      "/var/tmp/drone-phase7-agent-final/source",
+      "/var/tmp/drone-phase7-agent-final/build/MicroXRCEAgent",
+      "/var/tmp/drone-phase2a-w1w4qy6u/install",
+      "/mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/docs/qa/h743_sitl/evidence/rollback-passive-04",
+      "--diagnostic-existing-build",
+      "--seconds",
+      "60"
+    ],
+    "returncode": 1
+  },
+  {
+    "name": "passive-05",
+    "argv": [
+      "wsl",
+      "-d",
+      "Ubuntu-22.04",
+      "-u",
+      "root",
+      "--",
+      "bash",
+      "/mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/drone_project/simulation/tools/wsl_clock_session.sh",
+      "--user",
+      "hoang",
+      "--",
+      "bash",
+      "/mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/drone_project/simulation/tools/passive_baseline.sh",
+      "rollback",
+      "/home/hoang/PX4-Autopilot",
+      "/var/tmp/drone-phase7-agent-final/source",
+      "/var/tmp/drone-phase7-agent-final/build/MicroXRCEAgent",
+      "/var/tmp/drone-phase2a-w1w4qy6u/install",
+      "/mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/docs/qa/h743_sitl/evidence/rollback-passive-05",
+      "--diagnostic-existing-build",
+      "--seconds",
+      "60"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "passive-06",
+    "argv": [
+      "wsl",
+      "-d",
+      "Ubuntu-22.04",
+      "--",
+      "bash",
+      "/mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/drone_project/simulation/tools/passive_baseline.sh",
+      "rollback",
+      "/home/hoang/PX4-Autopilot",
+      "/var/tmp/drone-phase7-agent-final/source",
+      "/var/tmp/drone-phase7-agent-final/build/MicroXRCEAgent",
+      "/var/tmp/drone-phase2a-w1w4qy6u/install",
+      "/mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/docs/qa/h743_sitl/evidence/rollback-passive-06",
+      "--diagnostic-existing-build",
+      "--seconds",
+      "10"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "passive-07",
+    "argv": [
+      "wsl",
+      "-d",
+      "Ubuntu-22.04",
+      "--",
+      "bash",
+      "/mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/drone_project/simulation/tools/passive_baseline.sh",
+      "rollback",
+      "/home/hoang/PX4-Autopilot",
+      "/var/tmp/drone-phase7-agent-final/source",
+      "/var/tmp/drone-phase7-agent-final/build/MicroXRCEAgent",
+      "/var/tmp/drone-phase2a-w1w4qy6u/install",
+      "/mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/docs/qa/h743_sitl/evidence/rollback-passive-07",
+      "--diagnostic-existing-build",
+      "--seconds",
+      "60"
+    ],
+    "returncode": 1
+  },
+  {
+    "name": "injected-owned-exit",
+    "argv": [
+      "wsl",
+      "-d",
+      "Ubuntu-22.04",
+      "--",
+      "python3",
+      "/mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/docs/qa/h743_sitl/inject_gazebo_exit.py",
+      "--smoke-output",
+      "/mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/docs/qa/h743_sitl/evidence/rollback-passive-07"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "passive-01",
+    "linux_argv": [
+      "unshare",
+      "-Urn",
+      "bash",
+      "-ec",
+      "ip link set lo up multicast on; source /opt/ros/humble/setup.bash; source /var/tmp/drone-phase2a-w1w4qy6u/install/local_setup.bash; export ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=87 RMW_IMPLEMENTATION=rmw_fastrtps_cpp PYTHONNOUSERSITE=1 GZ_PARTITION=h743-rollback-passive-01; exec python3 /mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/drone_project/simulation/tools/baseline_smoke.py --baseline rollback --px4 /home/hoang/PX4-Autopilot --agent-source /var/tmp/drone-phase7-agent-final/source --agent /var/tmp/drone-phase7-agent-final/build/MicroXRCEAgent --diagnostic-existing-build --seconds 10 --output /mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/docs/qa/h743_sitl/evidence/rollback-passive-01"
+    ],
+    "observer_returncode": 130,
+    "transport_exit_note": "WSL tool reported 1 for the interrupted first run"
+  },
+  {
+    "name": "passive-02",
+    "linux_argv": [
+      "unshare",
+      "-Urn",
+      "bash",
+      "-ec",
+      "ip link set lo up multicast on; source /opt/ros/humble/setup.bash; source /var/tmp/drone-phase2a-w1w4qy6u/install/local_setup.bash; export ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=87 RMW_IMPLEMENTATION=rmw_fastrtps_cpp PYTHONNOUSERSITE=1 GZ_IP=127.0.0.1 GZ_PARTITION=h743-rollback-passive-02; exec python3 /mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/drone_project/simulation/tools/baseline_smoke.py --baseline rollback --px4 /home/hoang/PX4-Autopilot --agent-source /var/tmp/drone-phase7-agent-final/source --agent /var/tmp/drone-phase7-agent-final/build/MicroXRCEAgent --diagnostic-existing-build --seconds 10 --output /mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/docs/qa/h743_sitl/evidence/rollback-passive-02"
+    ],
+    "observer_returncode": 1,
+    "transport_exit_note": "WSL tool reported 1 for the interrupted first run"
+  },
+  {
+    "name": "passive-03",
+    "linux_argv": [
+      "unshare",
+      "-Urn",
+      "bash",
+      "-ec",
+      "ip link set lo up multicast on; source /opt/ros/humble/setup.bash; source /var/tmp/drone-phase2a-w1w4qy6u/install/local_setup.bash; export ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=87 RMW_IMPLEMENTATION=rmw_fastrtps_cpp PYTHONNOUSERSITE=1 GZ_IP=127.0.0.1 GZ_PARTITION=h743-rollback-passive-03; exec python3 /mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/drone_project/simulation/tools/baseline_smoke.py --baseline rollback --px4 /home/hoang/PX4-Autopilot --agent-source /var/tmp/drone-phase7-agent-final/source --agent /var/tmp/drone-phase7-agent-final/build/MicroXRCEAgent --diagnostic-existing-build --seconds 10 --output /mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/docs/qa/h743_sitl/evidence/rollback-passive-03"
+    ],
+    "observer_returncode": 0,
+    "transport_exit_note": "WSL tool reported 1 for the interrupted first run"
+  },
+  {
+    "name": "stop-owned-stalled-first-run",
+    "argv": [
+      "wsl",
+      "-d",
+      "Ubuntu-22.04",
+      "--",
+      "kill",
+      "-INT",
+      "885"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "stable-message-build",
+    "argv": [
+      "wsl",
+      "-d",
+      "Ubuntu-22.04",
+      "--",
+      "python3",
+      "/mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/docs/qa/h743_sitl/build_messages.py",
+      "--firmware-git",
+      "/mnt/c/Users/hoang/.codex/worktrees/h743-px4-compatibility/drone_project/.h743-validation/PX4-Autopilot",
+      "--messages-git",
+      "/mnt/c/Users/hoang/.codex/worktrees/h743-px4-compatibility/drone_project/.h743-validation/px4_msgs",
+      "--workspace",
+      "/var/tmp/h743-sitl-messages-20261217-01"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "rollback-preflight",
+    "argv": [
+      "wsl",
+      "-d",
+      "Ubuntu-22.04",
+      "--",
+      "bash",
+      "-lc",
+      "source /opt/ros/humble/setup.bash; export ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=87 PYTHONNOUSERSITE=1; python3 /mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/drone_project/simulation/tools/baseline_env.py --baseline rollback preflight --px4 /home/hoang/PX4-Autopilot --agent-source /var/tmp/drone-phase7-agent-final/source --agent /var/tmp/drone-phase7-agent-final/build/MicroXRCEAgent --output /mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/docs/qa/h743_sitl/evidence/rollback-preflight.json"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "h743-preflight-unprovisioned",
+    "argv": [
+      "wsl",
+      "-d",
+      "Ubuntu-22.04",
+      "--",
+      "bash",
+      "-lc",
+      "source /opt/ros/humble/setup.bash; export ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=87 RMW_IMPLEMENTATION=rmw_fastrtps_cpp PYTHONNOUSERSITE=1; python3 /mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/drone_project/simulation/tools/baseline_env.py --baseline h743 preflight --px4 /home/hoang/PX4-Autopilot --agent-source /var/tmp/drone-phase7-agent-final/source --agent /var/tmp/drone-phase7-agent-final/build/MicroXRCEAgent --output /mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/docs/qa/h743_sitl/evidence/h743-preflight-unprovisioned.json > /mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/docs/qa/h743_sitl/evidence/h743-preflight-unprovisioned.stdout.txt"
+    ],
+    "returncode": 1
+  },
+  {
+    "name": "h743-preflight-unprovisioned-02",
+    "argv": [
+      "wsl",
+      "-d",
+      "Ubuntu-22.04",
+      "--",
+      "bash",
+      "-lc",
+      "source /opt/ros/humble/setup.bash; export ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=87 RMW_IMPLEMENTATION=rmw_fastrtps_cpp PYTHONNOUSERSITE=1; python3 /mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/drone_project/simulation/tools/baseline_env.py --baseline h743 preflight --px4 /home/hoang/PX4-Autopilot --agent-source /var/tmp/drone-phase7-agent-final/source --agent /var/tmp/drone-phase7-agent-final/build/MicroXRCEAgent --output /mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/docs/qa/h743_sitl/evidence/h743-preflight-unprovisioned-02.json > /mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/docs/qa/h743_sitl/evidence/h743-preflight-unprovisioned-02.stdout.txt"
+    ],
+    "returncode": 1
+  }
+]

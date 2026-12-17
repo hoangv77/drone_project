@@ -1,0 +1,56 @@
+{
+  "passive_checks_passed": false,
+  "environment_qualified": false,
+  "flight_qualified": false,
+  "diagnostic_existing_build": true,
+  "error": "Interrupted; incomplete run",
+  "processes": {
+    "agent": {
+      "pid": 3369,
+      "returncode_before_shutdown": null,
+      "signals": [
+        "SIGINT"
+      ],
+      "returncode": -2,
+      "clean": true
+    },
+    "sitl": {
+      "pid": 3370,
+      "returncode_before_shutdown": null,
+      "signals": [
+        "SIGINT"
+      ],
+      "returncode": 255,
+      "clean": false
+    }
+  },
+  "environment": {
+    "ROS_VERSION": "2",
+    "ROS_PYTHON_VERSION": "3",
+    "ROS_PACKAGE_PATH": "/var/tmp/drone-phase2a-w1w4qy6u/install/share",
+    "ROS_DOMAIN_ID": "87",
+    "ROS_LOCALHOST_ONLY": "1",
+    "ROS_DISTRO": "humble",
+    "RMW_IMPLEMENTATION": "rmw_fastrtps_cpp",
+    "PX4_SYS_AUTOSTART": "4001",
+    "PX4_SIM_MODEL": "gz_x500",
+    "PX4_GZ_NO_FOLLOW": "1",
+    "GZ_IP": "127.0.0.1",
+    "GZ_PARTITION": "h743-rollback-passive-01",
+    "PX4_PARAM_UXRCE_DDS_DOM_ID": "87",
+    "PX4_PARAM_UXRCE_DDS_PTCFG": "1",
+    "PX4_GZ_MODELS": "/home/hoang/PX4-Autopilot/Tools/simulation/gz/models",
+    "PX4_GZ_WORLDS": "/home/hoang/PX4-Autopilot/Tools/simulation/gz/worlds"
+  },
+  "shutdown_passed": false,
+  "stream_counts": {
+    "status": 0,
+    "position": 0
+  },
+  "gazebo_clock_sample_count": 0,
+  "raw_evidence": {
+    "file": "smoke.json.gz",
+    "raw_sha256": "b6e35df231fac02ea20d6213621055e0b849ec8149d62d6aaba488636ed516d9",
+    "gzip_sha256": "9f73c447d7c66d5ae14e9bc1906d5b14fcc717a0596b66b1cb65f6d3ab72aeca"
+  }
+}

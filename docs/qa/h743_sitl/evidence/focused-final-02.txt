@@ -1,0 +1,15 @@
+test_explicit_gazebo_configuration_ignores_local_overrides (test_baseline.BaselineTests.test_explicit_gazebo_configuration_ignores_local_overrides) ... ok
+test_failed_preflight_retains_false_report_without_spawning (test_baseline.BaselineTests.test_failed_preflight_retains_false_report_without_spawning) ... ok
+test_failed_setup_preserves_logs_and_cannot_reuse_directory (test_baseline.BaselineTests.test_failed_setup_preserves_logs_and_cannot_reuse_directory) ... ok
+test_gazebo_clock_missing_future_stale_regression_and_gaps_fail (test_baseline.BaselineTests.test_gazebo_clock_missing_future_stale_regression_and_gaps_fail) ... ok
+test_manifest_uses_full_commits_and_preserves_rollback (test_baseline.BaselineTests.test_manifest_uses_full_commits_and_preserves_rollback) ... ok
+test_missing_or_foreign_message_definitions_refuse (test_baseline.BaselineTests.test_missing_or_foreign_message_definitions_refuse) ... ok
+test_network_must_be_loopback_only_and_no_other_sitl (test_baseline.BaselineTests.test_network_must_be_loopback_only_and_no_other_sitl) ... ok
+test_schema_identity_and_versioned_topic (test_baseline.BaselineTests.test_schema_identity_and_versioned_topic) ... ok
+test_translated_telemetry_requires_fresh_advancing_single_source (test_baseline.BaselineTests.test_translated_telemetry_requires_fresh_advancing_single_source) ... ok
+test_wrong_firmware_dirty_or_incomplete_submodules_refuse (test_baseline.BaselineTests.test_wrong_firmware_dirty_or_incomplete_submodules_refuse) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.073s
+
+OK

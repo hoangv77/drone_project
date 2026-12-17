@@ -1,0 +1,76 @@
+{
+  "passive_checks_passed": false,
+  "environment_qualified": false,
+  "flight_qualified": false,
+  "diagnostic_existing_build": true,
+  "error": "RuntimeError: Passive telemetry/clock startup or observation timed out",
+  "processes": {
+    "agent": {
+      "pid": 12809,
+      "returncode_before_shutdown": null,
+      "signals": [
+        "SIGINT"
+      ],
+      "returncode": -2,
+      "clean": true
+    },
+    "gazebo": {
+      "pid": 12810,
+      "returncode_before_shutdown": null,
+      "signals": [
+        "SIGINT"
+      ],
+      "returncode": 0,
+      "clean": true
+    },
+    "sitl": {
+      "pid": 12811,
+      "returncode_before_shutdown": null,
+      "signals": [
+        "SIGINT"
+      ],
+      "returncode": 0,
+      "clean": true
+    }
+  },
+  "source_hashes": {
+    "baseline_smoke.py": "88a73c19dde4b1d149b2cada3b78dad7483411e269e8d9b985b187404fd25d22",
+    "baseline_env.py": "9d5ad50c4a0f8f9678f9a5e0d23bb24574c8939b699f4744fa0e4a6e5ab1bdba",
+    "probe_clock.py": "aed82ddedb12a97a87abc9f20efcdb551ac6e3bd822169fbbb20425208d06e1f",
+    "run_stack.py": "c8f0c30d14d94ccb482c3cbe04f57424d96104e35bad926cb34fec931d0a006d"
+  },
+  "manifest_sha256": "7ed874f3c811971548bb9c37f1c701d0877eaa70071625d10939931966aa2d3b",
+  "environment": {
+    "ROS_VERSION": "2",
+    "ROS_PYTHON_VERSION": "3",
+    "ROS_PACKAGE_PATH": "/var/tmp/drone-phase2a-w1w4qy6u/install/share",
+    "ROS_DOMAIN_ID": "87",
+    "ROS_LOCALHOST_ONLY": "1",
+    "ROS_DISTRO": "humble",
+    "RMW_IMPLEMENTATION": "rmw_fastrtps_cpp",
+    "PX4_SYS_AUTOSTART": "4001",
+    "PX4_SIM_MODEL": "gz_x500",
+    "PX4_GZ_WORLD": "default",
+    "PX4_GZ_NO_FOLLOW": "1",
+    "GZ_IP": "127.0.0.1",
+    "PX4_GZ_STANDALONE": "1",
+    "GZ_PARTITION": "h743-rollback-passive-02",
+    "PX4_PARAM_UXRCE_DDS_DOM_ID": "87",
+    "PX4_PARAM_UXRCE_DDS_PTCFG": "1",
+    "PX4_GZ_MODELS": "/home/hoang/PX4-Autopilot/Tools/simulation/gz/models",
+    "PX4_GZ_WORLDS": "/home/hoang/PX4-Autopilot/Tools/simulation/gz/worlds",
+    "GZ_SIM_RESOURCE_PATH": "/home/hoang/PX4-Autopilot/Tools/simulation/gz/models:/home/hoang/PX4-Autopilot/Tools/simulation/gz/worlds",
+    "GZ_SIM_SYSTEM_PLUGIN_PATH": "/home/hoang/PX4-Autopilot/build/px4_sitl_default/src/modules/simulation/gz_plugins"
+  },
+  "shutdown_passed": true,
+  "stream_counts": {
+    "status": 165,
+    "position": 0
+  },
+  "gazebo_clock_sample_count": 20663,
+  "raw_evidence": {
+    "file": "smoke.json.gz",
+    "raw_sha256": "a7016fb76dee645274b0c1646ab42e2eee1f0fe730070a58b9711d71171335f8",
+    "gzip_sha256": "d3b77b142dca8e5f0d60acae390e2b687cbb5d351ef29432f8072894a9e27fa5"
+  }
+}

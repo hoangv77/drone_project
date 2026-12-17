@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "os": "Ubuntu 22.04",
+  "ros": "humble",
+  "gazebo": "harmonic / gz-sim8",
+  "gazebo_sim_version": "8.15.0",
+  "baselines": {
+    "h743": {
+      "status": "Agent 1 H743 contract; passive SITL validation only, hardware identity pending",
+      "compatibility_profile": "h743_v2_px4_1_18_passive",
+      "px4": {
+        "url": "https://github.com/PX4/PX4-Autopilot.git",
+        "commit": "935addf1d6bec6e955b155494a52e7eb4b750eb3"
+      },
+      "agent": {
+        "url": "https://github.com/eProsima/Micro-XRCE-DDS-Agent.git",
+        "commit": "57d086216d01ec43121845d385894a25987f8a2c",
+        "version": "2.4.2"
+      },
+      "px4_msgs": {
+        "url": "https://github.com/PX4/px4_msgs.git",
+        "commit": "df266a085bee25557883dd387efcaee2d837f39c",
+        "usage": "release package; verify generated schemas against exact firmware"
+      },
+      "fastdds_series": "2.6",
+      "fastcdr_major": "1"
+    },
+    "rollback": {
+      "status": "historical audited simulation; not flight qualification",
+      "compatibility_profile": "modern_px4",
+      "px4": {
+        "url": "https://github.com/PX4/PX4-Autopilot.git",
+        "commit": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27"
+      },
+      "agent": {
+        "url": "https://github.com/eProsima/Micro-XRCE-DDS-Agent.git",
+        "commit": "57d086216d01ec43121845d385894a25987f8a2c",
+        "version": "2.4.2"
+      },
+      "px4_msgs": {
+        "url": "https://github.com/PX4/px4_msgs.git",
+        "commit": "df266a085bee25557883dd387efcaee2d837f39c",
+        "usage": "metadata template only; regenerate msg/srv from exact PX4 firmware"
+      }
+    }
+  }
+}

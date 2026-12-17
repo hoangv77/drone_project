@@ -1,0 +1,62 @@
+{
+  "rollback-passive-01": {
+    "files": {
+      "fs/dataman": "55cf902b00539fd43b45029e449392ebfab82acdda744f056fcbe3aa0b0c10c4"
+    },
+    "archive_sha256": "0907bb177c8ffcbe186b03d1bb172d5422f6a7e055c3eb079fb33cb4fa6055f0"
+  },
+  "rollback-passive-02": {
+    "files": {
+      "fs/dataman": "55cf902b00539fd43b45029e449392ebfab82acdda744f056fcbe3aa0b0c10c4",
+      "fs/parameters.bson": "493092bc7c723e7091c9922795fa55d2f262ea38a035ca352f01d830cda4fa93",
+      "fs/parameters_backup.bson": "493092bc7c723e7091c9922795fa55d2f262ea38a035ca352f01d830cda4fa93",
+      "fs/log/2026-12-17/02_14_15.ulg": "5794082551a6caac0c9441a1dbb90105a45a92091528fbce49738c52ad765985"
+    },
+    "archive_sha256": "f49e47a0bacd473369a3f8fe8066f840d0b2ebdd6791f1718eecffae79dd39df"
+  },
+  "rollback-passive-03": {
+    "files": {
+      "fs/dataman": "55cf902b00539fd43b45029e449392ebfab82acdda744f056fcbe3aa0b0c10c4",
+      "fs/parameters.bson": "e5a6d0b4a7220ac08182fe37fd582c4cfe939c23d12582c50314b96714fdc7cb",
+      "fs/parameters_backup.bson": "e5a6d0b4a7220ac08182fe37fd582c4cfe939c23d12582c50314b96714fdc7cb",
+      "fs/log/2026-12-17/02_18_00.ulg": "e02040b4a8143a1f5874a99367b8e16e213d569f6ab1fe025c8bf55ef7adaf2d"
+    },
+    "archive_sha256": "9c9e54687a2617b15b9cfcde15d27069b60492392aa8a06aee4e0e4f6156651a"
+  },
+  "rollback-passive-04": {
+    "files": {
+      "fs/dataman": "55cf902b00539fd43b45029e449392ebfab82acdda744f056fcbe3aa0b0c10c4",
+      "fs/parameters.bson": "e5a6d0b4a7220ac08182fe37fd582c4cfe939c23d12582c50314b96714fdc7cb",
+      "fs/parameters_backup.bson": "e5a6d0b4a7220ac08182fe37fd582c4cfe939c23d12582c50314b96714fdc7cb",
+      "fs/log/2026-12-17/02_20_26.ulg": "7b7ce1b69d1ce232d33a8b220e6ba20a5c8f2d06c61e5643b51eb399c926a0e0"
+    },
+    "archive_sha256": "ab0715764d0fa069d22c2cc23f6c132d61a9ccb85712a64fa59b777d8372fe5b"
+  },
+  "rollback-passive-05": {
+    "files": {
+      "fs/dataman": "55cf902b00539fd43b45029e449392ebfab82acdda744f056fcbe3aa0b0c10c4",
+      "fs/parameters.bson": "74146ec3c039926ab4dc7c2508783fc5a1d44618edd5078fb094a27cde568137",
+      "fs/parameters_backup.bson": "74146ec3c039926ab4dc7c2508783fc5a1d44618edd5078fb094a27cde568137",
+      "fs/log/2026-12-17/02_24_26.ulg": "4495040c33940f91d0e2ee5a175ebc405559f084543f71305e3719ef378e3049"
+    },
+    "archive_sha256": "a2ac04723907aee1ab21d95247fc954875ef863ed34260a4be822eb6afb37c1b"
+  },
+  "rollback-passive-06": {
+    "files": {
+      "fs/dataman": "55cf902b00539fd43b45029e449392ebfab82acdda744f056fcbe3aa0b0c10c4",
+      "fs/parameters.bson": "42644c3c67762e0a0861e3402fdbb283124b0f15552357f1a0f31d64753d0f3a",
+      "fs/parameters_backup.bson": "42644c3c67762e0a0861e3402fdbb283124b0f15552357f1a0f31d64753d0f3a",
+      "fs/log/2026-12-17/02_30_43.ulg": "2d1090738e4955f7f408558337a730b54cdbb6f0bdd664f840bc8f00f6443eca"
+    },
+    "archive_sha256": "465ec21da7ff9c0af0701ab527c818dcb49582fcc85d6a940ec07ba27e58bd1c"
+  },
+  "rollback-passive-07": {
+    "files": {
+      "fs/dataman": "55cf902b00539fd43b45029e449392ebfab82acdda744f056fcbe3aa0b0c10c4",
+      "fs/parameters.bson": "2bdb3f56a8eee2197f0757529d9e020c4877e597065439d4eef9b69f8c06411e",
+      "fs/parameters_backup.bson": "2bdb3f56a8eee2197f0757529d9e020c4877e597065439d4eef9b69f8c06411e",
+      "fs/log/2026-12-17/02_31_46.ulg": "ba1af7ad4647f16564ef47b2043d0b01062dc7d2ddfe47684162a2ade929245d"
+    },
+    "archive_sha256": "de4a1f1a0ace3d1e6bcd8c07a7847e89738d5613ac1b6cda532a6377e2dc2ec8"
+  }
+}

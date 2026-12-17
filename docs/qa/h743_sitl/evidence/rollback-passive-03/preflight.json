@@ -1,0 +1,77 @@
+{
+  "baseline": "rollback",
+  "system": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "machine": "x86_64",
+  "checks": {
+    "os": {
+      "passed": true,
+      "value": {
+        "NAME": "Ubuntu",
+        "ID": "ubuntu",
+        "PRETTY_NAME": "Ubuntu 22.04.5 LTS",
+        "VERSION_ID": "22.04",
+        "VERSION": "22.04.5 LTS (Jammy Jellyfish)",
+        "VERSION_CODENAME": "jammy",
+        "ID_LIKE": "debian",
+        "HOME_URL": "https://www.ubuntu.com/",
+        "SUPPORT_URL": "https://help.ubuntu.com/",
+        "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+        "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+        "UBUNTU_CODENAME": "jammy"
+      }
+    },
+    "px4_source": {
+      "passed": true,
+      "value": {
+        "commit": "97a3c7f01793e2b0b9e5a30425b8e88e69741f27",
+        "submodules": "f47ce7b5fbbb3aa43d33d2be1f6cd3746b13d5bf Tools/simulation/flightgear/flightgear_bridge (heads/master)\n cbdb2fc7dd44331da1dcd04a891ed7f8c27b1ef0 Tools/simulation/flightgear/flightgear_bridge/models/Rascal (remotes/origin/electric-14-gcbdb2fc)\n fdb6dd685f55097230c0eb29aa7e9f5b8d0abf1e Tools/simulation/flightgear/flightgear_bridge/models/TF-G1 (heads/master)\n 99529413531106836f4303c5389928a4fef04b05 Tools/simulation/flightgear/flightgear_bridge/models/TF-G2 (9952941)\n 158e429a0110589b1e2adfe868e166271470e144 Tools/simulation/flightgear/flightgear_bridge/models/TF-R1 (heads/master)\n f835e077d06eaf09a57d5152fcfb85244b53b77a Tools/simulation/gazebo-classic/sitl_gazebo-classic (f835e07)\n 28ef45c1fcb532b2bfd54c16b059c6a545143b2f Tools/simulation/gazebo-classic/sitl_gazebo-classic/external/OpticalFlow (28ef45c)\n 9b5b567ae77f93d1ef4d36151529ba2506a46e7a Tools/simulation/gazebo-classic/sitl_gazebo-classic/external/OpticalFlow/external/klt_feature_tracker (heads/master)\n a15af9628536914ff7201c992fce5e3cb5d70db9 Tools/simulation/gz (a15af96)\n f37ec259bd7a43565fe0ff4722465b7a303200f6 Tools/simulation/jsbsim/jsbsim_bridge (heads/master)\n 40571cd808a204f4062128daeb6bb6db8c134c48 Tools/simulation/jsbsim/jsbsim_bridge/models/ATI-Resolution (2019.1)\n d0d1db1961549e557885002cf9c3cff40cc27be2 Tools/simulation/jsbsim/jsbsim_bridge/models/Rascal (remotes/origin/preserve-this-branch-for-px4-submodules)\n d5abf9cbbf07711db2a9166c2eec4a4a7682f921 boards/modalai/voxl2/libfc-sensor-api (d5abf9c)\n a18d9eee62465b8eef52251515f7195874afa260 boards/modalai/voxl2/src/lib/mpa/libmodal-json (SDK-1.0.0-22-ga18d9ee)\n be51027375ca4071a2c2ba7410fb2ddd4bbead0c boards/modalai/voxl2/src/lib/mpa/libmodal-pipe (SDK-1.0.0-210-gbe51027)\n 4319b404bcfd5df1d363cb6456ed6e8977199b67 platforms/nuttx/NuttX/apps (nuttx-11.0.0-2510-g4319b404b)\n 6e8169b9e1d571df4fbe2282aadc0541092253c6 platforms/nuttx/NuttX/nuttx (nuttx-12.12.0-59-g6e8169b9e1)\n d05d55a2b706a660d46d725e1d35d59049a519ba src/drivers/actuators/vertiq_io/iq-module-communication-cpp (heads/master)\n 36a01e428b110ff84c8babe5b65667b5e3037d5e src/drivers/cyphal/legacy_data_types (remotes/origin/legacy)\n 5c69d451ab0787a81dcb615692d707f2a286f5e5 src/drivers/cyphal/libcanard (3.0.1-1-g5c69d45)\n a229bb78e76c48a3082be163bc240b2c13ff2d89 src/drivers/cyphal/public_regulated_data_types (a229bb7)\n f6f5c2d89a30f779694f1a429baea3de07882e2c src/drivers/gps/devices (remotes/origin/backport-release/1.13-130-gf6f5c2d)\n 35596994b60ba89fe02f71ce5127baa5e7ff2bbf src/drivers/ins/microstrain/mip_sdk (remotes/origin/feature/px4_compilation)\n 80b121c7714083cc4868c0fdb8c41623c7ef9c93 src/drivers/ins/sbgecom/sbgECom (heads/main)\n 993be80a62ec957c01fb41115b83663959a49f46 src/drivers/uavcan/libdronecan/dsdl (heads/master)\n 19fdf2e5b383243ccdb1094edae0603cf11469e8 src/drivers/uavcan/libdronecan/libuavcan/dsdl_compiler/pydronecan (1.0.16-2-g19fdf2e)\n 314887ca403c2fb0a0316add22672102936ed36c src/lib/cdrstream/cyclonedds (314887ca)\n bf5682e4747843d1d5133b9a2b54ce6f12f166c7 src/lib/cdrstream/rosidl (remotes/origin/v4.9.3)\n 673f5ce29015a9bba3c96792920a10601b5b0718 src/lib/crypto/libtomcrypt (1.17-2055-g673f5ce2)\n fd73d7630b9d3ed5a79d613ff680a549e9780de7 src/lib/crypto/libtommath (v1.2.0-247-gfd73d76)\n baca5d31259c598540e4d1284bc8d8f793abf83a src/lib/crypto/monocypher (3.1.2)\n 9ef591c447fe0386d698bf6fb9a6d27e43988ee4 src/lib/events/libevents (9ef591c)\n 052e6de72f67f1777198bce98f3de62f7f3c16a0 src/lib/heatshrink/heatshrink (heads/main)\n 15940da2a8334d7532c4a5650ee4e09526206414 src/lib/rl_tools/rl_tools (v2.2.0-66-g15940da2a)\n 6450e42a8adfba36fe5ade4ab66e9ecf59920dc4 src/lib/tensorflow_lite_micro/tflite_micro (remotes/origin/px4/vendored-deps)\n 1b1e896aa3be0d591166e086e6b9d8613bd03716 src/modules/mavlink/mavlink (1.0.12-952-g1b1e896a)\n 9e9a991731cc209ef9fc04006ff11721f0695726 src/modules/mavlink/mavlink/pymavlink (v2.4.49-95-g9e9a9917)\n bc6683a9a2cff29bede2add18c0d7e3ac0cc9c27 src/modules/mc_raptor/blob (bc6683a)\n a4d4cfde0c023be6b1ff8c8e796862413bc99272 src/modules/simulation/gz_plugins/optical_flow/PX4-OpticalFlow (remotes/origin/pr-fix-implicit-double-promotion-5-ga4d4cfd)\n a2733b54f17b571dd958be498b57479a4104d8cd src/modules/simulation/gz_plugins/optical_flow/PX4-OpticalFlow/external/klt_feature_tracker (remotes/origin/pr-cmake)\n 711aef423edd1820347b866d1e4164832df35d04 src/modules/uxrce_dds_client/Micro-XRCE-DDS-Client (711aef4)\n c88fb537e89a1095c49a6a535a55378d4c14cf2c src/modules/uxrce_dds_client/Micro-XRCE-DDS-Client-v3 (remotes/origin/px4-release/3)\n bc4b17ded265b40bb816e81baf89aa1e9ed96876 src/modules/zenoh/zenoh-pico (0.5.0-beta.9-1622-gbc4b17de)\n 1e47f9d7437de5c3ee4cb0ac860d5ec875478059 test/fuzztest (2024-10-25-254-g1e47f9d)"
+      }
+    },
+    "agent_source": {
+      "passed": true,
+      "value": {
+        "commit": "57d086216d01ec43121845d385894a25987f8a2c",
+        "submodules": ""
+      }
+    },
+    "px4_binary": {
+      "passed": true,
+      "value": "c1c03b8cb0fa24ffa9456da4a16f83619a53a0b2208cc2b6c4df937dfc08e420"
+    },
+    "agent_binary": {
+      "passed": true,
+      "value": "40168f047e431242c316f9f85a2beef82faef97afaa990c63ccc355fe10e0e46"
+    },
+    "agent_build": {
+      "passed": true,
+      "value": {
+        "cache_sha256": "7d808a7dc6991b5f9e69fdb9db70e7ea32642131643014d0d38849cc477969ac",
+        "limitation": "Cache and source identity alone do not attest binary provenance"
+      }
+    },
+    "gazebo": {
+      "passed": true,
+      "value": [
+        "8.15.0"
+      ]
+    },
+    "shared_libraries": {
+      "passed": true,
+      "value": "linux-vdso.so.1 (0x00007431d35d1000)\n\tlibspdlog.so.1 => /lib/x86_64-linux-gnu/libspdlog.so.1 (0x00007431d3378000)\n\tlibfmt.so.8 => /lib/x86_64-linux-gnu/libfmt.so.8 (0x00007431d3357000)\n\tlibfastrtps.so.2.6 => /opt/ros/humble/lib/libfastrtps.so.2.6 (0x00007431d2a00000)\n\tlibfastcdr.so.1 => /opt/ros/humble/lib/libfastcdr.so.1 (0x00007431d3343000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007431d2600000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007431d3321000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007431d2200000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007431d35d3000)\n\tlibtinyxml2.so.9 => /lib/x86_64-linux-gnu/libtinyxml2.so.9 (0x00007431d3309000)\n\tlibssl.so.3 => /lib/x86_64-linux-gnu/libssl.so.3 (0x00007431d3264000)\n\tlibcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007431d1c00000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007431d2919000)"
+    },
+    "ros_dds_init": {
+      "passed": true,
+      "value": "rmw_fastrtps_cpp"
+    },
+    "packages": {
+      "passed": true,
+      "value": "gz-sim8-cli\t8.15.0-1~jammy\nlibgz-sim8-dev\t8.15.0-1~jammy\nros-humble-rclpy\t3.3.22-1jammy.20260907.213431\nros-humble-rmw-fastrtps-cpp\t6.2.10-1jammy.20260907.210327"
+    },
+    "python_packages": {
+      "passed": true,
+      "value": "action-msgs==1.2.3\naction-tutorials-interfaces==0.20.10\naction-tutorials-py==0.20.10\nactionlib-msgs==4.9.2\nament-cmake-test==1.3.14\nament-copyright==0.12.15\nament-cppcheck==0.12.15\nament-cpplint==0.12.15\nament-flake8==0.12.15\nament-index-python==1.4.1\nament-lint==0.12.15\nament-lint-cmake==0.12.15\nament-package==0.14.2\nament-pep257==0.12.15\nament-uncrustify==0.12.15\nament-xmllint==0.12.15\nangles==1.15.0\nappdirs==1.4.4\napriltag-msgs==2.0.2\nargcomplete==1.8.1\nattrs==21.2.0\nAutomat==20.2.0\nBabel==2.8.0\nbcrypt==3.2.0\nbeautifulsoup4==4.10.0\nbeniget==0.4.1\nblinker==1.4\nBrotli==1.0.9\nbuiltin-interfaces==1.2.3\ncatkin-pkg-modules==1.1.1\ncertifi==2020.6.20\nchardet==4.0.0\nclick==8.0.3\ncloud-init==26.1\ncolcon-argcomplete==0.3.3\ncolcon-bash==0.5.0\ncolcon-cd==0.2.1\ncolcon-cmake==0.2.30\ncolcon-common-extensions==0.3.0\ncolcon-core==0.21.3\ncolcon-defaults==0.2.9\ncolcon-devtools==0.3.0\ncolcon-installed-package-information==0.2.1\ncolcon-library-path==0.2.1\ncolcon-metadata==0.3.1\ncolcon-notification==0.3.3\ncolcon-output==0.2.15\ncolcon-override-check==0.0.1\ncolcon-package-information==0.4.1\ncolcon-package-selection==0.2.10\ncolcon-parallel-executor==0.3.0\ncolcon-pkg-config==0.1.0\ncolcon-powershell==0.5.0\ncolcon-python-setup-py==0.2.9\ncolcon-recursive-crawl==0.2.3\ncolcon-ros==0.5.0\ncolcon-test-result==0.3.8\ncolcon-zsh==0.5.0\ncolorama==0.4.4\ncommand-not-found==0.3\ncomposition-interfaces==1.2.3\nconfigobj==5.0.6\nconstantly==15.1.0\ncov-core==1.15.0\ncoverage==6.2\ncryptography==3.4.8\ncv-bridge==3.2.1\ncycler==0.11.0\ndbus-python==1.2.18\ndecorator==4.4.2\ndemo-nodes-py==0.20.10\ndiagnostic-msgs==4.9.2\ndistlib==0.3.4\ndistro==1.7.0\ndistro-info==1.1+ubuntu0.2\ndocutils==0.17.1\ndomain-coordinator==0.10.1\necdsa==0.18.0b1\nempy==3.3.4\nexample-interfaces==0.9.3\nexamples-rclpy-executors==0.15.5\nexamples-rclpy-minimal-action-client==0.15.5\nexamples-rclpy-minimal-action-server==0.15.5\nexamples-rclpy-minimal-client==0.15.5\nexamples-rclpy-minimal-publisher==0.15.5\nexamples-rclpy-minimal-service==0.15.5\nexamples-rclpy-minimal-subscriber==0.15.5\nflake8==4.0.1\nfonttools==4.29.1\nfs==2.4.12\ngast==0.5.2\ngeometry-msgs==4.9.2\nhtml5lib==1.1\nhttplib2==0.20.2\nhyperlink==21.0.0\nidna==3.3\nimage-geometry==3.2.1\nimportlib-metadata==4.6.4\nincremental==21.3.0\niniconfig==1.1.1\ninteractive-markers==2.3.2\njeepney==0.7.1\nJinja2==3.0.3\njsonpatch==1.32\njsonpointer==2.0\njsonschema==3.2.0\nkeyring==23.5.0\nkiwisolver==1.3.2\nlark==1.1.1\nlaser-geometry==2.4.1\nlaunch==1.0.15\nlaunch-ros==0.19.14\nlaunch-testing==1.0.15\nlaunch-testing-ros==0.19.14\nlaunch-xml==1.0.15\nlaunch-yaml==1.0.15\nlaunchpadlib==1.10.16\nlazr.restfulclient==0.14.4\nlazr.uri==1.0.6\nlifecycle-msgs==1.2.3\nlogging-demo==0.20.10\nlxml==4.8.0\nlz4==3.1.3+dfsg\nmap-msgs==2.1.0\nMarkupSafe==2.0.1\nmatplotlib==3.5.1\nmccabe==0.6.1\nmessage-filters==4.3.20\nmore-itertools==8.10.0\nmpi4py==3.1.3\nmpmath==0.0.0\nnav-msgs==4.9.2\nnetifaces==0.11.0\nnose2==0.9.2\nnotify2==0.3\nnumpy==1.21.5\noauthlib==3.2.0\nolefile==0.46\nosrf-pycommon==2.1.6\npackaging==21.3\npcl-msgs==1.0.0\npendulum-msgs==0.20.10\nPillow==9.0.1\npip==22.0.2\npluggy==0.13.0\nply==3.11\nprotobuf==3.12.4\npsutil==5.9.0\npx4-interface-node==0.0.0\npx4-msgs==0.0.0\npy==1.10.0\npyaes==1.6.1\npyasn1==0.4.8\npyasn1-modules==0.2.1\npybind11==2.9.1\npycairo==1.20.1\npycodestyle==2.8.0\npycurl==7.44.1\npydocstyle==6.1.1\npydot==1.4.2\npyflakes==2.4.0\nPygments==2.11.2\nPyGObject==3.42.1\nPyHamcrest==2.0.2\nPyJWT==2.3.0\npyOpenSSL==21.0.0\npyparsing==2.4.7\nPyQt5==5.15.6\nPyQt5-sip==12.9.1\npyrsistent==0.18.1\npyserial==3.5\npytest==6.2.5\npytest-cov==3.0.0\npython-apt==2.4.0+ubuntu4.1\npython-dateutil==2.8.1\npython-qt-binding==1.1.3\npythran==0.10.0\npytz==2022.1\nPyYAML==5.4.1\nqt-dotgraph==2.2.5\nqt-gui==2.2.5\nqt-gui-cpp==2.2.5\nqt-gui-py-common==2.2.5\nquality-of-service-demo-py==0.20.10\nrcl-interfaces==1.2.3\nrclpy==3.3.22\nrcutils==5.1.10\nrequests==2.25.1\nresource-retriever==3.1.3\nrmw-dds-common==1.6.0\nroman==3.3\nros2action==0.18.20\nros2bag==0.15.17\nros2cli==0.18.20\nros2component==0.18.20\nros2doctor==0.18.20\nros2interface==0.18.20\nros2launch==0.19.14\nros2lifecycle==0.18.20\nros2multicast==0.18.20\nros2node==0.18.20\nros2param==0.18.20\nros2pkg==0.18.20\nros2plugin==5.1.5\nros2run==0.18.20\nros2service==0.18.20\nros2topic==0.18.20\nrosbag2-interfaces==0.15.17\nrosbag2-py==0.15.17\nrosdep==0.27.0\nrosdep-modules==0.27.0\nrosdistro-modules==1.1.0\nrosgraph-msgs==1.2.3\nrosidl-adapter==3.1.9\nrosidl-cli==3.1.9\nrosidl-cmake==3.1.9\nrosidl-generator-c==3.1.9\nrosidl-generator-cpp==3.1.9\nrosidl-generator-py==0.14.6\nrosidl-generator-rs==0.5.0\nrosidl-parser==3.1.9\nrosidl-runtime-py==0.9.3\nrosidl-typesupport-c==2.0.2\nrosidl-typesupport-cpp==2.0.2\nrosidl-typesupport-fastrtps-c==2.2.4\nrosidl-typesupport-fastrtps-cpp==2.2.4\nrosidl-typesupport-introspection-c==3.1.9\nrosidl-typesupport-introspection-cpp==3.1.9\nrospkg-modules==1.6.3\nrpyutils==0.2.2\nrqt-action==2.0.1\nrqt-bag==1.1.6\nrqt-bag-plugins==1.1.6\nrqt-console==2.0.3\nrqt-graph==1.3.2\nrqt-gui==1.1.10\nrqt-gui-py==1.1.10\nrqt-msg==1.2.1\nrqt-plot==1.1.5\nrqt-publisher==1.5.0\nrqt-py-common==1.1.10\nrqt-py-console==1.0.2\nrqt-reconfigure==1.1.4\nrqt-service-caller==1.0.5\nrqt-shell==1.0.2\nrqt-srv==1.0.3\nrqt-topic==1.5.1\nsafety-monitor==0.1.0\nscipy==1.8.0\nSecretStorage==3.3.1\nsensor-msgs==4.9.2\nsensor-msgs-py==4.9.2\nservice-identity==18.1.0\nsetuptools==59.6.0\nshape-msgs==4.9.2\nsix==1.16.0\nsnowballstemmer==2.2.0\nsoupsieve==2.3.1\nsros2==0.10.9\nstate-machine-manager==0.1.0\nstatistics-msgs==1.2.3\nstd-msgs==4.9.2\nstd-srvs==4.9.2\nstereo-msgs==4.9.2\nsympy==1.9\nsystemd-python==234\nteleop-twist-keyboard==2.4.1\ntf2-geometry-msgs==0.25.24\ntf2-kdl==0.25.24\ntf2-msgs==0.25.24\ntf2-py==0.25.24\ntf2-ros-py==0.25.24\ntf2-sensor-msgs==0.25.24\ntf2-tools==0.25.24\ntheora-image-transport==2.5.5\ntoml==0.10.2\ntopic-monitor==0.20.10\ntrajectory-msgs==4.9.2\nturtlesim==1.4.3\nTwisted==22.1.0\nubuntu-pro-client==8001\nufoLib2==0.13.1\nufw==0.36.1\nunattended-upgrades==0.1\nunicodedata2==14.0.0\nunique-identifier-msgs==2.2.1\nurllib3==1.26.5\nvisualization-msgs==4.9.2\nwadllib==1.3.6\nwebencodings==0.5.1\nwheel==0.37.1\nzipp==1.0.0\nzope.interface==5.4.0"
+    }
+  },
+  "passed": true,
+  "flight_qualified": false
+}

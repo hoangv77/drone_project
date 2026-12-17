@@ -6,3 +6,7 @@
 /.cad-venv/
 /.phase6/
 __pycache__/
+# H743 raw runtime is retained locally and archived with hashes as QA evidence.
+/docs/qa/h743_sitl/evidence/*/runtime/
+# Verbatim smoke JSON is also retained in smoke.json.gz with byte hashes.
+/docs/qa/h743_sitl/evidence/rollback-passive-*/smoke.json

@@ -1,0 +1,54 @@
+[
+  {
+    "name": "focused-final",
+    "command": [
+      "C:\\Python314\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "drone_project/simulation/test",
+      "-p",
+      "test_baseline.py",
+      "-v"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "simulation-final",
+    "command": [
+      "wsl",
+      "-d",
+      "Ubuntu-22.04",
+      "--",
+      "env",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "/var/tmp/drone-phase2a-w1w4qy6u/lab-venv/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/drone_project/simulation/test",
+      "-v"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "bash-syntax",
+    "command": [
+      "wsl",
+      "-d",
+      "Ubuntu-22.04",
+      "--",
+      "bash",
+      "-n",
+      "/mnt/c/Users/hoang/.codex/worktrees/h743-sitl-baseline/drone_project/drone_project/simulation/tools/passive_baseline.sh"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "python-ast",
+    "returncode": 0
+  }
+]

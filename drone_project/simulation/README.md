@@ -1,5 +1,10 @@
 # Phase 6: native PX4 throw launch in SITL
 
+The separate [H743 passive SITL baseline](../../H743_SITL_BASELINE_REPORT.md)
+pins the proposed stable sources, records dependency preflight and observes
+disarmed stock Gazebo telemetry. It preserves this audited throw runner and
+does not qualify stable-firmware commands or flight.
+
 Phase 1 safety investigation, QA changes, expanded test design, and unresolved
 flight blockers: [report](../../docs/qa/phase1/REPORT.md) and
 [executed results](../../docs/qa/phase1/TEST_RESULTS.md). The mechanical spring

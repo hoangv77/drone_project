@@ -1,0 +1,22 @@
+{
+  "Tools/setup/ubuntu.sh": {
+    "development_blob": "842eb57124516a5b957e8022547cca47326af569",
+    "stable_blob": "842eb57124516a5b957e8022547cca47326af569",
+    "unchanged": true
+  },
+  "Tools/setup/requirements.txt": {
+    "development_blob": "3c719452032f8bf40e3c3bb24187b273348d1f08",
+    "stable_blob": "95151f70160f0d1468672bff975897c129b50228",
+    "unchanged": false
+  },
+  "src/modules/simulation/gz_bridge/server.config": {
+    "development_blob": "d18c446ef3c2bcb52aec4190e758e713534a8a1e",
+    "stable_blob": "0001356a3a813ae5b34f0738cec5c69e3f20e8dd",
+    "unchanged": false
+  },
+  "ROMFS/px4fmu_common/init.d-posix/px4-rc.gzsim": {
+    "development_blob": "f133bc25bdcd266d9142c202e3b3fd440f7d0c86",
+    "stable_blob": "c5003d6db119fad6fef22bf18dc2693797052870",
+    "unchanged": false
+  }
+}
