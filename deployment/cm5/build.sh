@@ -4,7 +4,8 @@ here=$(cd "$(dirname "$0")" && pwd)
 . "$here/lib.sh"
 
 [[ $# == 3 ]] || die "Usage: bash build.sh PX4_SOURCE_REPO FULL_PX4_COMMIT COMPATIBILITY_PROFILE"
-case $3 in modern_px4|legacy_1_14_passive) ;; *) die "Unknown compatibility profile: $3";; esac
+case $3 in modern_px4|legacy_1_14_passive|h743_v2_px4_1_18_passive) ;; *) die "Unknown compatibility profile: $3";; esac
+python3 "$here/schema.py" check-profile "$3" "$2"
 require_platform
 umask 022
 need git colcon rosdep cmake flock sudo
@@ -13,6 +14,7 @@ exec 9< /opt/drone
 flock -n 9 || die "Another install, build or update is running."
 require_resources /opt/drone/releases
 source_ros
+verify_h743_transport "$3"
 repo=$(git -C "$here" rev-parse --show-toplevel)
 [[ -z $(git -C "$repo" status --porcelain) ]] || die "Commit or set aside local changes before building."
 commit=$(git -C "$repo" rev-parse HEAD)

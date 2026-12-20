@@ -1,0 +1,22 @@
+Staged 260 firmware message schemas
+test_board_client_and_platform_changes (test_h743_profile.H743FirmwareTests) ... ok
+test_exact_release_and_messages (test_h743_profile.H743FirmwareTests) ... ok
+test_matching_upstream_px4_msgs (test_h743_profile.H743FirmwareTests) ... ok
+test_missing_schema (test_h743_profile.H743FirmwareTests) ... ok
+test_recorded_message_delta_is_reproducible (test_h743_profile.H743FirmwareTests) ... Staged 184 firmware message schemas
+ok
+test_required_dds_publications_and_versions (test_h743_profile.H743FirmwareTests) ... ok
+test_rewritten_manifest_cannot_redefine_pins (test_h743_profile.H743FirmwareTests) ... ok
+test_client_agent_ros_and_dds_combinations (test_h743_profile.H743IdentityTests) ... ok
+test_firmware_and_message_revisions_fail_closed (test_h743_profile.H743IdentityTests) ... ok
+test_host_rejects_redirected_or_missing_dds_libraries (test_h743_profile.H743IdentityTests) ... ok
+test_missing_or_changed_agent_provenance (test_h743_profile.H743IdentityTests) ... ok
+test_wrong_firmware_asset_and_identity (test_h743_profile.H743IdentityTests) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.709s
+
+OK
+PX4 935addf1d6bec6e955b155494a52e7eb4b750eb3, profile=h743_v2_px4_1_18_passive, 261 verified schemas
+px4_msgs df266a085bee25557883dd387efcaee2d837f39c: exact release schemas verified
+H743 host transport: pinned Agent binary and Humble DDS libraries verified

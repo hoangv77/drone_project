@@ -17,7 +17,7 @@ describes the discovery sequence.
 | Release admission / observations | Same simulation root `config/release_envelope.json`, `tools/release_envelope.py`, `tools/diagnostics.py`, `gz/ThrowDiagnostics.cpp` | `test/test_release_envelope.py`, `test/test_diagnostics.py`; [Phase 2C](../qa/phase2c/REPORT.md) |
 | Vision / detection | `drone_project/vision/drone_vision/camera_gate.py`, `calibration.py`, `detection_contract.py` in that module directory | `drone_project/vision/test/test_vision.py`, `test/test_detection_contract.py`, `test/test_ros_integration.py`; package `config/` and `launch/` |
 | Recording | Same vision module `recorder.py`, `recording_store.py`, `media_process.py` | Vision tests above; `drone_project/vision/config/recording.yaml` |
-| CM5 schemas / compatibility | `deployment/cm5/schema.py`, `legacy_contract.json`, `COMPATIBILITY.md`, `COMPATIBILITY_REPORT.md`, `build.sh` | Same CM5 root `tests/test_schema_profiles.py`, `tests/validate_profiles.sh` |
+| CM5 schemas / compatibility | `deployment/cm5/schema.py`, `legacy_contract.json`, `h743_v2_1_18_contract.json`, `COMPATIBILITY.md`, `COMPATIBILITY_REPORT.md`, `build.sh`; root `H743_PX4_COMPATIBILITY_REPORT.md` | Same CM5 root `tests/test_schema_profiles.py`, `tests/test_h743_profile.py`, `tests/validate_profiles.sh`, `tests/validate_h743.sh` |
 | CM5 runtime / activation | Same CM5 root `activation.py`, `health.py`, `run.sh`, `launch/onboard.launch.py`, `systemd/`, `config/` | `tests/test_activation.py`, `tests/test_deployment.py`, `tests/test_systemd.py`, `tests/test_passive_ros.py` |
 | CI | `.github/workflows/phase85.yml` | Fast deterministic checks; extended manual trusted-main SITL on provisioned host |
 

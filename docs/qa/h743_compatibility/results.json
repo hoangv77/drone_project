@@ -1,0 +1,101 @@
+{
+  "application_base": "ab99c44",
+  "arm64_validation_executed": false,
+  "dds_packages": "ros-humble-fastcdr\t1.0.29-1jammy.20260226.010952\nros-humble-fastrtps\t2.6.12-1jammy.20260723.233918\n",
+  "host_architecture": "x86_64",
+  "physical_hardware_accessed": false,
+  "profile": "h743_v2_px4_1_18_passive",
+  "source_hash_scope": "Bytes in the validation worktree; Git may normalize source newlines.",
+  "source_sha256": {
+    "deployment/cm5/build.sh": "a6ed7413c6d5eb0d625646f9cc574979795867247b88ef304d991e46b3193ca6",
+    "deployment/cm5/h743_v2_1_18_contract.json": "afaa355edf3b7b00e2649ea31406f5267490f24653654c9b9dcb0c407ac25c0c",
+    "deployment/cm5/h743_v2_1_18_message_delta.json": "fdf742f5f197cbd1076dd90bd5f8c4aa930195fcff119885c9e60b403cac8289",
+    "deployment/cm5/health.py": "bc75468af07919a7fc349845903cd94dac1490b5d72d583dc5d3bf630f549f46",
+    "deployment/cm5/install.sh": "43567da9e2225fa7b407d24694a728ccef7c11d930745e9ea3ba250d2f40cdf0",
+    "deployment/cm5/launch/onboard.launch.py": "b0160030b3c92fbd6fb70ff6c35b7e62dc5002e1bffe7785e92fe5f850b1b99d",
+    "deployment/cm5/lib.sh": "816517c3a5b6205564636da9fc411c8b47fe5586e94b3e91aacfe1032fd8c252",
+    "deployment/cm5/run.sh": "45788fd75c6a72147425a55c0b6fe8305d72d3cced2d4a6e9a0aaed8e6a5da6a",
+    "deployment/cm5/schema.py": "ac767582114e7271e72f79ee92356b7cfe8f69f85ea01979d8626247b03acb55",
+    "deployment/cm5/tests/test_deployment.py": "ff16e40369ffc8ffe4b03c12553bd02505228d904fb78624eed994893cd4eaa1",
+    "deployment/cm5/tests/test_h743_profile.py": "96085531a16b48c66e11062980c45bcbe318a96bad57a02155f1f8c63d6e2c7a",
+    "deployment/cm5/tests/validate_h743.sh": "af66e555b8f26d6304732d0b664b8a6ba523ff4730afae1e4218eba796bf21aa",
+    "deployment/cm5/verify.sh": "8e0ec7cb8b81678f8aa16d8c9998f51697ac808c407aea6f2a830201785cd9fe",
+    "drone_project/px4_interface_node/CMakeLists.txt": "8a6dbde9e88762a5640c6dbf7916d01f3cf7f9d54c1f5e3955e9b4cc32f9bfb6",
+    "drone_project/px4_interface_node/src/compatibility.hpp.in": "1fc79c4f0f2b7b241929b8b9f9f76d2f91ed248ff5f6f17486e74f885844b23d",
+    "drone_project/px4_interface_node/src/px4_interface_node.cpp": "c7ba41d67944cc927aefbfa1215249422f2ba310b448ad69a9fa2b9b7ccd7136",
+    "drone_project/px4_interface_node/test/test_h743_telemetry.py": "fff4052f0651ee5ffc92f134439575ff900806f1f5f8bfe457108c5e998e04f4",
+    "drone_project/safety_monitor/CMakeLists.txt": "9ce21700676e0e6e426c18ed15160e4e441ecbc81c88108c4e3b4bb0250f06a1"
+  },
+  "test_results": {
+    "h743": [
+      {
+        "attributes": {
+          "errors": "0",
+          "failures": "0",
+          "name": "px4_interface_node.test_h743_telemetry",
+          "tests": "3",
+          "time": "3.951"
+        },
+        "path": "px4_interface_node/test_results/px4_interface_node/test_test_h743_telemetry.py.xunit.xml"
+      },
+      {
+        "attributes": {
+          "disabled": "0",
+          "errors": "0",
+          "failures": "0",
+          "name": "AllTests",
+          "tests": "23",
+          "time": "0",
+          "timestamp": "2026-12-16T20:21:54"
+        },
+        "path": "safety_monitor/test_results/safety_monitor/test_safety_policy.gtest.xml"
+      },
+      {
+        "attributes": {
+          "disabled": "0",
+          "errors": "0",
+          "failures": "0",
+          "name": "AllTests",
+          "tests": "37",
+          "time": "0.001",
+          "timestamp": "2026-12-16T20:21:56"
+        },
+        "path": "state_machine_manager/test_results/state_machine_manager/test_mission_machine.gtest.xml"
+      },
+      {
+        "attributes": {
+          "errors": "0",
+          "failures": "0",
+          "name": "state_machine_manager.test_mission_node",
+          "tests": "9",
+          "time": "6.608"
+        },
+        "path": "state_machine_manager/test_results/state_machine_manager/test_test_mission_node.py.xunit.xml"
+      }
+    ],
+    "legacy": [
+      {
+        "attributes": {
+          "errors": "0",
+          "failures": "0",
+          "name": "px4_interface_node.test_legacy_telemetry",
+          "tests": "3",
+          "time": "4.665"
+        },
+        "path": "px4_interface_node/test_results/px4_interface_node/test_test_legacy_telemetry.py.xunit.xml"
+      }
+    ],
+    "modern": [
+      {
+        "attributes": {
+          "errors": "0",
+          "failures": "0",
+          "name": "px4_interface_node.test_flight_mode",
+          "tests": "45",
+          "time": "31.939"
+        },
+        "path": "px4_interface_node/test_results/px4_interface_node/test_test_flight_mode.py.xunit.xml"
+      }
+    ]
+  }
+}

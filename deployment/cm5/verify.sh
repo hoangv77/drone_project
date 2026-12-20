@@ -8,12 +8,13 @@ mode=$1
 release=$2
 profile=$3
 case $mode in build|passive|sitl|hardware) ;; *) die "Unknown verification mode: $mode";; esac
-case $profile in modern_px4|legacy_1_14_passive) ;; *) die "Unknown compatibility profile: $profile";; esac
+case $profile in modern_px4|legacy_1_14_passive|h743_v2_px4_1_18_passive) ;; *) die "Unknown compatibility profile: $profile";; esac
 
 trap 'printf "FAIL verification aborted at line %s\n" "$LINENO" >&2' ERR
 # Run in a subshell so die() contributes a check result.
 if (require_platform); then echo 'PASS ARM64 Ubuntu 22.04'; else echo 'FAIL operating environment'; exit 1; fi
 source_ros
+verify_h743_transport "$profile"
 source_overlay "$release"
 echo 'PASS Humble and deployment overlay loaded'
 for executable in 'px4_interface_node px4_interface_node' 'safety_monitor safety_monitor' \

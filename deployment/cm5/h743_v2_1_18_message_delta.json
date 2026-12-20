@@ -1,0 +1,1029 @@
+{
+  "h743_commit": "935addf1d6bec6e955b155494a52e7eb4b750eb3",
+  "legacy_commit": "4a0e65f2331b23b9c8352656e9ccb6edeaea5d6c",
+  "messages": {
+    "BatteryStatus": {
+      "constants": {
+        "added": {
+          "FAULT_CELL_FAIL": [
+            "uint8",
+            "2"
+          ],
+          "FAULT_COUNT": [
+            "uint8",
+            "11"
+          ],
+          "FAULT_DEEP_DISCHARGE": [
+            "uint8",
+            "0"
+          ],
+          "FAULT_FAILED_TO_ARM": [
+            "uint8",
+            "10"
+          ],
+          "FAULT_HARDWARE_FAILURE": [
+            "uint8",
+            "9"
+          ],
+          "FAULT_INCOMPATIBLE_FIRMWARE": [
+            "uint8",
+            "7"
+          ],
+          "FAULT_INCOMPATIBLE_MODEL": [
+            "uint8",
+            "8"
+          ],
+          "FAULT_INCOMPATIBLE_VOLTAGE": [
+            "uint8",
+            "6"
+          ],
+          "FAULT_OVER_CURRENT": [
+            "uint8",
+            "3"
+          ],
+          "FAULT_OVER_TEMPERATURE": [
+            "uint8",
+            "4"
+          ],
+          "FAULT_SPIKES": [
+            "uint8",
+            "1"
+          ],
+          "FAULT_UNDER_TEMPERATURE": [
+            "uint8",
+            "5"
+          ],
+          "MESSAGE_VERSION": [
+            "uint32",
+            "1"
+          ],
+          "SOURCE_ESCS": [
+            "uint8",
+            "2"
+          ],
+          "SOURCE_EXTERNAL": [
+            "uint8",
+            "1"
+          ],
+          "SOURCE_POWER_MODULE": [
+            "uint8",
+            "0"
+          ],
+          "STATE_CHARGING": [
+            "uint8",
+            "7"
+          ],
+          "STATE_UNHEALTHY": [
+            "uint8",
+            "6"
+          ],
+          "WARNING_CRITICAL": [
+            "uint8",
+            "2"
+          ],
+          "WARNING_EMERGENCY": [
+            "uint8",
+            "3"
+          ],
+          "WARNING_FAILED": [
+            "uint8",
+            "4"
+          ],
+          "WARNING_LOW": [
+            "uint8",
+            "1"
+          ],
+          "WARNING_NONE": [
+            "uint8",
+            "0"
+          ]
+        },
+        "changed": {
+          "MAX_INSTANCES": {
+            "h743": [
+              "uint8",
+              "3"
+            ],
+            "legacy": [
+              "uint8",
+              "4"
+            ]
+          }
+        },
+        "removed": {
+          "BATTERY_FAULT_CELL_FAIL": [
+            "uint8",
+            "2"
+          ],
+          "BATTERY_FAULT_COUNT": [
+            "uint8",
+            "11"
+          ],
+          "BATTERY_FAULT_DEEP_DISCHARGE": [
+            "uint8",
+            "0"
+          ],
+          "BATTERY_FAULT_HARDWARE_FAILURE": [
+            "uint8",
+            "9"
+          ],
+          "BATTERY_FAULT_INCOMPATIBLE_FIRMWARE": [
+            "uint8",
+            "7"
+          ],
+          "BATTERY_FAULT_INCOMPATIBLE_MODEL": [
+            "uint8",
+            "8"
+          ],
+          "BATTERY_FAULT_INCOMPATIBLE_VOLTAGE": [
+            "uint8",
+            "6"
+          ],
+          "BATTERY_FAULT_OVER_CURRENT": [
+            "uint8",
+            "3"
+          ],
+          "BATTERY_FAULT_OVER_TEMPERATURE": [
+            "uint8",
+            "4"
+          ],
+          "BATTERY_FAULT_SPIKES": [
+            "uint8",
+            "1"
+          ],
+          "BATTERY_FAULT_UNDER_TEMPERATURE": [
+            "uint8",
+            "5"
+          ],
+          "BATTERY_MODE_AUTO_DISCHARGING": [
+            "uint8",
+            "1"
+          ],
+          "BATTERY_MODE_COUNT": [
+            "uint8",
+            "3"
+          ],
+          "BATTERY_MODE_HOT_SWAP": [
+            "uint8",
+            "2"
+          ],
+          "BATTERY_MODE_UNKNOWN": [
+            "uint8",
+            "0"
+          ],
+          "BATTERY_SOURCE_ESCS": [
+            "uint8",
+            "2"
+          ],
+          "BATTERY_SOURCE_EXTERNAL": [
+            "uint8",
+            "1"
+          ],
+          "BATTERY_SOURCE_POWER_MODULE": [
+            "uint8",
+            "0"
+          ],
+          "BATTERY_STATE_CHARGING": [
+            "uint8",
+            "7"
+          ],
+          "BATTERY_STATE_UNHEALTHY": [
+            "uint8",
+            "6"
+          ],
+          "BATTERY_WARNING_CRITICAL": [
+            "uint8",
+            "2"
+          ],
+          "BATTERY_WARNING_EMERGENCY": [
+            "uint8",
+            "3"
+          ],
+          "BATTERY_WARNING_FAILED": [
+            "uint8",
+            "4"
+          ],
+          "BATTERY_WARNING_LOW": [
+            "uint8",
+            "1"
+          ],
+          "BATTERY_WARNING_NONE": [
+            "uint8",
+            "0"
+          ],
+          "BATTERY_WARNING_OVER_TEMPERATURE": [
+            "uint8",
+            "10"
+          ]
+        }
+      },
+      "fields": {
+        "added": {
+          "estimation_covariance_norm": "float32",
+          "internal_resistance_estimate": "float32",
+          "ocv_estimate": "float32",
+          "ocv_estimate_filtered": "float32",
+          "prediction_error": "float32",
+          "volt_based_soc_estimate": "float32",
+          "voltage_prediction": "float32"
+        },
+        "changed": {},
+        "removed": {
+          "available_energy": "float32",
+          "average_power": "float32",
+          "average_time_to_full": "uint16",
+          "current_filtered_a": "float32",
+          "custom_faults": "uint32",
+          "design_capacity": "float32",
+          "mode": "uint8",
+          "serial_number": "uint16",
+          "voltage_filtered_v": "float32"
+        }
+      }
+    },
+    "FailsafeFlags": {
+      "constants": {
+        "added": {},
+        "changed": {},
+        "removed": {}
+      },
+      "fields": {
+        "added": {
+          "fd_alt_loss": "bool",
+          "geofence_breached": "bool",
+          "global_position_invalid_relaxed": "bool",
+          "gnss_lost": "bool",
+          "mode_req_global_position_relaxed": "uint32",
+          "navigator_failure": "bool",
+          "parachute_unhealthy": "bool",
+          "position_accuracy_low": "bool",
+          "remote_id_unhealthy": "bool"
+        },
+        "changed": {},
+        "removed": {
+          "local_position_accuracy_low": "bool",
+          "primary_geofence_breached": "bool"
+        }
+      }
+    },
+    "SensorGps": {
+      "constants": {
+        "added": {
+          "AUTHENTICATION_STATE_DISABLED": [
+            "uint8",
+            "4"
+          ],
+          "AUTHENTICATION_STATE_ERROR": [
+            "uint8",
+            "2"
+          ],
+          "AUTHENTICATION_STATE_INITIALIZING": [
+            "uint8",
+            "1"
+          ],
+          "AUTHENTICATION_STATE_OK": [
+            "uint8",
+            "3"
+          ],
+          "AUTHENTICATION_STATE_UNKNOWN": [
+            "uint8",
+            "0"
+          ],
+          "FIX_TYPE_2D": [
+            "uint8",
+            "2"
+          ],
+          "FIX_TYPE_3D": [
+            "uint8",
+            "3"
+          ],
+          "FIX_TYPE_EXTRAPOLATED": [
+            "uint8",
+            "8"
+          ],
+          "FIX_TYPE_NONE": [
+            "uint8",
+            "1"
+          ],
+          "FIX_TYPE_RTCM_CODE_DIFFERENTIAL": [
+            "uint8",
+            "4"
+          ],
+          "FIX_TYPE_RTK_FIXED": [
+            "uint8",
+            "6"
+          ],
+          "FIX_TYPE_RTK_FLOAT": [
+            "uint8",
+            "5"
+          ],
+          "JAMMING_STATE_DETECTED": [
+            "uint8",
+            "3"
+          ],
+          "JAMMING_STATE_MITIGATED": [
+            "uint8",
+            "2"
+          ],
+          "RTCM_MSG_USED_NOT_USED": [
+            "uint8",
+            "1"
+          ],
+          "RTCM_MSG_USED_UNKNOWN": [
+            "uint8",
+            "0"
+          ],
+          "RTCM_MSG_USED_USED": [
+            "uint8",
+            "2"
+          ],
+          "SPOOFING_STATE_DETECTED": [
+            "uint8",
+            "3"
+          ],
+          "SPOOFING_STATE_MITIGATED": [
+            "uint8",
+            "2"
+          ],
+          "SPOOFING_STATE_OK": [
+            "uint8",
+            "1"
+          ],
+          "SYSTEM_ERROR_ANTENNA": [
+            "uint32",
+            "8"
+          ],
+          "SYSTEM_ERROR_CONFIGURATION": [
+            "uint32",
+            "2"
+          ],
+          "SYSTEM_ERROR_CPU_OVERLOAD": [
+            "uint32",
+            "32"
+          ],
+          "SYSTEM_ERROR_EVENT_CONGESTION": [
+            "uint32",
+            "16"
+          ],
+          "SYSTEM_ERROR_INCOMING_CORRECTIONS": [
+            "uint32",
+            "1"
+          ],
+          "SYSTEM_ERROR_OK": [
+            "uint32",
+            "0"
+          ],
+          "SYSTEM_ERROR_OUTPUT_CONGESTION": [
+            "uint32",
+            "64"
+          ],
+          "SYSTEM_ERROR_SOFTWARE": [
+            "uint32",
+            "4"
+          ]
+        },
+        "changed": {},
+        "removed": {
+          "JAMMING_STATE_CRITICAL": [
+            "uint8",
+            "3"
+          ],
+          "JAMMING_STATE_WARNING": [
+            "uint8",
+            "2"
+          ],
+          "SPOOFING_STATE_INDICATED": [
+            "uint8",
+            "2"
+          ],
+          "SPOOFING_STATE_MULTIPLE": [
+            "uint8",
+            "3"
+          ],
+          "SPOOFING_STATE_NONE": [
+            "uint8",
+            "1"
+          ]
+        }
+      },
+      "fields": {
+        "added": {
+          "altitude_ellipsoid_m": "float64",
+          "altitude_msl_m": "float64",
+          "antenna_offset_x": "float32",
+          "antenna_offset_y": "float32",
+          "antenna_offset_z": "float32",
+          "authentication_state": "uint8",
+          "latitude_deg": "float64",
+          "longitude_deg": "float64",
+          "rtcm_crc_failed": "bool",
+          "rtcm_msg_used": "uint8",
+          "system_error": "uint32"
+        },
+        "changed": {},
+        "removed": {
+          "alt": "int32",
+          "alt_ellipsoid": "int32",
+          "lat": "int32",
+          "lon": "int32"
+        }
+      }
+    },
+    "VehicleCommand": {
+      "constants": {
+        "added": {
+          "ACTUATOR_CONFIGURATION_3D_MODE_OFF": [
+            "uint8",
+            "3"
+          ],
+          "ACTUATOR_CONFIGURATION_3D_MODE_ON": [
+            "uint8",
+            "2"
+          ],
+          "ACTUATOR_CONFIGURATION_BEEP": [
+            "uint8",
+            "1"
+          ],
+          "ACTUATOR_CONFIGURATION_NONE": [
+            "uint8",
+            "0"
+          ],
+          "ACTUATOR_CONFIGURATION_SPIN_DIRECTION1": [
+            "uint8",
+            "4"
+          ],
+          "ACTUATOR_CONFIGURATION_SPIN_DIRECTION2": [
+            "uint8",
+            "5"
+          ],
+          "ACTUATOR_TEST_GROUP_COLLECTIVE_TILT": [
+            "uint8",
+            "3"
+          ],
+          "ACTUATOR_TEST_GROUP_PITCH_TORQUE": [
+            "uint8",
+            "1"
+          ],
+          "ACTUATOR_TEST_GROUP_ROLL_TORQUE": [
+            "uint8",
+            "0"
+          ],
+          "ACTUATOR_TEST_GROUP_X_THRUST": [
+            "uint8",
+            "4"
+          ],
+          "ACTUATOR_TEST_GROUP_YAW_TORQUE": [
+            "uint8",
+            "2"
+          ],
+          "ACTUATOR_TEST_GROUP_Y_THRUST": [
+            "uint8",
+            "5"
+          ],
+          "ACTUATOR_TEST_GROUP_Z_THRUST": [
+            "uint8",
+            "6"
+          ],
+          "COMPONENT_MODE_EXECUTOR_START": [
+            "uint16",
+            "1000"
+          ],
+          "FUSION_SOURCE_AGP": [
+            "uint8",
+            "3"
+          ],
+          "FUSION_SOURCE_ASPD": [
+            "uint8",
+            "7"
+          ],
+          "FUSION_SOURCE_BARO": [
+            "uint8",
+            "4"
+          ],
+          "FUSION_SOURCE_EV": [
+            "uint8",
+            "2"
+          ],
+          "FUSION_SOURCE_GPS": [
+            "uint8",
+            "0"
+          ],
+          "FUSION_SOURCE_MAG": [
+            "uint8",
+            "6"
+          ],
+          "FUSION_SOURCE_OF": [
+            "uint8",
+            "1"
+          ],
+          "FUSION_SOURCE_RNG": [
+            "uint8",
+            "5"
+          ],
+          "FUSION_SOURCE_RNGBCN": [
+            "uint8",
+            "8"
+          ],
+          "MESSAGE_VERSION": [
+            "uint32",
+            "0"
+          ],
+          "ORBIT_YAW_BEHAVIOUR_HOLD_FRONT_TANGENT_TO_CIRCLE": [
+            "uint8",
+            "3"
+          ],
+          "ORBIT_YAW_BEHAVIOUR_HOLD_FRONT_TO_CIRCLE_CENTER": [
+            "uint8",
+            "0"
+          ],
+          "ORBIT_YAW_BEHAVIOUR_HOLD_INITIAL_HEADING": [
+            "uint8",
+            "1"
+          ],
+          "ORBIT_YAW_BEHAVIOUR_RC_CONTROLLED": [
+            "uint8",
+            "4"
+          ],
+          "ORBIT_YAW_BEHAVIOUR_UNCHANGED": [
+            "uint8",
+            "5"
+          ],
+          "ORBIT_YAW_BEHAVIOUR_UNCONTROLLED": [
+            "uint8",
+            "2"
+          ],
+          "RC_SUB_TYPE_SPEKTRUM_DSM2": [
+            "uint8",
+            "0"
+          ],
+          "RC_SUB_TYPE_SPEKTRUM_DSMX": [
+            "uint8",
+            "1"
+          ],
+          "RC_SUB_TYPE_SPEKTRUM_DSMX8": [
+            "uint8",
+            "2"
+          ],
+          "RC_TYPE_CRSF": [
+            "uint8",
+            "1"
+          ],
+          "RC_TYPE_SPEKTRUM": [
+            "uint8",
+            "0"
+          ],
+          "SAFETY_DANGEROUS": [
+            "uint8",
+            "1"
+          ],
+          "SAFETY_SAFE": [
+            "uint8",
+            "0"
+          ],
+          "VEHICLE_CMD_ACTUATOR_GROUP_TEST": [
+            "uint16",
+            "309"
+          ],
+          "VEHICLE_CMD_DO_AUTOTUNE_ENABLE": [
+            "uint16",
+            "212"
+          ],
+          "VEHICLE_CMD_DO_FIGUREEIGHT": [
+            "uint16",
+            "35"
+          ],
+          "VEHICLE_CMD_DO_SET_GLOBAL_ORIGIN": [
+            "uint16",
+            "611"
+          ],
+          "VEHICLE_CMD_DO_SET_SAFETY_SWITCH_STATE": [
+            "uint16",
+            "5300"
+          ],
+          "VEHICLE_CMD_DO_SET_STANDARD_MODE": [
+            "uint16",
+            "262"
+          ],
+          "VEHICLE_CMD_ESC_REQUEST_EEPROM": [
+            "uint16",
+            "312"
+          ],
+          "VEHICLE_CMD_ESTIMATOR_SENSOR_ENABLE": [
+            "uint16",
+            "43006"
+          ],
+          "VEHICLE_CMD_EXTERNAL_ATTITUDE_ESTIMATE": [
+            "uint16",
+            "620"
+          ],
+          "VEHICLE_CMD_EXTERNAL_POSITION_ESTIMATE": [
+            "uint16",
+            "43003"
+          ],
+          "VEHICLE_CMD_EXTERNAL_WIND_ESTIMATE": [
+            "uint16",
+            "43004"
+          ],
+          "VEHICLE_CMD_GUIDED_CHANGE_HEADING": [
+            "uint16",
+            "43002"
+          ],
+          "VEHICLE_CMD_REQUEST_CAMERA_INFORMATION": [
+            "uint16",
+            "521"
+          ],
+          "VEHICLE_CMD_SET_NAV_STATE": [
+            "uint32",
+            "100001"
+          ]
+        },
+        "changed": {},
+        "removed": {}
+      },
+      "fields": {
+        "added": {},
+        "changed": {
+          "source_component": {
+            "h743": "uint16",
+            "legacy": "uint8"
+          }
+        },
+        "removed": {}
+      }
+    },
+    "VehicleCommandAck": {
+      "constants": {
+        "added": {
+          "MESSAGE_VERSION": [
+            "uint32",
+            "1"
+          ],
+          "VEHICLE_CMD_RESULT_COMMAND_INT_ONLY": [
+            "uint8",
+            "8"
+          ],
+          "VEHICLE_CMD_RESULT_COMMAND_LONG_ONLY": [
+            "uint8",
+            "7"
+          ],
+          "VEHICLE_CMD_RESULT_UNSUPPORTED_MAV_FRAME": [
+            "uint8",
+            "9"
+          ]
+        },
+        "changed": {
+          "ORB_QUEUE_LENGTH": {
+            "h743": [
+              "uint8",
+              "8"
+            ],
+            "legacy": [
+              "uint8",
+              "4"
+            ]
+          }
+        },
+        "removed": {}
+      },
+      "fields": {
+        "added": {},
+        "changed": {
+          "target_component": {
+            "h743": "uint16",
+            "legacy": "uint8"
+          }
+        },
+        "removed": {}
+      }
+    },
+    "VehicleLandDetected": {
+      "constants": {
+        "added": {
+          "MESSAGE_VERSION": [
+            "uint32",
+            "0"
+          ]
+        },
+        "changed": {},
+        "removed": {}
+      },
+      "fields": {
+        "added": {},
+        "changed": {},
+        "removed": {}
+      }
+    },
+    "VehicleLocalPosition": {
+      "constants": {
+        "added": {
+          "MESSAGE_VERSION": [
+            "uint32",
+            "1"
+          ]
+        },
+        "changed": {},
+        "removed": {}
+      },
+      "fields": {
+        "added": {
+          "delta_dist_bottom": "float32",
+          "dist_bottom_reset_counter": "uint8",
+          "dist_bottom_var": "float32",
+          "hagl_max_xy": "float32",
+          "hagl_max_z": "float32",
+          "heading_var": "float32",
+          "tilt_var": "float32",
+          "unaided_heading": "float32"
+        },
+        "changed": {},
+        "removed": {
+          "hagl_max": "float32"
+        }
+      }
+    },
+    "VehicleOdometry": {
+      "constants": {
+        "added": {
+          "MESSAGE_VERSION": [
+            "uint32",
+            "0"
+          ]
+        },
+        "changed": {},
+        "removed": {}
+      },
+      "fields": {
+        "added": {},
+        "changed": {},
+        "removed": {}
+      }
+    },
+    "VehicleStatus": {
+      "constants": {
+        "added": {
+          "ARMING_STATE_DISARMED": [
+            "uint8",
+            "1"
+          ],
+          "ARM_DISARM_REASON_FAILSAFE": [
+            "uint8",
+            "14"
+          ],
+          "ARM_DISARM_REASON_LANDING": [
+            "uint8",
+            "6"
+          ],
+          "ARM_DISARM_REASON_PREFLIGHT_INACTION": [
+            "uint8",
+            "7"
+          ],
+          "ARM_DISARM_REASON_RC_BUTTON": [
+            "uint8",
+            "13"
+          ],
+          "ARM_DISARM_REASON_STICK_GESTURE": [
+            "uint8",
+            "1"
+          ],
+          "FAILSAFE_DEFER_STATE_DISABLED": [
+            "uint8",
+            "0"
+          ],
+          "FAILSAFE_DEFER_STATE_ENABLED": [
+            "uint8",
+            "1"
+          ],
+          "FAILSAFE_DEFER_STATE_WOULD_FAILSAFE": [
+            "uint8",
+            "2"
+          ],
+          "MESSAGE_VERSION": [
+            "uint32",
+            "4"
+          ],
+          "NAVIGATION_STATE_ALTITUDE_CRUISE": [
+            "uint8",
+            "8"
+          ],
+          "NAVIGATION_STATE_EXTERNAL1": [
+            "uint8",
+            "23"
+          ],
+          "NAVIGATION_STATE_EXTERNAL2": [
+            "uint8",
+            "24"
+          ],
+          "NAVIGATION_STATE_EXTERNAL3": [
+            "uint8",
+            "25"
+          ],
+          "NAVIGATION_STATE_EXTERNAL4": [
+            "uint8",
+            "26"
+          ],
+          "NAVIGATION_STATE_EXTERNAL5": [
+            "uint8",
+            "27"
+          ],
+          "NAVIGATION_STATE_EXTERNAL6": [
+            "uint8",
+            "28"
+          ],
+          "NAVIGATION_STATE_EXTERNAL7": [
+            "uint8",
+            "29"
+          ],
+          "NAVIGATION_STATE_EXTERNAL8": [
+            "uint8",
+            "30"
+          ],
+          "NAVIGATION_STATE_FREE1": [
+            "uint8",
+            "16"
+          ],
+          "NAVIGATION_STATE_FREE2": [
+            "uint8",
+            "11"
+          ],
+          "NAVIGATION_STATE_FREE3": [
+            "uint8",
+            "9"
+          ],
+          "NAVIGATION_STATE_GUIDED_COURSE": [
+            "uint8",
+            "7"
+          ],
+          "NAVIGATION_STATE_POSITION_SLOW": [
+            "uint8",
+            "6"
+          ],
+          "VEHICLE_TYPE_UNSPECIFIED": [
+            "uint8",
+            "0"
+          ]
+        },
+        "changed": {
+          "ARM_DISARM_REASON_KILL_SWITCH": {
+            "h743": [
+              "uint8",
+              "8"
+            ],
+            "legacy": [
+              "uint8",
+              "9"
+            ]
+          },
+          "NAVIGATION_STATE_MAX": {
+            "h743": [
+              "uint8",
+              "31"
+            ],
+            "legacy": [
+              "uint8",
+              "23"
+            ]
+          }
+        },
+        "removed": {
+          "ARMING_STATE_INIT": [
+            "uint8",
+            "0"
+          ],
+          "ARMING_STATE_IN_AIR_RESTORE": [
+            "uint8",
+            "5"
+          ],
+          "ARMING_STATE_MAX": [
+            "uint8",
+            "6"
+          ],
+          "ARMING_STATE_SHUTDOWN": [
+            "uint8",
+            "4"
+          ],
+          "ARMING_STATE_STANDBY": [
+            "uint8",
+            "1"
+          ],
+          "ARMING_STATE_STANDBY_ERROR": [
+            "uint8",
+            "3"
+          ],
+          "ARM_DISARM_REASON_AUTO_DISARM_LAND": [
+            "uint8",
+            "7"
+          ],
+          "ARM_DISARM_REASON_AUTO_DISARM_PREFLIGHT": [
+            "uint8",
+            "8"
+          ],
+          "ARM_DISARM_REASON_FAILURE_DETECTOR": [
+            "uint8",
+            "11"
+          ],
+          "ARM_DISARM_REASON_LOCKDOWN": [
+            "uint8",
+            "10"
+          ],
+          "ARM_DISARM_REASON_RC_STICK": [
+            "uint8",
+            "1"
+          ],
+          "ARM_DISARM_REASON_SAFETY_BUTTON": [
+            "uint8",
+            "6"
+          ],
+          "ARM_DISARM_REASON_SHUTDOWN": [
+            "uint8",
+            "12"
+          ],
+          "ARM_DISARM_REASON_TRANSITION_TO_STANDBY": [
+            "uint8",
+            "0"
+          ],
+          "ARM_DISARM_REASON_UNIT_TEST": [
+            "uint8",
+            "13"
+          ],
+          "FAILURE_ALT": [
+            "uint16",
+            "4"
+          ],
+          "FAILURE_ARM_ESC": [
+            "uint16",
+            "16"
+          ],
+          "FAILURE_BATTERY": [
+            "uint16",
+            "32"
+          ],
+          "FAILURE_EXT": [
+            "uint16",
+            "8"
+          ],
+          "FAILURE_IMBALANCED_PROP": [
+            "uint16",
+            "64"
+          ],
+          "FAILURE_MOTOR": [
+            "uint16",
+            "128"
+          ],
+          "FAILURE_NONE": [
+            "uint16",
+            "0"
+          ],
+          "FAILURE_PITCH": [
+            "uint16",
+            "2"
+          ],
+          "FAILURE_ROLL": [
+            "uint16",
+            "1"
+          ],
+          "NAVIGATION_STATE_UNUSED": [
+            "uint8",
+            "9"
+          ],
+          "NAVIGATION_STATE_UNUSED1": [
+            "uint8",
+            "11"
+          ],
+          "NAVIGATION_STATE_UNUSED2": [
+            "uint8",
+            "16"
+          ],
+          "NAVIGATION_STATE_UNUSED3": [
+            "uint8",
+            "8"
+          ],
+          "VEHICLE_TYPE_AIRSHIP": [
+            "uint8",
+            "4"
+          ],
+          "VEHICLE_TYPE_UNKNOWN": [
+            "uint8",
+            "0"
+          ]
+        }
+      },
+      "fields": {
+        "added": {
+          "accepts_offboard_setpoints": "bool",
+          "can_set_nav_states_mask": "uint32",
+          "executor_in_charge": "uint8",
+          "failsafe_defer_state": "uint8",
+          "nav_state_display": "uint8",
+          "traffic_avoidance_system_present": "bool",
+          "valid_nav_states_mask": "uint32"
+        },
+        "changed": {},
+        "removed": {
+          "avoidance_system_required": "bool",
+          "avoidance_system_valid": "bool",
+          "failure_detector_status": "uint16"
+        }
+      }
+    }
+  }
+}

@@ -5,4 +5,5 @@
 /.cad-deps/
 /.cad-venv/
 /.phase6/
+/.h743-validation/
 __pycache__/

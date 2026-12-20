@@ -5,6 +5,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 . "$here/lib.sh"
 load_runtime_config
 source_ros
+verify_h743_transport "$PX4_COMPATIBILITY_PROFILE"
 
 case ${1:-} in
     agent)

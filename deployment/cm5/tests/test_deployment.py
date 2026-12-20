@@ -114,12 +114,12 @@ class LinuxShellTests(unittest.TestCase):
         self.assertIn('Missing absent-drone-command', result.stderr)
 
     def test_runtime_profile_requires_explicit_supported_selection(self):
-        for profile in [None, 'auto', 'modern_px4', 'legacy_1_14_passive']:
+        for profile in [None, 'auto', 'modern_px4', 'legacy_1_14_passive', 'h743_v2_px4_1_18_passive']:
             with self.subTest(profile=profile):
                 setting = f'PX4_COMPATIBILITY_PROFILE={profile}\n' if profile else ''
                 (self.etc / 'drone.env').write_text('ROS_DOMAIN_ID=42\n' + setting)
                 result = self.shell('-c', '. ./lib.sh; load_runtime_config')
-                if profile in ('modern_px4', 'legacy_1_14_passive'):
+                if profile in ('modern_px4', 'legacy_1_14_passive', 'h743_v2_px4_1_18_passive'):
                     self.assertEqual(result.returncode, 0, result.stderr)
                 else:
                     self.assertNotEqual(result.returncode, 0)
