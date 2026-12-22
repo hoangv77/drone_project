@@ -156,6 +156,13 @@ class FirmwareTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'exact legacy firmware contract'):
             self.verify()
 
+    def test_direct_legacy_build_requires_pinned_schemas(self):
+        schema.check_message_schemas(self.staged, 'legacy_1_14_passive')
+        path = self.staged / 'msg/VehicleStatus.msg'
+        with self.changed(path, path.read_text() + '\n# modified schema\n'):
+            with self.assertRaisesRegex(ValueError, 'pinned legacy_1_14_passive release'):
+                schema.check_message_schemas(self.staged, 'legacy_1_14_passive')
+
     def test_missing_versions_are_not_proof_of_compatibility(self):
         for name, old, new in [
             ('VehicleStatus', 'uint8 nav_state_user_intention', 'uint16 nav_state_user_intention'),

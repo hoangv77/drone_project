@@ -1,59 +1,11 @@
 # PX4 compatibility profiles
 
-## Versioned CORVON 743v2 baseline
-
-`h743_v2_px4_1_18_passive` pins official PX4 v1.18.0 commit
-`935addf1d6bec6e955b155494a52e7eb4b750eb3`, target `corvon_743v2_default`
-(board ID 1229), and matching upstream `px4_msgs` commit
-`df266a085bee25557883dd387efcaee2d837f39c`. Physical board identity is
-**unconfirmed**. This profile forces read-only operation at compilation and
-runtime, including when `read_only=false` and `sitl_commands=true` are supplied.
-It uses modern GPS/geofence fields, versioned status/position/battery topics,
-and landing telemetry. It never creates command or ACK endpoints. Its required
-DDS contract still verifies the firmware's ACK publication/schema.
-
-The reviewed [H743 contract](h743_v2_1_18_contract.json) pins all firmware
-schema inputs, DDS mapping, board defaults and DDS build configuration. A
-rewritten release manifest cannot redefine those pins. Generated compilation
-schemas match the official message release byte-for-byte. Preparation uses
-firmware Git objects, preserving the existing generator and package template;
-there is no hand-edited message fork or runtime schema translation.
-
-Use separate overlays and the existing explicit selector:
-
-```bash
-PROFILE=h743_v2_px4_1_18_passive
-FIRMWARE=935addf1d6bec6e955b155494a52e7eb4b750eb3
-python3 deployment/cm5/schema.py check-messages "$PX4_MSGS_SOURCE" \
-  df266a085bee25557883dd387efcaee2d837f39c --profile "$PROFILE"
-python3 deployment/cm5/schema.py check-firmware-asset corvon_743v2_default.px4 --profile "$PROFILE"
-bash deployment/cm5/build.sh "$PX4_SOURCE" "$FIRMWARE" "$PROFILE"
-```
-
-Production build/verification and Agent/stack startup require a pinned Agent
-v2.4.2 binary with `agent-build.json` provenance, Humble, Fast DDS 2.6.x and
-Fast CDR 1.x, with resolved Agent libraries from `/opt/ros/humble/lib`.
-`install.sh` records provenance when building a new Agent prefix. An older
-prefix without this record is rejected for H743; do not invent provenance for
-an old binary. Preserve it for rollback and arrange a separately reviewed
-rebuild/install. Installing or selecting this profile does not confirm a
-connected controller's firmware or board identity. The profile does not turn
-on services or command authority.
-
-Offline Humble build and mock regression driver (fresh output root):
-
-```bash
-bash deployment/cm5/tests/validate_h743.sh "$NEW_OUTPUT" "$PX4_SOURCE" "$PX4_MSGS_SOURCE"
-PX4_H743_SOURCE="$PX4_SOURCE" PX4_H743_MSGS_SOURCE="$PX4_MSGS_SOURCE" \
-  python3 -m unittest discover -s deployment/cm5/tests -p test_h743_profile.py -v
-```
-
-The offline driver requires no Agent, controller or PX4 simulator process;
-it verifies schemas, builds all three autonomy consumers and tests telemetry,
-command refusal and the disconnected passive launch. Production host transport
-checks remain separate. See the [H743 report](../../H743_PX4_COMPATIBILITY_REPORT.md)
-for upstream sources, field migration, exact results and hardware blockers.
-The two historical profiles below retain their pins and behavior.
+The default onboard deployment targets the original MicoAir NxtPX4v2 using
+`legacy_1_14_passive`. The previously reported `HKUST_NXT_DUAL` PX4 1.14.3
+identity must be confirmed on each controller. See the
+[rollback report](../../docs/NXTPX4_FIRMWARE_ROLLBACK_REPORT.md) for the historical
+identity, UART assignments and read-only verification procedure. Modern SITL
+and CORVON 743v2 require an explicitly selected, separately verified overlay.
 
 ## Existing flow (before this update)
 
@@ -85,7 +37,7 @@ validation metadata, not hand-maintained replacement message definitions.
 Preparation archives Git objects, so working-tree edits are not silently used.
 Changes to this pin require a separately reviewed compatibility contract.
 
-Both profiles validate required DDS topic names/types, typed fields, referenced
+All profiles validate required DDS topic names/types, typed fields, referenced
 constants and nested message dependencies. All staged schemas (including
 unpublished BatteryStatus, VehicleLandDetected, VehicleCommandAck and
 VehicleCommand) must match the selected firmware bytes. The package template
@@ -107,7 +59,10 @@ actually connected to DDS still requires the controller's build records.
 ## Build and runtime selection
 
 Use a separate overlay for each profile: the generated `px4_msgs` ABIs differ.
-The deployment build requires an explicit third argument:
+The deployment build defaults to `legacy_1_14_passive` when the third
+argument is omitted. The schema preparation CLI has the same default. A full
+firmware SHA remains required and must match the selected contract. Verification
+and runtime selection remain explicit:
 
 ```bash
 bash deployment/cm5/build.sh "$PX4_SOURCE" \
@@ -127,11 +82,12 @@ from an older release must add this setting. `run.sh stack` verifies the release
 before launching it, and passes the profile to `onboard.launch.py`. Direct
 launch also requires `compatibility_profile:=PROFILE`. The onboard launch fixes
 `read_only=true`, `sitl_commands=false`, and mission monitoring interlocks for
-both profiles. Runtime profile changes are rejected by the compiled node.
+all profiles. Runtime profile changes are rejected by the compiled node.
 
 For local colcon development, pass
 `--cmake-args -DPX4_COMPATIBILITY_PROFILE=PROFILE`. CMake's default remains
-`modern_px4` to preserve existing SITL builds. The compiled profile becomes the
+`modern_px4` to preserve existing SITL builds. Both pinned passive profiles also validate every installed message schema at
+CMake configure time. The compiled profile becomes the
 node's startup parameter default, is logged, and is immutable. The legacy node
 ignores a `read_only=false` override and reports the effective value `true`.
 No PX4 input publisher is constructed in that build, even when
@@ -219,3 +175,58 @@ overlays fail verification rather than triggering a profile fallback.
 
 See [implementation validation report](COMPATIBILITY_REPORT.md) for executed
 commands, results, changed files and remaining hardware validation.
+
+## Versioned CORVON 743v2 baseline
+
+`h743_v2_px4_1_18_passive` pins official PX4 v1.18.0 commit
+`935addf1d6bec6e955b155494a52e7eb4b750eb3`, target `corvon_743v2_default`
+(board ID 1229), and matching upstream `px4_msgs` commit
+`df266a085bee25557883dd387efcaee2d837f39c`. Physical board identity is
+**unconfirmed**. This profile forces read-only operation at compilation and
+runtime, including when `read_only=false` and `sitl_commands=true` are supplied.
+It uses modern GPS/geofence fields, versioned status/position/battery topics,
+and landing telemetry. It never creates command or ACK endpoints. Its required
+DDS contract still verifies the firmware's ACK publication/schema.
+
+The reviewed [H743 contract](h743_v2_1_18_contract.json) pins all firmware
+schema inputs, DDS mapping, board defaults and DDS build configuration. A
+rewritten release manifest cannot redefine those pins. Generated compilation
+schemas match the official message release byte-for-byte. Preparation uses
+firmware Git objects, preserving the existing generator and package template;
+there is no hand-edited message fork or runtime schema translation.
+
+Use separate overlays and the existing explicit selector:
+
+```bash
+PROFILE=h743_v2_px4_1_18_passive
+FIRMWARE=935addf1d6bec6e955b155494a52e7eb4b750eb3
+python3 deployment/cm5/schema.py check-messages "$PX4_MSGS_SOURCE" \
+  df266a085bee25557883dd387efcaee2d837f39c --profile "$PROFILE"
+python3 deployment/cm5/schema.py check-firmware-asset corvon_743v2_default.px4 --profile "$PROFILE"
+bash deployment/cm5/build.sh "$PX4_SOURCE" "$FIRMWARE" "$PROFILE"
+```
+
+Production build/verification and Agent/stack startup require a pinned Agent
+v2.4.2 binary with `agent-build.json` provenance, Humble, Fast DDS 2.6.x and
+Fast CDR 1.x, with resolved Agent libraries from `/opt/ros/humble/lib`.
+`install.sh` records provenance when building a new Agent prefix. An older
+prefix without this record is rejected for H743; do not invent provenance for
+an old binary. Preserve it for rollback and arrange a separately reviewed
+rebuild/install. Installing or selecting this profile does not confirm a
+connected controller's firmware or board identity. The profile does not turn
+on services or command authority.
+
+Offline Humble build and mock regression driver (fresh output root):
+
+```bash
+bash deployment/cm5/tests/validate_h743.sh "$NEW_OUTPUT" "$PX4_SOURCE" "$PX4_MSGS_SOURCE"
+PX4_H743_SOURCE="$PX4_SOURCE" PX4_H743_MSGS_SOURCE="$PX4_MSGS_SOURCE" \
+  python3 -m unittest discover -s deployment/cm5/tests -p test_h743_profile.py -v
+```
+
+The offline driver requires no Agent, controller or PX4 simulator process;
+it verifies schemas, builds all three autonomy consumers and tests telemetry,
+command refusal and the disconnected passive launch. Production host transport
+checks remain separate. See the [H743 report](../../H743_PX4_COMPATIBILITY_REPORT.md)
+for upstream sources, field migration, exact results and hardware blockers.
+The original legacy and modern SITL profiles retain their pins and behavior.

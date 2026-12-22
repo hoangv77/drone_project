@@ -37,6 +37,8 @@ load_runtime_config() {
     # The operator-owned file uses assignments compatible with both bash and systemd.
     local file=/etc/drone/drone.env
     [[ -r $file ]] || die "Missing $file. Run install.sh and configure the transport."
+    # Require the profile from the operator-owned configuration itself.
+    unset PX4_COMPATIBILITY_PROFILE
     set -a
     . "$file"
     set +a
