@@ -1,9 +1,14 @@
 # CM5 passive deployment
 
-PX4 firmware contracts are explicit: `modern_px4` preserves the modern SITL ABI;
-`legacy_1_14_passive` pins vendor PX4 1.14.3 and forces telemetry-only operation.
+The default onboard deployment is `legacy_1_14_passive` for the original
+MicoAir NxtPX4v2 with the pinned vendor PX4 1.14.3 contract. It forces
+telemetry-only operation. `modern_px4` is the separate SITL ABI and the CORVON
+743v2 PX4 1.18 profile is an explicit alternative. See the
+[NxtPX4 rollback report](../../docs/NXTPX4_FIRMWARE_ROLLBACK_REPORT.md).
 See [compatibility profiles and validation](COMPATIBILITY.md) before building.
 The profile is selected at build time and must match runtime configuration.
+Omitting the third build argument selects legacy. Existing `/etc/drone/drone.env`
+settings are preserved, so explicitly select legacy before activating a rollback.
 
 See the [optional Phase 8 vision and recording setup](../../drone_project/vision/README.md)
 for the camera, AprilTag, ROS bag and compressed video components.
@@ -87,9 +92,24 @@ The build uses a clean Git snapshot and a new directory under `/opt/drone/releas
 
 ## Connect PX4 and start monitoring
 
+For the original NxtPX4v2, historical telemetry used TELEM1 at 921600 baud
+through CM5 UART0 (`ttyAMA0`, container `/dev/px4`). MAVLink used a separate USB
+CDC link and host router. TELEM2 at 115200 was a deferred candidate only.
+Confirm board identity, port ownership, actual baud and wiring before connecting;
+CM4 carrier routing and UART enumeration require independent verification.
+Follow the rollback report’s passive checklist for an existing controller.
+
 Use a propeller-free bench setup for all initial physical tests. For UART, use the carrier and flight controller manuals to confirm pinout, electrical levels, common reference and compatible signalling. Cross TX/RX for a compatible TTL UART. Verify power wiring separately and disable any conflicting console or getty on that port. Prefer a stable `/dev/serial/by-id/` or board-specific udev link where available. For USB, confirm the selected PX4 firmware actually exposes an XRCE-capable CDC serial interface. The USB connector may instead expose MAVLink or a bootloader. On Linux, use `ls -l /dev/serial/by-id`, `ls -l /dev/ttyUSB* /dev/ttyACM*` and `udevadm info --name="$DEVICE"` to identify and inspect the device.
 
-Use QGroundControl/PX4 console and the exact firmware's parameter docs to set `UXRCE_DDS_CFG` to the selected port, enable the XRCE client and match the port's baud rate, such as `SER_TEL2_BAUD` for a supported TELEM2 port. Reassign any existing service that owns that same port. Set `UXRCE_DDS_DOM_ID` to the configured ROS domain and `UXRCE_DDS_PTCFG` to localhost-only (value 1 on the Phase 6 PX4 line). Use unprefixed topics and reboot PX4 as required. Check `uxrce_dds_client status`. For UDP SITL, set the client target to the Agent's IP/port and use an isolated network or loopback. For a container, run SITL inside the container for loopback, or route UDP explicitly over a dedicated test network. XRCE UDP listens on the configured port and needs network isolation. [PX4 client configuration](https://docs.px4.io/main/en/middleware/uxrce_dds#starting-the-client)
+Begin with read-only QGroundControl/PX4 console inspection. Record
+`UXRCE_DDS_CFG`, `UXRCE_DDS_DOM_ID`, `SER_TEL1_BAUD`, `SER_TEL2_BAUD`,
+MAVLink instance assignments and `uxrce_dds_client status`. Confirm that the
+selected XRCE port and baud match `/etc/drone/drone.env` and have no competing
+serial owner. The pinned vendor client's parameter definitions do not include
+`UXRCE_DDS_PTCFG`; that parameter applies to modern firmware only. The companion
+uses loopback DDS isolation. Any required physical parameter changes or reboot
+need a separate reviewed bench procedure. For isolated UDP SITL, match the
+client target to the Agent's IP/port and use a dedicated test network or loopback. [PX4 client configuration](https://docs.px4.io/main/en/middleware/uxrce_dds#starting-the-client)
 
 ```bash
 sudoedit /etc/drone/drone.env

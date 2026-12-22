@@ -15,6 +15,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y python3-yaml
+      - name: Fetch pinned NxtPX4 firmware schemas
+        run: |
+          firmware="$RUNNER_TEMP/nxtpx4-firmware"
+          git init "$firmware"
+          git -C "$firmware" fetch --depth=1 https://github.com/Minderring/PX4-Autopilot.git 4a0e65f2331b23b9c8352656e9ccb6edeaea5d6c
+          echo "PX4_LEGACY_SOURCE=$firmware" >> "$GITHUB_ENV"
       - name: Syntax and deterministic regressions
         run: |
           git diff --check HEAD

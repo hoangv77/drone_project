@@ -26,6 +26,21 @@ class DataTests(unittest.TestCase):
         last.failsafe_flags_fresh = False
         self.assertFalse(telemetry_advancing([first, last]))
 
+    def test_default_build_rejects_h743_firmware_pin(self):
+        result = subprocess.run(['bash', str(CM5 / 'build.sh'), '/unused',
+                                 '935addf1d6bec6e955b155494a52e7eb4b750eb3'],
+                                capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('legacy_1_14_passive requires exact firmware commit', result.stderr)
+
+    def test_default_schema_prepare_rejects_h743_firmware_pin(self):
+        with tempfile.TemporaryDirectory() as work:
+            result = subprocess.run([sys.executable, str(CM5 / 'schema.py'), 'prepare',
+                                     work, '/unused', '935addf1d6bec6e955b155494a52e7eb4b750eb3'],
+                                    capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('legacy_1_14_passive requires exact firmware commit', result.stderr)
+
     def test_wrong_firmware_pin(self):
         try:
             import yaml
@@ -124,6 +139,13 @@ class LinuxShellTests(unittest.TestCase):
                 else:
                     self.assertNotEqual(result.returncode, 0)
                     self.assertIn('Set explicit PX4_COMPATIBILITY_PROFILE', result.stderr)
+
+    def test_runtime_profile_cannot_come_from_inherited_environment(self):
+        self.env['PX4_COMPATIBILITY_PROFILE'] = 'h743_v2_px4_1_18_passive'
+        (self.etc / 'drone.env').write_text('ROS_DOMAIN_ID=42\n')
+        result = self.shell('-c', '. ./lib.sh; load_runtime_config')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Set explicit PX4_COMPATIBILITY_PROFILE', result.stderr)
 
     def agent(self, transport, body):
         (self.work / 'ros').mkdir()

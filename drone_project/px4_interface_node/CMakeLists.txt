@@ -32,15 +32,15 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rcl_interfaces REQUIRED)
 find_package(px4_msgs REQUIRED)
-if(PX4_H743_PASSIVE)
-  # Direct colcon builds must enforce the same message pin as deployment.
+if(PX4_LEGACY_1_14_PASSIVE OR PX4_H743_PASSIVE)
+  # Direct passive colcon builds must enforce the same message pin as deployment.
   find_package(Python3 REQUIRED COMPONENTS Interpreter)
   execute_process(COMMAND "${Python3_EXECUTABLE}"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../deployment/cm5/schema.py" check-message-schemas
     "${px4_msgs_DIR}/.." --profile "${PX4_COMPATIBILITY_PROFILE}"
-    RESULT_VARIABLE h743_schema_result ERROR_VARIABLE h743_schema_error)
-  if(NOT h743_schema_result EQUAL 0)
-    message(FATAL_ERROR "H743 message contract rejected: ${h743_schema_error}")
+    RESULT_VARIABLE schema_result ERROR_VARIABLE schema_error)
+  if(NOT schema_result EQUAL 0)
+    message(FATAL_ERROR "Passive PX4 message contract rejected: ${schema_error}")
   endif()
 endif()
 find_package(builtin_interfaces REQUIRED)

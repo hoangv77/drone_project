@@ -82,8 +82,16 @@ def check_messages(checkout, revision, profile):
 
 def check_message_schemas(directory, profile):
     check_profile(profile)
-    if profile != H743_PROFILE or schema_hashes(directory) != h743_contract()['px4_msgs_schemas']:
-        raise ValueError('Installed px4_msgs schemas differ from the pinned H743 release')
+    if profile == 'legacy_1_14_passive':
+        trusted = json.loads(Path(__file__).with_name('legacy_contract.json').read_text())
+        expected = {path: value for path, value in trusted['firmware_inputs'].items()
+                    if path.endswith(('.msg', '.srv'))}
+    elif profile == H743_PROFILE:
+        expected = h743_contract()['px4_msgs_schemas']
+    else:
+        raise ValueError('Exact message-schema validation requires a pinned passive profile')
+    if schema_hashes(directory) != expected:
+        raise ValueError(f'Installed px4_msgs schemas differ from the pinned {profile} release')
 
 
 def message_delta(legacy, current):
@@ -329,10 +337,9 @@ def check_firmware(firmware, staged, profile, revision):
     return inputs
 
 
-def prepare(root, checkout, revision, profile='modern_px4'):
-    import yaml
-
+def prepare(root, checkout, revision, profile='legacy_1_14_passive'):
     check_profile(profile, revision)
+    import yaml
     if subprocess.check_output(
         ['git', '-C', checkout, 'rev-parse', f'{revision}^{{commit}}'], text=True
     ).strip() != revision:
@@ -421,7 +428,8 @@ if __name__ == '__main__':
     prep.add_argument('root', type=Path)
     prep.add_argument('checkout')
     prep.add_argument('revision')
-    prep.add_argument('--profile', choices=PROFILES, required=True)
+    prep.add_argument('--profile', choices=PROFILES, default='legacy_1_14_passive',
+                      help='Firmware contract (default: legacy_1_14_passive)')
     check = sub.add_parser('verify')
     check.add_argument('root', type=Path)
     check.add_argument('prefix', type=Path)
