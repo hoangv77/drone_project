@@ -52,7 +52,8 @@ if(BUILD_TESTING)
   # This fixture needs a command-enabled modern adapter. Passive raw telemetry
   # is covered by px4_interface_node; normalized policy tests run for all profiles.
   if(NOT PX4_COMPATIBILITY_PROFILE STREQUAL "legacy_1_14_passive" AND
-     NOT PX4_COMPATIBILITY_PROFILE STREQUAL "h743_v2_px4_1_18_passive")
+     NOT PX4_COMPATIBILITY_PROFILE STREQUAL "h743_v2_px4_1_18_passive" AND
+     NOT PX4_COMPATIBILITY_PROFILE STREQUAL "nxt_dual_px4_1_18_passive")
     add_launch_test(test/test_safety_pipeline.py TIMEOUT 120)
   endif()
 endif()

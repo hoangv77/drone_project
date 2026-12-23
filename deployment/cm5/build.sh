@@ -6,7 +6,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 [[ $# == 2 || $# == 3 ]] || die "Usage: bash build.sh PX4_SOURCE_REPO FULL_PX4_COMMIT [COMPATIBILITY_PROFILE]"
 # An omitted profile selects the original physical-controller contract.
 profile=${3-legacy_1_14_passive}
-case $profile in modern_px4|legacy_1_14_passive|h743_v2_px4_1_18_passive) ;; *) die "Unknown compatibility profile: $profile";; esac
+case $profile in modern_px4|legacy_1_14_passive|h743_v2_px4_1_18_passive|nxt_dual_px4_1_18_passive) ;; *) die "Unknown compatibility profile: $profile";; esac
 python3 "$here/schema.py" check-profile "$profile" "$2"
 require_platform
 umask 022

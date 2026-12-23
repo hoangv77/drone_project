@@ -9,3 +9,7 @@ docs/qa/phase2c/PROMPT.md -whitespace
 # Preserve captured output, including intentional trailing whitespace.
 docs/qa/phase1/evidence/*.log text eol=lf -whitespace
 docs/qa/phase2a/evidence/**/*.log text eol=lf -whitespace
+
+# Stable migration evidence is hashed from the original captured bytes.
+docs/qa/px4_stable/*.log -text -whitespace
+docs/qa/px4_stable/test-results/**/*.xml -text -whitespace

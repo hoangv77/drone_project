@@ -1,4 +1,4 @@
-"""Pinned modern telemetry with unconditional H743 command refusal, using DDS mocks."""
+"""Pinned stable telemetry with unconditional passive command refusal, using DDS mocks."""
 from pathlib import Path
 import subprocess
 import time
@@ -20,7 +20,10 @@ from px4_interface_node.srv import ExecuteCommand
 from px4_msgs.msg import BatteryStatus, FailsafeFlags, SensorGps, VehicleLandDetected
 from px4_msgs.msg import VehicleLocalPosition, VehicleOdometry, VehicleStatus
 
-PROFILE = 'h743_v2_px4_1_18_passive'
+PROFILE = (Path(get_package_prefix('px4_interface_node')) /
+           'share/px4_interface_node/compatibility_profile').read_text().strip()
+if PROFILE not in ('h743_v2_px4_1_18_passive', 'nxt_dual_px4_1_18_passive'):
+    raise RuntimeError('Stable passive telemetry test requires a pinned stable passive overlay')
 P = '/test_h743_px4'
 RAW = dict(vehicle_status_v4=VehicleStatus, vehicle_local_position_v1=VehicleLocalPosition,
            vehicle_odometry=VehicleOdometry, vehicle_gps_position=SensorGps,

@@ -1,0 +1,2 @@
+fatal: cannot change to '/mnt/c/dev/drone_project/.validation/px4_msgs': No such file or directory
+PX4 schema check failed: Command '['git', '-C', '/mnt/c/dev/drone_project/.validation/px4_msgs', 'rev-parse', 'df266a085bee25557883dd387efcaee2d837f39c^{commit}']' returned non-zero exit status 128.

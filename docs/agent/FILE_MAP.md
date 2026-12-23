@@ -23,6 +23,12 @@ describes the discovery sequence.
 
 ## Files that travel together
 
+- Official Nxt-Dual stable profile: `deployment/cm5/nxt_dual_1_18_contract.json`,
+  `nxt_dual_1_18_message_delta.json` and `tests/test_nxt_profile.py` under that
+  deployment directory, plus shared `schema.py`, adapter CMake/header and
+  passive telemetry test. Update the [migration report](../PX4_STABLE_FIRMWARE_MIGRATION.md)
+  and [CM4 runbook](../CM4_STABLE_DEPLOYMENT.md) with any pin/transport change.
+
 - `DroneState` or PX4 schemas: adapter + firmware/profile verification + safety
   and mission consumers/tests; rebuild every affected message consumer.
 - `SafetyStatus`/policy: safety policy and gate + adapter command authorization

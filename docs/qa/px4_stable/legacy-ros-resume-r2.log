@@ -1,0 +1,427 @@
+Resolved cached exact legacy message prefix:
+/home/hoang/drone-px4-compat-20261117/legacy_1_14_passive/install
+Starting >>> px4_interface_node
+Finished <<< px4_interface_node [42.4s]
+Starting >>> safety_monitor
+Finished <<< safety_monitor [25.7s]
+Starting >>> state_machine_manager
+--- stderr: state_machine_manager
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    PX4_COMPATIBILITY_PROFILE
+
+
+---
+Finished <<< state_machine_manager [39.1s]
+
+Summary: 3 packages finished [1min 48s]
+  1 package had stderr output: state_machine_manager
+Resolved current adapter prefix:
+/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/install
+Resolved exact legacy message prefix after current consumer overlay:
+/home/hoang/drone-px4-compat-20261117/legacy_1_14_passive/install
+Starting >>> px4_interface_node
+UpdateCTestConfiguration  from :/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/px4_interface_node/CTestConfiguration.ini
+Parse Config file:/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/px4_interface_node/CTestConfiguration.ini
+   Site: DESKTOP-S8FK48P
+   Build name: (empty)
+ Add coverage exclude regular expressions.
+Create new tag: 20261223-0356 - Experimental
+UpdateCTestConfiguration  from :/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/px4_interface_node/CTestConfiguration.ini
+Parse Config file:/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/px4_interface_node/CTestConfiguration.ini
+Test project /home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/px4_interface_node
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: test_test_legacy_telemetry.py
+
+1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/px4_interface_node/test_results/px4_interface_node/test_test_legacy_telemetry.py.xunit.xml" "--package-name" "px4_interface_node" "--output-file" "/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/px4_interface_node/launch_test/test_test_legacy_telemetry.py.txt" "--command" "/usr/bin/python3" "-m" "launch_testing.launch_test" "/mnt/c/dev/drone_project/.worktrees/px4-stable/drone_project/px4_interface_node/test/test_legacy_telemetry.py" "--junit-xml=/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/px4_interface_node/test_results/px4_interface_node/test_test_legacy_telemetry.py.xunit.xml" "--package-name=px4_interface_node"
+1: Test timeout computed to be: 90
+1: -- run_test.py: invoking following command in '/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/px4_interface_node':
+1:  - /usr/bin/python3 -m launch_testing.launch_test /mnt/c/dev/drone_project/.worktrees/px4-stable/drone_project/px4_interface_node/test/test_legacy_telemetry.py --junit-xml=/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/px4_interface_node/test_results/px4_interface_node/test_test_legacy_telemetry.py.xunit.xml --package-name=px4_interface_node
+1: [INFO] [launch]: All log files can be found below /home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/ros-log/2026-12-22-21-56-51-403666-DESKTOP-S8FK48P-2294
+1: [INFO] [launch]: Default logging verbosity is set to INFO
+1: [INFO] [px4_interface_node-1]: process started with pid [2298]
+1: [px4_interface_node-1] [INFO] [1797998211.453787199] [legacy_interface_test]: PX4 interface profile=legacy_1_14_passive; publishing /drone/state at 10 Hz; command services disabled (read-only).
+1: test_contract (px4_interface_node.TestLegacyTelemetry) ... ok
+1: test_runtime_profile_mismatch_exits (px4_interface_node.TestLegacyTelemetry) ... ok
+1: 
+1: ----------------------------------------------------------------------
+1: Ran 2 tests in 4.484s
+1: 
+1: OK
+1: [INFO] [px4_interface_node-1]: sending signal 'SIGINT' to process[px4_interface_node-1]
+1: [px4_interface_node-1] [INFO] [1797998215.904065665] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+1: [INFO] [px4_interface_node-1]: process has finished cleanly [pid 2298]
+1: test_clean_exit (px4_interface_node.TestShutdown) ... ok
+1: 
+1: ----------------------------------------------------------------------
+1: Ran 1 test in 0.000s
+1: 
+1: OK
+1: -- run_test.py: return code 0
+1: -- run_test.py: verify result file '/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/px4_interface_node/test_results/px4_interface_node/test_test_legacy_telemetry.py.xunit.xml'
+1/1 Test #1: test_test_legacy_telemetry.py ....   Passed    5.39 sec
+
+The following tests passed:
+	test_test_legacy_telemetry.py
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+launch_test    =   5.39 sec*proc (1 test)
+
+Total Test time (real) =   5.39 sec
+Finished <<< px4_interface_node [5.52s]
+Starting >>> safety_monitor
+UpdateCTestConfiguration  from :/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/safety_monitor/CTestConfiguration.ini
+Parse Config file:/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/safety_monitor/CTestConfiguration.ini
+   Site: DESKTOP-S8FK48P
+   Build name: (empty)
+ Add coverage exclude regular expressions.
+Create new tag: 20261223-0356 - Experimental
+UpdateCTestConfiguration  from :/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/safety_monitor/CTestConfiguration.ini
+Parse Config file:/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/safety_monitor/CTestConfiguration.ini
+Test project /home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/safety_monitor
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: test_safety_policy
+
+1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/safety_monitor/test_results/safety_monitor/test_safety_policy.gtest.xml" "--package-name" "safety_monitor" "--output-file" "/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/safety_monitor/ament_cmake_gtest/test_safety_policy.txt" "--command" "/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/safety_monitor/test_safety_policy" "--gtest_output=xml:/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/safety_monitor/test_results/safety_monitor/test_safety_policy.gtest.xml"
+1: Test timeout computed to be: 60
+1: -- run_test.py: invoking following command in '/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/safety_monitor':
+1:  - /home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/safety_monitor/test_safety_policy --gtest_output=xml:/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/safety_monitor/test_results/safety_monitor/test_safety_policy.gtest.xml
+1: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+1: [==========] Running 23 tests from 2 test suites.
+1: [----------] Global test environment set-up.
+1: [----------] 21 tests from SafetyPolicy
+1: [ RUN      ] SafetyPolicy.HealthyGroundPermitsLaunchOnly
+1: [       OK ] SafetyPolicy.HealthyGroundPermitsLaunchOnly (0 ms)
+1: [ RUN      ] SafetyPolicy.PreflightChecksBlockLaunchButNotEstablishedFlight
+1: [       OK ] SafetyPolicy.PreflightChecksBlockLaunchButNotEstablishedFlight (0 ms)
+1: [ RUN      ] SafetyPolicy.FailsafeGroundBlockedFlightEmergency
+1: [       OK ] SafetyPolicy.FailsafeGroundBlockedFlightEmergency (0 ms)
+1: [ RUN      ] SafetyPolicy.StreamLossUsesLastFlightPhase
+1: [       OK ] SafetyPolicy.StreamLossUsesLastFlightPhase (0 ms)
+1: [ RUN      ] SafetyPolicy.EveryRequiredSourceMustBeFresh
+1: [       OK ] SafetyPolicy.EveryRequiredSourceMustBeFresh (0 ms)
+1: [ RUN      ] SafetyPolicy.InvalidAndNonfinitePositionBlockAutonomy
+1: [       OK ] SafetyPolicy.InvalidAndNonfinitePositionBlockAutonomy (0 ms)
+1: [ RUN      ] SafetyPolicy.CriticalBatteryCodesAndBothWarningSources
+1: [       OK ] SafetyPolicy.CriticalBatteryCodesAndBothWarningSources (0 ms)
+1: [ RUN      ] SafetyPolicy.ChargingIsBlockedAndNotOrderedAsEmergency
+1: [       OK ] SafetyPolicy.ChargingIsBlockedAndNotOrderedAsEmergency (0 ms)
+1: [ RUN      ] SafetyPolicy.BatteryReservesDependOnFlightPhase
+1: [       OK ] SafetyPolicy.BatteryReservesDependOnFlightPhase (0 ms)
+1: [ RUN      ] SafetyPolicy.BadBatteryMeasurementsFailClosed
+1: [       OK ] SafetyPolicy.BadBatteryMeasurementsFailClosed (0 ms)
+1: [ RUN      ] SafetyPolicy.ExactFloatBatteryThresholdsAreConsistent
+1: [       OK ] SafetyPolicy.ExactFloatBatteryThresholdsAreConsistent (0 ms)
+1: [ RUN      ] SafetyPolicy.Px4BatteryHealthAndTimeWarningsRespected
+1: [       OK ] SafetyPolicy.Px4BatteryHealthAndTimeWarningsRespected (0 ms)
+1: [ RUN      ] SafetyPolicy.RequiredOperatorLinksFailClosed
+1: [       OK ] SafetyPolicy.RequiredOperatorLinksFailClosed (0 ms)
+1: [ RUN      ] SafetyPolicy.OptionalLinksAreExplicitPolicyChoices
+1: [       OK ] SafetyPolicy.OptionalLinksAreExplicitPolicyChoices (0 ms)
+1: [ RUN      ] SafetyPolicy.GnssLossBlocksOnlyWhenRequiredAndDoesNotDemandEmergencyLanding
+1: [       OK ] SafetyPolicy.GnssLossBlocksOnlyWhenRequiredAndDoesNotDemandEmergencyLanding (0 ms)
+1: [ RUN      ] SafetyPolicy.ManualTakeoverBlocksAutonomyWithoutDeclaringEmergency
+1: [       OK ] SafetyPolicy.ManualTakeoverBlocksAutonomyWithoutDeclaringEmergency (0 ms)
+1: [ RUN      ] SafetyPolicy.UnknownModeCannotAuthorizeAutonomy
+1: [       OK ] SafetyPolicy.UnknownModeCannotAuthorizeAutonomy (0 ms)
+1: [ RUN      ] SafetyPolicy.OffboardLossOnlyAppliesInOffboard
+1: [       OK ] SafetyPolicy.OffboardLossOnlyAppliesInOffboard (0 ms)
+1: [ RUN      ] SafetyPolicy.RtlNeedsHomeAndLandingDoesNotNeedPreflight
+1: [       OK ] SafetyPolicy.RtlNeedsHomeAndLandingDoesNotNeedPreflight (0 ms)
+1: [ RUN      ] SafetyPolicy.VisualLandingIsBlockedUntilTrackerAndEnvelopeExist
+1: [       OK ] SafetyPolicy.VisualLandingIsBlockedUntilTrackerAndEnvelopeExist (0 ms)
+1: [ RUN      ] SafetyPolicy.SafetySwitchCalibrationAndAirborneStateBlockLaunch
+1: [       OK ] SafetyPolicy.SafetySwitchCalibrationAndAirborneStateBlockLaunch (0 ms)
+1: [----------] 21 tests from SafetyPolicy (0 ms total)
+1: 
+1: [----------] 2 tests from SafetyGate
+1: [ RUN      ] SafetyGate.MissingStaleAndBlockedMessagesDenyTransitions
+1: [       OK ] SafetyGate.MissingStaleAndBlockedMessagesDenyTransitions (0 ms)
+1: [ RUN      ] SafetyGate.WarningRequiresExplicitPhasePermissionAndConsent
+1: [       OK ] SafetyGate.WarningRequiresExplicitPhasePermissionAndConsent (0 ms)
+1: [----------] 2 tests from SafetyGate (0 ms total)
+1: 
+1: [----------] Global test environment tear-down
+1: [==========] 23 tests from 2 test suites ran. (0 ms total)
+1: [  PASSED  ] 23 tests.
+1: -- run_test.py: return code 0
+1: -- run_test.py: inject classname prefix into gtest result file '/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/safety_monitor/test_results/safety_monitor/test_safety_policy.gtest.xml'
+1: -- run_test.py: verify result file '/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/safety_monitor/test_results/safety_monitor/test_safety_policy.gtest.xml'
+1/1 Test #1: test_safety_policy ...............   Passed    0.05 sec
+
+The following tests passed:
+	test_safety_policy
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+gtest    =   0.05 sec*proc (1 test)
+
+Total Test time (real) =   0.05 sec
+Finished <<< safety_monitor [0.31s]
+Starting >>> state_machine_manager
+UpdateCTestConfiguration  from :/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/state_machine_manager/CTestConfiguration.ini
+Parse Config file:/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/state_machine_manager/CTestConfiguration.ini
+   Site: DESKTOP-S8FK48P
+   Build name: (empty)
+ Add coverage exclude regular expressions.
+Create new tag: 20261223-0356 - Experimental
+UpdateCTestConfiguration  from :/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/state_machine_manager/CTestConfiguration.ini
+Parse Config file:/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/state_machine_manager/CTestConfiguration.ini
+Test project /home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/state_machine_manager
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: test_mission_machine
+
+1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/state_machine_manager/test_results/state_machine_manager/test_mission_machine.gtest.xml" "--package-name" "state_machine_manager" "--output-file" "/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/state_machine_manager/ament_cmake_gtest/test_mission_machine.txt" "--command" "/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/state_machine_manager/test_mission_machine" "--gtest_output=xml:/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/state_machine_manager/test_results/state_machine_manager/test_mission_machine.gtest.xml"
+1: Test timeout computed to be: 60
+1: -- run_test.py: invoking following command in '/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/state_machine_manager':
+1:  - /home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/state_machine_manager/test_mission_machine --gtest_output=xml:/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/state_machine_manager/test_results/state_machine_manager/test_mission_machine.gtest.xml
+1: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+1: [==========] Running 37 tests from 4 test suites.
+1: [----------] Global test environment set-up.
+1: [----------] 34 tests from MissionTest
+1: [ RUN      ] MissionTest.StartAndPublishedTransitionMetadata
+1: [       OK ] MissionTest.StartAndPublishedTransitionMetadata (0 ms)
+1: [ RUN      ] MissionTest.SafetyCannotBeBypassedByHealthyDrone
+1: [       OK ] MissionTest.SafetyCannotBeBypassedByHealthyDrone (0 ms)
+1: [ RUN      ] MissionTest.RawPx4ConditionsCannotBeBypassedBySafetyTrue
+1: [       OK ] MissionTest.RawPx4ConditionsCannotBeBypassedBySafetyTrue (0 ms)
+1: [ RUN      ] MissionTest.MissingSafetyHeartbeatRemainsUnsafeWithCachedHealthyFlags
+1: [       OK ] MissionTest.MissingSafetyHeartbeatRemainsUnsafeWithCachedHealthyFlags (0 ms)
+1: [ RUN      ] MissionTest.MissingDroneHeartbeatCannotBeHiddenByFreshSafety
+1: [       OK ] MissionTest.MissingDroneHeartbeatCannotBeHiddenByFreshSafety (0 ms)
+1: [ RUN      ] MissionTest.ExternalArmingNeedsMatchingSafetyPhase
+1: [       OK ] MissionTest.ExternalArmingNeedsMatchingSafetyPhase (0 ms)
+1: [ RUN      ] MissionTest.ArmingSafetyHandoffIsBounded
+1: [       OK ] MissionTest.ArmingSafetyHandoffIsBounded (0 ms)
+1: [ RUN      ] MissionTest.VerifiedFutureStagePath
+1: [       OK ] MissionTest.VerifiedFutureStagePath (0 ms)
+1: [ RUN      ] MissionTest.ArmingAndAirborneAloneNeverProveThrow
+1: [       OK ] MissionTest.ArmingAndAirborneAloneNeverProveThrow (0 ms)
+1: [ RUN      ] MissionTest.ThrowFeedbackCannotAdvanceWhileLanded
+1: [       OK ] MissionTest.ThrowFeedbackCannotAdvanceWhileLanded (0 ms)
+1: [ RUN      ] MissionTest.WrongMissionStateUnverifiedAndReplayRejected
+1: [       OK ] MissionTest.WrongMissionStateUnverifiedAndReplayRejected (0 ms)
+1: [ RUN      ] MissionTest.InvalidEventDoesNotSkipStates
+1: [       OK ] MissionTest.InvalidEventDoesNotSkipStates (0 ms)
+1: [ RUN      ] MissionTest.StageFailureWinsOverPositiveObservation
+1: [       OK ] MissionTest.StageFailureWinsOverPositiveObservation (0 ms)
+1: [ RUN      ] MissionTest.GroundStageFailureAborts
+1: [       OK ] MissionTest.GroundStageFailureAborts (0 ms)
+1: [ RUN      ] MissionTest.StageFailureCannotExpireIntoPositiveProgress
+1: [       OK ] MissionTest.StageFailureCannotExpireIntoPositiveProgress (0 ms)
+1: [ RUN      ] MissionTest.FailsafeTakesPriorityOverPositiveStageFeedback
+1: [       OK ] MissionTest.FailsafeTakesPriorityOverPositiveStageFeedback (0 ms)
+1: [ RUN      ] MissionTest.OperatorTakeoverAndNativeRecoveryModeStopNormalMission
+1: [       OK ] MissionTest.OperatorTakeoverAndNativeRecoveryModeStopNormalMission (0 ms)
+1: [ RUN      ] MissionTest.TagLossReturnsToSearchUnderSafeConditions
+1: [       OK ] MissionTest.TagLossReturnsToSearchUnderSafeConditions (0 ms)
+1: [ RUN      ] MissionTest.TagHeartbeatExpiryReturnsToSearch
+1: [       OK ] MissionTest.TagHeartbeatExpiryReturnsToSearch (0 ms)
+1: [ RUN      ] MissionTest.TagLossCannotBeHiddenByNewHeartbeatAfterExecutorDelay
+1: [       OK ] MissionTest.TagLossCannotBeHiddenByNewHeartbeatAfterExecutorDelay (0 ms)
+1: [ RUN      ] MissionTest.QueuedTimelyTagHeartbeatPreventsFalseExpiry
+1: [       OK ] MissionTest.QueuedTimelyTagHeartbeatPreventsFalseExpiry (0 ms)
+1: [ RUN      ] MissionTest.CurrentMonitorCannotAuthorizeVisualLanding
+1: [       OK ] MissionTest.CurrentMonitorCannotAuthorizeVisualLanding (0 ms)
+1: [ RUN      ] MissionTest.VisualPermissionAloneCannotReplaceActivePx4Mode
+1: [       OK ] MissionTest.VisualPermissionAloneCannotReplaceActivePx4Mode (0 ms)
+1: [ RUN      ] MissionTest.PreflightTimeoutAbortsWithoutFlightActions
+1: [       OK ] MissionTest.PreflightTimeoutAbortsWithoutFlightActions (0 ms)
+1: [ RUN      ] MissionTest.FlightStageTimeoutAndRecoveryTimeout
+1: [       OK ] MissionTest.FlightStageTimeoutAndRecoveryTimeout (0 ms)
+1: [ RUN      ] MissionTest.EachTimedFlightStageStopsOnDeadline
+1: [       OK ] MissionTest.EachTimedFlightStageStopsOnDeadline (0 ms)
+1: [ RUN      ] MissionTest.DeadlineWinsOverLateSuccess
+1: [       OK ] MissionTest.DeadlineWinsOverLateSuccess (0 ms)
+1: [ RUN      ] MissionTest.OverallMissionDeadlineBoundsRepeatedTagReacquisition
+1: [       OK ] MissionTest.OverallMissionDeadlineBoundsRepeatedTagReacquisition (1 ms)
+1: [ RUN      ] MissionTest.AbortAndResetRequireVerifiedGroundAndSafety
+1: [       OK ] MissionTest.AbortAndResetRequireVerifiedGroundAndSafety (0 ms)
+1: [ RUN      ] MissionTest.PendingArmCommandIsNotSafeGroundForAbortCompletion
+1: [       OK ] MissionTest.PendingArmCommandIsNotSafeGroundForAbortCompletion (0 ms)
+1: [ RUN      ] MissionTest.InvalidOperatorRequestsDoNotChangeState
+1: [       OK ] MissionTest.InvalidOperatorRequestsDoNotChangeState (0 ms)
+1: [ RUN      ] MissionTest.NativeIntegrationRequiresArmingAcknowledgment
+1: [       OK ] MissionTest.NativeIntegrationRequiresArmingAcknowledgment (0 ms)
+1: [ RUN      ] MissionTest.AbortBeforePendingTelemetryCannotCompleteWithCachedDisarmedState
+1: [       OK ] MissionTest.AbortBeforePendingTelemetryCannotCompleteWithCachedDisarmedState (0 ms)
+1: [ RUN      ] MissionTest.NativeIntegrationCompletesInAirborneHoldWithoutTagSearch
+1: [       OK ] MissionTest.NativeIntegrationCompletesInAirborneHoldWithoutTagSearch (0 ms)
+1: [----------] 34 tests from MissionTest (1 ms total)
+1: 
+1: [----------] 1 test from MissionWithoutInput
+1: [ RUN      ] MissionWithoutInput.StartRequiresBothTopics
+1: [       OK ] MissionWithoutInput.StartRequiresBothTopics (0 ms)
+1: [----------] 1 test from MissionWithoutInput (0 ms total)
+1: 
+1: [----------] 1 test from MissionDefaults
+1: [ RUN      ] MissionDefaults.FutureFeedbackDisabled
+1: [       OK ] MissionDefaults.FutureFeedbackDisabled (0 ms)
+1: [----------] 1 test from MissionDefaults (0 ms total)
+1: 
+1: [----------] 1 test from MissionConfiguration
+1: [ RUN      ] MissionConfiguration.NonpositiveTimeoutRejected
+1: [       OK ] MissionConfiguration.NonpositiveTimeoutRejected (0 ms)
+1: [----------] 1 test from MissionConfiguration (0 ms total)
+1: 
+1: [----------] Global test environment tear-down
+1: [==========] 37 tests from 4 test suites ran. (1 ms total)
+1: [  PASSED  ] 37 tests.
+1: -- run_test.py: return code 0
+1: -- run_test.py: inject classname prefix into gtest result file '/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/state_machine_manager/test_results/state_machine_manager/test_mission_machine.gtest.xml'
+1: -- run_test.py: verify result file '/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/state_machine_manager/test_results/state_machine_manager/test_mission_machine.gtest.xml'
+1/2 Test #1: test_mission_machine .............   Passed    0.05 sec
+test 2
+    Start 2: test_test_mission_node.py
+
+2: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/state_machine_manager/test_results/state_machine_manager/test_test_mission_node.py.xunit.xml" "--package-name" "state_machine_manager" "--output-file" "/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/state_machine_manager/launch_test/test_test_mission_node.py.txt" "--command" "/usr/bin/python3" "-m" "launch_testing.launch_test" "/mnt/c/dev/drone_project/.worktrees/px4-stable/drone_project/state_machine_manager/test/test_mission_node.py" "--junit-xml=/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/state_machine_manager/test_results/state_machine_manager/test_test_mission_node.py.xunit.xml" "--package-name=state_machine_manager"
+2: Test timeout computed to be: 120
+2: -- run_test.py: invoking following command in '/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/state_machine_manager':
+2:  - /usr/bin/python3 -m launch_testing.launch_test /mnt/c/dev/drone_project/.worktrees/px4-stable/drone_project/state_machine_manager/test/test_mission_node.py --junit-xml=/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/state_machine_manager/test_results/state_machine_manager/test_test_mission_node.py.xunit.xml --package-name=state_machine_manager
+2: [INFO] [launch]: All log files can be found below /home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/ros-log/2026-12-22-21-56-57-109530-DESKTOP-S8FK48P-2368
+2: [INFO] [launch]: Default logging verbosity is set to INFO
+2: [INFO] [state_machine_manager-1]: process started with pid [2372]
+2: [INFO] [state_machine_manager-2]: process started with pid [2377]
+2: [state_machine_manager-1] [INFO] [1797998217.148575781] [mission_passive]: Mission manager started in STANDBY; passive observation only
+2: [state_machine_manager-2] [INFO] [1797998217.160050118] [mission_future]: Mission manager started in STANDBY; passive observation only
+2: test_00_missing_input_and_no_flight_control_endpoints (state_machine_manager.TestMissionNode) ... [state_machine_manager-1] [INFO] [1797998217.269221838] [mission_passive]: {"event":"operator_request","service":"/drone/mission/start","accepted":false,"reason":"Missing/stale drone telemetry or status/land source"}
+2: ok
+2: test_01_operator_start_abort_reset_and_metadata (state_machine_manager.TestMissionNode) ... [state_machine_manager-1] [INFO] [1797998217.639895946] [mission_passive]: {"event":"operator_request","service":"/drone/mission/start","accepted":true,"reason":"Operator started mission; awaiting verified external arming"}
+2: [state_machine_manager-1] [INFO] [1797998217.639967942] [mission_passive]: {"event":"mission_transition","mission_id":326192316970468537,"sequence":1,"from":"STANDBY","to":"PREFLIGHT","reason":"Operator started mission; awaiting verified external arming"}
+2: [state_machine_manager-1] [INFO] [1797998217.641024315] [mission_passive]: {"event":"operator_request","service":"/drone/mission/start","accepted":false,"reason":"Start requires STANDBY"}
+2: [state_machine_manager-1] [INFO] [1797998217.846530140] [mission_passive]: {"event":"operator_request","service":"/drone/mission/abort","accepted":true,"reason":"Operator aborted mission; no flight command sent"}
+2: [state_machine_manager-1] [INFO] [1797998217.846634677] [mission_passive]: {"event":"mission_transition","mission_id":326192316970468537,"sequence":2,"from":"PREFLIGHT","to":"ABORTED","reason":"Operator aborted mission; no flight command sent"}
+2: [state_machine_manager-1] [INFO] [1797998217.847754720] [mission_passive]: {"event":"operator_request","service":"/drone/mission/reset","accepted":true,"reason":"Operator reset after safe disarmed ground verification"}
+2: [state_machine_manager-1] [INFO] [1797998217.847786841] [mission_passive]: {"event":"mission_transition","mission_id":326192316970468537,"sequence":3,"from":"ABORTED","to":"STANDBY","reason":"Operator reset after safe disarmed ground verification"}
+2: ok
+2: test_02_safety_permission_is_required (state_machine_manager.TestMissionNode) ... [state_machine_manager-1] [INFO] [1797998218.408610226] [mission_passive]: {"event":"operator_request","service":"/drone/mission/start","accepted":false,"reason":"Safety permission, PX4 readiness, active mode, or pending-command guard failed"}
+2: ok
+2: test_03_stale_safety_blocks_active_mission_and_reset (state_machine_manager.TestMissionNode) ... [state_machine_manager-1] [INFO] [1797998218.774306884] [mission_passive]: {"event":"operator_request","service":"/drone/mission/start","accepted":true,"reason":"Operator started mission; awaiting verified external arming"}
+2: [state_machine_manager-1] [INFO] [1797998218.774381320] [mission_passive]: {"event":"mission_transition","mission_id":326192316970468538,"sequence":4,"from":"STANDBY","to":"PREFLIGHT","reason":"Operator started mission; awaiting verified external arming"}
+2: [state_machine_manager-1] [INFO] [1797998218.968661890] [mission_passive]: {"event":"mission_transition","mission_id":326192316970468538,"sequence":5,"from":"PREFLIGHT","to":"ABORTED","reason":"Missing/stale safety status"}
+2: [state_machine_manager-1] [INFO] [1797998218.969534896] [mission_passive]: {"event":"operator_request","service":"/drone/mission/reset","accepted":false,"reason":"Reset requires safe disarmed ground: Missing/stale safety status"}
+2: [state_machine_manager-1] [INFO] [1797998219.156296719] [mission_passive]: {"event":"operator_request","service":"/drone/mission/reset","accepted":true,"reason":"Operator reset after safe disarmed ground verification"}
+2: [state_machine_manager-1] [INFO] [1797998219.156374850] [mission_passive]: {"event":"mission_transition","mission_id":326192316970468538,"sequence":6,"from":"ABORTED","to":"STANDBY","reason":"Operator reset after safe disarmed ground verification"}
+2: ok
+2: test_04_default_feedback_cannot_enter_flight_states (state_machine_manager.TestMissionNode) ... [state_machine_manager-1] [INFO] [1797998219.338637557] [mission_passive]: {"event":"operator_request","service":"/drone/mission/start","accepted":true,"reason":"Operator started mission; awaiting verified external arming"}
+2: [state_machine_manager-1] [INFO] [1797998219.338704579] [mission_passive]: {"event":"mission_transition","mission_id":326192316970468539,"sequence":7,"from":"STANDBY","to":"PREFLIGHT","reason":"Operator started mission; awaiting verified external arming"}
+2: [state_machine_manager-1] [INFO] [1797998219.358641423] [mission_passive]: {"event":"mission_transition","mission_id":326192316970468539,"sequence":8,"from":"PREFLIGHT","to":"ARMED_WAITING","reason":"PX4 telemetry verified external arming while landed"}
+2: [state_machine_manager-1] [INFO] [1797998219.878640728] [mission_passive]: {"event":"mission_transition","mission_id":326192316970468539,"sequence":9,"from":"ARMED_WAITING","to":"RECOVERY","reason":"Airborne without timely verified throw feedback"}
+2: [state_machine_manager-1] [INFO] [1797998220.680316485] [mission_passive]: {"event":"mission_transition","mission_id":326192316970468539,"sequence":10,"from":"RECOVERY","to":"FAULT","reason":"Recovery timed out; operator intervention required"}
+2: [state_machine_manager-1] [INFO] [1797998220.681276552] [mission_passive]: {"event":"operator_request","service":"/drone/mission/reset","accepted":false,"reason":"Reset requires safe disarmed ground: Safety permission, PX4 readiness, active mode, or pending-command guard failed"}
+2: [state_machine_manager-1] [INFO] [1797998220.868607232] [mission_passive]: {"event":"operator_request","service":"/drone/mission/reset","accepted":true,"reason":"Operator reset after safe disarmed ground verification"}
+2: [state_machine_manager-1] [INFO] [1797998220.868686090] [mission_passive]: {"event":"mission_transition","mission_id":326192316970468539,"sequence":11,"from":"FAULT","to":"STANDBY","reason":"Operator reset after safe disarmed ground verification"}
+2: ok
+2: test_05_future_observation_path_and_tag_loss (state_machine_manager.TestMissionNode) ... [state_machine_manager-2] [INFO] [1797998221.247450714] [mission_future]: {"event":"operator_request","service":"/drone/mission/start","accepted":true,"reason":"Operator started mission; awaiting verified external arming"}
+2: [state_machine_manager-2] [INFO] [1797998221.247530431] [mission_future]: {"event":"mission_transition","mission_id":5714976557888337640,"sequence":1,"from":"STANDBY","to":"PREFLIGHT","reason":"Operator started mission; awaiting verified external arming"}
+2: [state_machine_manager-2] [INFO] [1797998221.276778027] [mission_future]: {"event":"mission_transition","mission_id":5714976557888337640,"sequence":2,"from":"PREFLIGHT","to":"ARMED_WAITING","reason":"PX4 telemetry verified external arming while landed"}
+2: [state_machine_manager-2] [INFO] [1797998221.385147717] [mission_future]: {"event":"mission_transition","mission_id":5714976557888337640,"sequence":3,"from":"ARMED_WAITING","to":"THROW_LAUNCH","reason":"Verified throw feedback and armed airborne PX4 state"}
+2: [state_machine_manager-2] [INFO] [1797998221.406822143] [mission_future]: {"event":"mission_transition","mission_id":5714976557888337640,"sequence":4,"from":"THROW_LAUNCH","to":"STABILIZE","reason":"External launch stage verified completion"}
+2: [state_machine_manager-2] [INFO] [1797998221.428541659] [mission_future]: {"event":"mission_transition","mission_id":5714976557888337640,"sequence":5,"from":"STABILIZE","to":"SEARCH_TAG","reason":"External stabilization verified with valid PX4 position"}
+2: [state_machine_manager-2] [INFO] [1797998221.450167194] [mission_future]: {"event":"mission_transition","mission_id":5714976557888337640,"sequence":6,"from":"SEARCH_TAG","to":"TRACK_TAG","reason":"Verified tag acquisition"}
+2: [state_machine_manager-2] [INFO] [1797998221.515144051] [mission_future]: {"event":"mission_transition","mission_id":5714976557888337640,"sequence":7,"from":"TRACK_TAG","to":"SEARCH_TAG","reason":"Tag lost or tracking heartbeat expired; reacquire under safe hold"}
+2: [state_machine_manager-2] [INFO] [1797998221.516253675] [mission_future]: {"event":"operator_request","service":"/drone/mission/abort","accepted":true,"reason":"Operator aborted mission; no flight command sent"}
+2: [state_machine_manager-2] [INFO] [1797998221.516315756] [mission_future]: {"event":"mission_transition","mission_id":5714976557888337640,"sequence":8,"from":"SEARCH_TAG","to":"RECOVERY","reason":"Operator aborted mission; no flight command sent"}
+2: [state_machine_manager-2] [INFO] [1797998221.536837379] [mission_future]: {"event":"mission_transition","mission_id":5714976557888337640,"sequence":9,"from":"RECOVERY","to":"ABORTED","reason":"External recovery confirmed disarmed and landed; reset required"}
+2: [state_machine_manager-2] [INFO] [1797998221.699333537] [mission_future]: {"event":"operator_request","service":"/drone/mission/reset","accepted":true,"reason":"Operator reset after safe disarmed ground verification"}
+2: [state_machine_manager-2] [INFO] [1797998221.699420166] [mission_future]: {"event":"mission_transition","mission_id":5714976557888337640,"sequence":10,"from":"ABORTED","to":"STANDBY","reason":"Operator reset after safe disarmed ground verification"}
+2: ok
+2: test_06_timeout_runs_with_paused_ros_clock (state_machine_manager.TestMissionNode) ... [state_machine_manager-1] [INFO] [1797998221.886198306] [mission_passive]: {"event":"operator_request","service":"/drone/mission/start","accepted":true,"reason":"Operator started mission; awaiting verified external arming"}
+2: [state_machine_manager-1] [INFO] [1797998221.886280234] [mission_passive]: {"event":"mission_transition","mission_id":326192316970468540,"sequence":12,"from":"STANDBY","to":"PREFLIGHT","reason":"Operator started mission; awaiting verified external arming"}
+2: [state_machine_manager-1] [INFO] [1797998223.107172462] [mission_passive]: {"event":"mission_transition","mission_id":326192316970468540,"sequence":13,"from":"PREFLIGHT","to":"ABORTED","reason":"PREFLIGHT timed out"}
+2: [state_machine_manager-1] [INFO] [1797998223.294780359] [mission_passive]: {"event":"operator_request","service":"/drone/mission/reset","accepted":true,"reason":"Operator reset after safe disarmed ground verification"}
+2: ok
+2: [state_machine_manager-1] [INFO] [1797998223.294841008] [mission_passive]: {"event":"mission_transition","mission_id":326192316970468540,"sequence":14,"from":"ABORTED","to":"STANDBY","reason":"Operator reset after safe disarmed ground verification"}
+2: test_07_replayed_snapshots_cannot_extend_mission_leases (state_machine_manager.TestMissionNode) ... [state_machine_manager-1] [INFO] [1797998223.478873832] [mission_passive]: {"event":"operator_request","service":"/drone/mission/start","accepted":true,"reason":"Operator started mission; awaiting verified external arming"}
+2: [state_machine_manager-1] [INFO] [1797998223.478974027] [mission_passive]: {"event":"mission_transition","mission_id":326192316970468541,"sequence":15,"from":"STANDBY","to":"PREFLIGHT","reason":"Operator started mission; awaiting verified external arming"}
+2: [state_machine_manager-1] [INFO] [1797998223.692015085] [mission_passive]: {"event":"mission_transition","mission_id":326192316970468541,"sequence":16,"from":"PREFLIGHT","to":"RECOVERY","reason":"Missing/stale drone telemetry or status/land source"}
+2: [state_machine_manager-1] [INFO] [1797998223.713604764] [mission_passive]: {"event":"mission_transition","mission_id":326192316970468541,"sequence":17,"from":"RECOVERY","to":"ABORTED","reason":"External recovery confirmed disarmed and landed; reset required"}
+2: [state_machine_manager-1] [INFO] [1797998223.877542129] [mission_passive]: {"event":"operator_request","service":"/drone/mission/reset","accepted":true,"reason":"Operator reset after safe disarmed ground verification"}
+2: [state_machine_manager-1] [INFO] [1797998223.877681365] [mission_passive]: {"event":"mission_transition","mission_id":326192316970468541,"sequence":18,"from":"ABORTED","to":"STANDBY","reason":"Operator reset after safe disarmed ground verification"}
+2: ok
+2: 
+2: ----------------------------------------------------------------------
+2: Ran 8 tests in 6.767s
+2: 
+2: OK
+2: [INFO] [state_machine_manager-2]: sending signal 'SIGINT' to process[state_machine_manager-2]
+2: [INFO] [state_machine_manager-1]: sending signal 'SIGINT' to process[state_machine_manager-1]
+2: [state_machine_manager-2] [INFO] [1797998223.896511610] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+2: [state_machine_manager-1] [INFO] [1797998223.896899232] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+2: [INFO] [state_machine_manager-1]: process has finished cleanly [pid 2372]
+2: [INFO] [state_machine_manager-2]: process has finished cleanly [pid 2377]
+2: test_clean_exit (state_machine_manager.TestShutdown) ... ok
+2: 
+2: ----------------------------------------------------------------------
+2: Ran 1 test in 0.000s
+2: 
+2: OK
+2: -- run_test.py: return code 0
+2: -- run_test.py: verify result file '/home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/build/state_machine_manager/test_results/state_machine_manager/test_test_mission_node.py.xunit.xml'
+2/2 Test #2: test_test_mission_node.py ........   Passed    7.32 sec
+
+The following tests passed:
+	test_mission_machine
+	test_test_mission_node.py
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+gtest          =   0.05 sec*proc (1 test)
+launch_test    =   7.32 sec*proc (1 test)
+
+Total Test time (real) =   7.38 sec
+Finished <<< state_machine_manager [7.69s]
+
+Summary: 3 packages finished [13.9s]
+Summary: 76 tests, 0 errors, 0 failures, 0 skipped
+test_disconnected_launch_and_service_interlocks (test_passive_ros.PassiveLaunchTests) ... [INFO] [launch]: All log files can be found below /home/hoang/.cache/drone-stable-compat-20261223/legacy-r2/ros-log/2026-12-22-21-57-05-166505-DESKTOP-S8FK48P-2422
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: CM5 monitoring only. PX4 commands and mission requests are disabled.
+[INFO] [px4_interface_node-1]: process started with pid [2434]
+[INFO] [safety_monitor-2]: process started with pid [2436]
+[INFO] [state_machine_manager-3]: process started with pid [2438]
+[safety_monitor-2] [INFO] [1797998227.393600430] [safety_monitor]: Safety permissions publishing at 10 Hz; RC=yes GCS=yes GNSS=yes required
+[state_machine_manager-3] [INFO] [1797998227.394606458] [state_machine_manager]: Mission manager started in STANDBY; passive observation only
+[px4_interface_node-1] [INFO] [1797998227.397083950] [px4_interface_node]: PX4 interface profile=legacy_1_14_passive; publishing /drone/state at 10 Hz; command services disabled (read-only).
+[safety_monitor-2] [INFO] [1797998227.502036785] [safety_monitor]: Safety level 0: Waiting for /drone/state
+[safety_monitor-2] [INFO] [1797998227.610359108] [safety_monitor]: Safety level 3: PX4 vehicle status missing/stale; PX4 local position missing/stale; PX4 battery telemetry missing/stale; PX4 land detection missing/stale; PX4 failsafe flags missing/stale; Local position or velocity estimate unavailable/invalid; Required operator link lost or unavailable; Required GNSS unavailable/invalid; Battery measurement unavailable/invalid; PX4 preflight checks have not passed; Safety enabled or calibration active; Launch requires disarmed, confirmed landed state; Current mode does not permit launch; Battery does not meet launch reserve requirements
+[safety_monitor-2] [INFO] [1797998227.718716809] [safety_monitor]: Safety level 3: PX4 battery telemetry missing/stale; PX4 land detection missing/stale; Battery measurement unavailable/invalid; Launch requires disarmed, confirmed landed state; Current mode does not permit launch; Battery does not meet launch reserve requirements
+[safety_monitor-2] [INFO] [1797998228.368733996] [safety_monitor]: Safety level 3: PX4 local position missing/stale; PX4 battery telemetry missing/stale; PX4 land detection missing/stale; Local position or velocity estimate unavailable/invalid; Battery measurement unavailable/invalid; Launch requires disarmed, confirmed landed state; Current mode does not permit launch; Battery does not meet launch reserve requirements
+[INFO] [state_machine_manager-3]: sending signal 'SIGINT' to process[state_machine_manager-3]
+[INFO] [safety_monitor-2]: sending signal 'SIGINT' to process[safety_monitor-2]
+[INFO] [px4_interface_node-1]: sending signal 'SIGINT' to process[px4_interface_node-1]
+[state_machine_manager-3] [INFO] [1797998229.378955301] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[safety_monitor-2] [INFO] [1797998229.379366615] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[px4_interface_node-1] [INFO] [1797998229.379674127] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [safety_monitor-2]: process has finished cleanly [pid 2436]
+[INFO] [state_machine_manager-3]: process has finished cleanly [pid 2438]
+[INFO] [px4_interface_node-1]: process has finished cleanly [pid 2434]
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 4.999s
+
+OK

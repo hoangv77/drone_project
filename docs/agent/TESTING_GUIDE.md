@@ -25,6 +25,15 @@ old passing results or syntax checks.
 
 ## Lightweight commands (Linux/WSL, repository root)
 
+For official Nxt-Dual v1.18, set `PX4_NXT_SOURCE` to the exact release Git
+source and `PX4_H743_MSGS_SOURCE` to the shared official v1.18 message source
+when running deployment tests. Reuse `deployment/cm5/tests/validate_h743.sh`
+with fourth argument `nxt_dual_px4_1_18_passive` for a clean matching-schema
+consumer build, passive telemetry/refusal tests and disconnected launch. The
+historical script name covers both stable board profiles. This does not execute
+stable PX4 SITL or qualify native clocks/ACKs; see the
+[migration report](../PX4_STABLE_FIRMWARE_MIGRATION.md) for separate gates.
+
 Run only the relevant module; replace the filename with the affected test:
 
 ```bash

@@ -4,6 +4,15 @@ ROS 2 Humble companion software for PX4: telemetry, guarded command handling,
 safety permissions, mission coordination, optional vision/recording and CM5
 passive deployment. Gazebo throw-launch testing is a separate modern SITL path.
 
+Current user-confirmed companion is **Waveshare CM4 Lite / Nano-B, Ubuntu
+22.04.5 ARM64, ROS 2 Humble**. The `deployment/cm5/` name and historical
+CM5/LXD instructions remain, but do not establish CM4 UART or boot mappings.
+Official NxtPX4 V2 v1.18.0 software selection uses explicit telemetry-only
+`nxt_dual_px4_1_18_passive`; legacy vendor 1.14.3 remains the deployment default.
+Read the [stable migration report](docs/PX4_STABLE_FIRMWARE_MIGRATION.md) and
+[CM4 runbook](docs/CM4_STABLE_DEPLOYMENT.md) before changing that boundary.
+This profile does not authorize flashing, physical commands or flight.
+
 ## Start with the task
 
 1. Check `git status --short --branch` and recent relevant history. Preserve local
