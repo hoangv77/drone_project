@@ -1,0 +1,66 @@
+px4_msgs df266a085bee25557883dd387efcaee2d837f39c: exact release schemas verified
+Staged 260 firmware message schemas
+Starting >>> px4_msgs
+--- stderr: px4_msgs
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CATKIN_INSTALL_INTO_PREFIX_ROOT
+    PX4_COMPATIBILITY_PROFILE
+
+
+---
+Finished <<< px4_msgs [6min 33s]
+Starting >>> px4_interface_node
+Finished <<< px4_interface_node [47.1s]
+Starting >>> safety_monitor
+Finished <<< safety_monitor [26.4s]
+Starting >>> state_machine_manager
+--- stderr: state_machine_manager
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    PX4_COMPATIBILITY_PROFILE
+
+
+---
+Finished <<< state_machine_manager [41.8s]
+
+Summary: 4 packages finished [8min 29s]
+  2 packages had stderr output: px4_msgs state_machine_manager
+PX4 935addf1d6bec6e955b155494a52e7eb4b750eb3, profile=nxt_dual_px4_1_18_passive, 261 verified schemas
+Starting >>> px4_interface_node
+Finished <<< px4_interface_node [5.38s]
+Starting >>> safety_monitor
+Finished <<< safety_monitor [0.69s]
+Starting >>> state_machine_manager
+Finished <<< state_machine_manager [8.38s]
+
+Summary: 3 packages finished [14.8s]
+Summary: 76 tests, 0 errors, 0 failures, 0 skipped
+test_disconnected_launch_and_service_interlocks (test_passive_ros.PassiveLaunchTests) ... [INFO] [launch]: All log files can be found below /tmp/px4-stable-nxt-validation-20261223-r2/ros-log/2026-12-22-21-52-42-019292-DESKTOP-S8FK48P-33265
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: CM5 monitoring only. PX4 commands and mission requests are disabled.
+[INFO] [px4_interface_node-1]: process started with pid [33292]
+[INFO] [safety_monitor-2]: process started with pid [33294]
+[INFO] [state_machine_manager-3]: process started with pid [33296]
+[safety_monitor-2] [INFO] [1797997964.648602735] [safety_monitor]: Safety permissions publishing at 10 Hz; RC=yes GCS=yes GNSS=yes required
+[state_machine_manager-3] [INFO] [1797997964.652270432] [state_machine_manager]: Mission manager started in STANDBY; passive observation only
+[px4_interface_node-1] [INFO] [1797997964.656351877] [px4_interface_node]: PX4 interface profile=nxt_dual_px4_1_18_passive; publishing /drone/state at 10 Hz; command services disabled (read-only).
+[safety_monitor-2] [INFO] [1797997964.757108616] [safety_monitor]: Safety level 0: Waiting for /drone/state
+[safety_monitor-2] [INFO] [1797997964.865303010] [safety_monitor]: Safety level 3: PX4 vehicle status missing/stale; PX4 local position missing/stale; PX4 battery telemetry missing/stale; PX4 land detection missing/stale; PX4 failsafe flags missing/stale; Local position or velocity estimate unavailable/invalid; Required operator link lost or unavailable; Required GNSS unavailable/invalid; Battery measurement unavailable/invalid; PX4 preflight checks have not passed; Safety enabled or calibration active; Launch requires disarmed, confirmed landed state; Current mode does not permit launch; Battery does not meet launch reserve requirements
+[INFO] [state_machine_manager-3]: sending signal 'SIGINT' to process[state_machine_manager-3]
+[INFO] [safety_monitor-2]: sending signal 'SIGINT' to process[safety_monitor-2]
+[INFO] [px4_interface_node-1]: sending signal 'SIGINT' to process[px4_interface_node-1]
+[state_machine_manager-3] [INFO] [1797997966.302239281] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[safety_monitor-2] [INFO] [1797997966.303463468] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[px4_interface_node-1] [INFO] [1797997966.305175369] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [safety_monitor-2]: process has finished cleanly [pid 33294]
+[INFO] [state_machine_manager-3]: process has finished cleanly [pid 33296]
+[INFO] [px4_interface_node-1]: process has finished cleanly [pid 33292]
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 5.117s
+
+OK

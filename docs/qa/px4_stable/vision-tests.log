@@ -1,0 +1,16 @@
+test_provenance_age_order_and_frame (test_detection_contract.DetectionContractTests) ... ok
+test_tag_allowlist_and_duplicate (test_detection_contract.DetectionContractTests) ... ok
+test_bag_video_stop_and_playback (test_ros_integration.IntegrationTest) ... skipped 'requires installed Humble vision overlay'
+test_camera_calibration_detection_and_disconnect (test_ros_integration.IntegrationTest) ... skipped 'requires installed Humble vision overlay'
+test_encoder_failure_interrupted_session_and_restart (test_ros_integration.IntegrationTest) ... skipped 'requires installed Humble vision overlay'
+test_validated_stream_requires_measurement_time_transform (test_ros_integration.IntegrationTest) ... skipped 'requires installed Humble vision overlay'
+test_invalid_resolution_intrinsics_and_frame (test_vision.CalibrationTest) ... ok
+test_valid_monocular_calibration (test_vision.CalibrationTest) ... ok
+test_limits (test_vision.StoreTest) ... ok
+test_metadata_atomic_replacement (test_vision.StoreTest) ... ok
+test_ulog_integrity_and_no_overwrite (test_vision.StoreTest) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.262s
+
+OK (skipped=4)

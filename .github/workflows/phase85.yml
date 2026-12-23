@@ -21,6 +21,17 @@ jobs:
           git init "$firmware"
           git -C "$firmware" fetch --depth=1 https://github.com/Minderring/PX4-Autopilot.git 4a0e65f2331b23b9c8352656e9ccb6edeaea5d6c
           echo "PX4_LEGACY_SOURCE=$firmware" >> "$GITHUB_ENV"
+      - name: Fetch pinned official stable schemas
+        run: |
+          firmware="$RUNNER_TEMP/px4-stable"
+          messages="$RUNNER_TEMP/px4-stable-msgs"
+          git init "$firmware"
+          git -C "$firmware" fetch --depth=1 https://github.com/PX4/PX4-Autopilot.git 935addf1d6bec6e955b155494a52e7eb4b750eb3
+          git init "$messages"
+          git -C "$messages" fetch --depth=1 https://github.com/PX4/px4_msgs.git df266a085bee25557883dd387efcaee2d837f39c
+          echo "PX4_NXT_SOURCE=$firmware" >> "$GITHUB_ENV"
+          echo "PX4_H743_SOURCE=$firmware" >> "$GITHUB_ENV"
+          echo "PX4_H743_MSGS_SOURCE=$messages" >> "$GITHUB_ENV"
       - name: Syntax and deterministic regressions
         run: |
           git diff --check HEAD

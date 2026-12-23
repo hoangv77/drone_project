@@ -1,5 +1,13 @@
 # CM5 passive deployment
 
+For the user-confirmed **CM4 Lite / Waveshare Nano-B / Ubuntu 22.04.5 ARM64**,
+use the [native CM4 stable deployment guide](../../docs/CM4_STABLE_DEPLOYMENT.md)
+and [NxtPX4 firmware migration report](../../docs/PX4_STABLE_FIRMWARE_MIGRATION.md).
+The directory name is retained; the CM5/24.04/LXD image recipe below remains
+historical guidance for that different platform. The new explicit
+`nxt_dual_px4_1_18_passive` profile pins official PX4 v1.18.0, keeps commands
+disabled and requires separate physical qualification. Legacy remains default.
+
 The default onboard deployment is `legacy_1_14_passive` for the original
 MicoAir NxtPX4v2 with the pinned vendor PX4 1.14.3 contract. It forces
 telemetry-only operation. `modern_px4` is the separate SITL ABI and the CORVON

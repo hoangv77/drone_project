@@ -1,5 +1,13 @@
 # drone_project
 
+Official PX4 v1.18.0 for NxtPX4 V2 has a dedicated telemetry-only
+`nxt_dual_px4_1_18_passive` profile. See the
+[firmware migration report](../docs/PX4_STABLE_FIRMWARE_MIGRATION.md) and
+[native CM4 deployment commands](../docs/CM4_STABLE_DEPLOYMENT.md).
+The vendor 1.14.3 legacy deployment default and separate development SITL
+profile remain unchanged. Stable software qualification grants no physical
+flight or firmware flashing authorization.
+
 Coding agents: start with the repository [AGENTS.md](../AGENTS.md). The compact
 [context and file map](../docs/agent/FILE_MAP.md) and
 [testing decision guide](../docs/agent/TESTING_GUIDE.md) describe the current

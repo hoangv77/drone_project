@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
 # Offline source/schema/ROS checks only. No PX4 process or deployment service.
 set -eo pipefail
-[[ $# == 3 ]] || { echo 'Usage: validate_h743.sh NEW_OUTPUT_ROOT PX4_SOURCE PX4_MSGS_SOURCE' >&2; exit 1; }
+[[ $# == 3 || $# == 4 ]] || { echo 'Usage: validate_h743.sh NEW_OUTPUT_ROOT PX4_SOURCE PX4_MSGS_SOURCE [STABLE_PASSIVE_PROFILE]' >&2; exit 1; }
 repo=$(cd "$(dirname "$0")/../../.." && pwd)
 . "$repo/deployment/cm5/lib.sh"
 output=$(realpath -m "$1")
 [[ ! -e $output ]] || die 'Output must be new; retain failed evidence.'
 mkdir -p "$output"
 source_ros
-profile=h743_v2_px4_1_18_passive
+profile=${4-h743_v2_px4_1_18_passive}
+case $profile in h743_v2_px4_1_18_passive|nxt_dual_px4_1_18_passive) ;;
+    *) die 'Select an audited stable passive profile.' ;;
+esac
 revision=935addf1d6bec6e955b155494a52e7eb4b750eb3
 python3 "$repo/deployment/cm5/schema.py" check-messages "$3" \
     df266a085bee25557883dd387efcaee2d837f39c --profile "$profile"

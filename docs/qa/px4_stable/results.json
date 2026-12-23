@@ -1,0 +1,111 @@
+{
+  "base_commit": "04a618a",
+  "branch": "feature/px4-stable-firmware-compatibility",
+  "checks": {
+    "arm64_build_and_target_systemd": {
+      "reason": "No prepared ARM64 target environment used",
+      "status": "BLOCKED"
+    },
+    "deployment_all_sources": {
+      "passed": 60,
+      "skipped": 2,
+      "status": "PASS",
+      "tests_run": 62
+    },
+    "initial_wrappers": {
+      "reason": "Path expansion, nounset, temporary-overlay loss and initial cached prefix resolution; corrected in distinct executions",
+      "retained": true,
+      "status": "FAIL"
+    },
+    "legacy_clean_build": {
+      "packages": 4,
+      "status": "PASS"
+    },
+    "legacy_disconnected_launch": {
+      "status": "PASS",
+      "tests_run": 1
+    },
+    "legacy_persistent_consumer_build": {
+      "messages": "Independent exact 184-schema cached prefix; fresh current consumers",
+      "packages": 3,
+      "status": "PASS"
+    },
+    "legacy_scoped_ros": {
+      "colcon_reported_tests": 76,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "status": "PASS"
+    },
+    "official_asset_identity_and_digest": {
+      "board_id": 1013,
+      "status": "PASS"
+    },
+    "phase2d_suite": {
+      "reason": "Directory absent from fetched main",
+      "status": "BLOCKED"
+    },
+    "physical_uart_sensors_motors_flight": {
+      "reason": "Outside authorized development-PC scope",
+      "status": "NOT RUN"
+    },
+    "simulation_deterministic": {
+      "passed": 37,
+      "status": "PASS",
+      "tests_run": 37
+    },
+    "stable_clean_build": {
+      "packages": 4,
+      "status": "PASS"
+    },
+    "stable_disconnected_launch": {
+      "clean_child_exits": true,
+      "status": "PASS",
+      "tests_run": 1
+    },
+    "stable_firmware_sitl_and_ack_timing": {
+      "reason": "No provisioned stable SITL binary or qualified native timing runner; existing simulator is separate development pin",
+      "status": "BLOCKED"
+    },
+    "stable_scoped_ros": {
+      "colcon_reported_tests": 76,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "status": "PASS"
+    },
+    "vision_deterministic": {
+      "passed": 7,
+      "skipped": 4,
+      "status": "PASS",
+      "tests_run": 11
+    }
+  },
+  "environment": "Windows development PC / WSL Ubuntu 22.04 x86_64 / ROS 2 Humble",
+  "firmware_commit": "935addf1d6bec6e955b155494a52e7eb4b750eb3",
+  "implementation_working_tree_sha256": {
+    "deployment/cm5/build.sh": "4a87876c14f9e28c1313666223b2e2143e08afc50e8a4eeb72ae93a2d18ae51d",
+    "deployment/cm5/launch/onboard.launch.py": "90b418bb911c0528a49135981b929ec8c22a396da64d6ac799d293ccbe9feb38",
+    "deployment/cm5/lib.sh": "011b00d75c68c8c0da8c5c89d1ac418372189814be7265fe332d2e4d6fb56616",
+    "deployment/cm5/nxt_dual_1_18_contract.json": "5d2276a42fd3b7ec58965ea45acd5d42ccba7ccaf62465b8f0bc87a6da72bd88",
+    "deployment/cm5/nxt_dual_1_18_message_delta.json": "3246cd44f0581daf9b333a430e6c5a62c11414d7a4dc9e778a202b0e302a4b8d",
+    "deployment/cm5/schema.py": "b7ad75a74f418cd0552c2a4b92c02c559a9f3809dfbb5ab1a9f476d1e5545615",
+    "deployment/cm5/tests/test_deployment.py": "cc460806a0ded97fb7d8661c6a58be492d076ee40df6e23481d4bd448bcc5eec",
+    "deployment/cm5/tests/test_nxt_profile.py": "a04ee52c88ed6f15196dfd9cbb40d3f09be464e6bca66b7724c5b7eae192ef37",
+    "deployment/cm5/tests/validate_h743.sh": "efa09f2f31f3cb952505c93baec0af922ce32a005af35b6f0c72273c4a7a135d",
+    "deployment/cm5/verify.sh": "096494b452d762d006236d92fb7c7be1709b07836c285fd4a7a6c9a25856c4c0",
+    "drone_project/px4_interface_node/CMakeLists.txt": "871555b80ca5db2bf77b88824e6ba4b0a8cfd084455cb740faeae49c15a63757",
+    "drone_project/px4_interface_node/src/compatibility.hpp.in": "778a32a96d02959332495de0343dd33342154db82b9a747ffb0e4ea5bec31c0c",
+    "drone_project/px4_interface_node/test/test_h743_telemetry.py": "7d12aaa668df8dbb5d8b039279ceaf700154fa263bc3ad44f031c6859f4a509e",
+    "drone_project/safety_monitor/CMakeLists.txt": "c69d5b1dcd20e4406aaa2e2648d0afbfb9c5259ac767c6e30dcf2c08e644f27c"
+  },
+  "profile": "nxt_dual_px4_1_18_passive",
+  "px4_msgs_commit": "df266a085bee25557883dd387efcaee2d837f39c",
+  "qualifications": {
+    "firmware_dds_transport": false,
+    "flight_acceptance": false,
+    "native_clock": false,
+    "physical_commands_enabled": false,
+    "temporary_stable_xml_available": false
+  }
+}

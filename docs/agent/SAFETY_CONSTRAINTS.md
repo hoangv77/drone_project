@@ -6,6 +6,13 @@ distinguishes implementation completion from flight acceptance.
 
 ## Separate physical and simulator authority
 
+- NxtPX4 V2 `nxt_dual_px4_1_18_passive` pins official v1.18.0 and constructs
+  no command/ACK endpoints even with conflicting parameter overrides. It is a
+  software compatibility candidate only. Output 5–8 ordering changes require
+  independent hardware verification; see the
+  [migration report](../PX4_STABLE_FIRMWARE_MIGRATION.md). CM4 UART mappings,
+  physical flashing and target qualification remain separately authorized work.
+
 - Physical PX4 1.14.3 uses build/runtime `legacy_1_14_passive`, firmware-derived
   schemas and telemetry-only behavior. Do not publish physical flight commands,
   automatically arm motors, upgrade firmware or enable throw launch.

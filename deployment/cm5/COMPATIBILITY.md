@@ -1,5 +1,25 @@
 # PX4 compatibility profiles
 
+Official NxtPX4 V2 stable selection is now available as explicit
+`nxt_dual_px4_1_18_passive`: PX4 v1.18.0
+`935addf1d6bec6e955b155494a52e7eb4b750eb3`, matching px4_msgs
+`df266a085bee25557883dd387efcaee2d837f39c`, target `hkust_nxt-dual_default`,
+board ID 1013. It reuses the stable schema/transport verification below while
+locking the distinct [Nxt board/asset contract](nxt_dual_1_18_contract.json).
+All commands remain disabled at compilation and runtime; legacy remains default.
+See [migration/results](../../docs/PX4_STABLE_FIRMWARE_MIGRATION.md) and
+[native CM4 commands](../../docs/CM4_STABLE_DEPLOYMENT.md).
+
+The existing stable ROS validation driver accepts an optional fourth selector:
+
+```bash
+bash deployment/cm5/tests/validate_h743.sh "$NEW_OUTPUT" "$PX4_SOURCE" \
+  "$PX4_MSGS_SOURCE" nxt_dual_px4_1_18_passive
+```
+
+This builds and tests an isolated passive overlay, without running PX4 firmware
+or deployment services. Historical H743 results do not qualify the new board.
+
 The default onboard deployment targets the original MicoAir NxtPX4v2 using
 `legacy_1_14_passive`. The previously reported `HKUST_NXT_DUAL` PX4 1.14.3
 identity must be confirmed on each controller. See the

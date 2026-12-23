@@ -6,4 +6,5 @@
 /.cad-venv/
 /.phase6/
 /.h743-validation/
+/.validation/
 __pycache__/

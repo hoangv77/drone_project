@@ -42,8 +42,8 @@ load_runtime_config() {
     set -a
     . "$file"
     set +a
-    case ${PX4_COMPATIBILITY_PROFILE:-} in modern_px4|legacy_1_14_passive|h743_v2_px4_1_18_passive) ;;
-        *) die "Set explicit PX4_COMPATIBILITY_PROFILE to modern_px4, legacy_1_14_passive or h743_v2_px4_1_18_passive in $file." ;;
+    case ${PX4_COMPATIBILITY_PROFILE:-} in modern_px4|legacy_1_14_passive|h743_v2_px4_1_18_passive|nxt_dual_px4_1_18_passive) ;;
+        *) die "Set explicit PX4_COMPATIBILITY_PROFILE to modern_px4, legacy_1_14_passive, h743_v2_px4_1_18_passive or nxt_dual_px4_1_18_passive in $file." ;;
     esac
     [[ ${ROS_DOMAIN_ID:-} =~ ^(0|[1-9][0-9]?)$ ]] || die "ROS_DOMAIN_ID must be 0–99."
     [[ -r /etc/drone/fastdds.xml ]] || die "Missing the Fast DDS loopback profile."
@@ -51,7 +51,7 @@ load_runtime_config() {
     export FASTRTPS_DEFAULT_PROFILES_FILE=/etc/drone/fastdds.xml
 }
 verify_h743_transport() {
-    if [[ $1 == h743_v2_px4_1_18_passive ]]; then
+    if [[ $1 == h743_v2_px4_1_18_passive || $1 == nxt_dual_px4_1_18_passive ]]; then
         python3 "$here/schema.py" check-host-transport --profile "$1" \
             --agent-prefix /opt/drone/agent-v2.4.2
     fi

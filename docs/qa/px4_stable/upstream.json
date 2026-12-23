@@ -1,0 +1,86 @@
+{
+  "audit_recorded_at_utc": "2026-12-23 03:47:54 UTC",
+  "scope": "Read-only official release/source audit; no physical hardware accessed",
+  "methods": ["GitHub connector REST release and annotated-tag APIs", "Official PX4 and MicoAir documentation", "Pinned official source files", "Local downloaded asset SHA-256 and JSON identity inspection"],
+  "latest_stable": {
+    "tag": "v1.18.0",
+    "source": "https://api.github.com/repos/PX4/PX4-Autopilot/releases/latest"
+  },
+  "releases": [
+    {
+      "tag": "v1.18.0",
+      "prerelease": false,
+      "published_at": "2026-11-24T02:09:02Z",
+      "commit": "935addf1d6bec6e955b155494a52e7eb4b750eb3",
+      "tag_object": "e148285b4e272964ae94e7f8a35fdde23a04c638",
+      "release_source": "https://api.github.com/repos/PX4/PX4-Autopilot/releases/tags/v1.18.0",
+      "commit_source": "https://api.github.com/repos/PX4/PX4-Autopilot/git/tags/e148285b4e272964ae94e7f8a35fdde23a04c638",
+      "asset_url": "https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/hkust_nxt-dual_default.px4",
+      "asset_sha256": "b7a834878b467a36051222517ef166ff884f6e34960c44de74c01540f4cb4423",
+      "checksum_evidence": "Official release asset digest independently matched against downloaded .validation/hkust_nxt-dual_default.px4 with Get-FileHash SHA256",
+      "asset_identity": {"board_id": 1013, "git_hash": "935addf1d6bec6e955b155494a52e7eb4b750eb3", "git_identity": "v1.18.0"}
+    },
+    {
+      "tag": "v1.17.0",
+      "prerelease": false,
+      "published_at": "2026-05-13T19:03:26Z",
+      "commit": "d6f12ad1c4f70ad3230afd7d86e971421e02fef4",
+      "release_source": "https://api.github.com/repos/PX4/PX4-Autopilot/releases/tags/v1.17.0",
+      "commit_source": "https://api.github.com/repos/PX4/PX4-Autopilot/git/tags/a5eb12d2ab591251faa009f76b2685b8cc64405d",
+      "asset_url": "https://github.com/PX4/PX4-Autopilot/releases/download/v1.17.0/hkust_nxt-dual_default.px4",
+      "asset_sha256": "d5dc98bd91b54999aca93252628b1b0518bc8c79a56cb26585220583314f2801",
+      "checksum_evidence": "Official release API asset digest only; binary not downloaded in this audit"
+    },
+    {
+      "tag": "v1.16.2",
+      "prerelease": false,
+      "published_at": "2026-04-22T14:13:56Z",
+      "commit": "54f0455ffcd755534539a7cf33a09a20bf71d29d",
+      "release_source": "https://api.github.com/repos/PX4/PX4-Autopilot/releases/tags/v1.16.2",
+      "commit_source": "https://api.github.com/repos/PX4/PX4-Autopilot/git/tags/cec6f597235c27f8d42d900e5c5fc8e4d792dbd6",
+      "asset_url": "https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.2/hkust_nxt-dual_default.px4",
+      "asset_sha256": "203106af3966ecdb0037d7412116bf91db2ba29fb0faa0dc1f191db739352805",
+      "checksum_evidence": "Official release API asset digest only; binary not downloaded in this audit"
+    }
+  ],
+  "board_support": {
+    "manufacturer_target": "hkust_nxt-dual",
+    "build_target": "hkust_nxt-dual_default",
+    "manufacturer_source": "https://micoair.com/en/docs/flight-controller/nxtpx4/nxtpx4v2-flight-controller-manual",
+    "board_source": "https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/boards/hkust/nxt-dual/default.px4board",
+    "sensor_source": "https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/boards/hkust/nxt-dual/init/rc.board_sensors",
+    "verified_in_all_three_releases": ["uXRCE-DDS client enabled", "MAVLink enabled", "PWM and DShot drivers enabled", "BMI088 driver enabled"],
+    "selected_release_sensor_startup": ["BMI088 accelerometer and gyro on SPI1", "BMI088 accelerometer and gyro on SPI4", "SPL06 barometer"],
+    "fc_nuttx_serial_devices": {"TEL1": "/dev/ttyS1", "TEL2": "/dev/ttyS3", "TEL3": "/dev/ttyS6", "TEL4": "/dev/ttyS7"},
+    "serial_mapping_limit": "FC NuttX names do not identify CM4 Linux devices or establish wiring",
+    "hardware_verified": false
+  },
+  "messages": {
+    "tag": "v1.18.0",
+    "commit": "df266a085bee25557883dd387efcaee2d837f39c",
+    "commit_source": "https://api.github.com/repos/PX4/px4_msgs/git/tags/0d4509321d72ebb9bf5eeb04c08d62d7ab1b052e",
+    "source": "https://github.com/PX4/px4_msgs/tree/df266a085bee25557883dd387efcaee2d837f39c",
+    "versions": {"VehicleStatus": 4, "VehicleCommand": 0, "VehicleCommandAck": 1, "VehicleLocalPosition": 1, "VehicleGlobalPosition": 0, "VehicleOdometry": 0, "VehicleAttitude": 0, "VehicleLandDetected": 0, "BatteryStatus": 1, "TrajectorySetpoint": 0, "SensorCombined": null, "OffboardControlMode": null, "SensorGps": null, "FailsafeFlags": null},
+    "dds_source": "https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/modules/uxrce_dds_client/dds_topics.yaml",
+    "gps_publication": {"topic": "/fmu/out/vehicle_gps_position", "type": "SensorGps"},
+    "timestamp_semantics": "Primary timestamp fields are uint64 microseconds since system start; timestamp_sample is separate where present"
+  },
+  "transport": {
+    "compatibility_source": "https://docs.px4.io/v1.18/en/middleware/uxrce_dds",
+    "documented_ros_distro": "humble",
+    "documented_ros_fastdds_series": "2.6.x",
+    "documented_agent_version": "2.4.2",
+    "use_dds_v3": false,
+    "client_commit": "711aef423edd1820347b866d1e4164832df35d04",
+    "client_source": "https://api.github.com/repos/PX4/PX4-Autopilot/contents/src/modules/uxrce_dds_client/Micro-XRCE-DDS-Client?ref=935addf1d6bec6e955b155494a52e7eb4b750eb3",
+    "kconfig_source": "https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/modules/uxrce_dds_client/Kconfig",
+    "agent_build_source": "https://github.com/eProsima/Micro-XRCE-DDS-Agent/blob/v2.4.2/CMakeLists.txt",
+    "agent_superbuild_defaults": {"fastdds": "2.12.x", "fastcdr": "1.1.1"},
+    "agent_library_limit": "Superbuild defaults differ from ROS middleware versions; installed binary linkage requires target build provenance and ldd inspection",
+    "physical_agent_verified": false
+  },
+  "upgrade_notes_source": "https://docs.px4.io/v1.18/en/releases/1.18",
+  "pending_hardware_validation": ["Firmware boot and board identity", "Sensor detection and calibration", "Motor and servo outputs", "CM4 UART mapping and electrical transport", "Native ARM64 service and Agent linkage", "Physical flight readiness"],
+  "uart_fix_established": false,
+  "flight_authorization": false
+}

@@ -1,0 +1,31 @@
+Staged 184 firmware message schemas
+Starting >>> px4_msgs
+--- stderr: px4_msgs
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CATKIN_INSTALL_INTO_PREFIX_ROOT
+    PX4_COMPATIBILITY_PROFILE
+
+
+---
+Finished <<< px4_msgs [4min 36s]
+Starting >>> px4_interface_node
+Finished <<< px4_interface_node [49.8s]
+Starting >>> safety_monitor
+Finished <<< safety_monitor [27.2s]
+Starting >>> state_machine_manager
+--- stderr: state_machine_manager
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    PX4_COMPATIBILITY_PROFILE
+
+
+---
+Finished <<< state_machine_manager [40.1s]
+
+Summary: 4 packages finished [6min 33s]
+  2 packages had stderr output: px4_msgs state_machine_manager
+PX4 4a0e65f2331b23b9c8352656e9ccb6edeaea5d6c, profile=legacy_1_14_passive, 184 verified schemas
+/tmp/px4-stable-legacy-validation-20261223/install/local_setup.bash: line 7: COLCON_CURRENT_PREFIX: unbound variable

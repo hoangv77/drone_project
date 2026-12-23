@@ -9,7 +9,7 @@
 namespace px4_compatibility
 {
 inline constexpr const char * profile = "@PX4_COMPATIBILITY_PROFILE@";
-inline constexpr bool passive = PX4_LEGACY_1_14_PASSIVE || @PX4_H743_PASSIVE@;
+inline constexpr bool passive = PX4_LEGACY_1_14_PASSIVE || @PX4_H743_PASSIVE@ || @PX4_NXT_DUAL_PASSIVE@;
 inline constexpr bool legacy_telemetry = PX4_LEGACY_1_14_PASSIVE;
 inline constexpr const char * status_topic = legacy_telemetry ?
     "/fmu/out/vehicle_status" : "/fmu/out/vehicle_status_v4";
